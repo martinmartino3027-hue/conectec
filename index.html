@@ -190,6 +190,24 @@ a.btn { display: block; text-align: center; text-decoration: none; }
 .pz-bar { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
 .pz-bar i { display: block; height: 100%; background: var(--accent); }
 .pz-adm details summary { cursor: pointer; color: var(--muted); font-size: .82rem; }
+.pz-modal { position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,.72); display: flex; align-items: center; justify-content: center; padding: 20px; }
+.pz-modal[hidden] { display: none; }
+.pz-mcard { background: #1a1114; border: 2px solid #ef4444; border-radius: 16px; padding: 18px; display: grid; gap: 10px; width: 100%; max-width: 420px; max-height: 85vh; overflow: auto; color: var(--ink); animation: pzIn .25s ease-out; }
+@keyframes pzIn { from { opacity: 0; transform: scale(.94); } to { opacity: 1; transform: none; } }
+.pz-mhead { display: flex; justify-content: space-between; color: #f87171; font-size: .74rem; font-weight: 700; letter-spacing: .1em; }
+.pz-mcard b { font-size: 1.15rem; line-height: 1.3; }
+.pz-mtxt { color: #d6c3c6; line-height: 1.45; white-space: pre-line; }
+.pz-mmeta { color: #8b7a7d; font-size: .8rem; }
+.pz-mok { background: #ef4444; color: #fff; border: 0; border-radius: 10px; padding: 12px; font: inherit; font-weight: 700; font-size: 1rem; cursor: pointer; margin-top: 4px; }
+.pz-mok:disabled { opacity: .6; }
+.pz-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.pz-kpis div { background: var(--accent-soft); border-radius: 10px; padding: 8px 10px; display: grid; gap: 2px; }
+.pz-kpis b { font-size: 1.15rem; }
+.pz-kpis span { color: var(--muted); font-size: .74rem; }
+.pz-fila { display: flex; justify-content: space-between; gap: 8px; font-size: .84rem; }
+.pz-fila span:last-child { color: var(--muted); white-space: nowrap; }
+.pz-zona { display: grid; grid-template-columns: 70px 1fr 44px; gap: 8px; align-items: center; font-size: .78rem; color: var(--muted); }
+.pz-wa { justify-self: start; display: inline-flex; align-items: center; gap: 6px; border: 1px solid #2f6f4f; color: #86efac; border-radius: 8px; padding: 6px 10px; font-size: .8rem; font-weight: 600; text-decoration: none; }
 /* Avisos de la app instalable (instalar / versión nueva) */
 .app-aviso { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 50; max-width: 520px; margin: 0 auto;
   display: flex; align-items: center; gap: 10px; padding: 12px 12px 12px 14px; border-radius: 12px;
@@ -475,6 +493,16 @@ body.inicio .app-card.croq .ic { box-shadow: 0 0 14px rgba(167, 139, 250, .25); 
       <div id="pzLista"></div>
       <button class="pz-escribir" type="button" data-app="pizarra" id="pzEscribir" hidden>+ Escribir en la pizarra</button>
     </div>
+    <!-- AVISO URGENTE: tapa el menú hasta que el técnico toca "Entendido" (si hay varios, de a uno) -->
+    <div class="pz-modal" id="pzModal" role="alertdialog" aria-modal="true" aria-labelledby="pzMTit" hidden>
+      <div class="pz-mcard">
+        <div class="pz-mhead"><span>AVISO URGENTE</span><span id="pzMCuenta"></span></div>
+        <b id="pzMTit"></b>
+        <div class="pz-mtxt" id="pzMTxt"></div>
+        <div class="pz-mmeta" id="pzMMeta"></div>
+        <button class="pz-mok" type="button" id="pzMOk">Entendido</button>
+      </div>
+    </div>
     <div class="apps">
       <button class="app-card comb" type="button" data-app="combustible" id="appComb">
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16"/><path d="M3 21h12"/><path d="M6 9h6"/><path d="M14 11h2a2 2 0 0 1 2 2v3a1.5 1.5 0 0 0 3 0V8.5L18 5.5"/></svg></span>
@@ -718,6 +746,7 @@ body.inicio .app-card.croq .ic { box-shadow: 0 0 14px rgba(167, 139, 250, .25); 
       <div id="pzMsg" class="msg" hidden></div>
       <button class="btn" type="submit" id="pzBtn">Publicar en la pizarra</button>
     </form>
+    <div id="pzResumen" class="pz-adm" style="border-left-color:#fb923c" hidden></div>
     <h3 style="margin-top:8px">Avisos publicados</h3>
     <div class="list" id="pzAdminList"><p class="hint">Cargando…</p></div>
   </section>
@@ -1622,18 +1651,39 @@ async function cargarPizarra() {
   if (me && app === "") pintarPizarra();
 }
 function pintarPizarra() {
-  const n = pzAvisos.length, admin = !!(me && me.pizarra);
+  // Los urgentes van en el cartel que tapa el menú; en la pizarra quedan solo los comunes
+  const comunes = pzAvisos.filter((a) => a.tipo !== "urgente");
+  const n = comunes.length, admin = !!(me && me.pizarra);
   $("pizarra").hidden = !n && !admin;
   $("pzEscribir").hidden = !admin;
   $("pzCuenta").textContent = n ? (n === 1 ? "1 sin leer" : n + " sin leer") : "";
-  $("pzLista").innerHTML = pzAvisos.map((a) => {
+  $("pzLista").innerHTML = comunes.map((a) => {
     const meta = `<span>${esc(a.autor.split(" ")[0] || "")} · ${esc(fechaCorta(a.fecha))}</span>`;
     const txt = a.texto ? `<span class="pz-txt">${esc(a.texto)}</span>` : "";
-    return a.tipo === "urgente"
-      ? `<div class="pz-item urg" data-pz="${esc(a.id)}"><b>${esc(a.titulo)}</b>${txt}<span class="pz-meta">${meta}<button class="pz-ok" type="button" data-pzok>Entendido</button></span></div>`
-      : `<button class="pz-item" type="button" data-pz="${esc(a.id)}"><b>${esc(a.titulo)}</b>${txt}<span class="pz-meta">${meta}<span class="pz-hint">${a.texto ? "Tocá para leer" : "Tocá para marcar leído"}</span></span></button>`;
+    return `<button class="pz-item" type="button" data-pz="${esc(a.id)}"><b>${esc(a.titulo)}</b>${txt}<span class="pz-meta">${meta}<span class="pz-hint">${a.texto ? "Tocá para leer" : "Tocá para marcar leído"}</span></span></button>`;
   }).join("");
+  pintarUrgente();
 }
+function pintarUrgente() {
+  const urg = pzAvisos.filter((a) => a.tipo === "urgente"), a = urg[0];
+  $("pzModal").hidden = !a;
+  if (!a) return;
+  $("pzMCuenta").textContent = urg.length > 1 ? `1 de ${urg.length}` : "";
+  $("pzMTit").textContent = a.titulo;
+  $("pzMTxt").textContent = a.texto || "";
+  $("pzMTxt").hidden = !a.texto;
+  $("pzMMeta").textContent = `${a.autor} · ${fechaCorta(a.fecha)}`;
+  $("pzMOk").disabled = false;
+  $("pzMOk").dataset.id = a.id;
+  $("pzMOk").focus();
+}
+$("pzMOk").addEventListener("click", () => {
+  const b = $("pzMOk"), id = b.dataset.id; if (!id) return;
+  b.disabled = true;
+  call("leerAviso", me.legajo, id).catch(() => {}); // sin señal: vuelve a aparecer la próxima vez
+  pzAvisos = pzAvisos.filter((x) => x.id !== id);
+  pintarUrgente();
+});
 function sacarAviso(el) {
   const id = el.dataset.pz;
   if (!el.classList.contains("abierto")) call("leerAviso", me.legajo, id).catch(() => {}); // sin señal: vuelve a aparecer la próxima vez
@@ -1642,7 +1692,6 @@ function sacarAviso(el) {
 }
 $("pzLista").addEventListener("click", (e) => {
   const el = e.target.closest("[data-pz]"); if (!el) return;
-  if (el.classList.contains("urg")) { if (e.target.closest("[data-pzok]")) sacarAviso(el); return; }
   const a = pzAvisos.find((x) => x.id === el.dataset.pz);
   // Común: el primer toque lo abre (y ya queda leído); el segundo lo saca de la pizarra
   if (a && a.texto && !el.classList.contains("abierto")) {
@@ -1682,18 +1731,47 @@ async function cargarAvisosAdmin() {
     sel.innerHTML = `<option value="TODOS">Todos</option>` + r.zonas.map((z) => `<option value="ZONA:${z}">Zona ${z}</option>`).join("") + `<option value="LEG">Técnicos puntuales…</option>`;
     sel.value = actual || "TODOS";
     $("pzLegList").innerHTML = pzLegs.map((l) => `<option value="${esc(pzLegTxt(l))}"></option>`).join("");
+    pintarResumenPz(r.resumen);
     $("pzAdminList").innerHTML = r.avisos.length ? r.avisos.map((a) => {
       const pct = a.total ? Math.round((a.leidos / a.total) * 100) : 0;
-      return `<div class="pz-adm${a.tipo === "urgente" ? " urg" : ""}${a.vigente ? "" : " vencido"}">
-        <div style="display:flex;justify-content:space-between;gap:8px"><b>${esc(a.titulo)}</b><span class="hint" style="white-space:nowrap">${a.leidos} de ${a.total} leyeron</span></div>
+      const futuro = a.desde > hoyIso(), urg = a.tipo === "urgente", verbo = urg ? "dieron Entendido" : "leyeron";
+      const zonas = (a.zonas || []).length > 1 ? (a.zonas || []).map((z) => `<div class="pz-zona"><span>${esc(z.zona)}</span><div class="pz-bar"><i style="width:${z.total ? Math.round((z.leidos / z.total) * 100) : 0}%"></i></div><span style="text-align:right">${z.leidos}/${z.total}</span></div>`).join("") : "";
+      const tiempos = [a.primeroMin != null ? `el primero a los ${durTxt(a.primeroMin)}` : "", a.medianaMin != null && a.leidos > 1 ? `la mitad en menos de ${durTxt(a.medianaMin)}` : ""].filter(Boolean).join(" · ");
+      const leyeron = (a.leyeron || []).length ? `<details><summary>Leyeron ${a.leyeron.length}</summary><div style="display:grid;gap:3px;margin-top:6px">${a.leyeron.map((x) => `<div class="pz-fila"><span>${esc(x.nombre)}</span><span>${esc(x.fecha ? fechaCorta(x.fecha) : "")}</span></div>`).join("")}</div></details>` : "";
+      const recordar = a.vigente && a.faltan.length
+        ? `<a class="pz-wa" target="_blank" rel="noopener" href="https:\/\/wa.me/?text=${encodeURIComponent(`Recordatorio de la pizarra de CONECTEC: falta que leas "${a.titulo}".${urg ? " Es URGENTE: entrá a la app y tocá Entendido." : " Entrá a la app y leelo."}\nFaltan: ${a.faltan.join(", ")}`)}">Recordar a ${a.faltan.length === 1 ? "1 técnico" : "los " + a.faltan.length} por WhatsApp</a>` : "";
+      return `<div class="pz-adm${urg ? " urg" : ""}${a.vigente ? "" : " vencido"}">
+        <div style="display:flex;justify-content:space-between;gap:8px"><b>${esc(a.titulo)}</b><span class="hint" style="white-space:nowrap">${pct}%</span></div>
         ${a.texto ? `<div class="hint" style="white-space:pre-line">${esc(a.texto)}</div>` : ""}
         <div class="pz-bar"><i style="width:${pct}%"></i></div>
-        <div class="hint">${a.tipo === "urgente" ? "Urgente" : "Info"} · ${esc(pzParaTxt(a.para))} · ${a.vigente ? (a.hasta ? "hasta el " + esc(ddmm(a.hasta)) : "sin fecha de fin") : a.desde > hoyIso() ? "desde el " + esc(ddmm(a.desde)) : "terminado"} · ${esc(a.autor.split(" ")[0] || "")}</div>
+        <div class="hint">${futuro ? `Se muestra desde el ${esc(ddmm(a.desde))} · ${a.total} técnicos` : `${a.leidos} de ${a.total} ${verbo}${tiempos ? " · " + tiempos : ""}`}</div>
+        ${zonas}
+        <div class="hint">${urg ? "Urgente" : "Info"} · ${esc(pzParaTxt(a.para))} · ${a.vigente ? (a.hasta ? "hasta el " + esc(ddmm(a.hasta)) : "sin fecha de fin") : futuro ? "desde el " + esc(ddmm(a.desde)) : "terminado"} · ${esc(a.autor.split(" ")[0] || "")}</div>
         ${a.faltan.length ? `<details><summary>Faltan ${a.faltan.length}</summary><div class="hint" style="margin-top:4px">${a.faltan.map(esc).join(", ")}</div></details>` : `<div class="hint">✓ Lo leyeron todos</div>`}
+        ${leyeron}
+        ${recordar}
         <div><button class="btn danger small" type="button" data-pzquitar="${esc(a.id)}">Quitar de la pizarra</button></div>
       </div>`;
     }).join("") : `<p class="hint">Todavía no publicaste avisos.</p>`;
   } catch (ex) { $("pzAdminList").innerHTML = `<p class="hint">${esc(errText(ex))}</p>`; }
+}
+// 42 → "42 min", 190 → "3 h 10 min", 3000 → "2 días"
+function durTxt(m) {
+  if (m < 60) return `${m} min`;
+  if (m < 1440) { const h = Math.floor(m / 60), r = m % 60; return r ? `${h} h ${r} min` : `${h} h`; }
+  const d = Math.round(m / 1440); return d === 1 ? "1 día" : `${d} días`;
+}
+function pintarResumenPz(s) {
+  const box = $("pzResumen");
+  if (!s || !s.avisos) { box.hidden = true; return; }
+  box.hidden = false;
+  box.innerHTML = `<div class="pz-head"><span>RESUMEN · ÚLTIMOS 30 DÍAS</span></div>
+    <div class="pz-kpis">
+      <div><b>${s.avisos}</b><span>${s.avisos === 1 ? "aviso" : "avisos"}</span></div>
+      <div><b>${s.pct != null ? s.pct + "%" : "—"}</b><span>lectura</span></div>
+      <div><b>${s.medianaMin != null ? esc(durTxt(s.medianaMin)) : "—"}</b><span>tardan en leer</span></div>
+    </div>
+    ${s.menosLeen.length ? `<div class="hint">Los que menos leen</div><div style="display:grid;gap:4px">${s.menosLeen.map((x) => `<div class="pz-fila"><span>${esc(x.nombre)}</span><span>${x.n} sin leer</span></div>`).join("")}</div>` : `<div class="hint">✓ Todos leyeron todos los avisos</div>`}`;
 }
 $("pzPara").addEventListener("change", () => { $("pzLegsWrap").hidden = $("pzPara").value !== "LEG"; });
 $("pzLegAdd").addEventListener("click", () => {
@@ -2046,7 +2124,7 @@ show("vLogin");
 })();
 
 // ---------- App instalable (solo en la versión de GitHub): instalar y avisar versiones nuevas ----------
-const VERSION = "20261202-0fe46e1a"; // lo completa armar-app.ps1 al publicar
+const VERSION = "20261202-8ce52524"; // lo completa armar-app.ps1 al publicar
 const aviso = { el: $("appAviso"), txt: $("appAvisoTxt"), btn: $("appAvisoBtn"), accion: null, tipo: "" };
 function mostrarAviso(tipo, texto, boton, accion) {
   if (aviso.tipo === "version" && !aviso.el.hidden && tipo !== "version") return; // la versión nueva tiene prioridad

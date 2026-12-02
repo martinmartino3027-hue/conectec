@@ -1,7 +1,7 @@
 // Service worker de CONECTEC APP: guarda la pantalla para que abra rápido.
 // La pantalla siempre se pide primero a internet (así las versiones nuevas llegan solas);
 // si no hay señal, se usa la última guardada. Los datos (servidor de Google) nunca se guardan acá.
-const CACHE = "conectec-20261202-3644335e";
+const CACHE = "conectec-20261202-0fe46e1a";
 const ARCHIVOS = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png", "favicon-32.png"];
 
 self.addEventListener("install", (e) => {

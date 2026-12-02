@@ -240,6 +240,9 @@ body.inicio .menu-hi b { font-family: "Space Grotesk", var(--font-display); colo
 .app-card.adm .ic { background: var(--return-soft); color: var(--return); }
 .app-card.comb .ic { background: rgba(34, 197, 94, .14); color: #4ade80; }
 body.inicio .app-card.comb .ic { box-shadow: 0 0 14px rgba(74, 222, 128, .22); }
+.app-card.croq .ic { background: rgba(167, 139, 250, .16); color: #a78bfa; }
+.app-card.croq:hover { border-color: #a78bfa; }
+body.inicio .app-card.croq .ic { box-shadow: 0 0 14px rgba(167, 139, 250, .25); }
 .cb-plate { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; justify-content: space-between; }
 .cb-np { display: grid; gap: 2px; }
 .cb-np strong { font-family: var(--font-display); font-size: 1.3rem; }
@@ -450,7 +453,7 @@ body.inicio .app-card.comb .ic { box-shadow: 0 0 14px rgba(74, 222, 128, .22); }
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/><path d="M7.5 5.5l9 5"/></svg></span>
         <span><b>Pedido de materiales</b><small>Materiales, necesito y herramientas</small></span><span class="go" aria-hidden="true">›</span>
       </button>
-      <button class="app-card" type="button" data-app="croquis" id="appCroquis">
+      <button class="app-card croq" type="button" data-app="croquis" id="appCroquis">
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg></span>
         <span><b>Croquis TRD</b><small>Ubicá postes, cliente y CTO en la manzana</small></span><span class="go" aria-hidden="true">›</span>
       </button>
@@ -1844,7 +1847,7 @@ show("vLogin");
 })();
 
 // ---------- App instalable (solo en la versión de GitHub): instalar y avisar versiones nuevas ----------
-const VERSION = "20261201-97ce0974"; // lo completa armar-app.ps1 al publicar
+const VERSION = "20261202-3644335e"; // lo completa armar-app.ps1 al publicar
 const aviso = { el: $("appAviso"), txt: $("appAvisoTxt"), btn: $("appAvisoBtn"), accion: null, tipo: "" };
 function mostrarAviso(tipo, texto, boton, accion) {
   if (aviso.tipo === "version" && !aviso.el.hidden && tipo !== "version") return; // la versión nueva tiene prioridad

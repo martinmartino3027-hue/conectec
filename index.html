@@ -1,0 +1,1889 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CONECTEC APP</title>
+<!-- App instalable (solo tiene efecto en la versión de GitHub) -->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0a131d">
+<link rel="icon" type="image/png" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="CONECTEC">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap">
+<style>
+/* Layout: una columna angosta tipo planilla de campo; barra superior fija con el técnico logueado */
+:root {
+  --bg: #eef1f0;
+  --surface: #ffffff;
+  --ink: #18242b;
+  --muted: #5d6b72;
+  --line: #d3dbda;
+  --accent: #0d6d6a;
+  --accent-ink: #ffffff;
+  --accent-soft: #d9ecea;
+  --return: #b35a14;
+  --return-soft: #f6e6d7;
+  --danger: #b3261e;
+  --ok: #2e7d4f;
+  --pulse: #12b5d6;
+  --pulse-track: #8f99aa;
+  --yellow: #fffbcc;
+  --font-display: "Barlow Semi Condensed", "Arial Narrow", Arial, sans-serif;
+  --font-body: "Barlow", "Segoe UI", Roboto, Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", Consolas, "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #11181b; --surface: #1a2327; --ink: #e4ecec; --muted: #94a5a9; --line: #2e3b40;
+    --accent: #3fb3ac; --accent-ink: #0b1517; --accent-soft: #173634;
+    --return: #e59a5a; --return-soft: #3a2a1c; --danger: #f2827a; --ok: #6fcf97;
+    --pulse: #22c3e3; --pulse-track: #4d586b; --yellow: #3a3612;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font: 16px/1.45 var(--font-body); -webkit-text-size-adjust: 100%; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 700; margin: 0; text-wrap: balance; letter-spacing: .01em; }
+button, input, select { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+[hidden] { display: none !important; }
+
+.bar { position: sticky; top: 0; z-index: 5; background: var(--ink); color: var(--bg);
+  padding-block: 10px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.bar-in { max-width: 760px; margin: 0 auto; display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.brand { font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; letter-spacing: .04em; text-transform: uppercase; }
+.who { margin-left: auto; display: flex; align-items: center; gap: 10px; font-size: .9rem; min-width: 0; }
+.who b { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.who .mono { opacity: .75; }
+.btn-ghost { background: transparent; border: 1px solid currentColor; border-radius: 6px; padding: 4px 10px; cursor: pointer; font-size: .85rem; }
+
+.wrap { max-width: 760px; margin: 0 auto; padding-block: 20px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 20px; }
+.mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+.label { font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; display: grid; gap: 14px; min-width: 0; }
+.panel h2 { font-size: 1.35rem; }
+.hint { color: var(--muted); font-size: .9rem; margin: 0; }
+.msg { padding: 10px 12px; border-radius: 8px; font-size: .92rem; }
+.msg.err { background: var(--return-soft); color: var(--danger); }
+.msg.ok { background: var(--accent-soft); color: var(--ink); }
+.aviso { margin: 0; padding: 10px 14px; border-left: 4px solid var(--accent); background: var(--accent-soft); border-radius: 8px; font-size: .92rem; }
+.cerrado { border: 2px solid var(--return); background: var(--return-soft); }
+.cerrado h2 { color: var(--return); }
+.cerrado p { margin: 0; font-size: 1.05rem; }
+
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.tab { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 6px 14px; cursor: pointer; font-weight: 600; font-size: .92rem; }
+.tab[aria-selected="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+.field { display: grid; gap: 6px; }
+.input { border: 1px solid var(--line); background: var(--bg); border-radius: 8px; padding: 10px 12px; width: 100%; }
+.input.motivo { font: inherit; resize: vertical; min-height: 72px; }
+.input.big { font-family: var(--font-mono); font-size: 1.6rem; letter-spacing: .08em; text-align: center; }
+.btn { background: var(--accent); color: var(--accent-ink); border: 0; border-radius: 8px; padding: 12px 18px; font-weight: 600; cursor: pointer; font-size: 1rem; }
+.btn:disabled { opacity: .5; cursor: default; }
+a.btn { display: block; text-align: center; text-decoration: none; }
+.btn.wa { background: var(--ok); color: var(--surface); }
+.btn.secondary { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+.btn.small { padding: 6px 12px; font-size: .88rem; }
+.btn.danger { background: transparent; color: var(--danger); border: 1px solid currentColor; }
+.btn.danger.armed { background: var(--danger); color: var(--surface); }
+#sendBtn { position: sticky; bottom: calc(12px + env(safe-area-inset-bottom, 0px)); padding-block: 16px; font-size: 1.1rem; box-shadow: 0 6px 18px rgba(0, 0, 0, .18); }
+
+.login { max-width: 380px; margin: 6vh auto 0; width: 100%; }
+.nameplate { display: grid; gap: 2px; padding: 12px 14px; border-radius: 8px; background: var(--accent-soft); }
+.nameplate strong { font-family: var(--font-display); font-size: 1.3rem; }
+
+.zonas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.zona { position: relative; }
+.zona input { position: absolute; opacity: 0; pointer-events: none; }
+.zona span { display: block; text-align: center; padding: 12px 6px; border: 1px solid var(--line); border-radius: 8px; font-family: var(--font-display); font-weight: 700; font-size: 1.05rem; letter-spacing: .05em; cursor: pointer; background: var(--bg); }
+.zona input:checked + span { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.zona input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.mat { width: 100%; border-collapse: collapse; }
+.mat th { text-align: right; font-size: .72rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; padding: 0 4px 6px; }
+.mat th:first-child { text-align: left; }
+.mat td { padding: 5px 4px; border-top: 1px solid var(--line); vertical-align: middle; }
+.mat td:first-child { width: 100%; }
+.mat .nm { font-weight: 600; }
+.mat .cd { font-family: var(--font-mono); font-size: .72rem; color: var(--muted); }
+.num { width: 4.4rem; text-align: center; border: 1px solid var(--line); border-radius: 6px; padding: 8px 4px; background: var(--bg); font-family: var(--font-mono); font-size: 1.05rem; }
+.num.ret { border-color: var(--return); background: var(--return-soft); }
+.th-ret { color: var(--return) !important; }
+
+.checks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.check { display: flex; align-items: center; gap: 10px; padding: 11px 12px; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; background: var(--bg); font-weight: 500; }
+.check input { width: 20px; height: 20px; accent-color: var(--accent); margin: 0; flex: none; }
+.check:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+
+.ticket { font-family: var(--font-mono); font-size: .9rem; white-space: pre-wrap; background: var(--bg); border: 1px dashed var(--line); border-radius: 8px; padding: 14px; margin: 0; overflow-x: auto; }
+
+.filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; align-items: end; }
+.list { display: grid; gap: 8px; }
+.ped { border: 1px solid var(--line); border-radius: 8px; background: var(--bg); }
+.ped summary { list-style: none; cursor: pointer; padding: 10px 12px; display: grid; grid-template-columns: auto 1fr auto; gap: 4px 12px; align-items: center; }
+.ped summary::-webkit-details-marker { display: none; }
+.ped .t { font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ped .d { font-size: .82rem; color: var(--muted); grid-column: 2 / 4; }
+.pill { font-family: var(--font-display); font-weight: 700; font-size: .8rem; letter-spacing: .06em; padding: 2px 8px; border-radius: 4px; background: var(--ink); color: var(--bg); }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-size: .8rem; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); }
+.ped-body { padding: 0 12px 12px; display: grid; gap: 10px; }
+.mini { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.mini td, .mini th { padding: 3px 6px; border-bottom: 1px solid var(--line); text-align: right; }
+.mini td:first-child, .mini th:first-child { text-align: left; }
+.mini th { font-size: .72rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.row-actions { display: flex; gap: 8px; flex-wrap: wrap; justify-content: space-between; align-items: center; }
+.row-actions .gap { display: flex; gap: 8px; flex-wrap: wrap; }
+.count { font-size: .9rem; color: var(--muted); }
+.links { display: grid; gap: 8px; }
+
+.leg-table-wrap { overflow-x: auto; }
+.leg { width: 100%; border-collapse: collapse; font-size: .93rem; }
+.leg th { text-align: left; font-size: .72rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; padding: 6px; }
+.leg td { padding: 6px; border-top: 1px solid var(--line); }
+.leg td.r { text-align: right; white-space: nowrap; }
+.badge { font-size: .72rem; font-weight: 600; padding: 2px 7px; border-radius: 4px; background: var(--return-soft); color: var(--return); letter-spacing: .04em; }
+.addrow { display: grid; grid-template-columns: 8rem 1fr; gap: 8px; }
+.addrow .full { grid-column: 1 / -1; display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.perm-new { display: flex; gap: 14px; flex-wrap: wrap; }
+.perm-new label { display: flex; align-items: center; gap: 6px; font-weight: 500; cursor: pointer; }
+.perm-new input, .leg input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--accent); margin: 0; }
+.leg th.c, .leg td.c { text-align: center; width: 3.6rem; padding-inline: 2px; }
+.leg td.c input:disabled { opacity: .55; }
+.leg .nm { font-weight: 600; line-height: 1.2; }
+.leg .lg { font-family: var(--font-mono); font-size: .78rem; color: var(--muted); }
+.leg tr.saving { opacity: .55; }
+.btn-x { background: transparent; border: 1px solid var(--line); color: var(--danger); border-radius: 6px; width: 32px; height: 32px; cursor: pointer; font-size: 1rem; line-height: 1; }
+.btn-x.armed { background: var(--danger); color: var(--surface); border-color: var(--danger); width: auto; padding: 0 8px; font-size: .8rem; font-weight: 600; }
+/* Avisos de la app instalable (instalar / versión nueva) */
+.app-aviso { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 50; max-width: 520px; margin: 0 auto;
+  display: flex; align-items: center; gap: 10px; padding: 12px 12px 12px 14px; border-radius: 12px;
+  background: #0f2230; color: #e3f2fb; border: 1px solid #22d3ee55; box-shadow: 0 10px 30px #0008; font-size: .9rem; }
+.app-aviso[hidden] { display: none; }
+.app-aviso span { flex: 1; line-height: 1.3; }
+.app-aviso button { font: inherit; font-weight: 700; border-radius: 8px; cursor: pointer; }
+.app-aviso #appAvisoBtn { background: #22d3ee; color: #04121a; border: 0; padding: 8px 12px; white-space: nowrap; }
+.app-aviso #appAvisoX { background: transparent; color: #7f98ab; border: 0; padding: 6px; font-size: 1rem; }
+/* PIN */
+.pin-in { letter-spacing: .5em; text-align: center; }
+.pin-linea { display: flex; align-items: center; gap: 8px; margin-top: 6px; font-size: .78rem; }
+.btn-pin { white-space: nowrap; background: transparent; border: 1px solid var(--line); color: var(--ink); border-radius: 6px; padding: 5px 8px; font: inherit; font-size: .78rem; font-weight: 600; cursor: pointer; }
+.btn-pin.sin { border-color: var(--accent); color: var(--accent); }
+.btn-pin.armed { background: var(--accent); color: var(--surface); border-color: var(--accent); }
+.pin-ok { color: var(--ok); font-weight: 700; white-space: nowrap; }
+.pin-box { display: flex; align-items: center; justify-content: space-between; gap: 12px; border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+.pin-box p { margin: 2px 0 0; }
+.pin-box label { display: flex; align-items: center; gap: 6px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+.pin-box input { width: 20px; height: 20px; accent-color: var(--accent); margin: 0; }
+.pin-nuevo { display: grid; gap: 8px; }
+.pin-big { font-family: var(--font-mono); font-size: 2rem; font-weight: 700; letter-spacing: .3em; }
+
+/* ---------- Ingreso y menú: diseño "Pulso de fibra" (siempre oscuro, con hilos de luz que recorren la pantalla) ---------- */
+body.inicio {
+  --bg: #0a131d; --surface: rgba(14, 24, 36, .72); --ink: #e3f2fb; --muted: #7f98ab; --line: #1f3244;
+  --accent: #22d3ee; --accent-ink: #04121a; --accent-soft: rgba(34, 211, 238, .12);
+  --return: #f59e0b; --return-soft: rgba(245, 158, 11, .14); --pulse: #22d3ee; --pulse-track: #3d5566;
+  background: radial-gradient(120% 70% at 50% 0%, #0f3946 0%, #071017 60%) fixed #071017; color-scheme: dark;
+}
+.fibras { display: none; position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; opacity: .55; }
+body.inicio .fibras { display: block; }
+.fibras path { fill: none; stroke: #22d3ee; stroke-width: 2; stroke-linecap: round; stroke-dasharray: 70 400; filter: drop-shadow(0 0 4px #22d3ee); }
+.fibras path:nth-child(2) { stroke: #3b82f6; filter: drop-shadow(0 0 4px #3b82f6); }
+@media (prefers-reduced-motion: no-preference) {
+  .fibras path { animation: corre 3.4s linear infinite; }
+  .fibras path:nth-child(2) { animation-delay: -1.1s; } .fibras path:nth-child(3) { animation-delay: -2.2s; }
+}
+@keyframes corre { to { stroke-dashoffset: -470; } }
+body.inicio .bar { background: rgba(7, 13, 20, .7); color: var(--ink); border-bottom: 1px solid var(--line); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+body.inicio .bar .brand::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #22d3ee; box-shadow: 0 0 10px #22d3ee; margin-right: 8px; vertical-align: middle; }
+body.inicio .wrap { position: relative; z-index: 1; }
+body.inicio .panel { backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-radius: 18px; }
+body.inicio .input { background: #0a131d; border-radius: 12px; }
+body.inicio .btn { background: linear-gradient(90deg, #22d3ee, #3b82f6); color: #04121a; border-radius: 12px; box-shadow: 0 0 22px rgba(34, 211, 238, .35); }
+body.en-login .bar { display: none; }
+
+.login { display: grid; gap: 28px; padding-top: 7vh; }
+.hero { display: grid; justify-items: center; text-align: center; }
+.hero-t { font-family: "Space Grotesk", var(--font-display); font-weight: 700; font-size: 2.7rem; letter-spacing: .02em; line-height: 1; color: #fff; }
+.hero-app { font-family: "Space Grotesk", var(--font-display); font-weight: 500; font-size: 1rem; letter-spacing: .5em; padding-left: .5em; color: var(--accent); margin: 8px 0 16px; }
+.hero .firma { font-size: .95rem; padding: 0; }
+.hero .tino { font-size: 1.8rem; color: #fff; }
+.hero .o-cubierta { stroke: #fff; }
+
+/* ---------- Menú de apps ---------- */
+.menu-hi { margin: 0; font-size: 1.05rem; }
+.menu-hi b { font-family: var(--font-display); font-size: 1.3rem; display: block; }
+.apps { display: grid; gap: 12px; }
+.app-card { display: grid; grid-template-columns: 56px 1fr auto; gap: 14px; align-items: center; text-align: left; width: 100%;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px; cursor: pointer; }
+.app-card:hover { border-color: var(--accent); }
+.app-card .ic { width: 56px; height: 56px; border-radius: 14px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; }
+body.inicio .app-card { backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-radius: 18px; color: var(--ink); }
+body.inicio .app-card .ic { box-shadow: 0 0 14px rgba(34, 211, 238, .25); }
+body.inicio .app-card.adm .ic { box-shadow: 0 0 14px rgba(245, 158, 11, .2); }
+body.inicio .menu-hi { color: var(--muted); }
+body.inicio .menu-hi b { font-family: "Space Grotesk", var(--font-display); color: #fff; }
+.app-card .ic svg { width: 30px; height: 30px; }
+.app-card b { display: block; font-family: var(--font-display); font-size: 1.3rem; line-height: 1.15; }
+.app-card small { color: var(--muted); font-size: .88rem; }
+.app-card .go { color: var(--muted); font-size: 1.6rem; }
+.app-card.adm .ic { background: var(--return-soft); color: var(--return); }
+.app-card.comb .ic { background: rgba(34, 197, 94, .14); color: #4ade80; }
+body.inicio .app-card.comb .ic { box-shadow: 0 0 14px rgba(74, 222, 128, .22); }
+.cb-plate { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; justify-content: space-between; }
+.cb-np { display: grid; gap: 2px; }
+.cb-np strong { font-family: var(--font-display); font-size: 1.3rem; }
+.cb-patente { font-family: var(--font-mono); font-weight: 500; font-size: 1.5rem; letter-spacing: .12em; padding: 6px 14px; border: 2px solid var(--ink); border-radius: 6px; background: var(--surface); }
+.cb-drop { position: relative; display: grid; place-items: center; gap: 8px; min-height: 240px; border: 2px dashed var(--line); border-radius: 12px; background: var(--bg); cursor: pointer; text-align: center; padding: 18px; overflow: hidden; }
+.cb-drop:hover, .cb-drop:focus-within { border-color: var(--accent); }
+.cb-drop input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.cb-drop svg { width: 56px; height: 56px; color: var(--accent); }
+.cb-drop b { font-family: var(--font-display); font-size: 1.25rem; }
+.cb-preview { width: 100%; max-height: 420px; object-fit: contain; border-radius: 8px; background: #000; }
+.cb-saldo { display: flex; align-items: center; gap: 8px; }
+.cb-saldo span { font-family: var(--font-display); font-size: 1.6rem; font-weight: 700; }
+.cb-saldo input { font-family: var(--font-mono); font-size: 1.5rem; }
+.req { color: var(--danger); font-weight: 700; }
+.vtv-aviso { display: grid; gap: 6px; background: rgba(242, 130, 122, .12); border: 1px solid var(--danger); border-radius: 8px; padding: 12px; font-size: .95rem; }
+.vtv-aviso b, .vtv-mal { color: var(--danger); }
+.vtv-mal { font-weight: 600; }
+.cb-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.cb-stat { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+.cb-stat b { display: block; font-family: var(--font-display); font-size: 1.8rem; line-height: 1; }
+.cb-stat.alert b { color: var(--danger); }
+.cb-sol { display: grid; grid-template-columns: 72px 1fr auto; gap: 12px; align-items: center; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); padding: 8px; }
+.cb-sol.alerta { border-color: var(--danger); background: rgba(242, 130, 122, .08); }
+.cb-thumb { display: block; width: 72px; height: 72px; border-radius: 6px; background: var(--line); overflow: hidden; }
+.cb-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.cb-thumb.borrada { display: grid; place-items: center; text-align: center; font-size: .7rem; color: var(--muted); padding: 4px; }
+.cb-sol > div { min-width: 0; }
+.cb-sol .t { font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cb-sol .d { font-size: .84rem; color: var(--muted); }
+.cb-sol .m { font-family: var(--font-mono); font-weight: 500; white-space: nowrap; }
+.tag { font-size: .75rem; font-weight: 600; padding: 2px 7px; border-radius: 4px; background: var(--danger); color: var(--surface); }
+.tag.info { background: var(--return); }
+
+/* ---------- Pronóstico en el menú (opción C: mini días en la esquina) ---------- */
+.menu-top { position: relative; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.menu-top .menu-hi { min-width: 0; }
+.clima-mini { flex: none; display: flex; gap: 5px; background: none; border: 0; padding: 0; cursor: pointer; color: var(--ink); }
+.clima-mini .cm { display: grid; justify-items: center; gap: 1px; min-width: 42px; border: 1px solid var(--line); background: var(--surface); border-radius: 10px; padding: 4px 5px 5px; font-size: .72rem; font-weight: 600; line-height: 1.1; }
+.clima-mini .cm svg, .clima-elegir svg { width: 22px; height: 22px; }
+.clima-mini .cm.r { border-color: rgba(245, 158, 11, .75); background: rgba(245, 158, 11, .16); color: #f3c66b; }
+.clima-mini .cm.ok { border-color: rgba(52, 211, 153, .55); background: rgba(52, 211, 153, .1); color: #7fd8b4; }
+.clima-mini[aria-expanded=true] .cm { border-color: var(--accent); }
+.clima-elegir { display: flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 5px 10px 5px 7px; font-size: .8rem; font-weight: 600; }
+.clima-pop { position: absolute; left: 0; right: 0; top: calc(100% + 8px); z-index: 4; background: #0e1824; border-color: #2c4248; box-shadow: 0 14px 30px rgba(0, 0, 0, .5); }
+.clima-x { background: none; border: 0; color: var(--muted); font-size: 1rem; line-height: 1; cursor: pointer; padding: 0 0 0 6px; }
+.clima-t .clima-cz { margin-left: auto; }
+
+.clima { background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 14px; display: grid; gap: 10px; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.clima-t { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.clima-t button { background: none; border: 0; color: var(--accent); font-size: .8rem; letter-spacing: 0; text-transform: none; cursor: pointer; padding: 0; }
+.clima-d { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.clima-dia { border: 1px solid var(--line); border-radius: 12px; padding: 8px 4px; text-align: center; display: grid; justify-items: center; gap: 2px; }
+.clima-dia.r { background: rgba(245, 158, 11, .14); border-color: rgba(245, 158, 11, .6); }
+.clima-dia .n { font-size: .8rem; color: var(--muted); }
+.clima-dia svg { width: 30px; height: 30px; margin: 2px 0; }
+.clima-dia .p { font-family: var(--font-display); font-size: 1.15rem; font-weight: 700; line-height: 1; }
+.clima-dia .e { font-size: .72rem; color: var(--muted); }
+.clima-dia.r .l { color: #f3c66b; font-weight: 600; }
+.clima-av { border-radius: 10px; padding: 9px 11px; font-size: .9rem; line-height: 1.4; }
+.clima-av.lluvia { background: rgba(245, 158, 11, .14); color: #f3c66b; }
+.clima-av.ok { background: rgba(52, 211, 153, .12); color: #7fd8b4; }
+.clima-loc { font-size: .75rem; color: var(--muted); line-height: 1.45; }
+.clima-z { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.clima-z button { border: 1px solid var(--line); background: transparent; color: var(--ink); border-radius: 10px; padding: 9px 0; cursor: pointer; font-weight: 600; }
+.clima-z button:hover { border-color: var(--accent); }
+
+/* ---------- Croquis TRD (todo va dentro de #vCroquis para no pisar estilos de pedidos) ---------- */
+#vCroquis { display: grid; gap: 14px; }
+.en-croquis .wrap { padding-bottom: 110px; }
+#vCroquis .kgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+#vCroquis .kfull { grid-column: 1 / -1; }
+#vCroquis .field > span { font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+#vCroquis .input { min-height: 44px; font-size: 16px; }
+#vCroquis .input.y { background: var(--yellow); }
+#vCroquis details summary { cursor: pointer; font-weight: 700; font-family: var(--font-display); font-size: 1.35rem; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+#vCroquis details summary::-webkit-details-marker { display: none; }
+#vCroquis details summary::after { content: "Mostrar"; font-family: var(--font-body); font-size: .85rem; color: var(--accent); font-weight: 600; }
+#vCroquis details[open] summary::after { content: "Ocultar"; }
+.ktools { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; }
+.ktool { flex: none; display: flex; align-items: center; gap: 8px; border: 2px solid var(--line); background: var(--surface); border-radius: 999px; padding: 6px 12px 6px 8px; cursor: pointer; font-weight: 600; font-size: .92rem; min-height: 44px; }
+.ktool[aria-pressed=true] { border-color: var(--accent); background: var(--accent-soft); }
+.ktool svg { width: 22px; height: 22px; flex: none; }
+.kmap { background: #fff; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; touch-action: none; }
+.kmap svg { display: block; width: 100%; height: auto; user-select: none; -webkit-user-select: none; }
+.kmap .sym { cursor: grab; }
+.kfoot { position: fixed; left: 0; right: 0; bottom: 0; background: var(--surface); border-top: 1px solid var(--line); z-index: 5;
+  padding: 10px max(16px, env(safe-area-inset-left, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)); }
+.kfoot-in { max-width: 760px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr 1.4fr; gap: 8px; }
+.kfoot .btn { min-height: 46px; padding: 8px 6px; font-size: .95rem; line-height: 1.15; }
+.kprev { display: grid; gap: 10px; }
+.kpasos { display: grid; gap: 10px; }
+#vCroquis .input.falta { border: 2px solid var(--danger); background: var(--return-soft); }
+.kprev img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+@media (max-width: 520px) { #vCroquis .kgrid { grid-template-columns: 1fr; } }
+
+/* Firma TINO, opción D "Pulso": la I es una barra con un tramo celeste y un punto con halo */
+.firma { display: flex; align-items: baseline; justify-content: center; gap: 8px; font-size: .8rem; letter-spacing: .06em; color: var(--muted); padding-block: 4px 8px; }
+.tino { font-family: "Space Grotesk", var(--font-display); font-weight: 700; font-size: 1.25rem; letter-spacing: .02em; color: var(--ink); white-space: nowrap; }
+.tino-i { height: .95em; width: .3em; margin-inline: .04em; vertical-align: baseline; overflow: visible; }
+.tino-track { fill: var(--pulse-track); }
+.tino-dot { fill: var(--pulse); }
+.tino-halo { fill: var(--pulse); opacity: .22; transform-origin: 10px 8px; }
+.tino-cab { transform-origin: 10px 8px; }
+/* La O es un cable de fibra cortado visto de arriba: seis fibras alrededor de una central */
+.tino-o { height: .72em; width: .72em; margin-inline: .02em .01em; vertical-align: -.015em; overflow: visible; }
+.o-cubierta { fill: none; stroke: var(--ink); stroke-width: 10.5; }
+.o-fibra { fill: var(--pulse-track); }
+.o-nucleo { fill: var(--pulse); transform-origin: 32px 32px; }
+.o-brillo { fill: var(--pulse); opacity: 0; transform-origin: 32px 32px; }
+/* Animación: el tramo celeste sube por la barra como una señal y, al llegar, el punto late y el halo se expande */
+@media (prefers-reduced-motion: no-preference) {
+  .tino-seg { animation: senal 2.6s cubic-bezier(.55, 0, .45, 1) infinite; }
+  .tino-cab { animation: latido 2.6s ease-out infinite; }
+  .tino-halo { animation: onda 2.6s ease-out infinite; }
+  /* la O se enciende justo cuando la luz llega a la punta de la I; las fibras se prenden en ronda */
+  .o-nucleo { animation: latido 2.6s ease-out infinite; }
+  .o-brillo { animation: brillo 2.6s ease-out infinite; }
+  .o-fibra { animation: fibra 2.6s ease-out infinite; animation-delay: calc(var(--n) * 60ms); }
+  @keyframes brillo { 0%, 56% { transform: scale(.6); opacity: 0; } 62% { opacity: .45; } 92%, 100% { transform: scale(1.6); opacity: 0; } }
+  @keyframes fibra { 0%, 58% { fill: var(--pulse-track); } 64% { fill: var(--pulse); } 80%, 100% { fill: var(--pulse-track); } }
+  @keyframes senal {
+    0% { transform: translateY(20px); opacity: 0; }
+    12% { opacity: 1; }
+    55% { transform: translateY(-18px); opacity: 1; }
+    62%, 100% { transform: translateY(-18px); opacity: 0; }
+  }
+  @keyframes latido {
+    0%, 56% { transform: scale(1); }
+    64% { transform: scale(1.35); }
+    76%, 100% { transform: scale(1); }
+  }
+  @keyframes onda {
+    0%, 56% { transform: scale(.7); opacity: .3; }
+    90% { transform: scale(1.9); opacity: 0; }
+    100% { transform: scale(.7); opacity: 0; }
+  }
+}
+
+@media (max-width: 480px) {
+  .brand { font-size: .95rem; letter-spacing: .02em; }
+  .zonas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .checks { grid-template-columns: 1fr; }
+  .num { width: 3.6rem; }
+  .addrow { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<div id="appAviso" class="app-aviso" role="status" hidden>
+  <span id="appAvisoTxt"></span>
+  <button type="button" id="appAvisoBtn"></button>
+  <button type="button" id="appAvisoX" aria-label="Cerrar aviso">✕</button>
+</div>
+
+<header class="bar">
+  <div class="bar-in">
+    <button class="btn-ghost" id="menuBtn" type="button" hidden aria-label="Volver al menú">‹ Menú</button>
+    <span class="brand" id="brand">CONECTEC APP</span>
+    <div class="who" id="who" hidden>
+      <b id="whoName"></b><span class="mono" id="whoLeg"></span>
+      <button class="btn-ghost" id="logout" type="button">Salir</button>
+    </div>
+  </div>
+</header>
+<!-- Hilos de luz del fondo (solo en el ingreso y el menú) -->
+<svg class="fibras" viewBox="0 0 340 620" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M-10 120 C 90 60, 200 200, 350 110"/><path d="M-10 300 C 120 240, 220 370, 350 280"/><path d="M-10 500 C 100 450, 240 570, 350 480"/>
+</svg>
+
+<main class="wrap">
+  <p class="aviso" id="aviso" hidden><b>Los pedidos de materiales se realizan antes de las 10 AM, de lunes a viernes.</b> Los feriados no se realizan pedidos.</p>
+
+  <!-- LOGIN -->
+  <section id="vLogin" class="login">
+    <div class="hero">
+      <div class="hero-t">CONECTEC</div>
+      <div class="hero-app">APP</div>
+      <div class="firma">
+        <span>by</span>
+        <span class="tino" role="img" aria-label="TINO">T<svg class="tino-i" viewBox="0 0 20 64" aria-hidden="true"><defs><clipPath id="tinoClipHero"><rect x="8" y="15" width="4" height="49" rx="2"/></clipPath></defs><circle class="tino-halo" cx="10" cy="8" r="8"/><circle class="tino-dot tino-cab" cx="10" cy="8" r="4.5"/><rect class="tino-track" x="8" y="15" width="4" height="49" rx="2"/><g clip-path="url(#tinoClipHero)"><rect class="tino-dot tino-seg" x="8" y="31" width="4" height="15" rx="2"/></g></svg>N<svg class="tino-o" viewBox="0 0 64 64" aria-hidden="true"><circle class="o-cubierta" cx="32" cy="32" r="26.75"/><circle class="o-fibra" style="--n:0" cx="32" cy="20" r="4"/><circle class="o-fibra" style="--n:1" cx="42.39" cy="26" r="4"/><circle class="o-fibra" style="--n:2" cx="42.39" cy="38" r="4"/><circle class="o-fibra" style="--n:3" cx="32" cy="44" r="4"/><circle class="o-fibra" style="--n:4" cx="21.61" cy="38" r="4"/><circle class="o-fibra" style="--n:5" cx="21.61" cy="26" r="4"/><circle class="o-brillo" cx="32" cy="32" r="9"/><circle class="o-nucleo" cx="32" cy="32" r="4.5"/></svg></span>
+      </div>
+    </div>
+    <form id="loginForm" class="panel" autocomplete="off" style="max-width:380px;width:100%;justify-self:center">
+      <label class="label" for="legajoIn">Ingresá tu número de legajo</label>
+      <input class="input big" id="legajoIn" inputmode="numeric" pattern="[0-9]*" maxlength="8" placeholder="200000" enterkeyhint="next" required>
+      <label class="label" for="pinIn" style="margin-top:6px">PIN</label>
+      <input class="input big pin-in" id="pinIn" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="••••" autocomplete="off" enterkeyhint="go">
+      <p class="hint" style="margin:0">Son 4 números. Te lo da tu supervisor y lo ponés una sola vez en este celular.</p>
+      <div id="loginErr" class="msg err" hidden></div>
+      <button class="btn" type="submit" id="loginBtn">Ingresar</button>
+    </form>
+  </section>
+
+  <!-- MENÚ DE APPS: solo aparecen las que tiene habilitadas el legajo -->
+  <section id="vMenu" hidden style="display:grid;gap:14px">
+    <div class="menu-top">
+      <p class="menu-hi">Hola,<b id="mNombre"></b></p>
+      <!-- Pronóstico de la zona del último pedido: mini días en la esquina, el detalle se abre al tocar -->
+      <button type="button" class="clima-mini" id="mClimaMini" hidden aria-expanded="false" aria-controls="mClima"></button>
+      <div class="clima clima-pop" id="mClima" hidden></div>
+    </div>
+    <div class="apps">
+      <button class="app-card comb" type="button" data-app="combustible" id="appComb">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16"/><path d="M3 21h12"/><path d="M6 9h6"/><path d="M14 11h2a2 2 0 0 1 2 2v3a1.5 1.5 0 0 0 3 0V8.5L18 5.5"/></svg></span>
+        <span><b>Solicitud de combustible</b><small>Carga de combustible para el móvil</small></span><span class="go" aria-hidden="true">›</span>
+      </button>
+      <button class="app-card" type="button" data-app="pedidos" id="appPedidos">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/><path d="M7.5 5.5l9 5"/></svg></span>
+        <span><b>Pedido de materiales</b><small>Materiales, necesito y herramientas</small></span><span class="go" aria-hidden="true">›</span>
+      </button>
+      <button class="app-card" type="button" data-app="croquis" id="appCroquis">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg></span>
+        <span><b>Croquis TRD</b><small>Ubicá postes, cliente y CTO en la manzana</small></span><span class="go" aria-hidden="true">›</span>
+      </button>
+      <button class="app-card adm" type="button" data-app="legajos" id="appLegajos">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 11l2 2 4-4"/></svg></span>
+        <span><b>Legajos y permisos</b><small>Elegí qué apps ve cada técnico</small></span><span class="go" aria-hidden="true">›</span>
+      </button>
+    </div>
+    <p class="hint" id="sinApps" hidden>Todavía no tenés ninguna app habilitada. Pedile al administrador que te la habilite.</p>
+  </section>
+
+  <nav class="tabs" id="tabs" hidden role="tablist">
+    <button class="tab" role="tab" data-v="vPedido" aria-selected="true" type="button">Nuevo pedido</button>
+    <button class="tab" role="tab" data-v="vAdmin" aria-selected="false" type="button">Solicitudes</button>
+    <button class="tab" role="tab" data-v="vCombPat" aria-selected="false" type="button" hidden>Patentes</button>
+  </nav>
+
+  <!-- PEDIDO -->
+  <form id="vPedido" class="wrap" style="padding:0" hidden autocomplete="off">
+    <section class="panel">
+      <div class="nameplate"><span class="label">Técnico</span><strong id="pNombre"></strong><span class="mono" id="pLegajo"></span></div>
+      <div class="field">
+        <span class="label">Zona de trabajo</span>
+        <div class="zonas" id="zonas"></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div>
+        <h2>Materiales</h2>
+        <p class="hint">Cargá cuántos tenés y cuántos devolvés. Dejá vacío lo que no corresponda.</p>
+      </div>
+      <table class="mat">
+        <thead><tr><th>Material</th><th>Tiene</th><th class="th-ret">Devuelve</th></tr></thead>
+        <tbody id="matBody"></tbody>
+      </table>
+    </section>
+
+    <section class="panel">
+      <div>
+        <h2>Necesito</h2>
+        <p class="hint">Tildá lo que necesitás que te entreguen.</p>
+      </div>
+      <div class="checks" id="checks"></div>
+    </section>
+
+    <section class="panel">
+      <div>
+        <h2>HERRAMIENTAS</h2>
+        <p class="hint">Tildá lo que necesitás reemplazar.</p>
+      </div>
+      <div class="checks" id="checksH"></div>
+      <label class="field">
+        <span class="label">¿Por qué las necesitás reemplazar? <span id="motivoReq" hidden>(obligatorio)</span></span>
+        <textarea class="input motivo" id="motivo" rows="3" maxlength="500" placeholder="Ej: el taladro se quemó, el cleaver no corta bien…"></textarea>
+      </label>
+      <p class="hint">Silicona, mechas y lápiz limpiador son consumibles: no hace falta explicar el motivo. Las herramientas se envían solo por WhatsApp, no salen en el Excel.</p>
+    </section>
+
+    <div id="pedErr" class="msg err" hidden></div>
+    <button class="btn" type="submit" id="sendBtn">Enviar pedido</button>
+  </form>
+
+  <!-- CERRADO: fuera de horario, fin de semana o feriado (el texto lo completa pintarCerrado) -->
+  <section id="vCerrado" class="panel cerrado" hidden>
+    <span class="label" id="cLabel">Fuera de horario</span>
+    <h2 id="cTitulo">Los pedidos se cargan hasta las 10:00</h2>
+    <p id="cTexto">Ya pasaron las 10 de la mañana. Solicitá los materiales el próximo día hábil antes de las 10:00.</p>
+    <div class="vtv-aviso" role="alert" hidden></div>
+  </section>
+
+  <!-- SOLICITUD DE COMBUSTIBLE -->
+  <form id="vComb" class="panel" hidden autocomplete="off">
+    <div class="vtv-aviso" role="alert" hidden></div>
+    <div class="cb-plate">
+      <div class="cb-np"><span class="label">Técnico</span><strong id="cbNombre"></strong></div>
+      <span class="cb-patente" id="cbPatenteTxt">—</span>
+    </div>
+    <div class="field" id="cbPatSelWrap" hidden>
+      <label class="label" for="cbPatSel">Vehículo</label>
+      <select class="input" id="cbPatSel"></select>
+      <input class="input mono" id="cbPatLibre" maxlength="10" placeholder="AE123KD" autocapitalize="characters" aria-label="Patente del vehículo" hidden>
+      <p class="hint" id="cbPatHint"></p>
+    </div>
+    <label class="cb-drop">
+      <input type="file" accept="image/png,image/jpeg,image/webp,image/heic,image/heif" id="cbFoto" aria-label="Adjuntar la captura del saldo">
+      <span id="cbFotoVacia">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5l-8.6 8.6a5 5 0 0 1-7.1-7.1l8.6-8.6a3.3 3.3 0 0 1 4.7 4.7l-8.6 8.6a1.7 1.7 0 0 1-2.4-2.4l7.9-7.9"/></svg><br>
+        <b>Adjuntá la captura del saldo</b><br><span class="hint">Tocá acá y elegí la captura de pantalla de tu galería</span>
+      </span>
+      <img id="cbFotoImg" class="cb-preview" alt="Captura del saldo" hidden>
+    </label>
+    <div class="field">
+      <label class="label" for="cbSaldo">Saldo de la tarjeta</label>
+      <div class="cb-saldo"><span aria-hidden="true">$</span><input class="input" id="cbSaldo" inputmode="decimal" autocomplete="off" placeholder="0,00"></div>
+      <p class="hint" id="cbSaldoHint">Se completa solo al adjuntar la captura. Revisalo antes de enviar.</p>
+    </div>
+    <div class="field">
+      <label class="label" for="cbObs" id="cbObsLabel">Observaciones (opcional)</label>
+      <input class="input" id="cbObs" maxlength="200" placeholder="Ej.: tanque en reserva">
+      <p class="hint" id="cbObsHint" hidden>Ayer ya pediste combustible. Contá por qué volvés a pedir (ej.: ayer no me cargaron).</p>
+    </div>
+    <div id="cbErr" class="msg err" hidden></div>
+    <button class="btn" type="submit" id="cbSend">Enviar solicitud</button>
+  </form>
+
+  <section id="vCombEnviado" class="panel" hidden>
+    <h2>Solicitud enviada</h2>
+    <p class="hint" id="cbMeta"></p>
+    <pre class="ticket" id="cbTicket"></pre>
+    <a class="btn wa" id="cbWa" href="https://wa.me/" target="_blank" rel="noopener">Avisar por WhatsApp</a>
+    <p class="hint">Si te piden la captura por WhatsApp, adjuntala en el mismo mensaje.</p>
+    <button class="btn secondary" type="button" id="cbNuevo">Hacer otra solicitud</button>
+  </section>
+
+  <section id="vCombMios" class="panel" hidden>
+    <h3>Mis últimas solicitudes</h3>
+    <div class="list" id="cbMiosList"><p class="hint">Cargando…</p></div>
+  </section>
+
+  <section id="vCombAdmin" class="panel" hidden>
+    <h2>Solicitudes de combustible</h2>
+    <div class="filters">
+      <label class="field"><span class="label">Desde</span><input class="input" type="date" id="cbDesde"></label>
+      <label class="field"><span class="label">Hasta</span><input class="input" type="date" id="cbHasta"></label>
+      <label class="field"><span class="label">Mostrar</span><select class="input" id="cbTipo"><option value="">Todas</option><option value="alerta">Solo con avisos</option></select></label>
+    </div>
+    <div class="cb-stats">
+      <div class="cb-stat"><b id="cbStTot">0</b><span class="label">Solicitudes</span></div>
+      <div class="cb-stat alert"><b id="cbStAl">0</b><span class="label">Con avisos</span></div>
+      <div class="cb-stat"><b id="cbStFal">0</b><span class="label">Patentes sin pedir</span></div>
+    </div>
+    <div class="row-actions">
+      <span class="count" id="cbCount"></span>
+      <div class="gap">
+        <button class="btn secondary small" type="button" id="cbRefresh">Actualizar</button>
+        <button class="btn small" type="button" id="cbExport">Exportar a Excel</button>
+      </div>
+    </div>
+    <div id="cbExportMsg" class="msg" hidden></div>
+    <div id="cbExportLinks" class="links" hidden>
+      <a class="btn" id="cbXlsx" href="#" target="_blank" rel="noopener">Descargar Excel</a>
+      <a class="btn secondary" id="cbSheet" href="#" target="_blank" rel="noopener">Abrir en Google Sheets</a>
+    </div>
+    <div class="list" id="cbList"></div>
+    <details><summary class="label" style="cursor:pointer">Patentes sin solicitud en el período</summary><p class="hint" id="cbFaltan" style="margin-top:8px"></p></details>
+  </section>
+
+  <section id="vCombPat" class="panel" hidden>
+    <div>
+      <h2>Patentes</h2>
+      <p class="hint">Cada patente con el técnico que la tiene asignada. Si un técnico pide con otra patente, la solicitud se marca con alerta.</p>
+    </div>
+    <form id="cbPatForm" class="addrow" autocomplete="off">
+      <label class="field"><span class="label">Patente</span><input class="input mono" id="cbPPat" required maxlength="9" style="text-transform:uppercase"></label>
+      <label class="field"><span class="label">Técnico (legajo)</span><input class="input" id="cbPLeg" list="cbPLegList" required autocomplete="off" placeholder="Escribí nombre, apellido o legajo"><datalist id="cbPLegList"></datalist></label>
+      <label class="field"><span class="label">Marca</span><input class="input" id="cbPMarca" maxlength="30"></label>
+      <label class="field"><span class="label">Modelo</span><input class="input" id="cbPModelo" maxlength="30"></label>
+      <label class="field"><span class="label">Solicitud crédito ($)</span><input class="input mono" id="cbPCred" inputmode="numeric" placeholder="50000"></label>
+      <label class="field"><span class="label">Vencimiento VTV</span><input class="input" id="cbPVtv" type="date"></label>
+      <div class="full"><span class="hint">Estos datos salen en el Excel.</span><button class="btn small" type="submit" id="cbPBtn">Guardar patente</button></div>
+    </form>
+    <div id="cbPatMsg" class="msg" hidden></div>
+    <div class="leg-table-wrap"><table class="leg"><thead><tr><th>Patente</th><th>Técnico</th><th>Crédito / VTV</th><th></th></tr></thead><tbody id="cbPatBody"></tbody></table></div>
+  </section>
+
+  <!-- ENVIADO -->
+  <section id="vEnviado" class="panel" hidden>
+    <h2>Pedido enviado</h2>
+    <p class="hint" id="envMeta"></p>
+    <pre class="ticket" id="ticket"></pre>
+    <a class="btn wa" id="waBtn" href="https://wa.me/" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+    <button class="btn secondary" type="button" id="nuevoBtn">Hacer otro pedido</button>
+  </section>
+
+  <section id="vMios" class="panel" hidden>
+    <h3>Mis últimos pedidos</h3>
+    <div class="list" id="miosList"><p class="hint">Cargando…</p></div>
+  </section>
+
+  <!-- ADMIN: SOLICITUDES -->
+  <section id="vAdmin" class="panel" hidden>
+    <h2>Solicitudes</h2>
+    <div class="filters">
+      <label class="field"><span class="label">Desde</span><input class="input" type="date" id="fDesde"></label>
+      <label class="field"><span class="label">Hasta</span><input class="input" type="date" id="fHasta"></label>
+      <label class="field"><span class="label">Zona</span><select class="input" id="fZona"><option value="">Todas</option></select></label>
+    </div>
+    <div class="row-actions">
+      <span class="count" id="fCount"></span>
+      <div class="gap">
+        <button class="btn secondary small" type="button" id="refreshBtn">Actualizar</button>
+        <button class="btn small" type="button" id="exportBtn">Exportar a Excel</button>
+      </div>
+    </div>
+    <div id="exportMsg" class="msg" hidden></div>
+    <div id="exportLinks" class="links" hidden>
+      <a class="btn" id="xlsxLink" href="#" target="_blank" rel="noopener">Descargar Excel</a>
+      <a class="btn secondary" id="sheetLink" href="#" target="_blank" rel="noopener">Abrir en Google Sheets</a>
+    </div>
+    <div class="list" id="pedList"></div>
+  </section>
+
+  <!-- ADMIN: LEGAJOS -->
+  <section id="vLegajos" class="panel" hidden>
+    <div>
+      <h2>Legajos y permisos</h2>
+      <p class="hint">Tildá qué apps ve cada legajo. <b>Admin</b> = administrador de pedidos y combustible (ve las solicitudes, exporta a Excel y puede cargar a cualquier hora). Los cambios se guardan solos.</p>
+    </div>
+    <div class="pin-box">
+      <div><b>PIN obligatorio</b><p class="hint" id="pinEstado">Cargando…</p></div>
+      <label><input type="checkbox" id="pinOblig"> Activado</label>
+    </div>
+    <div id="pinNuevo" class="msg ok pin-nuevo" role="status" hidden></div>
+    <form id="addForm" class="addrow" autocomplete="off">
+      <label class="field"><span class="label">Legajo</span><input class="input mono" id="aLeg" inputmode="numeric" pattern="[0-9]+" required></label>
+      <label class="field"><span class="label">Nombre y apellido</span><input class="input" id="aNom" required></label>
+      <div class="full">
+        <div class="perm-new">
+          <label><input type="checkbox" id="aCmb" checked> Combustible</label>
+          <label><input type="checkbox" id="aPed" checked> Pedidos</label>
+          <label><input type="checkbox" id="aCro"> Croquis</label>
+          <label><input type="checkbox" id="aAdm"> Admin</label>
+        </div>
+        <button class="btn small" type="submit" id="addBtn">Agregar legajo</button>
+      </div>
+    </form>
+    <div id="addMsg" class="msg" hidden></div>
+    <input class="input" id="legBuscar" type="search" placeholder="Buscar por nombre o legajo" aria-label="Buscar legajo">
+    <div class="leg-table-wrap">
+      <table class="leg"><thead><tr><th>Técnico</th><th class="c">Comb.</th><th class="c">Pedidos</th><th class="c">Croquis</th><th class="c">Admin</th><th></th></tr></thead><tbody id="legBody"></tbody></table>
+    </div>
+  </section>
+
+  <!-- CROQUIS TRD -->
+  <section id="vCroquis" hidden>
+    <details class="panel" open>
+      <summary>Datos de la orden</summary>
+      <div class="kgrid">
+        <label class="field"><span>ID cliente</span><input class="input" id="f_orden" inputmode="numeric"></label>
+        <label class="field"><span>Fecha</span><input class="input y" id="f_fecha" type="date"></label>
+        <label class="field"><span>Territorio</span><input class="input y" id="f_central"></label>
+        <label class="field"><span>Supervisor</span><select class="input y" id="f_supervisor"><option value="">(vacío)</option><option>OBREGON</option><option>RADA</option><option>ROBLES</option><option>MARTINEZ</option></select></label>
+        <label class="field kfull"><span>Titular</span><input class="input" id="f_titular"></label>
+        <label class="field kfull"><span>Domicilio cliente</span><input class="input" id="f_domicilio"></label>
+        <label class="field kfull"><span>Observaciones</span><input class="input" id="f_obs"></label>
+      </div>
+    </details>
+
+    <section class="panel">
+      <h2>Croquis</h2>
+      <div class="ktools" id="kTools" role="group" aria-label="Qué querés poner"></div>
+      <p class="hint" id="kHint">Elegí un símbolo y tocá el croquis para ubicarlo. Arrastrá un símbolo para moverlo.</p>
+      <div class="kmap"><svg id="kMap" viewBox="0 0 553 334" aria-label="Croquis de la manzana"></svg></div>
+      <span class="count" id="kCount"></span>
+    </section>
+
+    <details class="panel">
+      <summary>Nombres de calles</summary>
+      <div class="kgrid">
+        <label class="field"><span>Calle de arriba</span><input class="input y" id="c_sup"></label>
+        <label class="field"><span>Calle del medio</span><input class="input y" id="c_med"></label>
+        <label class="field"><span>Calle de abajo</span><input class="input y" id="c_inf"></label>
+        <label class="field"><span>Calle izquierda</span><input class="input y" id="c_izq"></label>
+        <label class="field"><span>Calle derecha</span><input class="input y" id="c_der"></label>
+      </div>
+    </details>
+
+    <section class="panel">
+      <label class="field"><span>Notas del croquis</span><textarea class="input motivo" id="f_notas" rows="3" placeholder="Medidas, cantidad de postes, etc."></textarea></label>
+    </section>
+
+    <div id="kMsg" class="msg" hidden></div>
+
+    <!-- Croquis listo para WhatsApp: solo aparece si están todos los campos completos -->
+    <section class="panel kprev" id="kPrev" hidden>
+      <h2>Croquis listo para enviar</h2>
+      <img id="kImg" alt="Croquis TRD generado">
+      <button class="btn wa" type="button" id="kShare" hidden>Enviar imagen por WhatsApp</button>
+      <div class="kpasos" id="kPasos">
+        <p class="hint">WhatsApp no deja adjuntar la imagen directo desde la app. Son dos pasos:</p>
+        <a class="btn" id="kDl" download="Croquis TRD.png" href="#" target="_self">1 · Descargar imagen</a>
+        <a class="btn wa" id="kWa" href="https://wa.me/" target="_blank" rel="noopener">2 · Abrir WhatsApp</a>
+        <p class="hint">Se abre WhatsApp con los datos de la orden escritos: elegí el chat y adjuntá la imagen desde la galería (📎 → Galería). Si la imagen no se descarga, mantenela apretada y elegí <b>Descargar</b>.</p>
+      </div>
+    </section>
+
+    <div class="kfoot"><div class="kfoot-in">
+      <button class="btn secondary" type="button" id="kUndo">Deshacer</button>
+      <button class="btn secondary" type="button" id="kClear">Nuevo croquis</button>
+      <button class="btn wa" type="button" id="kSave">Enviar por WhatsApp</button>
+    </div></div>
+  </section>
+
+  <footer class="firma">
+    <span>Desarrollado by</span>
+    <span class="tino" role="img" aria-label="TINO">T<svg class="tino-i" viewBox="0 0 20 64" aria-hidden="true"><defs><clipPath id="tinoClip"><rect x="8" y="15" width="4" height="49" rx="2"/></clipPath></defs><circle class="tino-halo" cx="10" cy="8" r="8"/><circle class="tino-dot tino-cab" cx="10" cy="8" r="4.5"/><rect class="tino-track" x="8" y="15" width="4" height="49" rx="2"/><g clip-path="url(#tinoClip)"><rect class="tino-dot tino-seg" x="8" y="31" width="4" height="15" rx="2"/></g></svg>N<svg class="tino-o" viewBox="0 0 64 64" aria-hidden="true"><circle class="o-cubierta" cx="32" cy="32" r="26.75"/><circle class="o-fibra" style="--n:0" cx="32" cy="20" r="4"/><circle class="o-fibra" style="--n:1" cx="42.39" cy="26" r="4"/><circle class="o-fibra" style="--n:2" cx="42.39" cy="38" r="4"/><circle class="o-fibra" style="--n:3" cx="32" cy="44" r="4"/><circle class="o-fibra" style="--n:4" cx="21.61" cy="38" r="4"/><circle class="o-fibra" style="--n:5" cx="21.61" cy="26" r="4"/><circle class="o-brillo" cx="32" cy="32" r="9"/><circle class="o-nucleo" cx="32" cy="32" r="4.5"/></svg></span>
+  </footer>
+</main>
+
+<script>
+// Orden y códigos tal cual la planilla "pedidos de materiales.xlsx"
+const MATS = [
+  { k: "Conector", label: "Conector", code: 20710003 },
+  { k: "DECO A TV", label: "Deco Android", code: 110120011 },
+  { k: "Drops", label: "Drops", code: 20310013 },
+  { k: "HGU", label: "HGU", code: 140120111 },
+  { k: "HGU2X2", label: "HGU 2x2", code: 140120115 },
+  { k: "Pilas", label: "Pilas", code: 320500065 },
+  { k: "Repe 2x2", label: "Repe 2x2", code: 140120094 },
+  { k: "Repetidor", label: "Repetidor", code: 10206100695 },
+  { k: "RepetidorBPIII", label: "Repetidor BPIII", code: 10206100831 },
+  { k: "Roseta", label: "Roseta", code: 10202520150 },
+];
+const ZONAS = ["SUR", "OESTE", "CABA", "ATC"];
+const NECESITA = ["Mordazas", "Precintos largos", "Precintos cortos", "Anillas chicas", "Tarugos", "Pasa muros"];
+const HERRAMIENTAS = ["Silicona", "Mecha de 8 mm", "Mecha pasante", "Destornillador pala", "Destornillador Philips", "Taladro", "Cleaver", "Pinza de 3 puntas", "Power meter", "Peladora de fibra", "Lápiz óptico", "Martillo", "Cinta pasacables", "Lápiz limpiador"];
+// Consumibles: no hace falta explicar por qué se reemplazan
+const CONSUMIBLES = ["Silicona", "Mecha de 8 mm", "Mecha pasante", "Lápiz limpiador"];
+const TZ = "America/Argentina/Buenos_Aires";
+const HORA_CORTE = 10;
+// Horario de cada app (corte en minutos del día) y textos del aviso de cerrado
+const CIERRE = {
+  pedidos: { corte: 10 * 60, hora: "10:00", pasaron: "las 10 de la mañana", cosa: "pedidos", Art: "Los pedidos", que: "Solicitá los materiales" },
+  combustible: { corte: 8 * 60 + 30, hora: "8:30", pasaron: "las 8:30", cosa: "solicitudes de combustible", Art: "Las solicitudes de combustible", que: "Pedí el combustible" },
+};
+
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const fmtFecha = (iso) => new Date(iso).toLocaleString("es-AR", { timeZone: TZ, day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
+const hoyAR = () => new Intl.DateTimeFormat("en-CA", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
+const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} } };
+const MSJ = {
+  PIN_FALTA: "Escribí tu PIN de 4 números. Si no lo tenés, pedíselo a tu supervisor.",
+  SESION_VENCIDA: "Tu sesión se cerró. Ingresá de nuevo con tu legajo y tu PIN.",
+};
+const errText = (e) => {
+  const t = String((e && e.message) || e || "").replace(/^Error:\s*/, "");
+  const k = Object.keys(MSJ).find((c) => t.includes(c));
+  return k ? MSJ[k] : t || "Algo salió mal. Probá otra vez.";
+};
+
+// Servidor (Apps Script). Desde Google se usa google.script.run; desde la app instalable (GitHub)
+// se le habla por internet a esta dirección (función doPost de Code.gs).
+const API_URL = "https:\/\/script.google.com/macros/s/AKfycbzQyZU7agQcOnKOTHAiLWzZkLFlxsbVYUywdkt4sARQwusDiL6KT12Xe2SiUxGibu0/exec";
+const EN_GOOGLE = typeof google !== "undefined" && !!google.script;
+const SIN_SENAL = "No se pudo conectar con el servidor. Revisá la señal y probá de nuevo.";
+function llamarServidor(fn, args) {
+  if (EN_GOOGLE) return new Promise((res, rej) => google.script.run.withSuccessHandler(res).withFailureHandler(rej)[fn](...args));
+  if (location.protocol === "file:") return Promise.reject(new Error("Abrí la app desde su link, no desde el archivo."));
+  return fetch(API_URL, {
+    method: "POST", redirect: "follow",
+    headers: { "Content-Type": "text/plain;charset=utf-8" }, // así el navegador no hace la consulta previa (CORS)
+    body: JSON.stringify({ fn, args }),
+  }).then((r) => r.json(), () => { throw new Error(SIN_SENAL); })
+    .then((j) => { if (j && "error" in j) throw new Error(j.error); return j ? j.ok : null; },
+      (ex) => { throw ex && ex.message === SIN_SENAL ? ex : new Error(SIN_SENAL); });
+}
+// Llama a una función de Code.gs y devuelve una promesa.
+// Con sesión abierta, en lugar del legajo manda la credencial "legajo.llave" que dio el servidor.
+function call(fn, ...args) {
+  if (me && me.cred && args[0] === me.legajo) args[0] = me.cred;
+  return llamarServidor(fn, args)
+    .catch((ex) => {
+      // Le cambiaron el PIN o cerraron sus sesiones: vuelve al ingreso
+      if (String((ex && ex.message) || ex).includes("SESION_VENCIDA") && me) sesionCerrada();
+      throw ex;
+    });
+}
+
+let me = null;       // {legajo, nombre, admin}
+let app = "";        // app abierta: pedidos, combustible, croquis, legajos ("" = menú)
+let lastSent = null;
+let cbLast = null;   // última solicitud de combustible enviada
+let cbFotoData = ""; // foto del saldo achicada (data:image/jpeg;base64,…)
+let cbSaldoLeido = null, cbLectura = 0; // saldo que leyó Google de la foto; cbLectura descarta lecturas viejas
+let pedidosAdmin = [];
+
+// ---------- Construcción del formulario ----------
+$("zonas").innerHTML = ZONAS.map((z) => `<label class="zona"><input type="radio" name="zona" value="${z}" id="z_${z}"><span>${z}</span></label>`).join("");
+$("matBody").innerHTML = MATS.map((m, i) => `<tr>
+  <td><div class="nm">${esc(m.label)}</div><div class="cd">${m.code}</div></td>
+  <td><input class="num" type="number" min="0" inputmode="numeric" id="t_${i}" aria-label="${esc(m.label)} tiene"></td>
+  <td><input class="num ret" type="number" min="0" inputmode="numeric" id="d_${i}" aria-label="${esc(m.label)} devuelve"></td>
+</tr>`).join("");
+$("checks").innerHTML = NECESITA.map((n, i) => `<label class="check"><input type="checkbox" id="n_${i}" value="${esc(n)}"> ${esc(n)}</label>`).join("");
+$("checksH").innerHTML = HERRAMIENTAS.map((n, i) => `<label class="check"><input type="checkbox" id="h_${i}" value="${esc(n)}"> ${esc(n)}</label>`).join("");
+// Si tilda alguna herramienta que no es consumible, el motivo pasa a ser obligatorio
+function herrTildadas() { return HERRAMIENTAS.filter((_, i) => $("h_" + i).checked); }
+function pideMotivo(h) { return h.some((n) => !CONSUMIBLES.includes(n)); }
+function marcarMotivo() { const req = pideMotivo(herrTildadas()); $("motivoReq").hidden = !req; $("motivo").required = req; }
+$("checksH").addEventListener("change", marcarMotivo);
+$("fZona").insertAdjacentHTML("beforeend", ZONAS.map((z) => `<option>${z}</option>`).join(""));
+$("fDesde").value = $("fHasta").value = hoyAR();
+$("cbDesde").value = $("cbHasta").value = hoyAR();
+
+// ---------- Horario ----------
+function fueraDeHorario(a) {
+  const [h, m] = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: TZ }).format(new Date()).split(":").map(Number);
+  return h * 60 + m >= CIERRE[a || "pedidos"].corte;
+}
+// ---------- Fines de semana y feriados (la lista de feriados viene de la hoja "Feriados") ----------
+const DIAS = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
+const ymdUTC = (d) => d.toISOString().slice(0, 10);
+const fechaUTC = (ymd) => { const [y, m, d] = ymd.split("-").map(Number); return new Date(Date.UTC(y, m - 1, d)); };
+function feriadoDe(ymd) { return ((me && me.feriados) || []).find((f) => f.fecha === ymd); }
+function esHabil(ymd) { const dow = fechaUTC(ymd).getUTCDay(); return dow !== 0 && dow !== 6 && !feriadoDe(ymd); }
+// Próximo día hábil después de hoy, en texto: "el lunes 30/11"
+function proximoHabil() {
+  const d = fechaUTC(hoyAR());
+  do { d.setUTCDate(d.getUTCDate() + 1); } while (!esHabil(ymdUTC(d)));
+  return `el ${DIAS[d.getUTCDay()]} ${String(d.getUTCDate()).padStart(2, "0")}/${String(d.getUTCMonth() + 1).padStart(2, "0")}`;
+}
+// Por qué no se pueden cargar pedidos ahora: "" (se puede), FIN_DE_SEMANA, FERIADO u HORARIO
+// a = "pedidos" o "combustible" (mismos días; distinto horario)
+function motivoCierre(a) {
+  a = a || "pedidos";
+  // los administradores pueden cargar cualquier día y a cualquier hora
+  if (me && (a === "combustible" ? me.adminComb : me.admin)) return "";
+  const hoy = hoyAR();
+  const dow = fechaUTC(hoy).getUTCDay();
+  if (dow === 0 || dow === 6) return "FIN_DE_SEMANA";
+  if (feriadoDe(hoy)) return "FERIADO";
+  return fueraDeHorario(a) ? "HORARIO" : "";
+}
+function pintarCerrado(motivo, a) {
+  const c = CIERRE[a || "pedidos"];
+  const prox = proximoHabil();
+  const hoy = hoyAR();
+  if (motivo === "FIN_DE_SEMANA") {
+    $("cLabel").textContent = "Fin de semana";
+    $("cTitulo").textContent = `Hoy es ${DIAS[fechaUTC(hoy).getUTCDay()]}: no se toman ${c.cosa}`;
+    $("cTexto").textContent = `${c.Art} se cargan de lunes a viernes antes de las ${c.hora}. ${c.que} ${prox} antes de las ${c.hora}.`;
+  } else if (motivo === "FERIADO") {
+    const f = feriadoDe(hoy);
+    $("cLabel").textContent = "Feriado";
+    $("cTitulo").textContent = `Hoy es feriado: no se toman ${c.cosa}`;
+    $("cTexto").textContent = `${f ? f.nombre + ". " : ""}${c.que} ${prox} antes de las ${c.hora}.`;
+  } else {
+    $("cLabel").textContent = "Fuera de horario";
+    $("cTitulo").textContent = `${c.Art} se cargan hasta las ${c.hora}`;
+    $("cTexto").textContent = `Ya pasaron ${c.pasaron}. ${c.que} ${prox} antes de las ${c.hora}.`;
+  }
+}
+function bloqueado() { return motivoCierre("pedidos") !== ""; }
+function pedidoView() {
+  if (lastSent) return "vEnviado";
+  const m = motivoCierre("pedidos");
+  if (m) { pintarCerrado(m, "pedidos"); return "vCerrado"; }
+  return "vPedido";
+}
+function combView() {
+  if (cbLast) return "vCombEnviado";
+  const m = motivoCierre("combustible");
+  if (m) { pintarCerrado(m, "combustible"); return "vCerrado"; }
+  return "vComb";
+}
+
+// ---------- Vistas ----------
+const VIEWS = ["vLogin", "vMenu", "vPedido", "vCerrado", "vEnviado", "vMios", "vAdmin", "vLegajos", "vCroquis", "vComb", "vCombEnviado", "vCombMios", "vCombAdmin", "vCombPat"];
+const AVISOS = {
+  pedidos: "<b>Los pedidos de materiales se realizan antes de las 10 AM, de lunes a viernes.</b> Los feriados no se realizan pedidos.",
+  combustible: "<b>Las solicitudes de combustible se realizan antes de las 8:30 AM, de lunes a viernes.</b> Los feriados no se realizan solicitudes.",
+};
+function show(...ids) {
+  VIEWS.forEach((v) => ($(v).hidden = !ids.includes(v)));
+  // La leyenda del horario solo va en las apps de pedidos y combustible
+  $("aviso").hidden = !ids.some((v) => ["vPedido", "vCerrado", "vEnviado", "vComb", "vCombEnviado"].includes(v));
+  $("aviso").innerHTML = AVISOS[app === "combustible" ? "combustible" : "pedidos"];
+  // El aviso de VTV dentro del cartel de cerrado solo va en combustible
+  const vtvC = $("vCerrado").querySelector(".vtv-aviso");
+  vtvC.hidden = app !== "combustible" || !vtvC.innerHTML;
+  document.body.classList.toggle("en-croquis", ids.includes("vCroquis"));
+  // Diseño "Pulso de fibra" en el ingreso y el menú; en el ingreso el logo grande reemplaza la barra
+  document.body.classList.toggle("inicio", ids.includes("vLogin") || ids.includes("vMenu"));
+  document.body.classList.toggle("en-login", ids.includes("vLogin"));
+}
+function goTab(v) {
+  document.querySelectorAll(".tab").forEach((t) => t.setAttribute("aria-selected", String(t.dataset.v === v)));
+  if (v === "vPedido") show(pedidoView(), "vMios");
+  else if (v === "vComb") show(combView(), "vCombMios");
+  else show(v);
+  if (v === "vAdmin") cargarPedidos();
+  if (v === "vCombAdmin") cargarComb();
+  if (v === "vCombPat") cargarPatentes();
+}
+document.querySelectorAll(".tab").forEach((t) => t.addEventListener("click", () => goTab(t.dataset.v)));
+
+// ---------- Menú de apps ----------
+const APPS = {
+  combustible: "Solicitud de combustible",
+  pedidos: "Pedidos de materiales - herramientas",
+  croquis: "Croquis TRD",
+  legajos: "Legajos y permisos",
+};
+function puede(app) { return !!me && (app === "legajos" ? me.super : !!(me.apps && me.apps[app])); }
+function goMenu() {
+  $("brand").textContent = "CONECTEC APP";
+  $("menuBtn").hidden = true; $("tabs").hidden = true;
+  app = "";
+  $("appComb").hidden = !puede("combustible");
+  $("appPedidos").hidden = !puede("pedidos");
+  $("appCroquis").hidden = !puede("croquis");
+  $("appLegajos").hidden = !puede("legajos");
+  $("sinApps").hidden = ["combustible", "pedidos", "croquis", "legajos"].some(puede);
+  show("vMenu");
+  climaAbierto = false;
+  cargarClima();
+  window.scrollTo(0, 0);
+}
+// ---------- Pronóstico de la zona (en el menú) ----------
+// La zona es la del último pedido del técnico; si nunca pidió, puede elegirla (queda en el celular).
+const ICONOS_CLIMA = (() => {
+  const s = (c) => `<svg viewBox="0 0 32 32" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${c}</svg>`;
+  const sol = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" stroke="#fbbf24"/>`;
+  const rayos = '<path stroke="#fbbf24" d="M16 3v3M16 26v3M3 16h3M26 16h3M6.8 6.8l2.1 2.1M23.1 23.1l2.1 2.1M6.8 25.2l2.1-2.1M23.1 8.9l2.1-2.1"/>';
+  const nube = (c) => `<path stroke="${c}" d="M9 24h14a5 5 0 0 0 .6-10A7 7 0 0 0 10 12.5 5.8 5.8 0 0 0 9 24z"/>`;
+  const nubeAlta = (c) => `<path stroke="${c}" d="M9 19h14a5 5 0 0 0 .6-10A7 7 0 0 0 10 7.5 5.8 5.8 0 0 0 9 19z"/>`;
+  return {
+    sol: s(sol(16, 16, 6) + rayos),
+    parcial: s('<path stroke="#fbbf24" d="M11 5v2M4 12h2M6 7l1.4 1.4M16 7l-1.4 1.4"/>' + sol(11, 12, 4) + nube("#cbd5e1")),
+    nublado: s(nube("#cbd5e1")),
+    niebla: s(nubeAlta("#cbd5e1") + '<path stroke="#94a3b8" d="M7 23h18M9 27h14"/>'),
+    lluvia: s(nubeAlta("#93c5fd") + '<path stroke="#38bdf8" d="M11 23l-1.5 4M16 23l-1.5 4M21 23l-1.5 4"/>'),
+    tormenta: s(nubeAlta("#a5b4fc") + '<path stroke="#fbbf24" d="M17 20l-3 5h4l-3 5"/><path stroke="#38bdf8" d="M10 23l-1 3M23 23l-1 3"/>'),
+  };
+})();
+const CLIMA_KEY = "pm_clima";
+// Opción C: tres mini días en la esquina (al lado del saludo); al tocarlos se abre el detalle
+let climaAbierto = false;
+const DIA_CORTO = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
+function verClima(abierto) {
+  climaAbierto = abierto;
+  $("mClima").hidden = !abierto || !$("mClima").innerHTML;
+  $("mClimaMini").setAttribute("aria-expanded", String(abierto));
+}
+function pintarClima(r) {
+  const mini = $("mClimaMini"), el = $("mClima");
+  if (!r) { mini.hidden = true; el.innerHTML = ""; verClima(false); return; }
+  const cerrar = `<button type="button" class="clima-x" data-cerrar aria-label="Cerrar pronóstico">✕</button>`;
+  if (!r.zona) {
+    mini.innerHTML = `<span class="clima-elegir">${ICONOS_CLIMA.nublado}Elegí tu zona</span>`;
+    mini.setAttribute("aria-label", "Pronóstico: elegí tu zona");
+    el.innerHTML = `<div class="clima-t"><span>Pronóstico</span>${cerrar}</div>
+      <p class="clima-loc" style="font-size:.9rem;margin:0">Elegí tu zona para ver si va a llover. Cuando hagas un pedido, se usa la zona del pedido.</p>
+      <div class="clima-z">${ZONAS.map((z) => `<button type="button" data-zclima="${z}">${z}</button>`).join("")}</div>`;
+  } else {
+    const algunaLluvia = r.dias.some((d) => d.llueve);
+    mini.innerHTML = r.dias.map((d, i) => `<span class="cm${d.llueve ? " r" : algunaLluvia ? "" : " ok"}">${ICONOS_CLIMA[d.icono] || ICONOS_CLIMA.sol}${i === 0 ? "Hoy" : DIA_CORTO[new Date(d.fecha + "T12:00:00Z").getUTCDay()]}</span>`).join("");
+    mini.setAttribute("aria-label", "Pronóstico zona " + r.zona + ": " + r.aviso.texto + " Tocá para ver el detalle.");
+    el.innerHTML = `<div class="clima-t"><span>Pronóstico · Zona ${esc(r.zona)}</span>${r.propia ? "" : `<button type="button" class="clima-cz" data-zclima="">Cambiar zona</button>`}${cerrar}</div>
+    <div class="clima-d">${r.dias.map((d) => `<div class="clima-dia${d.llueve ? " r" : ""}">
+      <span class="n">${esc(d.nombre)}</span>${ICONOS_CLIMA[d.icono] || ICONOS_CLIMA.sol}
+      <span class="p">${d.terminada ? "—" : d.prob == null ? d.mm + " mm" : d.prob + "%"}</span><span class="e l">${d.terminada ? "Terminó la jornada" : d.tormenta ? "Tormenta" : d.llueve ? "Lluvia" : "Sin lluvia"}</span>
+      ${d.tmax == null ? "" : `<span class="e">${d.tmax}° / ${d.tmin}°</span>`}</div>`).join("")}</div>
+    <div class="clima-av ${r.aviso.tipo}">${esc(r.aviso.texto)}</div>
+    <div class="clima-loc">Abarca: ${esc(r.localidades)}${r.actualizado ? ` · Actualizado ${esc(r.actualizado)}` : ""}${r.fuente ? ` · Fuente: ${esc(r.fuente)}` : ""}</div>`;
+  }
+  mini.hidden = false;
+  verClima(climaAbierto);
+}
+function cargarClima(forzar) {
+  if (!me) return;
+  // Muestra al instante el último pronóstico guardado y lo renueva de fondo si tiene más de 10 minutos
+  let g = null;
+  try { g = JSON.parse(store.get(CLIMA_KEY) || "null"); } catch { g = null; }
+  const zl = store.get("pm_zona_local") || "";
+  const vale = g && g.legajo === me.legajo && g.r && (!me.zona || g.r.zona === me.zona);
+  if (vale) pintarClima(g.r); else if (!forzar) pintarClima(null);
+  if (vale && !forzar && Date.now() - g.t < 10 * 60000) return;
+  const quien = me.legajo;
+  call("pronostico", quien, zl).then((r) => {
+    if (!me || me.legajo !== quien) return;
+    if (r.zona && r.propia) me.zona = r.zona;
+    store.set(CLIMA_KEY, JSON.stringify({ legajo: quien, t: Date.now(), r }));
+    if (!$("vMenu").hidden) pintarClima(r);
+  }).catch(() => { if (!vale) pintarClima(null); });
+}
+$("mClimaMini").addEventListener("click", () => verClima(!climaAbierto));
+$("mClima").addEventListener("click", (e) => {
+  if (e.target.closest("[data-cerrar]")) { verClima(false); return; }
+  const b = e.target.closest("[data-zclima]"); if (!b) return;
+  store.set("pm_zona_local", b.dataset.zclima || null);
+  store.set(CLIMA_KEY, null);
+  if (!b.dataset.zclima) { pintarClima({ zona: "" }); return; }
+  $("mClima").innerHTML = `<div class="clima-t"><span>Pronóstico · Zona ${esc(b.dataset.zclima)}</span></div><p class="clima-loc" style="margin:0">Buscando el pronóstico…</p>`;
+  cargarClima(true);
+});
+// Tocar fuera del detalle lo cierra
+document.addEventListener("click", (e) => {
+  // (si el botón tocado ya se reemplazó, por ejemplo al elegir zona, no cuenta como "fuera")
+  if (climaAbierto && e.target.isConnected && !e.target.closest("#mClima, #mClimaMini")) verClima(false);
+});
+// Las pestañas (Nuevo / Solicitudes) son las mismas para pedidos y combustible
+function armarTabs(a) {
+  const [t1, t2, t3] = document.querySelectorAll(".tab");
+  t3.hidden = a !== "combustible";
+  t1.dataset.v = a === "combustible" ? "vComb" : "vPedido";
+  t1.textContent = a === "combustible" ? "Nueva solicitud" : "Nuevo pedido";
+  t2.dataset.v = a === "combustible" ? "vCombAdmin" : "vAdmin";
+  $("tabs").hidden = !(a === "pedidos" ? me.admin : a === "combustible" ? me.adminComb : false);
+}
+function openApp(a) {
+  if (!puede(a)) return goMenu();
+  app = a;
+  $("brand").textContent = APPS[a];
+  $("menuBtn").hidden = false;
+  armarTabs(a);
+  if (a === "combustible") { resetComb(); goTab("vComb"); cargarCbDatos(); }
+  if (a === "pedidos") { goTab("vPedido"); cargarMios(); }
+  if (a === "croquis") { show("vCroquis"); kRender(); }
+  if (a === "legajos") { show("vLegajos"); cargarLegajos(); }
+  window.scrollTo(0, 0);
+}
+document.querySelectorAll("[data-app]").forEach((b) => b.addEventListener("click", () => openApp(b.dataset.app)));
+$("menuBtn").addEventListener("click", goMenu);
+
+function enter(u) {
+  me = u;
+  store.set("pm_legajo", u.legajo);
+  store.set("pm_sesion", JSON.stringify(u));
+  $("who").hidden = false;
+  $("whoName").textContent = u.nombre;
+  $("whoLeg").textContent = u.legajo;
+  $("mNombre").textContent = u.nombre;
+  $("pNombre").textContent = u.nombre;
+  $("pLegajo").textContent = "Legajo " + u.legajo;
+  $("cbNombre").textContent = u.nombre;
+  goMenu();
+}
+function logout() {
+  if (me && me.cred) call("salir", me.cred).catch(() => {}); // cierra la sesión de este aparato en el servidor
+  me = null; lastSent = null; cbLast = null;
+  cbDatos = { misPatentes: [], todas: [], pidioAyer: false, mias: [] };
+  resetComb();
+  store.set("pm_legajo", null);
+  store.set("pm_sesion", null);
+  $("who").hidden = true; $("tabs").hidden = true; $("menuBtn").hidden = true;
+  $("brand").textContent = "CONECTEC APP";
+  $("legajoIn").value = ""; $("pinIn").value = "";
+  store.set(CLIMA_KEY, null); store.set("pm_zona_local", null);
+  pintarClima(null);
+  resetForm();
+  show("vLogin");
+}
+$("logout").addEventListener("click", logout);
+// La sesión venció en el servidor (PIN nuevo, celular robado…): vuelve al ingreso con el legajo ya escrito
+function sesionCerrada() {
+  const leg = me ? me.legajo : "";
+  me && (me.cred = ""); // no hace falta avisar al servidor: ya está cerrada
+  logout();
+  $("legajoIn").value = leg;
+  $("loginErr").textContent = MSJ.SESION_VENCIDA; $("loginErr").hidden = false;
+  setTimeout(() => $("pinIn").focus(), 50);
+}
+
+$("loginForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const v = $("legajoIn").value.trim(), pin = $("pinIn").value.trim();
+  $("loginErr").hidden = true;
+  $("loginBtn").disabled = true; $("loginBtn").textContent = "Ingresando…";
+  try { enter(await call("login", v, pin)); mantenimiento(); $("pinIn").value = ""; }
+  catch (ex) { $("loginErr").textContent = errText(ex); $("loginErr").hidden = false; if (/PIN/.test(errText(ex))) { $("pinIn").value = ""; $("pinIn").focus(); } }
+  finally { $("loginBtn").disabled = false; $("loginBtn").textContent = "Ingresar"; }
+});
+
+// ---------- Pedido ----------
+function readNum(id) { const v = $(id).value.trim(); if (v === "") return ""; const n = Math.floor(Number(v)); return Number.isFinite(n) && n >= 0 ? n : ""; }
+function resetForm() { $("vPedido").reset(); $("pedErr").hidden = true; marcarMotivo(); }
+function bloqueHerr(p, negrita) {
+  const h = p.herramientas || [];
+  if (!h.length) return [];
+  if (!negrita) return ["", "Herramientas a reemplazar:", ...lista(h), ...(p.motivo ? ["", "Motivo: " + p.motivo] : [])];
+  // WhatsApp: recuadro con líneas, todo en negrita (el * no puede cruzar renglones, por eso se limpia el motivo)
+  const linea = "━━━━━━━━━━━━━━━";
+  const motivo = String(p.motivo || "").replace(/[*\r\n]+/g, " ").replace(/\s+/g, " ").trim();
+  return ["", linea, "⚠️ *REEMPLAZO DE HERRAMIENTAS* ⚠️", linea, ...h.map((n) => `▪️ *${n}*`), ...(motivo ? ["", `*Motivo:* *${motivo}*`] : []), linea];
+}
+function lista(items) { return items && items.length ? items.map((n) => "- " + n) : ["(nada)"]; }
+function filaMat(m, r) { return m.label.padEnd(18) + String(r.tiene ?? "").padStart(5) + String(r.devuelve ?? "").padStart(10); }
+function ticketText(p) {
+  const lines = [`Técnico: ${p.nombre}`, `Legajo: ${p.legajo}`, `Zona de trabajo: ${p.zona}`, "", "Material          Tiene  Devuelve"];
+  MATS.forEach((m) => lines.push(filaMat(m, p.materiales[m.k] || {})));
+  lines.push("", "Necesito:", ...lista(p.necesita), ...bloqueHerr(p, false));
+  return lines.join("\n");
+}
+// Mensaje para WhatsApp: la tabla va entre ``` para que se vea alineada
+function waText(p) {
+  return [
+    "*PEDIDO DE MATERIALES*",
+    `Técnico: ${p.nombre}`,
+    `Zona de trabajo: *${p.zona}*`,
+    `Fecha: ${fmtFecha(p.fecha)}`,
+    "",
+    "```", "Material          Tiene  Devuelve", ...MATS.map((m) => filaMat(m, p.materiales[m.k] || {})), "```",
+    "",
+    "*Necesito:*",
+    ...lista(p.necesita),
+    ...bloqueHerr(p, true),
+  ].join("\n");
+}
+$("vPedido").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const err = $("pedErr");
+  err.hidden = true;
+  if (bloqueado()) { show(pedidoView(), "vMios"); window.scrollTo(0, 0); return; }
+  const zona = (document.querySelector('input[name="zona"]:checked') || {}).value;
+  if (!zona) { err.textContent = "Elegí la zona de trabajo."; err.hidden = false; $("zonas").scrollIntoView({ block: "center" }); return; }
+  const materiales = {};
+  MATS.forEach((m, i) => { materiales[m.k] = { tiene: readNum("t_" + i), devuelve: readNum("d_" + i) }; });
+  const necesita = NECESITA.filter((_, i) => $("n_" + i).checked);
+  const herramientas = herrTildadas();
+  const motivo = $("motivo").value.trim();
+  if (pideMotivo(herramientas) && !motivo) { err.textContent = "Explicá por qué necesitás reemplazar las herramientas."; err.hidden = false; $("motivo").focus(); return; }
+  $("sendBtn").disabled = true; $("sendBtn").textContent = "Enviando…";
+  try {
+    const p = await call("enviarPedido", me.legajo, { zona, materiales, necesita, herramientas, motivo });
+    lastSent = p;
+    // La zona del pedido pasa a ser la del técnico: el pronóstico del menú se renueva con esa zona
+    if (me.zona !== zona) { me.zona = zona; store.set("pm_sesion", JSON.stringify(me)); store.set(CLIMA_KEY, null); }
+    $("ticket").textContent = ticketText(p);
+    $("waBtn").href = "https:\/\/wa.me/?text=" + encodeURIComponent(waText(p));
+    $("envMeta").textContent = `Enviado el ${fmtFecha(p.fecha)}.`;
+    resetForm();
+    show("vEnviado", "vMios");
+    window.scrollTo(0, 0);
+    cargarMios();
+  } catch (ex) {
+    // El servidor también controla el horario, los fines de semana y los feriados
+    const cierre = ["FIN_DE_SEMANA", "FERIADO", "FUERA_DE_HORARIO"].find((c) => errText(ex).includes(c));
+    if (cierre) { pintarCerrado(cierre === "FUERA_DE_HORARIO" ? "HORARIO" : cierre, "pedidos"); show("vCerrado", "vMios"); window.scrollTo(0, 0); }
+    else { err.textContent = errText(ex); err.hidden = false; }
+  } finally { $("sendBtn").disabled = false; $("sendBtn").textContent = "Enviar pedido"; }
+});
+$("nuevoBtn").addEventListener("click", () => { lastSent = null; show(pedidoView(), "vMios"); window.scrollTo(0, 0); });
+// Si el formulario queda abierto y pasa el horario, se cierra solo; a medianoche se vuelve a abrir
+setInterval(() => {
+  if (app === "pedidos" && ((!$("vPedido").hidden && bloqueado()) || (!$("vCerrado").hidden && !bloqueado()))) show(pedidoView(), "vMios");
+  const cbCerrado = motivoCierre("combustible") !== "";
+  if (app === "combustible" && ((!$("vComb").hidden && cbCerrado) || (!$("vCerrado").hidden && !cbCerrado))) show(combView(), "vCombMios");
+}, 30000);
+
+// ---------- Solicitud de combustible ----------
+// Formulario: patente asignada al técnico, foto del saldo (obligatoria), saldo y observaciones.
+// Si ayer ya pidió, las observaciones son obligatorias. Aviso de VTV 30 días antes del vencimiento.
+let cbDatos = { misPatentes: [], todas: [], pidioAyer: false, mias: [] };
+let cbAdmin = { sols: [], patentes: [] };
+const fmtMonto = (n) => (n == null || isNaN(n)) ? "—" : "$ " + Number(n).toLocaleString("es-AR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+function parseMonto(v) {
+  let s = String(v ?? "").replace(/[$\s]/g, "");
+  if (!s) return null;
+  if (s.includes(",")) s = s.replace(/\./g, "").replace(",", ".");
+  else if ((s.match(/\./g) || []).length > 1 || /^\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, "");
+  const n = Number(s);
+  return Number.isFinite(n) && n >= 0 ? Math.round(n * 100) / 100 : null;
+}
+const normPat = (p) => String(p || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+const vtvToIso = (v) => { const m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(v || ""); return m ? `${m[3]}-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}` : ""; };
+function vtvDias(vtv) {
+  const iso = vtvToIso(vtv); if (!iso) return null;
+  const [y, m, d] = iso.split("-").map(Number), [ty, tm, td] = hoyAR().split("-").map(Number);
+  return Math.round((Date.UTC(y, m - 1, d) - Date.UTC(ty, tm - 1, td)) / 864e5);
+}
+function renderVtv() {
+  const msgs = cbDatos.misPatentes.map((p) => {
+    const n = vtvDias(p.vtv);
+    if (n == null || n > 30) return "";
+    if (n < 0) return `<div><b>VTV vencida.</b> La VTV de <span class="mono">${esc(p.patente)}</span> venció el ${esc(p.vtv)}. Avisale a tu supervisor.</div>`;
+    const cuando = n === 0 ? "vence <b>hoy</b>" : `vence el ${esc(p.vtv)} (falta${n === 1 ? "" : "n"} ${n} día${n === 1 ? "" : "s"})`;
+    return `<div><b>VTV por vencer.</b> La VTV de <span class="mono">${esc(p.patente)}</span> ${cuando}. Coordiná el turno con tu supervisor.</div>`;
+  }).filter(Boolean).join("");
+  document.querySelectorAll(".vtv-aviso").forEach((el) => { el.innerHTML = msgs; el.hidden = !msgs; });
+}
+function renderPlate() {
+  const mias = cbDatos.misPatentes, todas = cbDatos.todas, sel = $("cbPatSel");
+  if (mias.length === 1) { $("cbPatenteTxt").textContent = mias[0].patente; $("cbPatSelWrap").hidden = true; }
+  else {
+    $("cbPatSelWrap").hidden = false;
+    const cur = sel.value;
+    sel.hidden = !todas.length; $("cbPatLibre").hidden = !!todas.length;
+    sel.innerHTML = `<option value="">Elegí la patente…</option>` + todas.map((p) => `<option ${p === cur ? "selected" : ""}>${esc(p)}</option>`).join("");
+    $("cbPatenteTxt").textContent = (todas.length ? sel.value : normPat($("cbPatLibre").value)) || (mias.length ? "Elegí" : "Sin patente");
+    $("cbPatHint").textContent = mias.length ? "Tenés más de un vehículo asignado: elegí con cuál pedís."
+      : todas.length ? "No tenés una patente asignada. Elegí la del vehículo que usás; se va a avisar al supervisor."
+      : "Todavía no hay patentes cargadas. Escribí la patente del vehículo que usás.";
+  }
+  renderVtv();
+  const req = cbDatos.pidioAyer;
+  $("cbObsLabel").innerHTML = req ? 'Observaciones <span class="req">(obligatoria)</span>' : "Observaciones (opcional)";
+  $("cbObsHint").hidden = !req;
+  $("cbObs").placeholder = req ? "Ej.: ayer no me cargaron" : "Ej.: tanque en reserva";
+}
+$("cbPatSel").addEventListener("change", () => { $("cbPatenteTxt").textContent = $("cbPatSel").value || "Elegí"; });
+$("cbPatLibre").addEventListener("input", () => { $("cbPatenteTxt").textContent = normPat($("cbPatLibre").value) || "Sin patente"; });
+function resetComb() {
+  $("vComb").reset();
+  $("cbErr").hidden = true;
+  cbFotoData = ""; cbSaldoLeido = null; cbLectura++;
+  $("cbFotoImg").hidden = true; $("cbFotoImg").removeAttribute("src");
+  $("cbFotoVacia").hidden = false;
+  $("cbSaldoHint").textContent = "Se completa solo al adjuntar la captura. Revisalo antes de enviar.";
+  if (me) renderPlate();
+}
+// Lee el saldo de la foto (lector de texto de Google Drive) y lo escribe en el campo para que el técnico lo revise
+const montoInput = (n) => Number(n).toLocaleString("es-AR", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+async function leerSaldoFoto() {
+  const mio = ++cbLectura;
+  cbSaldoLeido = null;
+  $("cbSaldo").value = "";
+  $("cbSaldoHint").textContent = "Leyendo el saldo de la captura…";
+  try {
+    const r = await call("leerSaldo", me.legajo, cbFotoData);
+    if (mio !== cbLectura) return;
+    if (r.saldo == null) {
+      $("cbSaldoHint").textContent = r.sinServicio ? "Escribí el saldo que figura en la captura." : "No pude leer el saldo en la captura. Escribilo vos o adjuntá otra más clara.";
+      return;
+    }
+    cbSaldoLeido = r.saldo;
+    if (!$("cbSaldo").value) $("cbSaldo").value = montoInput(r.saldo);
+    $("cbSaldoHint").textContent = r.seguro ? "Leído de la captura. Si no coincide, corregilo." : "Lo leí de la captura pero no estoy seguro: revisalo bien antes de enviar.";
+  } catch {
+    if (mio === cbLectura) $("cbSaldoHint").textContent = "No pude leer la captura automáticamente. Escribí el saldo que figura.";
+  }
+}
+async function cargarCbDatos() {
+  try {
+    cbDatos = await call("datosCombustible", me.legajo);
+    renderPlate();
+    pintarCbMios();
+  } catch (ex) { $("cbMiosList").innerHTML = `<p class="hint">${esc(errText(ex))}</p>`; }
+}
+// La foto se achica en el celular (máx. 1600 px) para que suba rápido y ocupe poco en el Drive
+$("cbFoto").addEventListener("change", async () => {
+  const f = $("cbFoto").files && $("cbFoto").files[0];
+  if (!f) return;
+  try {
+    const url = URL.createObjectURL(f);
+    const img = new Image();
+    await new Promise((ok, ko) => { img.onload = ok; img.onerror = ko; img.src = url; });
+    const k = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
+    const c = document.createElement("canvas");
+    c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+    c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+    URL.revokeObjectURL(url);
+    cbFotoData = c.toDataURL("image/jpeg", 0.8);
+    $("cbFotoImg").src = cbFotoData; $("cbFotoImg").hidden = false; $("cbFotoVacia").hidden = true;
+    $("cbErr").hidden = true;
+    leerSaldoFoto();
+  } catch {
+    cbFotoData = "";
+    $("cbErr").textContent = "No se pudo leer la foto. Probá con otra."; $("cbErr").hidden = false;
+  }
+});
+function cbWaText(s) {
+  return ["*SOLICITUD DE COMBUSTIBLE*", `Técnico: ${s.nombre}`, `Patente: *${s.patente}*`, `Fecha: ${fmtFecha(s.fecha)}`,
+    `Saldo: *${fmtMonto(s.saldo)}*`, s.obs ? `Obs.: ${String(s.obs).replace(/[*\r\n]+/g, " ")}` : ""].filter(Boolean).join("\n");
+}
+$("vComb").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const err = $("cbErr");
+  err.hidden = true;
+  const fallo = (t, el) => { err.textContent = t; err.hidden = false; if (el) el.focus(); };
+  if (motivoCierre("combustible")) { show(combView(), "vCombMios"); window.scrollTo(0, 0); return; }
+  const mias = cbDatos.misPatentes;
+  const patente = mias.length === 1 ? mias[0].patente : cbDatos.todas.length ? $("cbPatSel").value : normPat($("cbPatLibre").value);
+  const saldo = parseMonto($("cbSaldo").value);
+  const obs = $("cbObs").value.trim();
+  if (!/^[A-Z0-9]{6,9}$/.test(patente || "")) return fallo("Elegí la patente del vehículo.", cbDatos.todas.length ? $("cbPatSel") : $("cbPatLibre"));
+  if (!cbFotoData) return fallo("Falta la captura del saldo.");
+  if (saldo == null) return fallo("Escribí el saldo de la tarjeta (ej.: 730,34).", $("cbSaldo"));
+  if (cbDatos.pidioAyer && obs.length < 5) return fallo("Ayer ya pediste combustible: contá en Observaciones por qué volvés a pedir (ej.: ayer no me cargaron).", $("cbObs"));
+  $("cbSend").disabled = true; $("cbSend").textContent = "Enviando…";
+  try {
+    const s = await call("enviarCombustible", me.legajo, { patente, saldo, saldoLeido: cbSaldoLeido, obs, foto: cbFotoData });
+    cbLast = s;
+    $("cbTicket").textContent = cbWaText(s).replace(/\*/g, "");
+    $("cbWa").href = "https:\/\/wa.me/?text=" + encodeURIComponent(cbWaText(s));
+    $("cbMeta").textContent = `Enviada el ${fmtFecha(s.fecha)}.`;
+    resetComb();
+    show("vCombEnviado", "vCombMios");
+    window.scrollTo(0, 0);
+    cargarCbDatos();
+  } catch (ex) {
+    const cierre = ["FIN_DE_SEMANA", "FERIADO", "FUERA_DE_HORARIO"].find((c) => errText(ex).includes(c));
+    if (cierre) { pintarCerrado(cierre === "FUERA_DE_HORARIO" ? "HORARIO" : cierre, "combustible"); show("vCerrado", "vCombMios"); window.scrollTo(0, 0); }
+    else fallo(errText(ex));
+  } finally { $("cbSend").disabled = false; $("cbSend").textContent = "Enviar solicitud"; }
+});
+$("cbNuevo").addEventListener("click", () => { cbLast = null; resetComb(); show(combView(), "vCombMios"); window.scrollTo(0, 0); });
+
+// Las fotos se borran del Drive todos los días a las 23 h: las de días anteriores ya no existen
+function fotoBorrada(s) {
+  const h = Number(new Intl.DateTimeFormat("en-GB", { hour: "2-digit", hourCycle: "h23", timeZone: TZ }).format(new Date()));
+  return s.dia < hoyAR() || h >= 23;
+}
+// Fila de una solicitud: miniatura de la foto (abre la foto completa), patente, saldo y avisos
+function combRow(s, admin) {
+  const thumb = s.fotoId ? `https:\/\/drive.google.com/thumbnail?id=${encodeURIComponent(s.fotoId)}&sz=w200` : "";
+  const tags = [];
+  if (s.alerta) tags.push(`<div class="d"><span class="tag">Alerta</span> Patente asignada a ${esc(s.nombreAsignado || (s.asignado ? "legajo " + s.asignado : "nadie"))}</div>`);
+  if (s.consecutivo) tags.push(`<div class="d"><span class="tag info">2 días seguidos</span></div>`);
+  if (s.corregido) tags.push(`<div class="d"><span class="tag info">Saldo corregido</span> En la foto se leyó ${esc(fmtMonto(s.saldoLeido))}</div>`);
+  return `<div class="cb-sol ${s.alerta ? "alerta" : ""}">
+    ${fotoBorrada(s) ? `<span class="cb-thumb borrada">Foto borrada</span>` : s.foto ? `<a class="cb-thumb" href="${esc(s.foto)}" target="_blank" rel="noopener" aria-label="Ver foto del saldo">${thumb ? `<img src="${esc(thumb)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ""}</a>` : `<span class="cb-thumb"></span>`}
+    <div><div class="t"><span class="mono">${esc(s.patente)}</span> · ${esc(s.nombre)}</div>
+      <div class="d">${fmtFecha(s.fecha)} · Saldo <span class="m">${esc(fmtMonto(s.saldo))}</span>${s.obs ? " · " + esc(s.obs) : ""}</div>${tags.join("")}</div>
+    ${admin ? `<button class="btn danger small" type="button" data-cbdel="${esc(s.id)}">Eliminar</button>` : "<span></span>"}
+  </div>`;
+}
+function pintarCbMios() {
+  const mias = cbDatos.mias || [];
+  $("cbMiosList").innerHTML = mias.length ? mias.map((s) => combRow(s, false)).join("") : `<p class="hint">Todavía no enviaste solicitudes.</p>`;
+}
+const conAviso = (s) => s.alerta || s.consecutivo || s.corregido;
+function pintarComb() {
+  const { sols, patentes } = cbAdmin;
+  const lista = $("cbTipo").value ? sols.filter(conAviso) : sols;
+  const pedidas = new Set(sols.map((s) => s.patente));
+  const faltan = patentes.filter((p) => !pedidas.has(p.patente));
+  $("cbStTot").textContent = sols.length;
+  $("cbStAl").textContent = sols.filter(conAviso).length;
+  $("cbStFal").textContent = faltan.length;
+  $("cbFaltan").textContent = !patentes.length ? "Todavía no hay patentes cargadas." : faltan.length ? faltan.map((p) => `${p.patente} (${p.nombre})`).join(" · ") : "Todas las patentes tienen solicitud.";
+  $("cbCount").textContent = `${lista.length} solicitud${lista.length === 1 ? "" : "es"}`;
+  $("cbExport").disabled = !sols.length;
+  $("cbList").innerHTML = lista.length ? lista.map((s) => combRow(s, true)).join("") : `<p class="hint">No hay solicitudes en este período. Cuando un técnico pida combustible aparece acá.</p>`;
+}
+async function cargarComb() {
+  if (!me || !me.adminComb) return;
+  $("cbCount").textContent = "Cargando…";
+  $("cbExportLinks").hidden = true; $("cbExportMsg").hidden = true;
+  try {
+    cbAdmin = await call("listarCombustible", me.legajo, $("cbDesde").value, $("cbHasta").value);
+    pintarComb();
+  } catch (ex) { $("cbCount").textContent = errText(ex); }
+}
+["cbDesde", "cbHasta"].forEach((id) => $(id).addEventListener("change", cargarComb));
+$("cbTipo").addEventListener("change", pintarComb);
+$("cbRefresh").addEventListener("click", cargarComb);
+$("cbList").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-cbdel]"); if (!b) return;
+  armOrRun(b, "Confirmar", () => call("eliminarCombustible", me.legajo, b.dataset.cbdel).then(cargarComb, (ex) => { $("cbCount").textContent = errText(ex); }));
+});
+$("cbExport").addEventListener("click", async () => {
+  const msg = $("cbExportMsg");
+  msg.hidden = true; $("cbExportLinks").hidden = true;
+  $("cbExport").disabled = true; $("cbExport").textContent = "Generando…";
+  try {
+    const r = await call("exportarCombustible", me.legajo, $("cbDesde").value, $("cbHasta").value);
+    $("cbXlsx").href = r.xlsx; $("cbSheet").href = r.hoja;
+    msg.className = "msg ok"; msg.textContent = `Excel listo con ${r.cantidad} solicitud${r.cantidad === 1 ? "" : "es"}.`;
+    msg.hidden = false; $("cbExportLinks").hidden = false;
+  } catch (ex) { msg.className = "msg err"; msg.textContent = errText(ex); msg.hidden = false; }
+  finally { $("cbExport").disabled = false; $("cbExport").textContent = "Exportar a Excel"; }
+});
+
+// ---------- Patentes (administradores) ----------
+let cbPats = [];
+let cbLegs = [];
+function legTxt(l) { return `${l.nombre} · ${l.legajo}`; }
+// Del texto escrito saca el legajo: "NOMBRE · 202085", "202085" o un nombre que coincida con uno solo.
+function legDe(v) {
+  v = String(v || "").trim(); if (!v) return "";
+  const num = /(\d{4,})\s*$/.exec(v);
+  if (num && cbLegs.some((l) => l.legajo === num[1])) return num[1];
+  const t = v.toUpperCase(), hits = cbLegs.filter((l) => l.nombre.toUpperCase().includes(t));
+  return hits.length === 1 ? hits[0].legajo : "";
+}
+async function cargarPatentes() {
+  if (!me || !me.adminComb) return;
+  $("cbPatBody").innerHTML = `<tr><td colspan="4" class="hint">Cargando…</td></tr>`;
+  try {
+    const r = await call("listarPatentes", me.legajo);
+    cbPats = r.patentes;
+    cbLegs = r.legajos;
+    $("cbPLegList").innerHTML = r.legajos.map((l) => `<option value="${esc(legTxt(l))}"></option>`).join("");
+    $("cbPatBody").innerHTML = cbPats.map((p) => {
+      const n = vtvDias(p.vtv);
+      const vtv = !p.vtv ? `<span class="hint">Sin VTV</span>` : n != null && n <= 30 ? `<span class="vtv-mal">VTV ${esc(p.vtv)} · ${n < 0 ? "vencida" : "por vencer"}</span>` : `<span class="hint">VTV ${esc(p.vtv)}</span>`;
+      const mm = [p.marca, p.modelo].filter(Boolean).join(" ");
+      return `<tr><td class="mono">${esc(p.patente)}${mm ? ` <span class="badge">${esc(mm)}</span>` : ""}</td><td>${esc(p.nombre)}</td>
+        <td class="mono" style="white-space:nowrap">${esc(fmtMonto(p.credito))}<br>${vtv}</td>
+        <td class="r"><button class="btn secondary small" type="button" data-editpat="${esc(p.patente)}">Editar</button> <button class="btn danger small" type="button" data-delpat="${esc(p.patente)}">Quitar</button></td></tr>`;
+    }).join("") || `<tr><td colspan="4" class="hint">Todavía no hay patentes cargadas.</td></tr>`;
+  } catch (ex) { $("cbPatBody").innerHTML = `<tr><td colspan="4">${esc(errText(ex))}</td></tr>`; }
+}
+$("cbPatBody").addEventListener("click", (e) => {
+  const d = e.target.closest("[data-delpat]");
+  if (d) { armOrRun(d, "Confirmar", () => call("quitarPatente", me.legajo, d.dataset.delpat).then(cargarPatentes, (ex) => { const m = $("cbPatMsg"); m.className = "msg err"; m.textContent = errText(ex); m.hidden = false; })); return; }
+  const ed = e.target.closest("[data-editpat]"); if (!ed) return;
+  const p = cbPats.find((x) => x.patente === ed.dataset.editpat); if (!p) return;
+  $("cbPPat").value = p.patente; $("cbPLeg").value = legTxt({ nombre: p.nombre || "", legajo: p.legajo }); $("cbPMarca").value = p.marca || ""; $("cbPModelo").value = p.modelo || "";
+  $("cbPCred").value = p.credito ?? ""; $("cbPVtv").value = vtvToIso(p.vtv);
+  $("cbPPat").scrollIntoView({ block: "center" }); $("cbPPat").focus({ preventScroll: true });
+});
+$("cbPatForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const msg = $("cbPatMsg"); msg.hidden = false;
+  const patente = normPat($("cbPPat").value), leg = legDe($("cbPLeg").value);
+  if (!/^[A-Z0-9]{6,9}$/.test(patente)) { msg.className = "msg err"; msg.textContent = "Revisá la patente (solo letras y números)."; return; }
+  if (!leg) { msg.className = "msg err"; msg.textContent = "Elegí el técnico de la lista (escribí parte del nombre o el legajo)."; return; }
+  const cred = parseMonto($("cbPCred").value);
+  $("cbPBtn").disabled = true;
+  try {
+    const r = await call("guardarPatente", me.legajo, { patente, legajo: leg, marca: $("cbPMarca").value, modelo: $("cbPModelo").value, credito: cred ?? "", vtv: $("cbPVtv").value });
+    msg.className = "msg ok"; msg.textContent = `Guardada: ${r.patente} → ${r.nombre}`;
+    $("cbPatForm").reset();
+    cargarPatentes();
+  } catch (ex) { msg.className = "msg err"; msg.textContent = errText(ex); }
+  finally { $("cbPBtn").disabled = false; }
+});
+
+// ---------- Listados ----------
+function pedidoCard(p, admin) {
+  const filas = MATS.filter((m) => { const r = p.materiales[m.k] || {}; return r.tiene !== "" || r.devuelve !== ""; })
+    .map((m) => { const r = p.materiales[m.k]; return `<tr><td>${esc(m.label)}</td><td class="mono">${esc(r.tiene)}</td><td class="mono">${esc(r.devuelve)}</td></tr>`; }).join("");
+  const herr = p.herramientas || [];
+  const nec = p.necesita.map((n) => `<span class="chip">${esc(n)}</span>`).join("");
+  const her = herr.map((n) => `<span class="chip">${esc(n)}</span>`).join("");
+  const resumen = [p.necesita.length ? `necesita ${p.necesita.length} ítem${p.necesita.length > 1 ? "s" : ""}` : "", herr.length ? `${herr.length} herramienta${herr.length > 1 ? "s" : ""}` : ""].filter(Boolean).join(" · ");
+  return `<details class="ped">
+    <summary><span class="pill">${esc(p.zona)}</span><span class="t">${esc(p.nombre)}</span><span class="mono count">${esc(p.legajo)}</span>
+      <span class="d">${fmtFecha(p.fecha)}${resumen ? " · " + resumen : ""}</span></summary>
+    <div class="ped-body">
+      ${filas ? `<table class="mini"><thead><tr><th>Material</th><th>Tiene</th><th>Devuelve</th></tr></thead><tbody>${filas}</tbody></table>` : `<p class="hint">Sin cantidades cargadas.</p>`}
+      ${nec ? `<div class="field"><span class="label">Necesito</span><div class="chips">${nec}</div></div>` : ""}
+      ${her ? `<div class="field"><span class="label">Herramientas a reemplazar</span><div class="chips">${her}</div>${p.motivo ? `<p class="hint">Motivo: ${esc(p.motivo)}</p>` : ""}</div>` : ""}
+      ${admin ? `<div><button class="btn danger small" type="button" data-del="${esc(p.id)}">Eliminar</button></div>` : ""}
+    </div></details>`;
+}
+async function cargarMios() {
+  try {
+    const mios = await call("misPedidos", me.legajo);
+    $("miosList").innerHTML = mios.length ? mios.map((p) => pedidoCard(p, false)).join("") : `<p class="hint">Todavía no enviaste pedidos.</p>`;
+  } catch (ex) { $("miosList").innerHTML = `<p class="hint">${esc(errText(ex))}</p>`; }
+}
+async function cargarPedidos() {
+  if (!me || !me.admin) return;
+  $("fCount").textContent = "Cargando…";
+  $("exportLinks").hidden = true; $("exportMsg").hidden = true;
+  try {
+    pedidosAdmin = await call("listarPedidos", me.legajo, $("fDesde").value, $("fHasta").value, $("fZona").value);
+    const n = pedidosAdmin.length;
+    $("fCount").textContent = `${n} solicitud${n === 1 ? "" : "es"}`;
+    $("exportBtn").disabled = !n;
+    $("pedList").innerHTML = n ? pedidosAdmin.map((p) => pedidoCard(p, true)).join("") : `<p class="hint">No hay solicitudes en este período. Cuando un técnico envíe un pedido aparece acá.</p>`;
+  } catch (ex) { $("fCount").textContent = errText(ex); }
+}
+async function cargarLegajos() {
+  if (!me || !me.super) return;
+  $("legBody").innerHTML = `<tr><td colspan="6" class="hint">Cargando…</td></tr>`;
+  try {
+    const rows = await call("listarLegajos", me.legajo);
+    const ck = (l, campo) => `<td class="c"><input type="checkbox" data-perm="${campo}" data-leg="${esc(l.legajo)}" aria-label="${campo} ${esc(l.nombre)}"${l[campo] ? " checked" : ""}${l.super ? " disabled" : ""}></td>`;
+    const pinLinea = (l) => `<div class="pin-linea">${l.pin ? '<span class="pin-ok">✓ PIN</span>' : '<span class="hint">Sin PIN</span>'}<button class="btn-pin${l.pin ? "" : " sin"}" type="button" data-pin="${esc(l.legajo)}" aria-label="${l.pin ? "PIN nuevo" : "Generar PIN"} para ${esc(l.nombre)}">${l.pin ? "Nuevo PIN" : "Generar PIN"}</button></div>`;
+    $("legBody").innerHTML = rows.map((l) => `<tr data-q="${esc((l.nombre + " " + l.legajo).toLowerCase())}">
+      <td><div class="nm">${esc(l.nombre)}${l.super ? ' <span class="badge">SUPER ADMIN</span>' : ""}</div><div class="lg">${esc(l.legajo)}</div>${pinLinea(l)}</td>
+      ${ck(l, "combustible")}${ck(l, "pedidos")}${ck(l, "croquis")}${ck(l, "admin")}
+      <td class="r">${l.super ? "" : `<button class="btn-x" type="button" data-dleg="${esc(l.legajo)}" aria-label="Quitar ${esc(l.nombre)}">✕</button>`}</td></tr>`).join("");
+    legRows = rows;
+    pintarPinEstado();
+    filtrarLegajos();
+  } catch (ex) { $("legBody").innerHTML = `<tr><td colspan="6">${esc(errText(ex))}</td></tr>`; }
+}
+// ---------- PIN (solo super admin) ----------
+let legRows = [];
+function pintarPinEstado() {
+  const con = legRows.filter((l) => l.pin).length, oblig = !!(me && me.pinObligatorio);
+  $("pinOblig").checked = oblig;
+  $("pinEstado").textContent = `${con} de ${legRows.length} legajos tienen PIN. ` +
+    (oblig ? "Nadie puede entrar sin PIN." : "Mientras esté apagado, los que todavía no tienen PIN entran solo con el legajo.");
+}
+$("pinOblig").addEventListener("change", async (e) => {
+  const c = e.target, quiere = c.checked;
+  c.disabled = true;
+  try {
+    me.pinObligatorio = await call("configurarPin", me.legajo, quiere);
+    store.set("pm_sesion", JSON.stringify(me));
+  } catch (ex) { c.checked = !quiere; $("addMsg").className = "msg err"; $("addMsg").textContent = errText(ex); $("addMsg").hidden = false; }
+  finally { c.disabled = false; pintarPinEstado(); }
+});
+function mostrarPinNuevo(r) {
+  const box = $("pinNuevo");
+  const txt = `Hola ${r.nombre.split(" ")[0]}, tu PIN de CONECTEC APP es ${r.pin}. Lo ponés junto con tu legajo (${r.legajo}) la próxima vez que entres. No se lo pases a nadie.`;
+  box.innerHTML = `<div>PIN de <b>${esc(r.nombre)}</b> · ${esc(r.legajo)}</div>
+    <div class="pin-big">${esc(r.pin)}</div>
+    <div class="hint">Anotalo o mandáselo ahora: <b>no se vuelve a mostrar</b>. Si lo pierde, generá uno nuevo.</div>
+    <div class="gap"><a class="btn wa small" target="_blank" rel="noopener" href="https:\/\/wa.me/?text=${encodeURIComponent(txt)}">Mandar por WhatsApp</a>
+    <button class="btn secondary small" type="button" id="pinCerrar">Listo</button></div>`;
+  box.hidden = false;
+  $("pinCerrar").addEventListener("click", () => { box.hidden = true; box.innerHTML = ""; });
+  box.scrollIntoView({ block: "center", behavior: "smooth" });
+}
+function filtrarLegajos() {
+  const q = $("legBuscar").value.trim().toLowerCase();
+  document.querySelectorAll("#legBody tr[data-q]").forEach((tr) => (tr.hidden = !!q && !tr.dataset.q.includes(q)));
+}
+$("legBuscar").addEventListener("input", filtrarLegajos);
+// Tildar o destildar un permiso: se guarda en el momento; si falla, vuelve a como estaba
+$("legBody").addEventListener("change", async (e) => {
+  const c = e.target.closest("[data-perm]"); if (!c) return;
+  const tr = c.closest("tr");
+  tr.classList.add("saving"); c.disabled = true;
+  try { await call("cambiarPermiso", me.legajo, c.dataset.leg, c.dataset.perm, c.checked); }
+  catch (ex) { c.checked = !c.checked; $("addMsg").className = "msg err"; $("addMsg").textContent = errText(ex); $("addMsg").hidden = false; }
+  finally { tr.classList.remove("saving"); c.disabled = false; }
+});
+["fDesde", "fHasta", "fZona"].forEach((id) => $(id).addEventListener("change", cargarPedidos));
+$("refreshBtn").addEventListener("click", cargarPedidos);
+
+// Botones de borrado con confirmación en dos toques
+function armOrRun(btn, label, fn) {
+  if (btn.classList.contains("armed")) { btn.disabled = true; fn(); return; }
+  btn.classList.add("armed"); const old = btn.textContent; btn.textContent = label;
+  setTimeout(() => { btn.classList.remove("armed"); btn.textContent = old; }, 4000);
+}
+$("pedList").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-del]"); if (!b) return;
+  armOrRun(b, "Confirmar", () => call("eliminarPedido", me.legajo, b.dataset.del).then(cargarPedidos, (ex) => { $("fCount").textContent = errText(ex); }));
+});
+$("legBody").addEventListener("click", (e) => {
+  const p = e.target.closest("[data-pin]");
+  if (p) {
+    // Dos toques: genera el PIN (si ya tenía, el anterior deja de andar y se cierran sus sesiones)
+    armOrRun(p, "¿Seguro?", async () => {
+      try {
+        const r = await call("generarPin", me.legajo, p.dataset.pin);
+        if (r.cred) { me.cred = r.cred; store.set("pm_sesion", JSON.stringify(me)); }
+        mostrarPinNuevo(r);
+        cargarLegajos();
+      } catch (ex) { p.disabled = false; $("addMsg").className = "msg err"; $("addMsg").textContent = errText(ex); $("addMsg").hidden = false; }
+    });
+    return;
+  }
+  const b = e.target.closest("[data-dleg]"); if (!b) return;
+  armOrRun(b, "Confirmar", () => call("quitarLegajo", me.legajo, b.dataset.dleg).then(cargarLegajos, (ex) => { $("addMsg").className = "msg err"; $("addMsg").textContent = errText(ex); $("addMsg").hidden = false; }));
+});
+
+$("addForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const msg = $("addMsg");
+  msg.hidden = true;
+  $("addBtn").disabled = true;
+  try {
+    const l = await call("agregarLegajo", me.legajo, $("aLeg").value.trim(), $("aNom").value.trim(), { combustible: $("aCmb").checked, pedidos: $("aPed").checked, croquis: $("aCro").checked, admin: $("aAdm").checked });
+    msg.className = "msg ok"; msg.textContent = `Agregado: ${l.legajo} · ${l.nombre}`;
+    $("addForm").reset();
+    cargarLegajos();
+  } catch (ex) { msg.className = "msg err"; msg.textContent = errText(ex); }
+  finally { msg.hidden = false; $("addBtn").disabled = false; }
+});
+
+// ---------- Exportar ----------
+$("exportBtn").addEventListener("click", async () => {
+  const msg = $("exportMsg");
+  msg.hidden = true; $("exportLinks").hidden = true;
+  $("exportBtn").disabled = true; $("exportBtn").textContent = "Generando…";
+  try {
+    const r = await call("exportarExcel", me.legajo, $("fDesde").value, $("fHasta").value, $("fZona").value);
+    $("xlsxLink").href = r.xlsx;
+    $("sheetLink").href = r.hoja;
+    msg.className = "msg ok"; msg.textContent = `Excel listo con ${r.cantidad} solicitud${r.cantidad === 1 ? "" : "es"}.`;
+    msg.hidden = false; $("exportLinks").hidden = false;
+  } catch (ex) { msg.className = "msg err"; msg.textContent = errText(ex); msg.hidden = false; }
+  finally { $("exportBtn").disabled = false; $("exportBtn").textContent = "Exportar a Excel"; }
+});
+
+// ---------- Croquis TRD ----------
+// Todo queda en el celular (se guarda solo); al final se genera una imagen PNG con el formato de la planilla.
+const kRender = (() => {
+  const TYPES = [
+    { k: "nuevo", label: "Poste nuevo", fill: "#111111", stroke: "#000000" },
+    { k: "existente", label: "Existente", fill: "#FFFFFF", stroke: "#2F6DB5" },
+    { k: "reemplazo", label: "Reemplazo", fill: "#FF0000", stroke: "#C00000" },
+    { k: "cliente", label: "Cliente", fill: "#5BC8F0", stroke: "#1F8FC0", casa: true },
+    { k: "cto", label: "CTO", fill: "#1E9E3E", stroke: "#0B5A20", pin: true },
+    { k: "borrar", label: "Borrar", fill: null },
+  ];
+  const T = Object.fromEntries(TYPES.map((t) => [t.k, t]));
+  const FIELDS = ["f_orden", "f_fecha", "f_central", "f_supervisor", "f_titular", "f_domicilio", "f_obs", "c_sup", "c_med", "c_inf", "c_izq", "c_der", "f_notas"];
+  const KEY = "croquis_trd";
+  let tool = "nuevo", syms = [], hist = [], drag = null;
+  const R = 9;
+  const CASA = "M0 -11 L11 -1 L8 -1 L8 9 L-8 9 L-8 -1 L-11 -1 Z";
+  // CTO: marcador como el del mapa (cuadrado redondeado con "C" blanca y punta abajo)
+  const PIN = "M-7 -12 H7 Q10 -12 10 -9 V4 Q10 7 7 7 H4 L0 12 L-4 7 H-7 Q-10 7 -10 4 V-9 Q-10 -12 -7 -12 Z";
+  const shape = (t, k = 1) => t.pin
+    ? `<g transform="scale(${k})"><path d="${PIN}" fill="${t.fill}" stroke="${t.stroke}" stroke-width="1.6" stroke-linejoin="round"/><text x="0" y="-2.2" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" dominant-baseline="middle">C</text></g>`
+    : t.casa
+    ?`<path d="${CASA}" transform="scale(${k})" fill="${t.fill}" stroke="${t.stroke}" stroke-width="${2 / k}" stroke-linejoin="round"/><rect x="${-2.5 * k}" y="${2 * k}" width="${5 * k}" height="${7 * k}" fill="#fff" stroke="${t.stroke}" stroke-width="1"/>`
+    : `<circle r="${R * k}" fill="${t.fill}" stroke="${t.stroke}" stroke-width="2.2"/>`;
+  const map = $("kMap");
+
+  $("kTools").innerHTML = TYPES.map((t) => `<button class="ktool" type="button" data-k="${t.k}" aria-pressed="${t.k === tool}">
+    ${t.fill ? `<svg viewBox="-12 -12 24 24" aria-hidden="true">${shape(t, t.casa ? 0.95 : 0.9)}</svg>`
+    : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 7h14M10 11v6M14 11v6M6 7l1 12h10l1-12M9 7V4h6v3"/></svg>`}${t.label}</button>`).join("");
+  $("kTools").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-k]"); if (!b) return;
+    tool = b.dataset.k;
+    document.querySelectorAll(".ktool").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    $("kHint").textContent = tool === "borrar" ? "Tocá un símbolo del croquis para borrarlo." : `Tocá el croquis para poner: ${T[tool].label}. Arrastrá un símbolo para moverlo.`;
+  });
+
+  // Manzana con las mismas proporciones que la planilla
+  function base(o = { x: 0, y: 0 }) {
+    const r = (x0, y0, x1, y1, a) => `<rect x="${x0 - 170 + o.x}" y="${y0 - 207 + o.y}" width="${x1 - x0}" height="${y1 - y0}" ${a}/>`;
+    const Y = 'fill="#FFFF00"';
+    return [
+      r(170, 207, 723, 541, 'fill="#fff" stroke="#000" stroke-width="2"'),
+      r(171, 223, 722, 240, Y), r(171, 256, 339, 523, Y), r(653, 256, 722, 523, Y), r(339, 373, 653, 390, Y), r(171, 506, 722, 523, Y),
+      r(409, 254, 584, 358, 'fill="none" stroke="#2F6DB5" stroke-width="1.2"'), r(410, 400, 583, 495, 'fill="none" stroke="#2F6DB5" stroke-width="1.2"'),
+    ].join("");
+  }
+  function streets(o = { x: 0, y: 0 }) {
+    const t = (x, y, s, rot) => s ? `<text x="${x + o.x}" y="${y + o.y}" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="700" fill="#333" text-anchor="middle" dominant-baseline="middle"${rot ? ` transform="rotate(-90 ${x + o.x} ${y + o.y})"` : ""}>${esc(s)}</text>` : "";
+    return t(276, 24.5, $("c_sup").value) + t(326, 174.5, $("c_med").value) + t(276, 307.5, $("c_inf").value) + t(84, 183, $("c_izq").value, true) + t(517, 183, $("c_der").value, true);
+  }
+  const symSvg = (s, o = { x: 0, y: 0 }) => `<g class="sym" data-i="${s.id}" transform="translate(${s.x + o.x} ${s.y + o.y})">${shape(T[s.t])}</g>`;
+  function render() {
+    map.innerHTML = base() + streets() + syms.map((s) => symSvg(s)).join("");
+    const n = TYPES.filter((t) => t.fill).map((t) => [t.label, syms.filter((s) => s.t === t.k).length]).filter(([, c]) => c).map(([l, c]) => `${c} ${l.toLowerCase()}`);
+    $("kCount").textContent = n.length ? "En el croquis: " + n.join(" · ") : "Todavía no ubicaste ningún símbolo.";
+    $("kUndo").disabled = !hist.length;
+    save();
+  }
+  function pt(e) {
+    const p = map.createSVGPoint(); p.x = e.clientX; p.y = e.clientY;
+    const q = p.matrixTransform(map.getScreenCTM().inverse());
+    return { x: Math.max(R, Math.min(553 - R, q.x)), y: Math.max(R, Math.min(334 - R, q.y)) };
+  }
+  const snap = () => hist.push(JSON.stringify(syms)) > 50 && hist.shift();
+  map.addEventListener("pointerdown", (e) => {
+    const el = e.target.closest(".sym"), p = pt(e);
+    if (el) {
+      const s = syms.find((x) => String(x.id) === el.dataset.i);
+      if (!s) return;
+      if (tool === "borrar") { snap(); syms = syms.filter((x) => x !== s); render(); return; }
+      snap(); drag = { s, dx: s.x - p.x, dy: s.y - p.y, moved: false };
+      map.setPointerCapture(e.pointerId); e.preventDefault(); return;
+    }
+    if (tool === "borrar") return;
+    snap(); syms.push({ id: Date.now() + Math.random(), t: tool, x: p.x, y: p.y }); render();
+  });
+  map.addEventListener("pointermove", (e) => {
+    if (!drag) return;
+    const p = pt(e); drag.s.x = p.x + drag.dx; drag.s.y = p.y + drag.dy; drag.moved = true;
+    const el = map.querySelector(`[data-i="${drag.s.id}"]`); if (el) el.setAttribute("transform", `translate(${drag.s.x} ${drag.s.y})`);
+  });
+  const end = () => { if (!drag) return; if (!drag.moved) hist.pop(); drag = null; render(); };
+  map.addEventListener("pointerup", end); map.addEventListener("pointercancel", end);
+  $("kUndo").addEventListener("click", () => { if (!hist.length) return; syms = JSON.parse(hist.pop()); render(); });
+  let armed = null;
+  $("kClear").addEventListener("click", () => {
+    const b = $("kClear");
+    if (!armed) { b.textContent = "¿Seguro? Tocá de nuevo"; armed = setTimeout(() => { b.textContent = "Nuevo croquis"; armed = null; }, 4000); return; }
+    clearTimeout(armed); armed = null; b.textContent = "Nuevo croquis";
+    snap(); syms = []; FIELDS.forEach((f) => ($(f).value = "")); $("f_fecha").value = hoyAR();
+    $("kPrev").hidden = true; $("kMsg").hidden = true;
+    render(); window.scrollTo(0, 0);
+  });
+
+  // Guardado automático en este celular
+  // Si cambia algo después de preparar el envío, hay que volver a prepararlo (la imagen ya no coincide)
+  function save() { if (!$("kSave").disabled) $("kPrev").hidden = true; const d = { syms }; FIELDS.forEach((f) => (d[f] = $(f).value)); store.set(KEY, JSON.stringify(d)); }
+  try { const d = JSON.parse(store.get(KEY) || "{}"); syms = Array.isArray(d.syms) ? d.syms.filter((s) => T[s.t] && T[s.t].fill) : []; FIELDS.forEach((f) => { if (typeof d[f] === "string") $(f).value = d[f]; }); } catch {}
+  if (!$("f_fecha").value) $("f_fecha").value = hoyAR();
+  if (![...$("f_supervisor").options].some((o) => o.value === $("f_supervisor").value)) $("f_supervisor").value = "";
+  FIELDS.forEach((f) => ["input", "change"].forEach((ev) => $(f).addEventListener(ev, () => (f.startsWith("c_") ? render() : save()))));
+
+  // Imagen final con el formato de la planilla
+  function sheet() {
+    const W = 880, H = 720, txt = (x, y, s, o = "") => `<text x="${x}" y="${y}" font-family="Arial,Helvetica,sans-serif" font-size="12" fill="#000" ${o}>${esc(s)}</text>`;
+    const val = (x, y, s, w) => `<text x="${x}" y="${y}" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="700" fill="#0b2a6b">${esc(s)}</text><line x1="${x - 2}" y1="${y + 4}" x2="${x + w}" y2="${y + 4}" stroke="#bbb"/>`;
+    const fecha = $("f_fecha").value ? $("f_fecha").value.split("-").reverse().join("/") : "";
+    const leg = TYPES.filter((t) => t.fill).map((t, i) => `<g transform="translate(64 ${280 + i * 50})">${shape(t, 0.9)}</g>` + txt(82, 284 + i * 50, t.label.toUpperCase())).join("");
+    const notas = $("f_notas").value.split(/\n/).slice(0, 4).map((l, i) => `<text x="170" y="${590 + i * 18}" font-family="Arial,Helvetica,sans-serif" font-size="12" fill="#0b2a6b">${esc(l)}</text>`).join("");
+    return `<svg xmlns="http:\/\/www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" fill="#fff"/>
+      <rect x="56" y="58" width="114" height="18" fill="#FFFF00"/>${txt(58, 72, "EMPRESA")}${txt(174, 72, "ROWING", 'font-style="italic" text-decoration="underline"')}
+      ${txt(462, 72, "CROQUIS TRD", 'font-weight="700"')}${txt(655, 72, "SUPERVISOR")}${val(742, 72, $("f_supervisor").value, 106)}
+      ${txt(58, 105, "ID CLIENTE")}${val(184, 105, $("f_orden").value, 206)}${txt(412, 105, "TERRITORIO")}${val(496, 105, $("f_central").value, 110)}${txt(655, 105, "FECHA")}${val(742, 105, fecha, 106)}
+      ${txt(58, 133, "TITULAR")}${val(184, 133, $("f_titular").value, 536)}
+      ${txt(58, 166, "DOMICILIO CLIENTE")}${val(184, 166, $("f_domicilio").value, 536)}
+      ${txt(58, 199, "OBSERVACIONES")}${val(184, 199, $("f_obs").value, 536)}
+      <g>${base({ x: 170, y: 211 })}${streets({ x: 170, y: 211 })}${syms.map((s) => symSvg(s, { x: 170, y: 211 })).join("")}</g>
+      ${leg}${txt(58, 574, "NOTAS DEL CROQUIS")}${notas}
+      <text x="822" y="704" font-family="Arial,Helvetica,sans-serif" font-size="10" fill="#888" text-anchor="end">CONECTEC APP by TINO</text></svg>`;
+  }
+  // Todos los campos son obligatorios para poder enviarlo, y tiene que haber al menos un símbolo en el croquis
+  const NOMBRES = { f_orden: "ID cliente", f_fecha: "Fecha", f_central: "Territorio", f_supervisor: "Supervisor", f_titular: "Titular",
+    f_domicilio: "Domicilio cliente", f_obs: "Observaciones", c_sup: "Calle de arriba", c_med: "Calle del medio", c_inf: "Calle de abajo",
+    c_izq: "Calle izquierda", c_der: "Calle derecha", f_notas: "Notas del croquis" };
+  function faltantes() {
+    FIELDS.forEach((f) => $(f).classList.remove("falta"));
+    const faltan = FIELDS.filter((f) => !$(f).value.trim());
+    faltan.forEach((f) => { $(f).classList.add("falta"); const d = $(f).closest("details"); if (d) d.open = true; });
+    return faltan;
+  }
+  FIELDS.forEach((f) => $(f).addEventListener("input", () => { if ($(f).value.trim()) $(f).classList.remove("falta"); }));
+  function textoWa() {
+    const v = (f) => $(f).value.trim();
+    const fecha = v("f_fecha").split("-").reverse().join("/");
+    const cant = TYPES.filter((t) => t.fill).map((t) => [t.label, syms.filter((s) => s.t === t.k).length]).filter(([, c]) => c).map(([l, c]) => `${c} ${l.toLowerCase()}`).join(" · ");
+    return ["*CROQUIS TRD*", `ID cliente: *${v("f_orden")}*`, `Fecha: ${fecha}`, `Territorio: ${v("f_central")}`, `Supervisor: ${v("f_supervisor")}`,
+      `Titular: ${v("f_titular")}`, `Domicilio: ${v("f_domicilio")}`, `Observaciones: ${v("f_obs")}`, "",
+      `Calles: ${v("c_sup")} / ${v("c_med")} / ${v("c_inf")} / ${v("c_izq")} / ${v("c_der")}`, `En el croquis: ${cant}`,
+      `Notas: ${v("f_notas").replace(/\s*\n\s*/g, " · ")}`, "", `Técnico: ${me ? me.nombre : ""}`, "📎 Croquis adjunto en imagen"].join("\n");
+  }
+  let archivo = null; // último PNG generado, para compartir
+  $("kSave").addEventListener("click", async () => {
+    const msg = $("kMsg"); msg.hidden = true; $("kPrev").hidden = true;
+    const faltan = faltantes();
+    if (faltan.length || !syms.length) {
+      const items = faltan.map((f) => NOMBRES[f]).concat(syms.length ? [] : ["al menos un símbolo en el croquis"]);
+      msg.className = "msg err"; msg.innerHTML = `<b>No se puede enviar: faltan completar ${items.length} campo${items.length > 1 ? "s" : ""}.</b><br>${items.map(esc).join(", ")}.`;
+      msg.hidden = false;
+      const primero = faltan.length ? $(faltan[0]) : map;
+      primero.scrollIntoView({ behavior: "smooth", block: "center" });
+      if (faltan.length) setTimeout(() => primero.focus({ preventScroll: true }), 400);
+      return;
+    }
+    $("kSave").disabled = true; $("kSave").textContent = "Preparando…";
+    try {
+      const svgUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(sheet());
+      const img = new Image(); await new Promise((ok, ko) => { img.onload = ok; img.onerror = ko; img.src = svgUrl; });
+      const c = document.createElement("canvas"); c.width = 1760; c.height = 1440;
+      c.getContext("2d").drawImage(img, 0, 0, 1760, 1440);
+      const png = c.toDataURL("image/png");
+      const nombre = `Croquis TRD ${$("f_orden").value.trim() || "sin ID cliente"}.png`;
+      $("kImg").src = png;
+      $("kDl").href = png; $("kDl").download = nombre;
+      const blob = await new Promise((r) => c.toBlob(r, "image/png"));
+      archivo = blob ? new File([blob], nombre, { type: "image/png" }) : null;
+      $("kWa").href = "https:\/\/wa.me/?text=" + encodeURIComponent(textoWa());
+      // Si el celular deja compartir archivos desde la app, se manda la imagen con el texto en un solo paso
+      const puedeCompartir = !!(archivo && navigator.canShare && navigator.canShare({ files: [archivo] }));
+      $("kShare").hidden = !puedeCompartir;
+      $("kPrev").hidden = false;
+      $("kPrev").scrollIntoView({ behavior: "smooth", block: "start" });
+    } catch (ex) {
+      msg.className = "msg err"; msg.textContent = "No se pudo generar la imagen. Probá otra vez."; msg.hidden = false;
+    } finally { $("kSave").disabled = false; $("kSave").textContent = "Enviar por WhatsApp"; }
+  });
+  $("kShare").addEventListener("click", async () => {
+    try { await navigator.share({ files: [archivo], text: textoWa() }); }
+    catch (ex) {
+      if (ex && ex.name === "AbortError") return;
+      $("kShare").hidden = true; // queda el camino de los dos pasos
+    }
+  });
+  return render;
+})();
+
+// ---------- Inicio: si el celular recuerda el legajo, entra directo ----------
+// Tareas lentas del servidor (feriados de internet, limpiar exportaciones): de fondo, sin esperar
+function mantenimiento() { call("mantenimiento").catch(() => {}); }
+
+show("vLogin");
+(async () => {
+  const saved = store.get("pm_legajo");
+  if (!saved) return;
+  // Si el celular recuerda la última sesión, entra al instante y la confirma de fondo con el servidor
+  let sesion = null;
+  try { sesion = JSON.parse(store.get("pm_sesion") || "null"); } catch { sesion = null; }
+  if (sesion && sesion.legajo === saved) {
+    enter(sesion);
+    try {
+      const u = await call("login", saved);
+      if (!me || me.legajo !== u.legajo) return; // cerró sesión mientras tanto
+      const enMenu = !$("vMenu").hidden;
+      me = u;
+      store.set("pm_sesion", JSON.stringify(u));
+      $("whoName").textContent = u.nombre; $("mNombre").textContent = u.nombre; $("pNombre").textContent = u.nombre;
+      // Si le cambiaron los permisos: actualiza el menú o lo saca de la app que ya no tiene
+      const abierta = enMenu ? "" : app;
+      if (enMenu || (abierta && !puede(abierta))) goMenu();
+      else if (abierta === "pedidos" || abierta === "combustible") armarTabs(abierta);
+      mantenimiento();
+    } catch (ex) {
+      // Legajo dado de baja: vuelve al ingreso. Sin señal: sigue con lo que tenía
+      if (/no está registrado/.test(errText(ex))) { logout(); $("loginErr").textContent = errText(ex); $("loginErr").hidden = false; }
+      // Ahora tiene PIN (o es obligatorio) y este celular todavía no lo puso
+      else if (/PIN_FALTA|SESION_VENCIDA|no tenés PIN/.test(String((ex && ex.message) || ex)) && me) sesionCerrada();
+    }
+    return;
+  }
+  $("legajoIn").value = saved;
+  $("loginBtn").disabled = true; $("loginBtn").textContent = "Ingresando…";
+  try { enter(await call("login", saved)); mantenimiento(); }
+  catch { store.set("pm_legajo", null); }
+  finally { $("loginBtn").disabled = false; $("loginBtn").textContent = "Ingresar"; }
+})();
+
+// ---------- App instalable (solo en la versión de GitHub): instalar y avisar versiones nuevas ----------
+const VERSION = "20261201-97ce0974"; // lo completa armar-app.ps1 al publicar
+const aviso = { el: $("appAviso"), txt: $("appAvisoTxt"), btn: $("appAvisoBtn"), accion: null, tipo: "" };
+function mostrarAviso(tipo, texto, boton, accion) {
+  if (aviso.tipo === "version" && !aviso.el.hidden && tipo !== "version") return; // la versión nueva tiene prioridad
+  aviso.tipo = tipo; aviso.accion = accion;
+  aviso.txt.textContent = texto; aviso.btn.textContent = boton; aviso.el.hidden = false;
+}
+aviso.btn.addEventListener("click", () => aviso.accion && aviso.accion());
+$("appAvisoX").addEventListener("click", () => { if (aviso.tipo === "instalar") store.set("pm_no_instalar", "1"); aviso.el.hidden = true; });
+if (!EN_GOOGLE && (location.protocol === "https:" || location.hostname === "localhost")) {
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+  const instalada = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  let pedidoInstalar = null;
+  addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault(); pedidoInstalar = e;
+    if (store.get("pm_no_instalar")) return;
+    mostrarAviso("instalar", "Instalá CONECTEC para abrirla con un toque, como cualquier app.", "Instalar", async () => {
+      aviso.el.hidden = true;
+      if (!pedidoInstalar) return;
+      pedidoInstalar.prompt();
+      try { await pedidoInstalar.userChoice; } catch {}
+      pedidoInstalar = null;
+    });
+  });
+  addEventListener("appinstalled", () => { if (aviso.tipo === "instalar") aviso.el.hidden = true; });
+  // iPhone no ofrece el botón automático: se explica cómo hacerlo
+  if (!instalada && /iphone|ipad|ipod/i.test(navigator.userAgent) && !store.get("pm_no_instalar")) {
+    mostrarAviso("instalar", "Para instalarla: tocá Compartir y después “Agregar a inicio”.", "Entendido", () => { store.set("pm_no_instalar", "1"); aviso.el.hidden = true; });
+  }
+  // Si se publicó una versión nueva mientras la app estaba abierta
+  const revisarVersion = async () => {
+    if (VERSION.startsWith("__")) return;
+    try {
+      const v = (await (await fetch("version.txt?" + Date.now(), { cache: "no-store" })).text()).trim();
+      if (/^[\w.-]{4,40}$/.test(v) && v !== VERSION) mostrarAviso("version", "Hay una versión nueva de la app.", "Actualizar", () => location.reload());
+    } catch { /* sin señal: se revisa la próxima vez */ }
+  };
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") revisarVersion(); });
+  setInterval(revisarVersion, 30 * 60 * 1000);
+}
+</script>
+</body>
+</html>

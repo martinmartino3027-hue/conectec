@@ -303,6 +303,10 @@ body.inicio .app-card.croq .ic { box-shadow: 0 0 14px rgba(167, 139, 250, .25); 
 .vtv-aviso { display: grid; gap: 6px; background: rgba(242, 130, 122, .12); border: 1px solid var(--danger); border-radius: 8px; padding: 12px; font-size: .95rem; }
 .vtv-aviso b, .vtv-mal { color: var(--danger); }
 .vtv-mal { font-weight: 600; }
+.cb-seguro { display: flex; flex-wrap: wrap; gap: 8px; }
+.cb-seguro[hidden] { display: none; }
+.cb-seguro button { display: inline-flex; align-items: center; gap: 6px; }
+.cb-seguro svg { width: 16px; height: 16px; flex: none; }
 .cb-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .cb-stat { background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
 .cb-stat b { display: block; font-family: var(--font-display); font-size: 1.8rem; line-height: 1; }
@@ -582,6 +586,7 @@ body.inicio .app-card.croq .ic { box-shadow: 0 0 14px rgba(167, 139, 250, .25); 
     <h2 id="cTitulo">Los pedidos se cargan hasta las 10:00</h2>
     <p id="cTexto">Ya pasaron las 10 de la mañana. Solicitá los materiales el próximo día hábil antes de las 10:00.</p>
     <div class="vtv-aviso" role="alert" hidden></div>
+    <div class="cb-seguro" hidden></div>
   </section>
 
   <!-- SOLICITUD DE COMBUSTIBLE -->
@@ -591,6 +596,7 @@ body.inicio .app-card.croq .ic { box-shadow: 0 0 14px rgba(167, 139, 250, .25); 
       <div class="cb-np"><span class="label">Técnico</span><strong id="cbNombre"></strong></div>
       <span class="cb-patente" id="cbPatenteTxt">—</span>
     </div>
+    <div class="cb-seguro" hidden></div>
     <div class="field" id="cbPatSelWrap" hidden>
       <label class="label" for="cbPatSel">Vehículo</label>
       <select class="input" id="cbPatSel"></select>
@@ -673,10 +679,12 @@ body.inicio .app-card.croq .ic { box-shadow: 0 0 14px rgba(167, 139, 250, .25); 
       <label class="field"><span class="label">Modelo</span><input class="input" id="cbPModelo" maxlength="30"></label>
       <label class="field"><span class="label">Solicitud crédito ($)</span><input class="input mono" id="cbPCred" inputmode="numeric" placeholder="50000"></label>
       <label class="field"><span class="label">Vencimiento VTV</span><input class="input" id="cbPVtv" type="date"></label>
-      <div class="full"><span class="hint">Estos datos salen en el Excel.</span><button class="btn small" type="submit" id="cbPBtn">Guardar patente</button></div>
+      <label class="field"><span class="label">Vencimiento seguro</span><input class="input" id="cbPSeg" type="date"></label>
+      <label class="field"><span class="label">PDF del seguro <span class="hint" id="cbPPdfYa"></span></span><input class="input" id="cbPPdf" type="file" accept="application/pdf,.pdf"></label>
+      <div class="full"><span class="hint">Crédito y VTV salen en el Excel. El PDF del seguro lo descarga el técnico desde la app (máx. 5 MB).</span><button class="btn small" type="submit" id="cbPBtn">Guardar patente</button></div>
     </form>
     <div id="cbPatMsg" class="msg" hidden></div>
-    <div class="leg-table-wrap"><table class="leg"><thead><tr><th>Patente</th><th>Técnico</th><th>Crédito / VTV</th><th></th></tr></thead><tbody id="cbPatBody"></tbody></table></div>
+    <div class="leg-table-wrap"><table class="leg"><thead><tr><th>Patente</th><th>Técnico</th><th>Crédito / VTV / Seguro</th><th></th></tr></thead><tbody id="cbPatBody"></tbody></table></div>
   </section>
 
   <!-- ENVIADO -->
@@ -1020,6 +1028,8 @@ function show(...ids) {
   // El aviso de VTV dentro del cartel de cerrado solo va en combustible
   const vtvC = $("vCerrado").querySelector(".vtv-aviso");
   vtvC.hidden = app !== "combustible" || !vtvC.innerHTML;
+  const segC = $("vCerrado").querySelector(".cb-seguro");
+  segC.hidden = app !== "combustible" || !segC.innerHTML;
   document.body.classList.toggle("en-croquis", ids.includes("vCroquis"));
   // Diseño "Pulso de fibra" en el ingreso y el menú; en el ingreso el logo grande reemplaza la barra
   document.body.classList.toggle("inicio", ids.includes("vLogin") || ids.includes("vMenu"));
@@ -1319,16 +1329,40 @@ function vtvDias(vtv) {
   const [y, m, d] = iso.split("-").map(Number), [ty, tm, td] = hoyAR().split("-").map(Number);
   return Math.round((Date.UTC(y, m - 1, d) - Date.UTC(ty, tm - 1, td)) / 864e5);
 }
+// Avisos de VTV y seguro 30 días antes del vencimiento, y botones para bajar el PDF del seguro
 function renderVtv() {
-  const msgs = cbDatos.misPatentes.map((p) => {
-    const n = vtvDias(p.vtv);
+  const aviso = (p, fecha, que, pide) => {
+    const n = vtvDias(fecha);
     if (n == null || n > 30) return "";
-    if (n < 0) return `<div><b>VTV vencida.</b> La VTV de <span class="mono">${esc(p.patente)}</span> venció el ${esc(p.vtv)}. Avisale a tu supervisor.</div>`;
-    const cuando = n === 0 ? "vence <b>hoy</b>" : `vence el ${esc(p.vtv)} (falta${n === 1 ? "" : "n"} ${n} día${n === 1 ? "" : "s"})`;
-    return `<div><b>VTV por vencer.</b> La VTV de <span class="mono">${esc(p.patente)}</span> ${cuando}. Coordiná el turno con tu supervisor.</div>`;
-  }).filter(Boolean).join("");
+    if (n < 0) return `<div><b>${que} vencid${que === "VTV" ? "a" : "o"}.</b> ${que === "VTV" ? "La VTV" : "El seguro"} de <span class="mono">${esc(p.patente)}</span> venció el ${esc(fecha)}. Avisale a tu supervisor.</div>`;
+    const cuando = n === 0 ? "vence <b>hoy</b>" : `vence el ${esc(fecha)} (falta${n === 1 ? "" : "n"} ${n} día${n === 1 ? "" : "s"})`;
+    return `<div><b>${que} por vencer.</b> ${que === "VTV" ? "La VTV" : "El seguro"} de <span class="mono">${esc(p.patente)}</span> ${cuando}. ${pide}</div>`;
+  };
+  const msgs = cbDatos.misPatentes.map((p) => aviso(p, p.vtv, "VTV", "Coordiná el turno con tu supervisor.") + aviso(p, p.seguro, "Seguro", "Avisale a tu supervisor para que lo renueve.")).join("");
   document.querySelectorAll(".vtv-aviso").forEach((el) => { el.innerHTML = msgs; el.hidden = !msgs; });
+  const ico = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>`;
+  const conPdf = cbDatos.misPatentes.filter((p) => p.pdf);
+  const btns = conPdf.map((p) => `<button class="btn secondary small" type="button" data-bajarseg="${esc(p.patente)}">${ico} Seguro${conPdf.length > 1 ? " " + esc(p.patente) : ""} (PDF)</button>`).join("");
+  document.querySelectorAll(".cb-seguro").forEach((el) => { el.innerHTML = btns; el.hidden = !btns || (el.closest("#vCerrado") && app !== "combustible"); });
 }
+// Baja el PDF del seguro (el servidor lo manda en base64 y acá se arma el archivo)
+async function bajarSeguro(b) {
+  const txt = b.innerHTML;
+  b.disabled = true; b.textContent = "Descargando…";
+  try {
+    const r = await call("descargarSeguro", me.legajo, b.dataset.bajarseg);
+    const bin = atob(r.pdf), arr = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+    const url = URL.createObjectURL(new Blob([arr], { type: "application/pdf" }));
+    const a = document.createElement("a");
+    a.href = url; a.download = r.nombre; a.target = "_blank"; a.rel = "noopener";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+    b.innerHTML = txt;
+  } catch (ex) { b.textContent = errText(ex); setTimeout(() => { b.innerHTML = txt; }, 4000); }
+  finally { b.disabled = false; }
+}
+document.addEventListener("click", (e) => { const b = e.target.closest("[data-bajarseg]"); if (b && !b.disabled) bajarSeguro(b); });
 function renderPlate() {
   const mias = cbDatos.misPatentes, todas = cbDatos.todas, sel = $("cbPatSel");
   if (mias.length === 1) { $("cbPatenteTxt").textContent = mias[0].patente; $("cbPatSelWrap").hidden = true; }
@@ -1535,9 +1569,12 @@ async function cargarPatentes() {
     $("cbPatBody").innerHTML = cbPats.map((p) => {
       const n = vtvDias(p.vtv);
       const vtv = !p.vtv ? `<span class="hint">Sin VTV</span>` : n != null && n <= 30 ? `<span class="vtv-mal">VTV ${esc(p.vtv)} · ${n < 0 ? "vencida" : "por vencer"}</span>` : `<span class="hint">VTV ${esc(p.vtv)}</span>`;
+      const ns = vtvDias(p.seguro);
+      const seg = !p.seguro ? `<span class="hint">Sin seguro</span>` : ns != null && ns <= 30 ? `<span class="vtv-mal">Seguro ${esc(p.seguro)} · ${ns < 0 ? "vencido" : "por vencer"}</span>` : `<span class="hint">Seguro ${esc(p.seguro)}</span>`;
+      const pdf = p.pdfId ? `<button class="btn secondary small" type="button" data-bajarseg="${esc(p.patente)}">PDF ✓</button>` : `<span class="hint">Sin PDF</span>`;
       const mm = [p.marca, p.modelo].filter(Boolean).join(" ");
       return `<tr><td class="mono">${esc(p.patente)}${mm ? ` <span class="badge">${esc(mm)}</span>` : ""}</td><td>${esc(p.nombre)}</td>
-        <td class="mono" style="white-space:nowrap">${esc(fmtMonto(p.credito))}<br>${vtv}</td>
+        <td class="mono" style="white-space:nowrap">${esc(fmtMonto(p.credito))}<br>${vtv}<br>${seg}<br>${pdf}</td>
         <td class="r"><button class="btn secondary small" type="button" data-editpat="${esc(p.patente)}">Editar</button> <button class="btn danger small" type="button" data-delpat="${esc(p.patente)}">Quitar</button></td></tr>`;
     }).join("") || `<tr><td colspan="4" class="hint">Todavía no hay patentes cargadas.</td></tr>`;
   } catch (ex) { $("cbPatBody").innerHTML = `<tr><td colspan="4">${esc(errText(ex))}</td></tr>`; }
@@ -1548,7 +1585,8 @@ $("cbPatBody").addEventListener("click", (e) => {
   const ed = e.target.closest("[data-editpat]"); if (!ed) return;
   const p = cbPats.find((x) => x.patente === ed.dataset.editpat); if (!p) return;
   $("cbPPat").value = p.patente; $("cbPLeg").value = legTxt({ nombre: p.nombre || "", legajo: p.legajo }); $("cbPMarca").value = p.marca || ""; $("cbPModelo").value = p.modelo || "";
-  $("cbPCred").value = p.credito ?? ""; $("cbPVtv").value = vtvToIso(p.vtv);
+  $("cbPCred").value = p.credito ?? ""; $("cbPVtv").value = vtvToIso(p.vtv); $("cbPSeg").value = vtvToIso(p.seguro);
+  $("cbPPdf").value = ""; $("cbPPdfYa").textContent = p.pdfId ? "(ya tiene: elegí otro para reemplazarlo)" : "";
   $("cbPPat").scrollIntoView({ block: "center" }); $("cbPPat").focus({ preventScroll: true });
 });
 $("cbPatForm").addEventListener("submit", async (e) => {
@@ -1558,14 +1596,23 @@ $("cbPatForm").addEventListener("submit", async (e) => {
   if (!/^[A-Z0-9]{6,9}$/.test(patente)) { msg.className = "msg err"; msg.textContent = "Revisá la patente (solo letras y números)."; return; }
   if (!leg) { msg.className = "msg err"; msg.textContent = "Elegí el técnico de la lista (escribí parte del nombre o el legajo)."; return; }
   const cred = parseMonto($("cbPCred").value);
+  const pdf = $("cbPPdf").files && $("cbPPdf").files[0];
+  if (pdf && !/pdf$/i.test(pdf.type || pdf.name)) { msg.className = "msg err"; msg.textContent = "El seguro tiene que ser un archivo PDF."; return; }
+  if (pdf && pdf.size > 5 * 1024 * 1024) { msg.className = "msg err"; msg.textContent = "El PDF pesa más de 5 MB. Probá con uno más liviano."; return; }
   $("cbPBtn").disabled = true;
   try {
-    const r = await call("guardarPatente", me.legajo, { patente, legajo: leg, marca: $("cbPMarca").value, modelo: $("cbPModelo").value, credito: cred ?? "", vtv: $("cbPVtv").value });
+    const r = await call("guardarPatente", me.legajo, { patente, legajo: leg, marca: $("cbPMarca").value, modelo: $("cbPModelo").value, credito: cred ?? "", vtv: $("cbPVtv").value, seguro: $("cbPSeg").value });
     msg.className = "msg ok"; msg.textContent = `Guardada: ${r.patente} → ${r.nombre}`;
-    $("cbPatForm").reset();
+    if (pdf) {
+      $("cbPBtn").textContent = "Subiendo el PDF…";
+      const data = await new Promise((ok, ko) => { const fr = new FileReader(); fr.onload = () => ok(fr.result); fr.onerror = ko; fr.readAsDataURL(pdf); });
+      try { await call("subirSeguro", me.legajo, patente, data); msg.textContent += " · PDF del seguro cargado"; }
+      catch (ex) { msg.className = "msg err"; msg.textContent = `Se guardó la patente, pero el PDF no se pudo subir: ${errText(ex)}`; }
+    }
+    $("cbPatForm").reset(); $("cbPPdfYa").textContent = "";
     cargarPatentes();
   } catch (ex) { msg.className = "msg err"; msg.textContent = errText(ex); }
-  finally { $("cbPBtn").disabled = false; }
+  finally { $("cbPBtn").disabled = false; $("cbPBtn").textContent = "Guardar patente"; }
 });
 
 // ---------- Listados ----------
@@ -2124,7 +2171,7 @@ show("vLogin");
 })();
 
 // ---------- App instalable (solo en la versión de GitHub): instalar y avisar versiones nuevas ----------
-const VERSION = "20261202-8ce52524"; // lo completa armar-app.ps1 al publicar
+const VERSION = "20261202-bfa1a2bd"; // lo completa armar-app.ps1 al publicar
 const aviso = { el: $("appAviso"), txt: $("appAvisoTxt"), btn: $("appAvisoBtn"), accion: null, tipo: "" };
 function mostrarAviso(tipo, texto, boton, accion) {
   if (aviso.tipo === "version" && !aviso.el.hidden && tipo !== "version") return; // la versión nueva tiene prioridad

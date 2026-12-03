@@ -871,8 +871,8 @@ const MATS = [
   { k: "Roseta", label: "Roseta", code: 10202520150 },
 ];
 const ZONAS = ["SUR", "OESTE", "CABA", "ATC"];
-const NECESITA = ["Mordazas", "Precintos largos", "Precintos cortos", "Anillas chicas", "Tarugos", "Pasa muros"];
-const HERRAMIENTAS = ["Silicona", "Mecha de 8 mm", "Mecha pasante", "Destornillador pala", "Destornillador Philips", "Taladro", "Cleaver", "Pinza de 3 puntas", "Power meter", "Peladora de fibra", "Lápiz óptico", "Martillo", "Cinta pasacables", "Lápiz limpiador"];
+const NECESITA = ["Mordazas", "Precintos largos", "Precintos cortos", "Anillas chicas", "Tarugos", "Pasa muros", "Cadenas"];
+const HERRAMIENTAS = ["Silicona", "Mecha de 8 mm", "Mecha pasante", "Destornillador pala", "Destornillador Philips", "Taladro", "Cleaver", "Pinza de 3 puntas", "Power meter", "Peladora de fibra", "Lápiz óptico", "Martillo", "Cinta pasacables", "Lápiz limpiador", "Alicate"];
 // Consumibles: no hace falta explicar por qué se reemplazan
 const CONSUMIBLES = ["Silicona", "Mecha de 8 mm", "Mecha pasante", "Lápiz limpiador"];
 const TZ = "America/Argentina/Buenos_Aires";
@@ -2171,7 +2171,7 @@ show("vLogin");
 })();
 
 // ---------- App instalable (solo en la versión de GitHub): instalar y avisar versiones nuevas ----------
-const VERSION = "20261202-bfa1a2bd"; // lo completa armar-app.ps1 al publicar
+const VERSION = "20261203-a646dbea"; // lo completa armar-app.ps1 al publicar
 const aviso = { el: $("appAviso"), txt: $("appAvisoTxt"), btn: $("appAvisoBtn"), accion: null, tipo: "" };
 function mostrarAviso(tipo, texto, boton, accion) {
   if (aviso.tipo === "version" && !aviso.el.hidden && tipo !== "version") return; // la versión nueva tiene prioridad

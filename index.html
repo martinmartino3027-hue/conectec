@@ -256,6 +256,20 @@ body.inicio .app-card.vac .ic { box-shadow: 0 0 14px rgba(251, 191, 36, .22); }
 .btn-pin.sin { border-color: var(--accent); color: var(--accent); }
 .btn-pin.armed { background: var(--accent); color: var(--surface); border-color: var(--accent); }
 .pin-ok { color: var(--ok); font-weight: 700; white-space: nowrap; }
+.notif-card { display: flex; align-items: center; gap: 10px; border: 1px solid var(--accent); background: var(--accent-soft); border-radius: 12px; padding: 10px 12px; }
+.notif-card[hidden] { display: none; }
+.notif-card .notif-ico { font-size: 1.4rem; line-height: 1; }
+.notif-card > div:nth-child(2) { flex: 1; min-width: 0; }
+.notif-card p { margin: 2px 0 0; }
+.notif-card .notif-btns { display: flex; align-items: center; gap: 4px; }
+.notif-adm { border: 1px solid var(--line); border-radius: 10px; padding: 12px; display: grid; gap: 10px; }
+.notif-adm p { margin: 2px 0 0; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); border-radius: 999px; padding: 3px 4px 3px 10px; font-size: .82rem; font-weight: 600; }
+.chip small { font-weight: 500; color: var(--muted); }
+.chip button { border: 0; background: transparent; color: var(--muted); cursor: pointer; font-size: .9rem; padding: 2px 6px; }
+.ci-add { display: flex; gap: 6px; margin-top: 6px; }
+.ci-add .input { flex: 1; min-width: 0; }
 .pin-box { display: flex; align-items: center; justify-content: space-between; gap: 12px; border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
 .pin-box p { margin: 2px 0 0; }
 .pin-box label { display: flex; align-items: center; gap: 6px; font-weight: 600; cursor: pointer; white-space: nowrap; }
@@ -522,6 +536,12 @@ body.inicio .app-card.croq .ic { box-shadow: 0 0 14px rgba(167, 139, 250, .25); 
       <!-- Pronóstico de la zona del último pedido: mini días en la esquina, el detalle se abre al tocar -->
       <button type="button" class="clima-mini" id="mClimaMini" hidden aria-expanded="false" aria-controls="mClima"></button>
       <div class="clima clima-pop" id="mClima" hidden></div>
+    </div>
+    <!-- NOTIFICACIONES: invita a activarlas en este celular (solo en la app instalable y si Firebase está configurado) -->
+    <div class="notif-card" id="notifCard" role="status" hidden>
+      <span class="notif-ico" aria-hidden="true">🔔</span>
+      <div><b id="notifTit">Activá las notificaciones</b><p class="hint" id="notifTxt">Así te enterás de los avisos aunque tengas la app cerrada.</p></div>
+      <div class="notif-btns"><button class="btn small" id="notifBtn" type="button">Activar</button><button class="btn-x" id="notifX" type="button" aria-label="Ahora no">✕</button></div>
     </div>
     <!-- PIZARRA: avisos del supervisor que el técnico todavía no leyó; al leerlos desaparecen -->
     <div class="pizarra" id="pizarra" hidden>
@@ -847,6 +867,15 @@ body.inicio .app-card.croq .ic { box-shadow: 0 0 14px rgba(167, 139, 250, .25); 
       <label><input type="checkbox" id="pinOblig"> Activado</label>
     </div>
     <div id="pinNuevo" class="msg ok pin-nuevo" role="status" hidden></div>
+    <div class="notif-adm">
+      <div><b>🔔 Avisos de cierre</b><p class="hint" id="ciEstado">Cargando…</p></div>
+      <div><span class="label">Cierre de combustible (8:30), si alguien pidió</span><div class="chips" id="ciCombustible"></div>
+        <div class="ci-add"><input class="input" id="ciCombustibleIn" list="ciList" placeholder="Agregar a…" aria-label="Agregar al aviso de combustible"><button class="btn small" type="button" data-ciadd="combustible">Agregar</button></div></div>
+      <div><span class="label">Cierre de pedidos de materiales (10:00), si hay pedidos</span><div class="chips" id="ciPedidos"></div>
+        <div class="ci-add"><input class="input" id="ciPedidosIn" list="ciList" placeholder="Agregar a…" aria-label="Agregar al aviso de pedidos"><button class="btn small" type="button" data-ciadd="pedidos">Agregar</button></div></div>
+      <datalist id="ciList"></datalist>
+      <div id="ciMsg" class="msg" hidden></div>
+    </div>
     <form id="addForm" class="addrow" autocomplete="off">
       <label class="field"><span class="label">Legajo</span><input class="input mono" id="aLeg" inputmode="numeric" pattern="[0-9]+" required></label>
       <label class="field"><span class="label">Nombre y apellido</span><input class="input" id="aNom" required></label>
@@ -1156,6 +1185,7 @@ function goMenu() {
   climaAbierto = false;
   cargarClima();
   cargarPizarra();
+  pintarNotif();
   window.scrollTo(0, 0);
 }
 // ---------- Pronóstico de la zona (en el menú) ----------
@@ -1280,9 +1310,25 @@ function enter(u) {
   $("pLegajo").textContent = "Legajo " + u.legajo;
   $("cbNombre").textContent = u.nombre;
   goMenu();
+  // Se abrió tocando una notificación: va directo a lo que avisa
+  const ir = new URLSearchParams(location.search).get("ir");
+  if (ir) { history.replaceState(null, "", location.pathname); irA(ir); }
+}
+function irA(ir) {
+  if (!me) return;
+  if (ir === "combustible" && puede("combustible")) { openApp("combustible"); if (me.adminComb) goTab("vCombAdmin"); }
+  else if (ir === "pedidos" && puede("pedidos")) { openApp("pedidos"); if (me.admin) goTab("vAdmin"); }
+  else goMenu();
 }
 function logout() {
-  if (me && me.cred) call("salir", me.cred).catch(() => {}); // cierra la sesión de este aparato en el servidor
+  if (me) {
+    // Este celular deja de recibir las notificaciones del legajo y se cierra la sesión del aparato en el servidor
+    const cred = me.cred || me.legajo, conSesion = !!me.cred;
+    const tk = store.get("pm_push_leg") === me.legajo ? store.get("pm_push") : null;
+    store.set("pm_push_leg", null);
+    (tk ? llamarServidor("quitarCelular", [cred, tk]).catch(() => {}) : Promise.resolve())
+      .then(() => (conSesion ? llamarServidor("salir", [cred]) : null)).catch(() => {});
+  }
   me = null; lastSent = null; cbLast = null; pzAvisos = [];
   cbDatos = { misPatentes: [], todas: [], pidioAyer: false, mias: [] };
   resetComb();
@@ -1738,11 +1784,12 @@ async function cargarPedidos() {
 }
 async function cargarLegajos() {
   if (!me || !me.super) return;
+  cargarAvisosCierre();
   $("legBody").innerHTML = `<tr><td colspan="7" class="hint">Cargando…</td></tr>`;
   try {
     const rows = await call("listarLegajos", me.legajo);
     const ck = (l, campo) => `<td class="c"><input type="checkbox" data-perm="${campo}" data-leg="${esc(l.legajo)}" aria-label="${campo} ${esc(l.nombre)}"${l[campo] ? " checked" : ""}${l.super ? " disabled" : ""}></td>`;
-    const pinLinea = (l) => `<div class="pin-linea">${l.pin ? '<span class="pin-ok">✓ PIN</span>' : '<span class="hint">Sin PIN</span>'}<button class="btn-pin${l.pin ? "" : " sin"}" type="button" data-pin="${esc(l.legajo)}" aria-label="${l.pin ? "PIN nuevo" : "Generar PIN"} para ${esc(l.nombre)}">${l.pin ? "Nuevo PIN" : "Generar PIN"}</button></div>`;
+    const pinLinea = (l) => `<div class="pin-linea">${l.pin ? '<span class="pin-ok">✓ PIN</span>' : '<span class="hint">Sin PIN</span>'}${l.cel ? '<span title="Tiene las notificaciones activadas" aria-label="Notificaciones activadas">🔔</span>' : ""}<button class="btn-pin${l.pin ? "" : " sin"}" type="button" data-pin="${esc(l.legajo)}" aria-label="${l.pin ? "PIN nuevo" : "Generar PIN"} para ${esc(l.nombre)}">${l.pin ? "Nuevo PIN" : "Generar PIN"}</button></div>`;
     $("legBody").innerHTML = rows.map((l) => `<tr data-q="${esc((l.nombre + " " + l.legajo).toLowerCase())}">
       <td><div class="nm">${esc(l.nombre)}${l.super ? ' <span class="badge">SUPER ADMIN</span>' : ""}</div><div class="lg">${esc(l.legajo)}</div>${pinLinea(l)}</td>
       ${ck(l, "combustible")}${ck(l, "pedidos")}${ck(l, "croquis")}${ck(l, "vacaciones")}${ck(l, "admin")}
@@ -1929,11 +1976,12 @@ $("pzForm").addEventListener("submit", async (e) => {
   }
   $("pzBtn").disabled = true; $("pzBtn").textContent = "Publicando…";
   try {
-    await call("publicarAviso", me.legajo, {
+    const r = await call("publicarAviso", me.legajo, {
       tipo: (document.querySelector('input[name="pzTipo"]:checked') || {}).value, titulo: $("pzTitulo").value, texto: $("pzTexto").value,
       para, desde: $("pzDesde").value, hasta: $("pzHasta").value,
     });
-    msg.className = "msg ok"; msg.textContent = "Publicado. Ya aparece en la pizarra de los técnicos.";
+    const n = (r && r.celulares) || 0;
+    msg.className = "msg ok"; msg.textContent = "Publicado. Ya aparece en la pizarra de los técnicos." + (n ? " Les sonó el celular a " + n + (n === 1 ? " aparato." : " aparatos.") : "");
     $("pzTitulo").value = ""; $("pzTexto").value = "";
     cargarAvisosAdmin();
   } catch (ex) { msg.className = "msg err"; msg.textContent = errText(ex); }
@@ -2437,7 +2485,7 @@ show("vLogin");
 })();
 
 // ---------- App instalable (solo en la versión de GitHub): instalar y avisar versiones nuevas ----------
-const VERSION = "20261203-a9285d63"; // lo completa armar-app.ps1 al publicar
+const VERSION = "20261203-15992212"; // lo completa armar-app.ps1 al publicar
 const aviso = { el: $("appAviso"), txt: $("appAvisoTxt"), btn: $("appAvisoBtn"), accion: null, tipo: "" };
 function mostrarAviso(tipo, texto, boton, accion) {
   if (aviso.tipo === "version" && !aviso.el.hidden && tipo !== "version") return; // la versión nueva tiene prioridad
@@ -2477,6 +2525,139 @@ if (!EN_GOOGLE && (location.protocol === "https:" || location.hostname === "loca
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") revisarVersion(); });
   setInterval(revisarVersion, 30 * 60 * 1000);
 }
+
+// ---------- Notificaciones en el celular (solo en la app instalable, con Firebase configurado en el servidor) ----------
+// El celular pide permiso, Firebase le da un código y el servidor lo guarda en la hoja "Celulares".
+// Las notificaciones las muestra sw.js aunque la app esté cerrada; al tocarlas se abre la app en lo que avisan.
+const FB_SDK = "https:\/\/www.gstatic.com/firebasejs/10.12.2/";
+const PUSH_NO_DIAS = 7; // si toca ✕, se vuelve a ofrecer en una semana
+const pushEstado = { legajo: "", cfg: undefined };
+const pushSoportado = () => !EN_GOOGLE && "serviceWorker" in navigator && "PushManager" in window && "Notification" in window
+  && (location.protocol === "https:" || location.hostname === "localhost");
+const hoyTxt = () => new Date().toISOString().slice(0, 10);
+async function pushCfg() {
+  if (pushEstado.legajo === me.legajo && pushEstado.cfg !== undefined) return pushEstado.cfg;
+  const leg = me.legajo;
+  const cfg = await call("configPush", me.legajo); // sin señal: tira error y se reintenta la próxima vez
+  pushEstado.legajo = leg; pushEstado.cfg = cfg;
+  return cfg;
+}
+async function pushCodigo(cfg) {
+  const [fbApp, fbMsg] = await Promise.all([import(FB_SDK + "firebase-app.js"), import(FB_SDK + "firebase-messaging.js")]);
+  if (!(await fbMsg.isSupported())) throw new Error("NO_SOPORTA");
+  const fb = fbApp.getApps()[0] || fbApp.initializeApp({ apiKey: cfg.apiKey, projectId: cfg.projectId, messagingSenderId: cfg.messagingSenderId, appId: cfg.appId });
+  const reg = await navigator.serviceWorker.ready;
+  return fbMsg.getToken(fbMsg.getMessaging(fb), { vapidKey: cfg.vapidKey, serviceWorkerRegistration: reg });
+}
+function nombreAparato() {
+  const ua = navigator.userAgent;
+  if (/iphone|ipad|ipod/i.test(ua)) return "iPhone";
+  const m = ua.match(/Android [\d.]+;\s*([^;)]+)/);
+  return m && m[1].trim() !== "K" ? m[1].trim().slice(0, 40) : /android/i.test(ua) ? "Android" : "Computadora";
+}
+function notifTexto(tit, txt, conBoton) {
+  $("notifTit").textContent = tit; $("notifTxt").textContent = txt;
+  $("notifBtn").hidden = !conBoton; $("notifCard").hidden = false;
+}
+async function pintarNotif() {
+  await Promise.resolve(); // se llama desde goMenu, que puede correr antes de que se lea esta parte
+  const card = $("notifCard");
+  card.hidden = true;
+  if (!me || !pushSoportado()) return;
+  let cfg;
+  try { cfg = await pushCfg(); } catch { return; }
+  if (!cfg || !me || $("vMenu").hidden) return;
+  const perm = Notification.permission;
+  const activo = store.get("pm_push_leg") === me.legajo && !!store.get("pm_push");
+  if (perm === "granted") {
+    // Ya dio permiso: se registra (o se refresca el código una vez por día) sin preguntar nada
+    if ((!activo || store.get("pm_push_dia") !== hoyTxt()) && Date.now() - (pushEstado.intento || 0) > 10 * 60 * 1000) {
+      pushEstado.intento = Date.now();
+      activarPush(true);
+    }
+    return;
+  }
+  const no = Number(store.get("pm_push_no") || 0);
+  if (Date.now() - no < PUSH_NO_DIAS * 864e5) return;
+  if (perm === "denied") {
+    notifTexto("Las notificaciones están bloqueadas", "Para activarlas: en los ajustes del celular, entrá a Aplicaciones → CONECTEC (o Chrome) → Notificaciones → Permitir. Después volvé a abrir la app.", false);
+    return;
+  }
+  notifTexto("Activá las notificaciones", "Así te enterás de los avisos aunque tengas la app cerrada.", true);
+}
+async function activarPush(silencioso) {
+  const btn = $("notifBtn");
+  try {
+    const cfg = await pushCfg();
+    if (!cfg) return;
+    if (!silencioso) { btn.disabled = true; btn.textContent = "Activando…"; }
+    if (Notification.permission !== "granted") {
+      const r = await Notification.requestPermission();
+      if (r !== "granted") { if (r === "denied") pintarNotif(); return; }
+    }
+    const token = await pushCodigo(cfg);
+    if (!token) throw new Error("SIN_CODIGO");
+    await call("registrarCelular", me.legajo, token, nombreAparato());
+    store.set("pm_push", token); store.set("pm_push_leg", me.legajo); store.set("pm_push_dia", hoyTxt());
+    if (!silencioso) {
+      notifTexto("¡Listo!", "Te van a llegar las notificaciones en este celular.", false);
+      setTimeout(() => { $("notifCard").hidden = true; }, 4000);
+    }
+  } catch (ex) {
+    if (silencioso) return;
+    const t = String((ex && ex.message) || ex);
+    notifTexto("No se pudieron activar", /NO_SOPORTA/.test(t)
+      ? "Este navegador no permite notificaciones. Abrí la app desde Chrome o, en iPhone, instalala en la pantalla de inicio (Compartir → Agregar a inicio)."
+      : t === SIN_SENAL ? SIN_SENAL : "Probá de nuevo en un rato. Si sigue igual, avisale al administrador.", true);
+  } finally { btn.disabled = false; btn.textContent = "Activar"; }
+}
+$("notifBtn").addEventListener("click", () => activarPush(false));
+$("notifX").addEventListener("click", () => { store.set("pm_push_no", String(Date.now())); $("notifCard").hidden = true; });
+// Tocó una notificación con la app ya abierta: sw.js avisa y se va a lo que corresponde
+if ("serviceWorker" in navigator && !EN_GOOGLE) {
+  navigator.serviceWorker.addEventListener("message", (e) => { if (e.data && e.data.tipo === "notificacion") irA(e.data.ir || ""); });
+}
+
+// ---------- Legajos: quién recibe los avisos de cierre (super admin) ----------
+let ciDatos = null;
+async function cargarAvisosCierre() {
+  $("ciEstado").textContent = "Cargando…"; $("ciMsg").hidden = true;
+  try { ciDatos = await call("configAvisosCierre", me.legajo); pintarAvisosCierre(); }
+  catch (ex) { $("ciEstado").textContent = errText(ex); }
+}
+function pintarAvisosCierre() {
+  const d = ciDatos, porLeg = {};
+  d.legajos.forEach((l) => { porLeg[l.legajo] = l; });
+  const activos = d.legajos.filter((l) => l.cel).length;
+  $("ciEstado").textContent = d.listo
+    ? `${activos} de ${d.legajos.length} legajos activaron las notificaciones. 🔔 = las tiene activadas; si no, no le llega nada.`
+    : "Todavía falta configurar Firebase en el servidor (FCM_WEB, FCM_VAPID y FCM_CUENTA). Hasta entonces no se manda nada.";
+  [["combustible", "ciCombustible"], ["pedidos", "ciPedidos"]].forEach(([tipo, id]) => {
+    $(id).innerHTML = d[tipo].length ? d[tipo].map((leg) => {
+      const l = porLeg[leg] || { legajo: leg, nombre: "Legajo " + leg, cel: 0 };
+      return `<span class="chip">${esc(l.nombre)} <small>${l.cel ? "🔔" : "sin activar"}</small><button type="button" data-cidel="${tipo}" data-leg="${esc(leg)}" aria-label="Quitar a ${esc(l.nombre)}">✕</button></span>`;
+    }).join("") : `<span class="hint">Nadie: no se manda este aviso.</span>`;
+  });
+  $("ciList").innerHTML = d.legajos.map((l) => `<option value="${esc(l.nombre)} (${esc(l.legajo)})"></option>`).join("");
+}
+async function guardarCierre(tipo, lista) {
+  const m = $("ciMsg");
+  try {
+    ciDatos[tipo] = await call("guardarAvisoCierre", me.legajo, tipo, lista);
+    pintarAvisosCierre(); m.hidden = true;
+  } catch (ex) { m.className = "msg err"; m.textContent = errText(ex); m.hidden = false; }
+}
+$("vLegajos").addEventListener("click", (e) => {
+  const add = e.target.closest("[data-ciadd]"), del = e.target.closest("[data-cidel]");
+  if (!ciDatos || (!add && !del)) return;
+  if (del) return guardarCierre(del.dataset.cidel, ciDatos[del.dataset.cidel].filter((l) => l !== del.dataset.leg));
+  const tipo = add.dataset.ciadd, inp = $(tipo === "combustible" ? "ciCombustibleIn" : "ciPedidosIn");
+  const v = inp.value.trim(), m = v.match(/\((\d+)\)\s*$/);
+  const l = ciDatos.legajos.find((x) => (m && x.legajo === m[1]) || x.legajo === v || x.nombre.toLowerCase() === v.toLowerCase());
+  if (!l) { $("ciMsg").className = "msg err"; $("ciMsg").textContent = "Elegí un legajo de la lista."; $("ciMsg").hidden = false; return; }
+  inp.value = "";
+  if (ciDatos[tipo].indexOf(l.legajo) < 0) guardarCierre(tipo, ciDatos[tipo].concat(l.legajo));
+});
 </script>
 </body>
 </html>

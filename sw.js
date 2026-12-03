@@ -1,7 +1,7 @@
 // Service worker de CONECTEC APP: guarda la pantalla para que abra rápido.
 // La pantalla siempre se pide primero a internet (así las versiones nuevas llegan solas);
 // si no hay señal, se usa la última guardada. Los datos (servidor de Google) nunca se guardan acá.
-const CACHE = "conectec-20261203-a9285d63";
+const CACHE = "conectec-20261203-15992212";
 const ARCHIVOS = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png", "favicon-32.png"];
 
 self.addEventListener("install", (e) => {
@@ -26,4 +26,27 @@ self.addEventListener("fetch", (e) => {
     return;
   }
   e.respondWith(caches.match(req).then((r) => r || fetch(req)));
+});
+
+// ---------- Notificaciones (las manda el servidor por Firebase; llegan aunque la app esté cerrada) ----------
+// El aviso viene como datos: {titulo, texto, ir}. ir = lo que abre la app al tocarlo (pizarra, combustible, pedidos).
+self.addEventListener("push", (e) => {
+  let p = {};
+  try { p = e.data ? e.data.json() : {}; } catch { p = {}; }
+  const d = p.data || {}, n = p.notification || {};
+  const titulo = d.titulo || n.title || "CONECTEC";
+  e.waitUntil(self.registration.showNotification(titulo, {
+    body: d.texto || n.body || "", icon: "icon-192.png", lang: "es-AR",
+    data: { ir: d.ir || "" },
+  }));
+});
+self.addEventListener("notificationclick", (e) => {
+  e.notification.close();
+  const ir = (e.notification.data && e.notification.data.ir) || "";
+  const url = new URL(ir ? "./?ir=" + encodeURIComponent(ir) : "./", self.registration.scope).href;
+  e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((ventanas) => {
+    const abierta = ventanas.find((v) => v.url.startsWith(self.registration.scope));
+    if (abierta) { abierta.postMessage({ tipo: "notificacion", ir }); return abierta.focus(); }
+    return self.clients.openWindow(url);
+  }));
 });

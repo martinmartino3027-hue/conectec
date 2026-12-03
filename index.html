@@ -222,6 +222,23 @@ body.inicio .app-card.vac .ic { box-shadow: 0 0 14px rgba(251, 191, 36, .22); }
 .vac-ref i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -2px; margin-right: 4px; border: 1px solid var(--line); }
 .vac-per { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); }
 .vac-dias { width: 4.5rem; text-align: center; }
+/* Feriados y domingos */
+.app-card.fer .ic { background: rgba(251, 113, 133, .16); color: #fb7185; }
+.app-card.fer:hover { border-color: #fb7185; }
+body.inicio .app-card.fer .ic { box-shadow: 0 0 14px rgba(251, 113, 133, .22); }
+.fer-card { border: 1px solid var(--line); border-radius: 12px; padding: 12px; display: grid; gap: 8px; background: var(--bg); }
+.fer-card.listo { border-color: var(--accent); }
+.fer-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.fer-top b { font-family: var(--font-display); font-size: 1.15rem; }
+.fer-tag { font-size: .78rem; font-weight: 600; padding: 2px 8px; border-radius: 6px; background: var(--accent-soft); color: var(--ink); white-space: nowrap; }
+.fer-si[aria-pressed=true] { border-color: var(--ok) !important; background: rgba(74, 222, 128, .16) !important; }
+.fer-no[aria-pressed=true] { border-color: var(--danger) !important; background: var(--return-soft) !important; }
+.fer-cuenta { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; text-align: center; font-size: .85rem; }
+.fer-cuenta span { border-radius: 8px; padding: 6px 4px; border: 1px solid var(--line); }
+.fer-cuenta b { display: block; font-family: var(--font-display); font-size: 1.4rem; line-height: 1.1; }
+.fer-fila { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 6px 0; border-top: 1px solid var(--line); font-size: .9rem; }
+.fer-fila select { width: auto; min-width: 5.5rem; padding: 4px 6px; }
+.fer-sug { display: flex; justify-content: space-between; align-items: center; gap: 8px; border: 1px dashed var(--line); border-radius: 10px; padding: 8px 10px; }
 .pz-modal { position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,.72); display: flex; align-items: center; justify-content: center; padding: 20px; }
 .pz-modal[hidden] { display: none; }
 .pz-mcard { background: #1a1114; border: 2px solid #ef4444; border-radius: 16px; padding: 18px; display: grid; gap: 10px; width: 100%; max-width: 420px; max-height: 85vh; overflow: auto; color: var(--ink); animation: pzIn .25s ease-out; }
@@ -576,6 +593,10 @@ body.inicio .app-card.croq .ic { box-shadow: 0 0 14px rgba(167, 139, 250, .25); 
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="15.5" cy="15.5" r="2.2"/><path d="M15.5 11.8v.8M15.5 18.4v.8M11.8 15.5h.8M18.4 15.5h.8"/></svg></span>
         <span><b>Vacaciones</b><small>Elegí tus semanas en el calendario</small></span><span class="go" aria-hidden="true">›</span>
       </button>
+      <button class="app-card fer" type="button" data-app="feriados" id="appFer">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8.5 15.5l2 2 5-5"/></svg></span>
+        <span><b>Feriados y domingos</b><small>Contá si trabajás ese día</small></span><span class="go" aria-hidden="true">›</span>
+      </button>
       <button class="app-card adm" type="button" data-app="legajos" id="appLegajos">
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 11l2 2 4-4"/></svg></span>
         <span><b>Legajos y permisos</b><small>Elegí qué apps ve cada técnico</small></span><span class="go" aria-hidden="true">›</span>
@@ -856,6 +877,36 @@ body.inicio .app-card.croq .ic { box-shadow: 0 0 14px rgba(167, 139, 250, .25); 
     <div class="leg-table-wrap"><table class="leg"><thead><tr><th>Técnico</th><th>Días</th><th>Períodos</th></tr></thead><tbody id="vacBody"><tr><td colspan="3" class="hint">Cargando…</td></tr></tbody></table></div>
   </section>
 
+  <!-- FERIADOS Y DOMINGOS: el técnico responde si trabaja -->
+  <section id="vFer" class="panel" hidden>
+    <div><h2>¿Trabajás ese día?</h2><p class="hint">Respondé antes de que cierre. Hasta ese momento podés cambiar la respuesta.</p></div>
+    <div id="ferMsg" class="msg" hidden></div>
+    <div class="list" id="ferLista"><p class="hint">Cargando…</p></div>
+  </section>
+  <section id="vFerAdmin" class="panel" hidden>
+    <div><h2>Feriados y domingos</h2><p class="hint">Quiénes trabajan cada fecha publicada. Podés cambiar la respuesta de cualquiera, aunque ya haya cerrado.</p></div>
+    <div id="ferPub" class="notif-adm" hidden>
+      <div><b>Publicar una fecha</b><p class="hint">Al publicarla les suena el celular a todos los que tienen la app. Pueden responder hasta el día siguiente a las 18:00, y a los que no respondieron se les recuerda a las 8 y a las 10.</p></div>
+      <div class="list" id="ferSug"></div>
+      <div class="filters">
+        <label class="field"><span class="label">Otra fecha</span><input class="input" type="date" id="ferFecha"></label>
+        <label class="field"><span class="label">Motivo (opcional)</span><input class="input" id="ferMotivo" maxlength="60" placeholder="Ej.: Día de la Soberanía"></label>
+        <button class="btn small" type="button" id="ferPubBtn">Publicar</button>
+      </div>
+      <div id="ferPubMsg" class="msg" hidden></div>
+    </div>
+    <div class="filters" style="grid-template-columns:1fr">
+      <button class="btn small" type="button" id="ferExport">Exportar a Excel</button>
+    </div>
+    <div id="ferExportMsg" class="msg" hidden></div>
+    <div id="ferExportLinks" class="links" hidden>
+      <a class="btn" id="ferXlsx" href="#" target="_blank" rel="noopener">Descargar Excel</a>
+      <a class="btn secondary" id="ferSheet" href="#" target="_blank" rel="noopener">Abrir en Google Sheets</a>
+    </div>
+    <div id="ferAdmMsg" class="msg" hidden></div>
+    <div class="list" id="ferRes"><p class="hint">Cargando…</p></div>
+  </section>
+
   <!-- ADMIN: LEGAJOS -->
   <section id="vLegajos" class="panel" hidden>
     <div>
@@ -885,6 +936,7 @@ body.inicio .app-card.croq .ic { box-shadow: 0 0 14px rgba(167, 139, 250, .25); 
           <label><input type="checkbox" id="aPed" checked> Pedidos</label>
           <label><input type="checkbox" id="aCro"> Croquis</label>
           <label><input type="checkbox" id="aVac"> Vacaciones</label>
+          <label><input type="checkbox" id="aFer"> Feriados</label>
           <label><input type="checkbox" id="aAdm"> Admin</label>
         </div>
         <button class="btn small" type="submit" id="addBtn">Agregar legajo</button>
@@ -893,7 +945,7 @@ body.inicio .app-card.croq .ic { box-shadow: 0 0 14px rgba(167, 139, 250, .25); 
     <div id="addMsg" class="msg" hidden></div>
     <input class="input" id="legBuscar" type="search" placeholder="Buscar por nombre o legajo" aria-label="Buscar legajo">
     <div class="leg-table-wrap">
-      <table class="leg"><thead><tr><th>Técnico</th><th class="c">Comb.</th><th class="c">Pedidos</th><th class="c">Croquis</th><th class="c">Vac.</th><th class="c">Admin</th><th></th></tr></thead><tbody id="legBody"></tbody></table>
+      <table class="leg"><thead><tr><th>Técnico</th><th class="c">Comb.</th><th class="c">Pedidos</th><th class="c">Croquis</th><th class="c">Vac.</th><th class="c">Fer.</th><th class="c">Admin</th><th></th></tr></thead><tbody id="legBody"></tbody></table>
     </div>
   </section>
 
@@ -1122,7 +1174,7 @@ function combView() {
 }
 
 // ---------- Vistas ----------
-const VIEWS = ["vLogin", "vMenu", "vPedido", "vCerrado", "vEnviado", "vMios", "vAdmin", "vLegajos", "vCroquis", "vComb", "vCombEnviado", "vCombMios", "vCombAdmin", "vCombPat", "vPizarra", "vVac", "vVacAdmin"];
+const VIEWS = ["vLogin", "vMenu", "vPedido", "vCerrado", "vEnviado", "vMios", "vAdmin", "vLegajos", "vCroquis", "vComb", "vCombEnviado", "vCombMios", "vCombAdmin", "vCombPat", "vPizarra", "vVac", "vVacAdmin", "vFer", "vFerAdmin"];
 const AVISOS = {
   pedidos: "<b>Los pedidos de materiales se realizan antes de las 10 AM, de lunes a viernes.</b> Los feriados no se realizan pedidos.",
   combustible: "<b>Las solicitudes de combustible se realizan antes de las 8:30 AM, de lunes a viernes.</b> Los feriados no se realizan solicitudes.",
@@ -1152,6 +1204,7 @@ function goTab(v) {
   if (v === "vCombPat") cargarPatentes();
   if (v === "vVac") cargarVac();
   if (v === "vVacAdmin") cargarVacAdmin();
+  if (v === "vFer" || v === "vFerAdmin") cargarFer();
 }
 document.querySelectorAll(".tab").forEach((t) => t.addEventListener("click", () => goTab(t.dataset.v)));
 
@@ -1163,12 +1216,14 @@ const APPS = {
   legajos: "Legajos y permisos",
   pizarra: "Pizarra",
   vacaciones: "Vacaciones",
+  feriados: "Feriados y domingos",
 };
 function puede(app) {
   if (!me) return false;
   if (app === "legajos") return !!me.super;
   if (app === "pizarra") return !!me.pizarra;
   if (app === "vacAdmin") return !!(me.pizarra && me.apps && me.apps.vacaciones);
+  if (app === "ferAdmin") return !!(me.pizarra && me.apps && me.apps.feriados);
   return !!(me.apps && me.apps[app]);
 }
 function goMenu() {
@@ -1180,7 +1235,8 @@ function goMenu() {
   $("appCroquis").hidden = !puede("croquis");
   $("appLegajos").hidden = !puede("legajos");
   $("appVac").hidden = !puede("vacaciones");
-  $("sinApps").hidden = ["combustible", "pedidos", "croquis", "vacaciones", "legajos"].some(puede);
+  $("appFer").hidden = !puede("feriados");
+  $("sinApps").hidden = ["combustible", "pedidos", "croquis", "vacaciones", "feriados", "legajos"].some(puede);
   show("vMenu");
   climaAbierto = false;
   cargarClima();
@@ -1275,11 +1331,11 @@ document.addEventListener("click", (e) => {
 function armarTabs(a) {
   const [t1, t2, t3] = document.querySelectorAll(".tab");
   t3.hidden = a !== "combustible";
-  t1.dataset.v = a === "combustible" ? "vComb" : a === "vacaciones" ? "vVac" : "vPedido";
-  t1.textContent = a === "combustible" ? "Nueva solicitud" : a === "vacaciones" ? "Calendario" : "Nuevo pedido";
-  t2.dataset.v = a === "combustible" ? "vCombAdmin" : a === "vacaciones" ? "vVacAdmin" : "vAdmin";
-  t2.textContent = a === "vacaciones" ? "Técnicos" : "Solicitudes";
-  $("tabs").hidden = !(a === "pedidos" ? me.admin : a === "combustible" ? me.adminComb : a === "vacaciones" ? puede("vacAdmin") : false);
+  t1.dataset.v = a === "combustible" ? "vComb" : a === "vacaciones" ? "vVac" : a === "feriados" ? "vFer" : "vPedido";
+  t1.textContent = a === "combustible" ? "Nueva solicitud" : a === "vacaciones" ? "Calendario" : a === "feriados" ? "Responder" : "Nuevo pedido";
+  t2.dataset.v = a === "combustible" ? "vCombAdmin" : a === "vacaciones" ? "vVacAdmin" : a === "feriados" ? "vFerAdmin" : "vAdmin";
+  t2.textContent = a === "vacaciones" ? "Técnicos" : a === "feriados" ? "Respuestas" : "Solicitudes";
+  $("tabs").hidden = !(a === "pedidos" ? me.admin : a === "combustible" ? me.adminComb : a === "vacaciones" ? puede("vacAdmin") : a === "feriados" ? puede("ferAdmin") : false);
 }
 function openApp(a) {
   if (!puede(a)) return goMenu();
@@ -1293,6 +1349,7 @@ function openApp(a) {
   if (a === "legajos") { show("vLegajos"); cargarLegajos(); }
   if (a === "pizarra") { show("vPizarra"); prepararPizarra(); }
   if (a === "vacaciones") { vacPara = ""; $("vacPara").value = ""; goTab("vVac"); }
+  if (a === "feriados") goTab(puede("ferAdmin") ? "vFerAdmin" : "vFer");
   window.scrollTo(0, 0);
 }
 document.querySelectorAll("[data-app]").forEach((b) => b.addEventListener("click", () => openApp(b.dataset.app)));
@@ -1318,6 +1375,7 @@ function irA(ir) {
   if (!me) return;
   if (ir === "combustible" && puede("combustible")) { openApp("combustible"); if (me.adminComb) goTab("vCombAdmin"); }
   else if (ir === "pedidos" && puede("pedidos")) { openApp("pedidos"); if (me.admin) goTab("vAdmin"); }
+  else if (ir === "feriados" && puede("feriados")) { openApp("feriados"); goTab("vFer"); }
   else goMenu();
 }
 function logout() {
@@ -1792,7 +1850,7 @@ async function cargarLegajos() {
     const pinLinea = (l) => `<div class="pin-linea">${l.pin ? '<span class="pin-ok">✓ PIN</span>' : '<span class="hint">Sin PIN</span>'}${l.cel ? '<span title="Tiene las notificaciones activadas" aria-label="Notificaciones activadas">🔔</span>' : ""}<button class="btn-pin${l.pin ? "" : " sin"}" type="button" data-pin="${esc(l.legajo)}" aria-label="${l.pin ? "PIN nuevo" : "Generar PIN"} para ${esc(l.nombre)}">${l.pin ? "Nuevo PIN" : "Generar PIN"}</button></div>`;
     $("legBody").innerHTML = rows.map((l) => `<tr data-q="${esc((l.nombre + " " + l.legajo).toLowerCase())}">
       <td><div class="nm">${esc(l.nombre)}${l.super ? ' <span class="badge">SUPER ADMIN</span>' : ""}</div><div class="lg">${esc(l.legajo)}</div>${pinLinea(l)}</td>
-      ${ck(l, "combustible")}${ck(l, "pedidos")}${ck(l, "croquis")}${ck(l, "vacaciones")}${ck(l, "admin")}
+      ${ck(l, "combustible")}${ck(l, "pedidos")}${ck(l, "croquis")}${ck(l, "vacaciones")}${ck(l, "feriados")}${ck(l, "admin")}
       <td class="r">${l.super ? "" : `<button class="btn-x" type="button" data-dleg="${esc(l.legajo)}" aria-label="Quitar ${esc(l.nombre)}">✕</button>`}</td></tr>`).join("");
     legRows = rows;
     pintarPinEstado();
@@ -2236,7 +2294,7 @@ $("addForm").addEventListener("submit", async (e) => {
   msg.hidden = true;
   $("addBtn").disabled = true;
   try {
-    const l = await call("agregarLegajo", me.legajo, $("aLeg").value.trim(), $("aNom").value.trim(), { combustible: $("aCmb").checked, pedidos: $("aPed").checked, croquis: $("aCro").checked, vacaciones: $("aVac").checked, admin: $("aAdm").checked });
+    const l = await call("agregarLegajo", me.legajo, $("aLeg").value.trim(), $("aNom").value.trim(), { combustible: $("aCmb").checked, pedidos: $("aPed").checked, croquis: $("aCro").checked, vacaciones: $("aVac").checked, feriados: $("aFer").checked, admin: $("aAdm").checked });
     msg.className = "msg ok"; msg.textContent = `Agregado: ${l.legajo} · ${l.nombre}`;
     $("addForm").reset();
     cargarLegajos();
@@ -2467,7 +2525,7 @@ show("vLogin");
       // Si le cambiaron los permisos: actualiza el menú o lo saca de la app que ya no tiene
       const abierta = enMenu ? "" : app;
       if (enMenu || (abierta && !puede(abierta))) goMenu();
-      else if (abierta === "pedidos" || abierta === "combustible" || abierta === "vacaciones") armarTabs(abierta);
+      else if (["pedidos", "combustible", "vacaciones", "feriados"].includes(abierta)) armarTabs(abierta);
       mantenimiento();
     } catch (ex) {
       // Legajo dado de baja: vuelve al ingreso. Sin señal: sigue con lo que tenía
@@ -2485,7 +2543,7 @@ show("vLogin");
 })();
 
 // ---------- App instalable (solo en la versión de GitHub): instalar y avisar versiones nuevas ----------
-const VERSION = "20261203-15992212"; // lo completa armar-app.ps1 al publicar
+const VERSION = "20261203-b1aff7fd"; // lo completa armar-app.ps1 al publicar
 const aviso = { el: $("appAviso"), txt: $("appAvisoTxt"), btn: $("appAvisoBtn"), accion: null, tipo: "" };
 function mostrarAviso(tipo, texto, boton, accion) {
   if (aviso.tipo === "version" && !aviso.el.hidden && tipo !== "version") return; // la versión nueva tiene prioridad
@@ -2657,6 +2715,106 @@ $("vLegajos").addEventListener("click", (e) => {
   if (!l) { $("ciMsg").className = "msg err"; $("ciMsg").textContent = "Elegí un legajo de la lista."; $("ciMsg").hidden = false; return; }
   inp.value = "";
   if (ciDatos[tipo].indexOf(l.legajo) < 0) guardarCierre(tipo, ciDatos[tipo].concat(l.legajo));
+});
+
+// ---------- Feriados y domingos ----------
+let ferDatos = null;
+const ferAbiertos = {}; // qué listas de técnicos dejó abiertas el admin (para que no se cierren al cambiar una respuesta)
+function ferAviso(id, txt, tipo) { const m = $(id); m.className = "msg " + tipo; m.textContent = txt; m.hidden = !txt; }
+async function cargarFer() {
+  ferAviso("ferMsg", "", "ok"); ferAviso("ferAdmMsg", "", "ok");
+  try { ferDatos = await call("datosJornadas", me.legajo); pintarFer(); }
+  catch (ex) {
+    $("ferLista").innerHTML = `<p class="msg err">${esc(errText(ex))}</p>`;
+    $("ferRes").innerHTML = `<p class="msg err">${esc(errText(ex))}</p>`;
+  }
+}
+function pintarFer() {
+  const d = ferDatos;
+  // Técnico: una tarjeta por fecha con Sí / No
+  $("ferLista").innerHTML = d.fechas.length ? d.fechas.map((f) => `<div class="fer-card${f.mia ? " listo" : ""}">
+      <div class="fer-top"><b>${esc(f.motivo.startsWith("Feriado") ? "Feriado" : f.motivo === "Domingo" ? "Domingo" : "Día especial")}</b><span class="fer-tag">${esc(f.etiqueta)}</span></div>
+      <p class="hint" style="margin:0">${[f.motivo === "Domingo" ? "" : esc(f.motivo.replace(/^Feriado: /, "")), f.mia || !f.abierta ? "" : "¿Vas a trabajar?"].filter(Boolean).join(" · ")}</p>
+      <div class="vac-bloques" role="group" aria-label="¿Trabajás el ${esc(f.etiqueta)}?">
+        <button type="button" class="fer-si" data-fer="${esc(f.id)}" data-si="1" aria-pressed="${f.mia === "SI"}"${f.abierta ? "" : " disabled"}>Sí, trabajo</button>
+        <button type="button" class="fer-no" data-fer="${esc(f.id)}" data-si="0" aria-pressed="${f.mia === "NO"}"${f.abierta ? "" : " disabled"}>No trabajo</button>
+      </div>
+      <p class="hint" style="margin:0">${f.abierta ? (f.mia ? "Respondiste: <b>" + (f.mia === "SI" ? "Sí" : "No") + "</b>. Podés cambiarla hasta " : "Respondé hasta ") + esc(f.cierreTxt) + "." : "Ya cerró." + (f.mia ? " Respondiste: <b>" + (f.mia === "SI" ? "Sí" : "No") + "</b>. Para cambiarla, avisale a un administrador." : " No respondiste: avisale a un administrador si vas a trabajar.")}</p>
+    </div>`).join("") : `<p class="hint">Por ahora no hay feriados ni domingos para responder. Cuando se publique uno te va a llegar un aviso.</p>`;
+  if (!d.admin) return;
+  // Super admin: publicar fechas (sugiere el próximo feriado y el próximo domingo)
+  $("ferPub").hidden = !d.super;
+  if (d.super) {
+    $("ferSug").innerHTML = d.sugerencias.map((g) => `<div class="fer-sug"><span><b>${esc(g.etiqueta)}</b><br><span class="hint">${esc(g.motivo)}</span></span>${g.ya ? '<span class="pin-ok">✓ Publicada</span>' : `<button class="btn small" type="button" data-ferpub="${esc(g.fecha)}" data-motivo="${esc(g.motivo)}">Publicar</button>`}</div>`).join("");
+    if (!$("ferFecha").min) $("ferFecha").min = d.hoy;
+  }
+  // Respuestas por fecha
+  $("ferRes").innerHTML = d.fechas.length ? d.fechas.map((f) => {
+    const r = d.resumen.find((x) => x.id === f.id) || { lista: [] };
+    const si = r.lista.filter((x) => x.trabaja === "SI").length, no = r.lista.filter((x) => x.trabaja === "NO").length, sin = r.lista.length - si - no;
+    const orden = { "": 0, SI: 1, NO: 2 };
+    const filas = r.lista.slice().sort((a, b) => orden[a.trabaja] - orden[b.trabaja] || a.nombre.localeCompare(b.nombre)).map((x) => `<div class="fer-fila"><span>${esc(x.nombre)}</span>
+      <select class="input" data-ferid="${esc(f.id)}" data-ferleg="${esc(x.legajo)}" aria-label="Respuesta de ${esc(x.nombre)}">
+        <option value=""${x.trabaja ? "" : " selected"} disabled>Sin resp.</option><option value="SI"${x.trabaja === "SI" ? " selected" : ""}>SI</option><option value="NO"${x.trabaja === "NO" ? " selected" : ""}>NO</option>
+      </select></div>`).join("");
+    return `<div class="fer-card">
+      <div class="fer-top"><b>${esc(f.etiqueta)}</b><span class="fer-tag">${f.abierta ? "Cierra " + esc(f.cierreTxt) : "Cerrada"}</span></div>
+      <p class="hint" style="margin:0">${esc(f.motivo)}</p>
+      <div class="fer-cuenta"><span style="border-color:var(--ok)"><b>${si}</b>Trabajan</span><span style="border-color:var(--danger)"><b>${no}</b>No trabajan</span><span><b>${sin}</b>Sin responder</span></div>
+      <details data-ferdet="${esc(f.id)}"${(f.id in ferAbiertos ? ferAbiertos[f.id] : !(sin && f.abierta)) ? " open" : ""}><summary class="hint" style="cursor:pointer">Ver técnicos (${r.lista.length})</summary>${filas || '<p class="hint">Nadie tiene la app habilitada todavía.</p>'}</details>
+      ${d.super ? `<button class="btn-x" type="button" data-ferquitar="${esc(f.id)}" style="justify-self:end;white-space:nowrap;padding:4px 8px">Quitar fecha</button>` : ""}
+    </div>`;
+  }).join("") : `<p class="hint">No hay fechas publicadas.${d.super ? " Publicá una arriba." : ""}</p>`;
+}
+$("ferLista").addEventListener("click", async (e) => {
+  const b = e.target.closest("[data-fer]"); if (!b || b.disabled) return;
+  const f = ferDatos.fechas.find((x) => x.id === b.dataset.fer); if (!f) return;
+  const antes = f.mia;
+  f.mia = b.dataset.si === "1" ? "SI" : "NO"; pintarFer(); // se ve al instante; si falla, vuelve
+  try { await call("responderJornada", me.legajo, f.id, f.mia === "SI"); ferAviso("ferMsg", "Respuesta guardada.", "ok"); }
+  catch (ex) { f.mia = antes; pintarFer(); ferAviso("ferMsg", errText(ex), "err"); }
+});
+async function ferPublicar(fecha, motivo, btn) {
+  if (!fecha) return ferAviso("ferPubMsg", "Elegí la fecha.", "err");
+  const old = btn.textContent; btn.disabled = true; btn.textContent = "Publicando…";
+  try {
+    const r = await call("publicarJornada", me.legajo, fecha, motivo);
+    ferAviso("ferPubMsg", `Publicada. Pueden responder hasta ${r.cierreTxt}.` + (r.celulares ? ` Les sonó el celular a ${r.celulares} aparato${r.celulares === 1 ? "" : "s"}.` : ""), "ok");
+    $("ferFecha").value = ""; $("ferMotivo").value = "";
+    await cargarFer();
+    $("ferPubMsg").hidden = false;
+  } catch (ex) { ferAviso("ferPubMsg", errText(ex), "err"); }
+  finally { btn.disabled = false; btn.textContent = old; }
+}
+$("ferPubBtn").addEventListener("click", (e) => ferPublicar($("ferFecha").value, $("ferMotivo").value.trim(), e.currentTarget));
+$("vFerAdmin").addEventListener("click", (e) => {
+  const p = e.target.closest("[data-ferpub]");
+  if (p) return ferPublicar(p.dataset.ferpub, p.dataset.motivo, p);
+  const q = e.target.closest("[data-ferquitar]");
+  if (q) armOrRun(q, "Confirmar: se deja de preguntar", () => call("quitarJornada", me.legajo, q.dataset.ferquitar).then(cargarFer, (ex) => { q.disabled = false; ferAviso("ferAdmMsg", errText(ex), "err"); }));
+});
+$("ferRes").addEventListener("toggle", (e) => { const dt = e.target.closest("[data-ferdet]"); if (dt) ferAbiertos[dt.dataset.ferdet] = dt.open; }, true);
+$("ferRes").addEventListener("change", async (e) => {
+  const s = e.target.closest("[data-ferid]"); if (!s) return;
+  s.disabled = true;
+  try {
+    await call("responderJornada", me.legajo, s.dataset.ferid, s.value === "SI", s.dataset.ferleg);
+    const r = ferDatos.resumen.find((x) => x.id === s.dataset.ferid), t = r && r.lista.find((x) => x.legajo === s.dataset.ferleg);
+    if (t) t.trabaja = s.value;
+    pintarFer();
+  } catch (ex) { ferAviso("ferAdmMsg", errText(ex), "err"); cargarFer(); }
+});
+$("ferExport").addEventListener("click", async () => {
+  const b = $("ferExport");
+  ferAviso("ferExportMsg", "", "ok"); $("ferExportLinks").hidden = true;
+  b.disabled = true; b.textContent = "Generando…";
+  try {
+    const r = await call("exportarJornadas", me.legajo);
+    $("ferXlsx").href = r.xlsx; $("ferSheet").href = r.hoja;
+    ferAviso("ferExportMsg", `Excel listo: ${r.tecnicos} técnico${r.tecnicos === 1 ? "" : "s"} y ${r.fechas} fecha${r.fechas === 1 ? "" : "s"}.`, "ok");
+    $("ferExportLinks").hidden = false;
+  } catch (ex) { ferAviso("ferExportMsg", errText(ex), "err"); }
+  finally { b.disabled = false; b.textContent = "Exportar a Excel"; }
 });
 </script>
 </body>

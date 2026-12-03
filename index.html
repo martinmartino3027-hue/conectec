@@ -158,7 +158,8 @@ a.btn { display: block; text-align: center; text-decoration: none; }
 .perm-new { display: flex; gap: 14px; flex-wrap: wrap; }
 .perm-new label { display: flex; align-items: center; gap: 6px; font-weight: 500; cursor: pointer; }
 .perm-new input, .leg input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--accent); margin: 0; }
-.leg th.c, .leg td.c { text-align: center; width: 3.6rem; padding-inline: 2px; }
+.leg th.c, .leg td.c { text-align: center; width: 2.9rem; padding-inline: 1px; }
+.leg th.c { letter-spacing: 0; font-size: .64rem; }
 .leg td.c input:disabled { opacity: .55; }
 .leg .nm { font-weight: 600; line-height: 1.2; }
 .leg .lg { font-family: var(--font-mono); font-size: .78rem; color: var(--muted); }
@@ -854,6 +855,7 @@ body.inicio .app-card.croq .ic { box-shadow: 0 0 14px rgba(167, 139, 250, .25); 
           <label><input type="checkbox" id="aCmb" checked> Combustible</label>
           <label><input type="checkbox" id="aPed" checked> Pedidos</label>
           <label><input type="checkbox" id="aCro"> Croquis</label>
+          <label><input type="checkbox" id="aVac"> Vacaciones</label>
           <label><input type="checkbox" id="aAdm"> Admin</label>
         </div>
         <button class="btn small" type="submit" id="addBtn">Agregar legajo</button>
@@ -862,7 +864,7 @@ body.inicio .app-card.croq .ic { box-shadow: 0 0 14px rgba(167, 139, 250, .25); 
     <div id="addMsg" class="msg" hidden></div>
     <input class="input" id="legBuscar" type="search" placeholder="Buscar por nombre o legajo" aria-label="Buscar legajo">
     <div class="leg-table-wrap">
-      <table class="leg"><thead><tr><th>Técnico</th><th class="c">Comb.</th><th class="c">Pedidos</th><th class="c">Croquis</th><th class="c">Admin</th><th></th></tr></thead><tbody id="legBody"></tbody></table>
+      <table class="leg"><thead><tr><th>Técnico</th><th class="c">Comb.</th><th class="c">Pedidos</th><th class="c">Croquis</th><th class="c">Vac.</th><th class="c">Admin</th><th></th></tr></thead><tbody id="legBody"></tbody></table>
     </div>
   </section>
 
@@ -1136,8 +1138,8 @@ const APPS = {
 function puede(app) {
   if (!me) return false;
   if (app === "legajos") return !!me.super;
-  if (app === "pizarra" || app === "vacAdmin") return !!me.pizarra;
-  if (app === "vacaciones") return true;
+  if (app === "pizarra") return !!me.pizarra;
+  if (app === "vacAdmin") return !!(me.pizarra && me.apps && me.apps.vacaciones);
   return !!(me.apps && me.apps[app]);
 }
 function goMenu() {
@@ -1149,7 +1151,7 @@ function goMenu() {
   $("appCroquis").hidden = !puede("croquis");
   $("appLegajos").hidden = !puede("legajos");
   $("appVac").hidden = !puede("vacaciones");
-  $("sinApps").hidden = ["combustible", "pedidos", "croquis", "legajos"].some(puede);
+  $("sinApps").hidden = ["combustible", "pedidos", "croquis", "vacaciones", "legajos"].some(puede);
   show("vMenu");
   climaAbierto = false;
   cargarClima();
@@ -1736,19 +1738,19 @@ async function cargarPedidos() {
 }
 async function cargarLegajos() {
   if (!me || !me.super) return;
-  $("legBody").innerHTML = `<tr><td colspan="6" class="hint">Cargando…</td></tr>`;
+  $("legBody").innerHTML = `<tr><td colspan="7" class="hint">Cargando…</td></tr>`;
   try {
     const rows = await call("listarLegajos", me.legajo);
     const ck = (l, campo) => `<td class="c"><input type="checkbox" data-perm="${campo}" data-leg="${esc(l.legajo)}" aria-label="${campo} ${esc(l.nombre)}"${l[campo] ? " checked" : ""}${l.super ? " disabled" : ""}></td>`;
     const pinLinea = (l) => `<div class="pin-linea">${l.pin ? '<span class="pin-ok">✓ PIN</span>' : '<span class="hint">Sin PIN</span>'}<button class="btn-pin${l.pin ? "" : " sin"}" type="button" data-pin="${esc(l.legajo)}" aria-label="${l.pin ? "PIN nuevo" : "Generar PIN"} para ${esc(l.nombre)}">${l.pin ? "Nuevo PIN" : "Generar PIN"}</button></div>`;
     $("legBody").innerHTML = rows.map((l) => `<tr data-q="${esc((l.nombre + " " + l.legajo).toLowerCase())}">
       <td><div class="nm">${esc(l.nombre)}${l.super ? ' <span class="badge">SUPER ADMIN</span>' : ""}</div><div class="lg">${esc(l.legajo)}</div>${pinLinea(l)}</td>
-      ${ck(l, "combustible")}${ck(l, "pedidos")}${ck(l, "croquis")}${ck(l, "admin")}
+      ${ck(l, "combustible")}${ck(l, "pedidos")}${ck(l, "croquis")}${ck(l, "vacaciones")}${ck(l, "admin")}
       <td class="r">${l.super ? "" : `<button class="btn-x" type="button" data-dleg="${esc(l.legajo)}" aria-label="Quitar ${esc(l.nombre)}">✕</button>`}</td></tr>`).join("");
     legRows = rows;
     pintarPinEstado();
     filtrarLegajos();
-  } catch (ex) { $("legBody").innerHTML = `<tr><td colspan="6">${esc(errText(ex))}</td></tr>`; }
+  } catch (ex) { $("legBody").innerHTML = `<tr><td colspan="7">${esc(errText(ex))}</td></tr>`; }
 }
 // ---------- PIN (solo super admin) ----------
 let legRows = [];
@@ -2186,7 +2188,7 @@ $("addForm").addEventListener("submit", async (e) => {
   msg.hidden = true;
   $("addBtn").disabled = true;
   try {
-    const l = await call("agregarLegajo", me.legajo, $("aLeg").value.trim(), $("aNom").value.trim(), { combustible: $("aCmb").checked, pedidos: $("aPed").checked, croquis: $("aCro").checked, admin: $("aAdm").checked });
+    const l = await call("agregarLegajo", me.legajo, $("aLeg").value.trim(), $("aNom").value.trim(), { combustible: $("aCmb").checked, pedidos: $("aPed").checked, croquis: $("aCro").checked, vacaciones: $("aVac").checked, admin: $("aAdm").checked });
     msg.className = "msg ok"; msg.textContent = `Agregado: ${l.legajo} · ${l.nombre}`;
     $("addForm").reset();
     cargarLegajos();
@@ -2417,7 +2419,7 @@ show("vLogin");
       // Si le cambiaron los permisos: actualiza el menú o lo saca de la app que ya no tiene
       const abierta = enMenu ? "" : app;
       if (enMenu || (abierta && !puede(abierta))) goMenu();
-      else if (abierta === "pedidos" || abierta === "combustible") armarTabs(abierta);
+      else if (abierta === "pedidos" || abierta === "combustible" || abierta === "vacaciones") armarTabs(abierta);
       mantenimiento();
     } catch (ex) {
       // Legajo dado de baja: vuelve al ingreso. Sin señal: sigue con lo que tenía
@@ -2435,7 +2437,7 @@ show("vLogin");
 })();
 
 // ---------- App instalable (solo en la versión de GitHub): instalar y avisar versiones nuevas ----------
-const VERSION = "20261203-5932f689"; // lo completa armar-app.ps1 al publicar
+const VERSION = "20261203-a9285d63"; // lo completa armar-app.ps1 al publicar
 const aviso = { el: $("appAviso"), txt: $("appAvisoTxt"), btn: $("appAvisoBtn"), accion: null, tipo: "" };
 function mostrarAviso(tipo, texto, boton, accion) {
   if (aviso.tipo === "version" && !aviso.el.hidden && tipo !== "version") return; // la versión nueva tiene prioridad

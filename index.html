@@ -190,6 +190,37 @@ a.btn { display: block; text-align: center; text-decoration: none; }
 .pz-bar { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
 .pz-bar i { display: block; height: 100%; background: var(--accent); }
 .pz-adm details summary { cursor: pointer; color: var(--muted); font-size: .82rem; }
+/* Vacaciones */
+.app-card.vac .ic { background: rgba(251, 191, 36, .16); color: #fbbf24; }
+.app-card.vac:hover { border-color: #fbbf24; }
+body.inicio .app-card.vac .ic { box-shadow: 0 0 14px rgba(251, 191, 36, .22); }
+.vac-saldo { display: flex; align-items: baseline; gap: 8px; }
+.vac-saldo b { font-family: var(--font-display); font-size: 2.2rem; line-height: 1; color: var(--accent); }
+.vac-bloques { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.vac-bloques button { border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 10px; padding: 10px 6px; font: inherit; font-weight: 600; cursor: pointer; }
+.vac-bloques button small { display: block; font-weight: 400; color: var(--muted); font-size: .8rem; }
+.vac-bloques button[aria-pressed=true] { border-color: var(--accent); background: var(--accent-soft); }
+.vac-bloques button:disabled { opacity: .45; cursor: not-allowed; }
+.vac-nav { display: flex; justify-content: space-between; align-items: center; }
+.vac-nav b { font-family: var(--font-display); font-size: 1.15rem; text-transform: capitalize; }
+.vac-nav button { border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 8px; width: 40px; height: 36px; font-size: 1.2rem; cursor: pointer; }
+.vac-nav button:disabled { opacity: .35; cursor: default; }
+.vac-cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 3px; text-align: center; }
+.vac-cal .dw { font-size: .72rem; color: var(--muted); font-weight: 600; padding-bottom: 2px; }
+.vac-d { position: relative; padding: 9px 0; border-radius: 8px; font-size: .95rem; color: var(--muted); border: 1px solid transparent; background: none; font-family: inherit; }
+.vac-d.fer { color: var(--danger); font-weight: 600; }
+.vac-d.lleno { background: var(--return-soft); }
+.vac-d.mia { background: rgba(74, 222, 128, .18); color: var(--ink); }
+.vac-d.sel { background: var(--accent-soft); color: var(--ink); }
+.vac-d.ini { color: var(--ink); font-weight: 700; border-color: var(--accent); cursor: pointer; }
+.vac-d.ini.on { background: var(--accent); color: var(--accent-ink); }
+.vac-d.bloq { text-decoration: line-through; color: var(--muted); border-color: var(--line); cursor: pointer; }
+.vac-d.adm { cursor: pointer; }
+.vac-d .n { position: absolute; top: 1px; right: 3px; font-size: .62rem; font-weight: 700; color: var(--return); text-decoration: none; }
+.vac-ref { display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: .78rem; color: var(--muted); }
+.vac-ref i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -2px; margin-right: 4px; border: 1px solid var(--line); }
+.vac-per { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); }
+.vac-dias { width: 4.5rem; text-align: center; }
 .pz-modal { position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,.72); display: flex; align-items: center; justify-content: center; padding: 20px; }
 .pz-modal[hidden] { display: none; }
 .pz-mcard { background: #1a1114; border: 2px solid #ef4444; border-radius: 16px; padding: 18px; display: grid; gap: 10px; width: 100%; max-width: 420px; max-height: 85vh; overflow: auto; color: var(--ink); animation: pzIn .25s ease-out; }
@@ -520,6 +551,10 @@ body.inicio .app-card.croq .ic { box-shadow: 0 0 14px rgba(167, 139, 250, .25); 
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg></span>
         <span><b>Croquis TRD</b><small>Ubicá postes, cliente y CTO en la manzana</small></span><span class="go" aria-hidden="true">›</span>
       </button>
+      <button class="app-card vac" type="button" data-app="vacaciones" id="appVac">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="15.5" cy="15.5" r="2.2"/><path d="M15.5 11.8v.8M15.5 18.4v.8M11.8 15.5h.8M18.4 15.5h.8"/></svg></span>
+        <span><b>Vacaciones</b><small>Elegí tus semanas en el calendario</small></span><span class="go" aria-hidden="true">›</span>
+      </button>
       <button class="app-card adm" type="button" data-app="legajos" id="appLegajos">
         <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 11l2 2 4-4"/></svg></span>
         <span><b>Legajos y permisos</b><small>Elegí qué apps ve cada técnico</small></span><span class="go" aria-hidden="true">›</span>
@@ -757,6 +792,47 @@ body.inicio .app-card.croq .ic { box-shadow: 0 0 14px rgba(167, 139, 250, .25); 
     <div id="pzResumen" class="pz-adm" style="border-left-color:#fb923c" hidden></div>
     <h3 style="margin-top:8px">Avisos publicados</h3>
     <div class="list" id="pzAdminList"><p class="hint">Cargando…</p></div>
+  </section>
+
+  <!-- VACACIONES: el técnico elige 1 o 2 semanas; siempre empiezan un lunes (o el primer hábil si el lunes es feriado) -->
+  <section id="vVac" class="panel" hidden>
+    <div class="field" id="vacParaWrap" hidden>
+      <label class="label" for="vacPara">Cargar vacaciones para</label>
+      <input class="input" id="vacPara" list="vacParaList" autocomplete="off" placeholder="Escribí nombre o legajo"><datalist id="vacParaList"></datalist>
+      <p class="hint" id="vacParaHint">Vacío = para vos.</p>
+    </div>
+    <div class="vac-saldo"><b id="vacSaldo">–</b><span id="vacSaldoTxt">días de vacaciones para elegir</span></div>
+    <div class="vac-bloques" role="group" aria-label="Cuántos días">
+      <button type="button" data-vacb="7" aria-pressed="false">1 semana<small>7 días</small></button>
+      <button type="button" data-vacb="14" aria-pressed="false">2 semanas<small>14 días</small></button>
+    </div>
+    <div class="vac-nav"><button type="button" id="vacPrev" aria-label="Mes anterior">‹</button><b id="vacMes"></b><button type="button" id="vacNext" aria-label="Mes siguiente">›</button></div>
+    <div class="vac-cal" id="vacCal"></div>
+    <div class="vac-ref"><span><i style="border-color:var(--accent)"></i>Podés empezar</span><span><i style="background:var(--return-soft)"></i>Completo (4 técnicos)</span><span><i style="background:rgba(74,222,128,.18)"></i>Tus vacaciones</span><span style="color:var(--danger)">Rojo = feriado</span></div>
+    <div id="vacMsg" class="msg" hidden></div>
+    <button class="btn" type="button" id="vacOk" hidden></button>
+    <div><h3>Mis vacaciones</h3><div class="list" id="vacMias" style="margin-top:8px"><p class="hint">Cargando…</p></div>
+    <p class="hint" style="margin-top:8px">Si necesitás cambiar o cancelar un período, pedíselo a un administrador.</p></div>
+  </section>
+  <section id="vVacAdmin" class="panel" hidden>
+    <div><h2>Vacaciones de los técnicos</h2><p class="hint">Cambiá los días que le quedan a cada uno o borrá un período (le devuelve los días). Para cargarle vacaciones a alguien, usá la pestaña <b>Calendario</b>.</p></div>
+    <div class="cb-stats">
+      <div class="cb-stat"><b id="vacStPend">0</b><span class="label">Con días sin elegir</span></div>
+      <div class="cb-stat"><b id="vacStPer">0</b><span class="label">Períodos elegidos</span></div>
+    </div>
+    <div class="filters">
+      <label class="field"><span class="label">Exportar desde</span><input class="input" type="month" id="vacExDesde"></label>
+      <label class="field"><span class="label">Hasta</span><input class="input" type="month" id="vacExHasta"></label>
+      <button class="btn small" type="button" id="vacExport">Exportar a Excel</button>
+    </div>
+    <div id="vacExportMsg" class="msg" hidden></div>
+    <div id="vacExportLinks" class="links" hidden>
+      <a class="btn" id="vacXlsx" href="#" target="_blank" rel="noopener">Descargar Excel</a>
+      <a class="btn secondary" id="vacSheet" href="#" target="_blank" rel="noopener">Abrir en Google Sheets</a>
+    </div>
+    <input class="input" id="vacBuscar" placeholder="Buscar por nombre o legajo" autocomplete="off">
+    <div id="vacAdmMsg" class="msg" hidden></div>
+    <div class="leg-table-wrap"><table class="leg"><thead><tr><th>Técnico</th><th>Días</th><th>Períodos</th></tr></thead><tbody id="vacBody"><tr><td colspan="3" class="hint">Cargando…</td></tr></tbody></table></div>
   </section>
 
   <!-- ADMIN: LEGAJOS -->
@@ -1015,7 +1091,7 @@ function combView() {
 }
 
 // ---------- Vistas ----------
-const VIEWS = ["vLogin", "vMenu", "vPedido", "vCerrado", "vEnviado", "vMios", "vAdmin", "vLegajos", "vCroquis", "vComb", "vCombEnviado", "vCombMios", "vCombAdmin", "vCombPat", "vPizarra"];
+const VIEWS = ["vLogin", "vMenu", "vPedido", "vCerrado", "vEnviado", "vMios", "vAdmin", "vLegajos", "vCroquis", "vComb", "vCombEnviado", "vCombMios", "vCombAdmin", "vCombPat", "vPizarra", "vVac", "vVacAdmin"];
 const AVISOS = {
   pedidos: "<b>Los pedidos de materiales se realizan antes de las 10 AM, de lunes a viernes.</b> Los feriados no se realizan pedidos.",
   combustible: "<b>Las solicitudes de combustible se realizan antes de las 8:30 AM, de lunes a viernes.</b> Los feriados no se realizan solicitudes.",
@@ -1043,6 +1119,8 @@ function goTab(v) {
   if (v === "vAdmin") cargarPedidos();
   if (v === "vCombAdmin") cargarComb();
   if (v === "vCombPat") cargarPatentes();
+  if (v === "vVac") cargarVac();
+  if (v === "vVacAdmin") cargarVacAdmin();
 }
 document.querySelectorAll(".tab").forEach((t) => t.addEventListener("click", () => goTab(t.dataset.v)));
 
@@ -1053,11 +1131,13 @@ const APPS = {
   croquis: "Croquis TRD",
   legajos: "Legajos y permisos",
   pizarra: "Pizarra",
+  vacaciones: "Vacaciones",
 };
 function puede(app) {
   if (!me) return false;
   if (app === "legajos") return !!me.super;
-  if (app === "pizarra") return !!me.pizarra;
+  if (app === "pizarra" || app === "vacAdmin") return !!me.pizarra;
+  if (app === "vacaciones") return true;
   return !!(me.apps && me.apps[app]);
 }
 function goMenu() {
@@ -1068,6 +1148,7 @@ function goMenu() {
   $("appPedidos").hidden = !puede("pedidos");
   $("appCroquis").hidden = !puede("croquis");
   $("appLegajos").hidden = !puede("legajos");
+  $("appVac").hidden = !puede("vacaciones");
   $("sinApps").hidden = ["combustible", "pedidos", "croquis", "legajos"].some(puede);
   show("vMenu");
   climaAbierto = false;
@@ -1162,10 +1243,11 @@ document.addEventListener("click", (e) => {
 function armarTabs(a) {
   const [t1, t2, t3] = document.querySelectorAll(".tab");
   t3.hidden = a !== "combustible";
-  t1.dataset.v = a === "combustible" ? "vComb" : "vPedido";
-  t1.textContent = a === "combustible" ? "Nueva solicitud" : "Nuevo pedido";
-  t2.dataset.v = a === "combustible" ? "vCombAdmin" : "vAdmin";
-  $("tabs").hidden = !(a === "pedidos" ? me.admin : a === "combustible" ? me.adminComb : false);
+  t1.dataset.v = a === "combustible" ? "vComb" : a === "vacaciones" ? "vVac" : "vPedido";
+  t1.textContent = a === "combustible" ? "Nueva solicitud" : a === "vacaciones" ? "Calendario" : "Nuevo pedido";
+  t2.dataset.v = a === "combustible" ? "vCombAdmin" : a === "vacaciones" ? "vVacAdmin" : "vAdmin";
+  t2.textContent = a === "vacaciones" ? "Técnicos" : "Solicitudes";
+  $("tabs").hidden = !(a === "pedidos" ? me.admin : a === "combustible" ? me.adminComb : a === "vacaciones" ? puede("vacAdmin") : false);
 }
 function openApp(a) {
   if (!puede(a)) return goMenu();
@@ -1178,6 +1260,7 @@ function openApp(a) {
   if (a === "croquis") { show("vCroquis"); kRender(); }
   if (a === "legajos") { show("vLegajos"); cargarLegajos(); }
   if (a === "pizarra") { show("vPizarra"); prepararPizarra(); }
+  if (a === "vacaciones") { vacPara = ""; $("vacPara").value = ""; goTab("vVac"); }
   window.scrollTo(0, 0);
 }
 document.querySelectorAll("[data-app]").forEach((b) => b.addEventListener("click", () => openApp(b.dataset.app)));
@@ -1859,6 +1942,187 @@ $("pzAdminList").addEventListener("click", (e) => {
   armOrRun(b, "Confirmar", () => call("quitarAviso", me.legajo, b.dataset.pzquitar).then(cargarAvisosAdmin, (ex) => { b.disabled = false; $("pzAdminList").insertAdjacentHTML("afterbegin", `<p class="msg err">${esc(errText(ex))}</p>`); }));
 });
 
+// ---------- Vacaciones ----------
+// Fechas "yyyy-mm-dd"; las cuentas se hacen en UTC para que no molesten los cambios de horario.
+let vacDatos = null, vacTecs = [], vacPara = "", vacBloque = 0, vacMes = "", vacSel = "";
+const VAC_MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+const vacF = (s) => fechaUTC(s);
+const vacT = (d) => d.toISOString().slice(0, 10);
+const vacMas = (s, n) => { const d = vacF(s); d.setUTCDate(d.getUTCDate() + n); return vacT(d); };
+const vacDM = (s) => { const d = vacF(s); return d.getUTCDate() + "/" + (d.getUTCMonth() + 1); };
+const vacDia = (s) => DIAS[vacF(s).getUTCDay()].slice(0, 3);
+function vacFer() { const f = {}; ((vacDatos && vacDatos.feriados) || []).forEach((x) => { f[x.fecha] = x.nombre; }); return f; }
+// Día en que se puede empezar en la semana de ese lunes: el lunes, o el primer hábil si el lunes es feriado
+// Día en que vuelve a trabajar: el primer día hábil después del último día de vacaciones
+function vacVuelve(fin) { const fer = vacFer(); let d = vacMas(fin, 1); while ([0, 6].includes(vacF(d).getUTCDay()) || fer[d]) d = vacMas(d, 1); return vacDia(d) + " " + vacDM(d); }
+function vacInicio(lunes, fer) { for (let i = 0; i < 5; i++) { const d = vacMas(lunes, i); if (!fer[d]) return d; } return ""; }
+// De quién se están eligiendo las vacaciones: el técnico, o el que eligió el administrador
+function vacQuien() {
+  if (!vacPara) return { disponibles: vacDatos.disponibles, periodos: vacDatos.mias, yo: true };
+  const t = vacTecs.find((x) => x.legajo === vacPara);
+  return t ? { disponibles: t.disponibles, periodos: t.periodos, yo: false, nombre: t.nombre } : { disponibles: 0, periodos: [], yo: false };
+}
+// Por qué no se puede empezar ese día con el bloque elegido ("" = se puede)
+function vacTraba(ini) {
+  const q = vacQuien(), fin = vacMas(ini, vacBloque - 1), llenos = vacDatos.llenos.filter((d) => d >= ini && d <= fin);
+  if (llenos.length) return `Ya hay ${vacDatos.cupo} técnicos de vacaciones ${llenos.length > 1 ? "del " + vacDM(llenos[0]) + " al " + vacDM(llenos[llenos.length - 1]) : "el " + vacDM(llenos[0])}. Elegí otra fecha.`;
+  if (q.periodos.some((p) => p.desde <= fin && p.hasta >= ini)) return (q.yo ? "Ya tenés" : "Ya tiene") + " vacaciones en esas fechas.";
+  return "";
+}
+function vacMsg(txt, tipo) { const m = $("vacMsg"); m.hidden = !txt; m.className = "msg" + (tipo ? " " + tipo : ""); m.innerHTML = txt || ""; }
+async function cargarVac() {
+  $("vacCal").innerHTML = '<p class="hint" style="grid-column:1/-1">Cargando…</p>';
+  vacMsg(""); $("vacOk").hidden = true; vacSel = "";
+  try {
+    const pedidos = [call("datosVacaciones", me.legajo)];
+    if (puede("vacAdmin")) pedidos.push(call("listarVacaciones", me.legajo));
+    const [d, l] = await Promise.all(pedidos);
+    vacDatos = d;
+    if (l) { vacTecs = l.tecnicos; $("vacParaList").innerHTML = vacTecs.map((t) => `<option value="${esc(legTxt(t))}">`).join(""); }
+    $("vacParaWrap").hidden = !puede("vacAdmin");
+    if (!vacMes) vacMes = d.hoy.slice(0, 7);
+    pintarVac();
+  } catch (ex) { $("vacCal").innerHTML = `<p class="msg err" style="grid-column:1/-1">${esc(errText(ex))}</p>`; }
+}
+function pintarVac() {
+  if (!vacDatos) return;
+  const q = vacQuien(), fer = vacFer(), hoy = vacDatos.hoy, adm = puede("vacAdmin");
+  $("vacSaldo").textContent = q.disponibles;
+  $("vacSaldoTxt").textContent = (q.disponibles === 1 ? "día" : "días") + " de vacaciones para elegir" + (q.nombre ? " · " + q.nombre : "");
+  // Bloques: 14 solo si le alcanzan los días; si queda uno solo posible, se elige solo
+  document.querySelectorAll("[data-vacb]").forEach((b) => { b.disabled = Number(b.dataset.vacb) > q.disponibles; });
+  if (vacBloque > q.disponibles) vacBloque = 0;
+  if (!vacBloque && q.disponibles >= 7 && q.disponibles < 14) vacBloque = 7;
+  document.querySelectorAll("[data-vacb]").forEach((b) => b.setAttribute("aria-pressed", String(Number(b.dataset.vacb) === vacBloque)));
+  // Mes
+  const [y, m] = vacMes.split("-").map(Number);
+  const tope = vacMas(hoy, 400).slice(0, 7);
+  $("vacMes").textContent = VAC_MESES[m - 1] + " " + y;
+  $("vacPrev").disabled = vacMes <= hoy.slice(0, 7);
+  $("vacNext").disabled = vacMes >= tope;
+  const primero = `${vacMes}-01`, off = (vacF(primero).getUTCDay() + 6) % 7;
+  const nDias = new Date(Date.UTC(y, m, 0)).getUTCDate();
+  // Días de inicio posibles en este mes (con el bloque elegido)
+  const inicios = {};
+  for (let l = vacMas(primero, -off); l <= `${vacMes}-${nDias}`; l = vacMas(l, 7)) {
+    const i = vacInicio(l, fer);
+    if (i && i > hoy && i.slice(0, 7) === vacMes && vacBloque && q.disponibles >= vacBloque) inicios[i] = vacTraba(i);
+  }
+  const selFin = vacSel ? vacMas(vacSel, vacBloque - 1) : "";
+  const ocup = vacDatos.ocupacion || {};
+  let h = ["L", "M", "M", "J", "V", "S", "D"].map((d) => `<span class="dw">${d}</span>`).join("") + "<span></span>".repeat(off);
+  for (let k = 1; k <= nDias; k++) {
+    const s = `${vacMes}-${String(k).padStart(2, "0")}`;
+    const c = ["vac-d"];
+    if (fer[s]) c.push("fer");
+    if (vacDatos.llenos.includes(s)) c.push("lleno");
+    if (q.periodos.some((p) => s >= p.desde && s <= p.hasta)) c.push("mia");
+    if (vacSel && s >= vacSel && s <= selFin) c.push("sel");
+    if (s in inicios) c.push(inicios[s] ? "bloq" : "ini");
+    if (s === vacSel) c.push("on");
+    if (adm && ocup[s]) c.push("adm");
+    const n = adm && ocup[s] ? `<span class="n">${ocup[s].length}</span>` : "";
+    const tit = [fer[s] || "", adm && ocup[s] ? ocup[s].length + " de vacaciones" : ""].filter(Boolean).join(" · ");
+    h += `<button type="button" class="${c.join(" ")}" data-vd="${s}"${tit ? ` title="${esc(tit)}"` : ""}>${k}${n}</button>`;
+  }
+  $("vacCal").innerHTML = h;
+  // Leyendas
+  if (!vacSel) {
+    const bloqueados = Object.values(inicios).filter(Boolean).length;
+    if (q.disponibles < 7) vacMsg(q.yo ? "Ya elegiste todas tus vacaciones." : "No le quedan días para elegir.", "ok");
+    else if (!vacBloque) vacMsg("Elegí arriba si querés 1 semana o 2 semanas.");
+    else if (bloqueados) vacMsg(`Las fechas tachadas no se pueden elegir: ya hay ${vacDatos.cupo} técnicos de vacaciones en esos días.`, "err");
+    else vacMsg("Tocá el lunes en que empezás (si el lunes es feriado, empezás el martes).");
+  }
+  // Mis vacaciones
+  $("vacMias").innerHTML = q.periodos.length ? q.periodos.map((p) => `<div class="vac-per"><span><b>${vacDia(p.desde)} ${vacDM(p.desde)} → ${vacDia(p.hasta)} ${vacDM(p.hasta)}</b><br><span class="hint">${p.dias} días · ${q.yo ? "volvés" : "vuelve"} el ${vacVuelve(p.hasta)}</span></span><span class="badge" style="background:rgba(74,222,128,.18);color:var(--ok)">${p.hasta < hoy ? "Tomadas" : "Confirmadas"}</span></div>`).join("") : '<p class="hint">Todavía no elegiste vacaciones.</p>';
+}
+document.querySelectorAll("[data-vacb]").forEach((b) => b.addEventListener("click", () => { vacBloque = Number(b.dataset.vacb); vacSel = ""; $("vacOk").hidden = true; pintarVac(); }));
+$("vacPrev").addEventListener("click", () => { const [y, m] = vacMes.split("-").map(Number); vacMes = vacT(new Date(Date.UTC(y, m - 2, 1))).slice(0, 7); pintarVac(); });
+$("vacNext").addEventListener("click", () => { const [y, m] = vacMes.split("-").map(Number); vacMes = vacT(new Date(Date.UTC(y, m, 1))).slice(0, 7); pintarVac(); });
+$("vacCal").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-vd]"); if (!b) return;
+  const s = b.dataset.vd, ocup = (vacDatos.ocupacion || {})[s];
+  const quienes = ocup ? `<br><span class="hint">${vacDia(s)} ${vacDM(s)}: ${ocup.length} de vacaciones · ${ocup.map(esc).join(", ")}</span>` : "";
+  if (b.classList.contains("bloq")) { vacSel = ""; $("vacOk").hidden = true; pintarVac(); vacMsg(esc(vacTraba(s)) + quienes, "err"); return; }
+  if (!b.classList.contains("ini")) { if (quienes) vacMsg(quienes.replace(/^<br>/, "")); return; }
+  vacSel = s; pintarVac();
+  const fin = vacMas(s, vacBloque - 1), fer = vacFer();
+  const feriados = []; for (let d = s; d <= fin; d = vacMas(d, 1)) if (fer[d]) feriados.push(vacDM(d) + " " + fer[d]);
+  const corrido = s !== vacMas(s, -((vacF(s).getUTCDay() + 6) % 7)) ? "<br><span class=\"hint\">El lunes es feriado: empezás el " + vacDia(s) + " y terminás un día después.</span>" : "";
+  vacMsg(`Del <b>${vacDia(s)} ${vacDM(s)}</b> al <b>${vacDia(fin)} ${vacDM(fin)}</b> · ${vacBloque} días. Volvés el ${vacVuelve(fin)}.` + corrido + (feriados.length ? `<br><span class="hint">Incluye feriado: ${esc(feriados.join(", "))}</span>` : "") + quienes, "ok");
+  $("vacOk").textContent = vacPara ? "Cargar estas vacaciones" : "Confirmar mis vacaciones";
+  $("vacOk").hidden = false;
+});
+$("vacOk").addEventListener("click", async () => {
+  const b = $("vacOk"); if (!vacSel) return;
+  b.disabled = true; b.textContent = "Guardando…";
+  try {
+    await call("reservarVacaciones", me.legajo, vacSel, vacBloque, vacPara || undefined);
+    const txt = `Listo: vacaciones del ${vacDM(vacSel)} al ${vacDM(vacMas(vacSel, vacBloque - 1))} confirmadas.`;
+    vacBloque = 0; await cargarVac(); vacMsg(txt, "ok");
+  } catch (ex) { vacMsg(esc(errText(ex)), "err"); b.textContent = "Probar de nuevo"; }
+  finally { b.disabled = false; }
+});
+$("vacPara").addEventListener("change", () => {
+  const v = $("vacPara").value.trim();
+  const t = v ? vacTecs.find((x) => legTxt(x) === v || x.legajo === v) : null;
+  vacPara = t && t.legajo !== me.legajo ? t.legajo : "";
+  $("vacParaHint").textContent = v && !t ? "No encontré ese técnico. Elegilo de la lista." : "Vacío = para vos.";
+  vacBloque = 0; vacSel = ""; $("vacOk").hidden = true; pintarVac();
+});
+// Administradores: días de cada técnico y sus períodos
+async function cargarVacAdmin() {
+  vacExDefault();
+  try { const l = await call("listarVacaciones", me.legajo); vacTecs = l.tecnicos; pintarVacAdmin(); }
+  catch (ex) { $("vacBody").innerHTML = `<tr><td colspan="3" class="msg err">${esc(errText(ex))}</td></tr>`; }
+}
+function pintarVacAdmin() {
+  const f = $("vacBuscar").value.trim().toUpperCase();
+  $("vacStPend").textContent = vacTecs.filter((t) => t.disponibles >= 7).length;
+  $("vacStPer").textContent = vacTecs.reduce((n, t) => n + t.periodos.length, 0);
+  const lista = vacTecs.filter((t) => !f || t.nombre.toUpperCase().includes(f) || t.legajo.includes(f));
+  $("vacBody").innerHTML = lista.map((t) => `<tr>
+    <td><b>${esc(t.nombre)}</b><br><span class="hint">${esc(t.legajo)}${t.zona ? " · " + esc(t.zona) : ""}</span></td>
+    <td><input class="input vac-dias" type="number" min="0" max="60" inputmode="numeric" value="${t.disponibles}" data-vacleg="${esc(t.legajo)}" aria-label="Días de ${esc(t.nombre)}"></td>
+    <td>${t.periodos.map((p) => `<div style="display:flex;gap:6px;align-items:center;margin-bottom:4px"><span>${vacDM(p.desde)} → ${vacDM(p.hasta)} · ${p.dias} d</span><button class="btn secondary small" type="button" data-vacdel="${esc(p.id)}">Borrar</button></div>`).join("") || '<span class="hint">Sin elegir</span>'}</td>
+  </tr>`).join("") || '<tr><td colspan="3" class="hint">No hay técnicos con ese nombre.</td></tr>';
+}
+$("vacBuscar").addEventListener("input", pintarVacAdmin);
+// Exportar: mismo formato que "Vacaciones altas Pogo-Tino" (por defecto, diciembre a marzo de la temporada)
+function vacExDefault() {
+  if ($("vacExDesde").value) return;
+  const hoy = (vacDatos && vacDatos.hoy) || new Date().toISOString().slice(0, 10);
+  const y = Number(hoy.slice(0, 4)), t = Number(hoy.slice(5, 7)) >= 7 ? y : y - 1;
+  $("vacExDesde").value = t + "-12"; $("vacExHasta").value = (t + 1) + "-03";
+}
+$("vacExport").addEventListener("click", async () => {
+  const msg = $("vacExportMsg"), b = $("vacExport");
+  msg.hidden = true; $("vacExportLinks").hidden = true;
+  b.disabled = true; b.textContent = "Generando…";
+  try {
+    const r = await call("exportarVacaciones", me.legajo, $("vacExDesde").value, $("vacExHasta").value);
+    $("vacXlsx").href = r.xlsx; $("vacSheet").href = r.hoja;
+    msg.className = "msg ok"; msg.textContent = `Excel listo: ${r.cantidad} quincena${r.cantidad === 1 ? "" : "s"} con vacaciones.`;
+    msg.hidden = false; $("vacExportLinks").hidden = false;
+  } catch (ex) { msg.className = "msg err"; msg.textContent = errText(ex); msg.hidden = false; }
+  finally { b.disabled = false; b.textContent = "Exportar a Excel"; }
+});
+function vacAdmMsg(txt, tipo) { const m = $("vacAdmMsg"); m.className = "msg " + tipo; m.textContent = txt; m.hidden = false; }
+$("vacBody").addEventListener("change", async (e) => {
+  const i = e.target.closest("[data-vacleg]"); if (!i) return;
+  const t = vacTecs.find((x) => x.legajo === i.dataset.vacleg);
+  i.disabled = true;
+  try { const n = await call("guardarDiasVacaciones", me.legajo, t.legajo, i.value); t.disponibles = n; vacAdmMsg(`${t.nombre}: ${n} días para elegir.`, "ok"); }
+  catch (ex) { i.value = t.disponibles; vacAdmMsg(errText(ex), "err"); }
+  finally { i.disabled = false; pintarVacAdmin(); }
+});
+$("vacBody").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-vacdel]"); if (!b) return;
+  armOrRun(b, "Confirmar", () => call("quitarVacaciones", me.legajo, b.dataset.vacdel)
+    .then(() => { vacAdmMsg("Período borrado: se le devolvieron los días.", "ok"); return cargarVacAdmin(); }, (ex) => { b.disabled = false; vacAdmMsg(errText(ex), "err"); }));
+});
+
 function mostrarPinNuevo(r) {
   const box = $("pinNuevo");
   const txt = `Hola ${r.nombre.split(" ")[0]}, tu PIN de CONECTEC APP es ${r.pin}. Lo ponés junto con tu legajo (${r.legajo}) la próxima vez que entres. No se lo pases a nadie.`;
@@ -2171,7 +2435,7 @@ show("vLogin");
 })();
 
 // ---------- App instalable (solo en la versión de GitHub): instalar y avisar versiones nuevas ----------
-const VERSION = "20261203-a646dbea"; // lo completa armar-app.ps1 al publicar
+const VERSION = "20261203-5932f689"; // lo completa armar-app.ps1 al publicar
 const aviso = { el: $("appAviso"), txt: $("appAvisoTxt"), btn: $("appAvisoBtn"), accion: null, tipo: "" };
 function mostrarAviso(tipo, texto, boton, accion) {
   if (aviso.tipo === "version" && !aviso.el.hidden && tipo !== "version") return; // la versión nueva tiene prioridad

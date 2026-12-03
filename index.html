@@ -1062,16 +1062,38 @@ const errText = (e) => {
 const API_URL = "https:\/\/script.google.com/macros/s/AKfycbzQyZU7agQcOnKOTHAiLWzZkLFlxsbVYUywdkt4sARQwusDiL6KT12Xe2SiUxGibu0/exec";
 const EN_GOOGLE = typeof google !== "undefined" && !!google.script;
 const SIN_SENAL = "No se pudo conectar con el servidor. Revisá la señal y probá de nuevo.";
-function llamarServidor(fn, args) {
-  if (EN_GOOGLE) return new Promise((res, rej) => google.script.run.withSuccessHandler(res).withFailureHandler(rej)[fn](...args));
-  if (location.protocol === "file:") return Promise.reject(new Error("Abrí la app desde su link, no desde el archivo."));
-  return fetch(API_URL, {
+// Si la señal se corta a mitad de camino, la llamada no termina nunca: se corta a los 25 segundos
+// (las que suben fotos o arman Excel tienen 2 minutos). Las que solo leen se reintentan una vez.
+const SIN_RESPUESTA = "El servidor no respondió. Revisá la señal y probá de nuevo.";
+const LLAMADAS_LENTAS = ["exportarExcel", "exportarCombustible", "exportarVacaciones", "exportarJornadas", "leerSaldo", "enviarCombustible",
+  "subirSeguro", "descargarSeguro", "publicarAviso", "publicarJornada", "mantenimiento"];
+const LLAMADAS_REPETIBLES = ["pronostico", "misAvisos", "misPedidos", "listarPedidos", "datosCombustible", "listarCombustible", "listarPatentes",
+  "listarLegajos", "listarAvisos", "datosVacaciones", "listarVacaciones", "configPush", "configAvisosCierre", "datosJornadas"];
+function llamarUnaVez(fn, args) {
+  let reloj = 0;
+  const ctl = typeof AbortController === "function" ? new AbortController() : null;
+  const corte = new Promise((_, rej) => { reloj = setTimeout(() => { rej(new Error(SIN_RESPUESTA)); if (ctl) ctl.abort(); }, LLAMADAS_LENTAS.includes(fn) ? 120000 : 25000); });
+  let pedido;
+  if (EN_GOOGLE) pedido = new Promise((res, rej) => google.script.run.withSuccessHandler(res).withFailureHandler(rej)[fn](...args));
+  else if (location.protocol === "file:") pedido = Promise.reject(new Error("Abrí la app desde su link, no desde el archivo."));
+  else pedido = fetch(API_URL, {
     method: "POST", redirect: "follow",
     headers: { "Content-Type": "text/plain;charset=utf-8" }, // así el navegador no hace la consulta previa (CORS)
     body: JSON.stringify({ fn, args }),
+    signal: ctl ? ctl.signal : undefined,
   }).then((r) => r.json(), () => { throw new Error(SIN_SENAL); })
     .then((j) => { if (j && "error" in j) throw new Error(j.error); return j ? j.ok : null; },
       (ex) => { throw ex && ex.message === SIN_SENAL ? ex : new Error(SIN_SENAL); });
+  return Promise.race([pedido, corte]).finally(() => clearTimeout(reloj));
+}
+function llamarServidor(fn, args) {
+  // El ingreso sin PIN (confirmar la sesión guardada) también es solo lectura
+  const repetible = LLAMADAS_REPETIBLES.includes(fn) || (fn === "login" && !args[1]);
+  return llamarUnaVez(fn, args).catch((ex) => {
+    const m = ex && ex.message;
+    if (repetible && (m === SIN_SENAL || m === SIN_RESPUESTA)) return llamarUnaVez(fn, args);
+    throw ex;
+  });
 }
 // Llama a una función de Code.gs y devuelve una promesa.
 // Con sesión abierta, en lugar del legajo manda la credencial "legajo.llave" que dio el servidor.
@@ -1355,10 +1377,19 @@ function openApp(a) {
 document.querySelectorAll("[data-app]").forEach((b) => b.addEventListener("click", () => openApp(b.dataset.app)));
 $("menuBtn").addEventListener("click", goMenu);
 
+// Lo que se guarda en el celular para entrar al instante la próxima vez (sin la pizarra, que cambia)
+function guardarSesion(u) { store.set("pm_sesion", JSON.stringify(Object.assign({}, u, { avisos: undefined }))); }
+// login() ya trae la pizarra: así no hace falta otra llamada al abrir el menú
+function tomarAvisos(u) {
+  if (!u || !Array.isArray(u.avisos)) return false;
+  pzAvisos = u.avisos; pzAvisosT = Date.now();
+  return true;
+}
 function enter(u) {
   me = u;
   store.set("pm_legajo", u.legajo);
-  store.set("pm_sesion", JSON.stringify(u));
+  guardarSesion(u);
+  tomarAvisos(u);
   $("who").hidden = false;
   $("whoName").textContent = u.nombre;
   $("whoLeg").textContent = u.legajo;
@@ -1387,7 +1418,7 @@ function logout() {
     (tk ? llamarServidor("quitarCelular", [cred, tk]).catch(() => {}) : Promise.resolve())
       .then(() => (conSesion ? llamarServidor("salir", [cred]) : null)).catch(() => {});
   }
-  me = null; lastSent = null; cbLast = null; pzAvisos = [];
+  me = null; lastSent = null; cbLast = null; pzAvisos = []; pzAvisosT = 0; pzEspera = false;
   cbDatos = { misPatentes: [], todas: [], pidioAyer: false, mias: [] };
   resetComb();
   store.set("pm_legajo", null);
@@ -1878,13 +1909,19 @@ $("pinOblig").addEventListener("change", async (e) => {
 // El técnico ve los avisos vigentes que todavía no leyó. Los urgentes se van al tocar "Entendido";
 // los comunes, al abrirlos y cerrarlos. Cuando no queda ninguno, la pizarra desaparece.
 let pzAvisos = [];
+let pzAvisosT = 0;     // cuándo llegaron los avisos
+let pzEspera = false;  // true mientras se confirma la sesión guardada (el login trae la pizarra)
+let pzPidiendo = false; // ya hay un pedido de avisos en camino
 const fechaCorta = (iso) => { try { return new Date(iso).toLocaleString("es-AR", { timeZone: "America/Argentina/Buenos_Aires", day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }); } catch { return ""; } };
 const ddmm = (iso) => (/^\d{4}-(\d{2})-(\d{2})$/.exec(iso || "") || []).slice(1).reverse().join("/");
 const hoyIso = (dias = 0) => new Date(Date.now() + dias * 864e5).toLocaleDateString("en-CA", { timeZone: "America/Argentina/Buenos_Aires" });
 async function cargarPizarra() {
   if (!me) return;
   pintarPizarra();
-  try { pzAvisos = (await call("misAvisos", me.legajo)) || []; } catch { return; }
+  // Recién llegados con el ingreso (o esperándolos): no vuelve a pedirlos
+  if (pzEspera || pzPidiendo || Date.now() - pzAvisosT < 60000) return;
+  pzPidiendo = true;
+  try { pzAvisos = (await call("misAvisos", me.legajo)) || []; pzAvisosT = Date.now(); } catch { return; } finally { pzPidiendo = false; }
   if (me && app === "") pintarPizarra();
 }
 function pintarPizarra() {
@@ -2504,7 +2541,12 @@ const kRender = (() => {
 
 // ---------- Inicio: si el celular recuerda el legajo, entra directo ----------
 // Tareas lentas del servidor (feriados de internet, limpiar exportaciones): de fondo, sin esperar
-function mantenimiento() { call("mantenimiento").catch(() => {}); }
+// Una vez por día en cada aparato alcanza (el servidor igual hace cada tarea como mucho una vez por día)
+function mantenimiento() {
+  const hoy = new Date().toDateString();
+  if (store.get("pm_mant") === hoy) return;
+  call("mantenimiento").then(() => store.set("pm_mant", hoy), () => {});
+}
 
 show("vLogin");
 (async () => {
@@ -2514,13 +2556,18 @@ show("vLogin");
   let sesion = null;
   try { sesion = JSON.parse(store.get("pm_sesion") || "null"); } catch { sesion = null; }
   if (sesion && sesion.legajo === saved) {
+    pzEspera = true; // la pizarra viene con la confirmación del ingreso
+    delete sesion.avisos; // (la guardada puede ser vieja)
     enter(sesion);
     try {
       const u = await call("login", saved);
       if (!me || me.legajo !== u.legajo) return; // cerró sesión mientras tanto
       const enMenu = !$("vMenu").hidden;
       me = u;
-      store.set("pm_sesion", JSON.stringify(u));
+      guardarSesion(u);
+      pzEspera = false;
+      // Servidor viejo (sin pizarra en el ingreso): la pide aparte
+      if (tomarAvisos(u)) { if (app === "") pintarPizarra(); } else cargarPizarra();
       $("whoName").textContent = u.nombre; $("mNombre").textContent = u.nombre; $("pNombre").textContent = u.nombre;
       // Si le cambiaron los permisos: actualiza el menú o lo saca de la app que ya no tiene
       const abierta = enMenu ? "" : app;
@@ -2528,6 +2575,7 @@ show("vLogin");
       else if (["pedidos", "combustible", "vacaciones", "feriados"].includes(abierta)) armarTabs(abierta);
       mantenimiento();
     } catch (ex) {
+      if (pzEspera) { pzEspera = false; if (me) cargarPizarra(); }
       // Legajo dado de baja: vuelve al ingreso. Sin señal: sigue con lo que tenía
       if (/no está registrado/.test(errText(ex))) { logout(); $("loginErr").textContent = errText(ex); $("loginErr").hidden = false; }
       // Ahora tiene PIN (o es obligatorio) y este celular todavía no lo puso
@@ -2543,7 +2591,7 @@ show("vLogin");
 })();
 
 // ---------- App instalable (solo en la versión de GitHub): instalar y avisar versiones nuevas ----------
-const VERSION = "20261203-b1aff7fd"; // lo completa armar-app.ps1 al publicar
+const VERSION = "20261203-7283e7dc"; // lo completa armar-app.ps1 al publicar
 const aviso = { el: $("appAviso"), txt: $("appAvisoTxt"), btn: $("appAvisoBtn"), accion: null, tipo: "" };
 function mostrarAviso(tipo, texto, boton, accion) {
   if (aviso.tipo === "version" && !aviso.el.hidden && tipo !== "version") return; // la versión nueva tiene prioridad

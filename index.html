@@ -265,6 +265,30 @@ body.inicio .app-card.pre .ic { box-shadow: 0 0 14px rgba(52, 211, 153, .22); }
 .pre-barra i { display: block; height: 100%; background: var(--ok); }
 .pre-fila .pct { text-align: right; font-weight: 700; font-size: .9rem; }
 .pre-fila.mal .pct { color: var(--danger); } .pre-fila.mal .pre-barra i { background: var(--danger); }
+/* Ranking del admin: puesto, técnico, total y promedio por día */
+.pre-fila.rk { grid-template-columns: 22px minmax(0, 1fr) auto 48px; }
+.pre-fila .pos { color: var(--muted); font-weight: 700; font-size: .85rem; text-align: center; }
+.pre-fila .tot { font-weight: 700; font-size: 1rem; text-align: right; }
+.pre-fila .aus { color: var(--danger); font-weight: 600; }
+.prom { text-align: center; font-weight: 700; font-size: .85rem; border-radius: 6px; padding: 2px 0; background: var(--accent-soft); }
+.prom.ok { background: rgba(74, 222, 128, .16); color: #4ade80; }
+.prom.medio { background: rgba(251, 191, 36, .16); color: #fbbf24; }
+.prom.bajo { background: rgba(251, 113, 133, .16); color: #fb7185; }
+.pre-kpi.verde { background: rgba(74, 222, 128, .14); }
+.pre-kpi.verde b { color: #4ade80; }
+/* Aviso de ausencia en la pizarra */
+.pz-item.aus { border-left-color: #fb7185; background: rgba(251, 113, 133, .08); border-radius: 0 8px 8px 0; padding-right: 8px; }
+.pz-item.aus b { color: #fecdd3; }
+.pz-item.aus .pz-txt { display: block; -webkit-line-clamp: unset; }
+.pz-anotar { justify-self: start; background: #fb7185; color: #2a1418; border-radius: 7px; padding: 5px 10px; font-size: .8rem; font-weight: 700; }
+/* Cartel del que más instaló */
+.lider { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; border-radius: 14px; padding: 12px 14px; background: rgba(52, 211, 153, .12); border: 1px solid rgba(52, 211, 153, .4); }
+.lider.oro { background: rgba(251, 191, 36, .12); border-color: rgba(251, 191, 36, .45); }
+.lider[hidden] { display: none; }
+.lider .emo { font-size: 1.8rem; line-height: 1; }
+.lider b { display: block; font-family: var(--font-display); font-size: 1.1rem; line-height: 1.2; }
+.lider p { margin: 2px 0 0; color: var(--muted); font-size: .86rem; }
+.lider .btn-x { align-self: start; }
 .pre-edit { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
 .pre-edit button { border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 8px; padding: 9px 4px; font: inherit; font-weight: 600; cursor: pointer; }
 .pre-edit button[aria-pressed=true] { border-color: var(--accent); background: var(--accent-soft); }
@@ -657,6 +681,12 @@ body.inicio .app-card.croq .ic { box-shadow: 0 0 14px rgba(167, 139, 250, .25); 
       <span class="notif-ico" aria-hidden="true">🔔</span>
       <div><b id="notifTit">Activá las notificaciones</b><p class="hint" id="notifTxt">Así te enterás de los avisos aunque tengas la app cerrada.</p></div>
       <div class="notif-btns"><button class="btn small" id="notifBtn" type="button">Activar</button><button class="btn-x" id="notifX" type="button" aria-label="Ahora no">✕</button></div>
+    </div>
+    <!-- CARTEL DE ALIENTO: el técnico que más instaló en el mes (o el que terminó primero el mes anterior) -->
+    <div class="lider" id="liderCard" role="status" hidden>
+      <span class="emo" id="liderEmo" aria-hidden="true">🏆</span>
+      <div><b id="liderTit"></b><p id="liderTxt"></p></div>
+      <button class="btn-x" id="liderX" type="button" aria-label="Cerrar">✕</button>
     </div>
     <!-- PIZARRA: avisos del supervisor que el técnico todavía no leyó; al leerlos desaparecen -->
     <div class="pizarra" id="pizarra" hidden>
@@ -1475,7 +1505,29 @@ function pintarResumen() {
   if (fe && fe.pendientes) datoMenu("dFer", fe.pendientes === 1 ? ddmm(fe.proxima) + " sin responder" : fe.pendientes + " fechas sin responder", "alerta");
   else if (fe && fe.proxima) datoMenu("dFer", "Respondido ✓", "ok");
   else datoMenu("dFer", admin ? "Fechas y respuestas" : "Sin fechas para responder");
+  pintarLider(r.lider);
 }
+// Cartel de aliento para el que más instaló (se puede cerrar; vuelve al día siguiente)
+const MESES_LARGOS = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
+function pintarLider(l) {
+  const card = $("liderCard");
+  const clave = l ? hoyIso() + "|" + l.mes + "|" + (l.cerrado ? 1 : 0) : "";
+  if (!l || !l.total || store.get("pm_lider_x") === clave) { card.hidden = true; return; }
+  const n = l.total + " instalaci" + (l.total === 1 ? "ón" : "ones");
+  const mesTxt = MESES_LARGOS[Number(l.mes.slice(5, 7)) - 1] || "";
+  card.classList.toggle("oro", !!l.cerrado);
+  $("liderEmo").textContent = l.cerrado ? "🥇" : "🏆";
+  if (l.cerrado) {
+    $("liderTit").textContent = l.empate ? "¡Terminaste primero en " + mesTxt + "!" : "¡Fuiste el que más instaló en " + mesTxt + "!";
+    $("liderTxt").textContent = n + (l.empate ? ", empatado en el primer puesto." : ".") + " Gracias por el esfuerzo, ¡felicitaciones!";
+  } else {
+    $("liderTit").textContent = l.empate ? "¡Vas primero (empatado) en instalaciones!" : "¡Vas primero en instalaciones!";
+    $("liderTxt").textContent = "Llevás " + n + " este mes, el mejor del equipo. ¡Seguí así!";
+  }
+  card.dataset.clave = clave;
+  card.hidden = false;
+}
+$("liderX").addEventListener("click", () => { store.set("pm_lider_x", $("liderCard").dataset.clave || ""); $("liderCard").hidden = true; });
 function cargarResumen(forzar) {
   if (!me || resumenPidiendo) return;
   if (!forzar && resumen && resumen.legajo === me.legajo && Date.now() - resumenT < RESUMEN_CADA) return;
@@ -2162,6 +2214,10 @@ function pintarPizarra() {
   $("pzEscribir").hidden = !admin;
   $("pzCuenta").textContent = n ? (n === 1 ? "1 sin leer" : n + " sin leer") : "";
   $("pzLista").innerHTML = comunes.map((a) => {
+    if (a.id.indexOf("AUS-") === 0) {
+      const anotar = puede("feriados") ? `<span class="pz-anotar" role="button" tabindex="0" data-anotar="1">Anotarme</span>` : "";
+      return `<button class="pz-item aus" type="button" data-pz="${esc(a.id)}"><b>${esc(a.titulo)}</b><span class="pz-txt">${esc(a.texto || "")}</span>${anotar}<span class="pz-meta"><span>CONECTEC · ${esc(fechaCorta(a.fecha))}</span><span class="pz-hint">Tocá para marcar leído</span></span></button>`;
+    }
     const meta = `<span>${esc(a.autor.split(" ")[0] || "")} · ${esc(fechaCorta(a.fecha))}</span>`;
     const txt = a.texto ? `<span class="pz-txt">${esc(a.texto)}</span>` : "";
     return `<button class="pz-item" type="button" data-pz="${esc(a.id)}">${pzBan(a.imagen)}<b>${esc(a.titulo)}</b>${txt}<span class="pz-meta">${meta}<span class="pz-hint">${a.texto ? "Tocá para leer" : "Tocá para marcar leído"}</span></span></button>`;
@@ -2196,7 +2252,19 @@ function sacarAviso(el) {
   el.classList.add("chau");
   setTimeout(() => { pzAvisos = pzAvisos.filter((a) => a.id !== id); pintarPizarra(); }, 300);
 }
+// Aviso de ausencia: "Anotarme" lo lleva a responder el próximo feriado o domingo (y el aviso queda leído)
+function anotarDesdeAviso(boton) {
+  const el = boton.closest("[data-pz]");
+  if (el) { call("leerAviso", me.legajo, el.dataset.pz).catch(() => {}); pzAvisos = pzAvisos.filter((a) => a.id !== el.dataset.pz); }
+  irA("feriados");
+}
+$("pzLista").addEventListener("keydown", (e) => {
+  const b = e.target.closest("[data-anotar]");
+  if (b && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); e.stopPropagation(); anotarDesdeAviso(b); }
+});
 $("pzLista").addEventListener("click", (e) => {
+  const an = e.target.closest("[data-anotar]");
+  if (an) { anotarDesdeAviso(an); return; }
   const el = e.target.closest("[data-pz]"); if (!el) return;
   const a = pzAvisos.find((x) => x.id === el.dataset.pz);
   // Común: el primer toque lo abre (y ya queda leído); el segundo lo saca de la pizarra
@@ -2848,7 +2916,7 @@ show("vLogin");
 })();
 
 // ---------- App instalable (solo en la versión de GitHub): instalar y avisar versiones nuevas ----------
-const VERSION = "20261203-8f904500"; // lo completa armar-app.ps1 al publicar
+const VERSION = "20261204-370860ab"; // lo completa armar-app.ps1 al publicar
 const aviso = { el: $("appAviso"), txt: $("appAvisoTxt"), btn: $("appAvisoBtn"), accion: null, tipo: "" };
 function mostrarAviso(tipo, texto, boton, accion) {
   if (aviso.tipo === "version" && !aviso.el.hidden && tipo !== "version") return; // la versión nueva tiene prioridad
@@ -3152,7 +3220,7 @@ function preCalHtml(t, hoy, editable) {
     return `<${tag} class="${cls}"${puedeEditar ? ` type="button" data-predia="${d.f}"` : ""} aria-label="${esc(tit)}" title="${esc(tit)}"><span>${Number(d.f.slice(8))}</span>${txt ? `<b>${txt}</b>` : ""}</${tag}>`;
   }).join("");
 }
-function preKpi(label, valor, clase) { return `<div class="pre-kpi"><span>${esc(label)}</span><b class="${clase || ""}">${esc(valor)}</b></div>`; }
+function preKpi(label, valor, clase, caja) { return `<div class="pre-kpi${caja ? " " + caja : ""}"><span>${esc(label)}</span><b class="${clase || ""}">${esc(valor)}</b></div>`; }
 function preKpisTec(t) {
   return preKpi("Ausentismo", t.ausentismo == null ? "—" : t.ausentismo + "%", t.ausentismo > 10 ? "mal" : t.ausentismo == null ? "" : "ok") +
     preKpi("Pedidos cerrados", String(t.cerrados)) + preKpi("Días trabajados", String(t.presentes));
@@ -3185,7 +3253,7 @@ function pintarPre() {
   $("preAdmMesTit").textContent = preTitMes(d.mes);
   const g = d.global;
   $("preAdmKpis").innerHTML = preKpi("Presentismo", g.presentismo == null ? "—" : g.presentismo + "%", g.presentismo == null ? "" : g.presentismo >= 90 ? "ok" : "mal") +
-    preKpi("Pedidos cerrados", String(g.cerrados)) + preKpi("Por día trabajado", g.porDia == null ? "—" : String(g.porDia).replace(".", ",")) +
+    preKpi("Pedidos cerrados", String(g.cerrados)) + preKpi("Promedio por día", g.porDia == null ? "—" : Number(g.porDia).toFixed(1).replace(".", ","), "", g.porDia > 3.5 ? "verde" : "") +
     preKpi(g.ultimoDia ? "Ausentes " + g.ultimoDia.slice(8, 10) + "/" + g.ultimoDia.slice(5, 7) : "Ausentes", String(g.ausentesUlt.length), g.ausentesUlt.length ? "mal" : "ok");
   $("preAdmNota").textContent = (g.ausentesUlt.length ? "Ausentes el " + preEtiqueta(g.ultimoDia).toLowerCase() + ": " + g.ausentesUlt.join(", ") + ". " : "") + preNota(d);
   // Detalle de un técnico
@@ -3202,12 +3270,17 @@ function pintarPre() {
       document.querySelectorAll("[data-pretipo]").forEach((b) => b.setAttribute("aria-pressed", String(dia.aj ? b.dataset.pretipo === dia.e : b.dataset.pretipo === "")));
     }
   }
-  // Lista: los que más faltan primero
-  const lista = d.tecnicos.slice().sort((a, b) => (b.ausentismo ?? -1) - (a.ausentismo ?? -1) || a.nombre.localeCompare(b.nombre));
-  $("preLista").innerHTML = lista.length ? lista.map((x) => `<button type="button" class="pre-fila${x.ausentismo > 10 ? " mal" : ""}" data-pretec="${esc(x.legajo)}" aria-label="Ver el calendario de ${esc(x.nombre)}">
-      <span><span class="nm">${esc(x.nombre)}</span><small>${x.presentes} día${x.presentes === 1 ? "" : "s"} · ${x.cerrados} cerrado${x.cerrados === 1 ? "" : "s"}${x.ausentes ? " · " + x.ausentes + " ausente" + (x.ausentes === 1 ? "" : "s") : ""}</small></span>
-      <span class="pre-barra"><i style="width:${x.ausentismo == null ? 0 : 100 - x.ausentismo}%"></i></span>
-      <span class="pct">${x.ausentismo == null ? "—" : x.ausentismo + "%"}</span></button>`).join("")
+  // Ranking: más instalaciones primero (empate: mejor promedio)
+  const prom = (t) => t.promedio != null ? t.promedio : t.presentes ? Math.round((t.cerrados * 10) / t.presentes) / 10 : null;
+  const lista = d.tecnicos.slice().sort((a, b) => b.cerrados - a.cerrados || (prom(b) || 0) - (prom(a) || 0) || a.nombre.localeCompare(b.nombre));
+  $("preLista").innerHTML = lista.length ? `<div class="hint" style="display:flex;justify-content:space-between;padding:0 10px"><span>Mejor producción primero</span><span>Total · Prom.</span></div>` + lista.map((x, i) => {
+      const p = prom(x), cls = p == null ? "" : p >= 3.5 ? "ok" : p >= 3 ? "medio" : "bajo";
+      return `<button type="button" class="pre-fila rk" data-pretec="${esc(x.legajo)}" aria-label="Ver el calendario de ${esc(x.nombre)}">
+      <span class="pos">${i + 1}</span>
+      <span><span class="nm">${esc(x.nombre)}</span><small>${x.presentes} día${x.presentes === 1 ? "" : "s"} trabajado${x.presentes === 1 ? "" : "s"}${x.ausentes ? ` · <span class="aus">${x.ausentes} A</span>` : ""}</small></span>
+      <span class="tot">${x.cerrados}</span>
+      <span class="prom ${cls}" title="Instalaciones por día trabajado">${p == null ? "—" : p.toFixed(1).replace(".", ",")}</span></button>`;
+    }).join("") + `<p class="hint" style="padding:0 10px">Promedio = instalaciones ÷ días trabajados. Verde desde 3,5 · amarillo de 3 a 3,5 · rojo menos de 3.</p>`
     : `<p class="hint">Todavía no hay técnicos con Presentismo habilitado. Tildalos en Legajos y permisos (columna Pres.).</p>`;
 }
 document.addEventListener("click", (e) => {

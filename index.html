@@ -529,9 +529,47 @@ body.inicio .app-card.croq .ic { box-shadow: 0 0 14px rgba(167, 139, 250, .25); 
   .num { width: 3.6rem; }
   .addrow { grid-template-columns: 1fr; }
 }
+/* Pantalla de inicio: se ve al abrir, mientras se confirma el ingreso */
+.splash { position: fixed; inset: 0; z-index: 50; background: radial-gradient(circle at 50% 42%, #06283a 0, #0a131d 62%); color: #e3f2fb;
+  display: grid; grid-template-rows: 1fr auto; justify-items: center; padding: 24px 16px calc(24px + env(safe-area-inset-bottom)); transition: opacity .35s ease; }
+.splash.sale { opacity: 0; pointer-events: none; }
+.splash-c { align-self: center; display: grid; justify-items: center; gap: 14px; text-align: center; }
+.splash-logo { width: 116px; height: 116px; }
+.splash-t { font-family: var(--font-display); font-weight: 700; font-size: 1.9rem; letter-spacing: .08em; line-height: 1; }
+.splash-t b { color: #22d3ee; font-weight: 700; }
+.splash-bar { width: 150px; height: 4px; border-radius: 2px; background: rgba(227, 242, 251, .12); overflow: hidden; margin-top: 6px; }
+.splash-bar i { display: block; height: 100%; width: 40%; border-radius: 2px; background: #22d3ee; }
+.splash-hola { min-height: 1.4em; font-size: 1rem; color: #b6c8d3; }
+.splash-pie { font-size: .8rem; color: #6f8796; letter-spacing: .04em; }
+.splash-pie b { color: #e3f2fb; font-weight: 600; }
+@media (prefers-reduced-motion: no-preference) {
+  .splash-bar i { animation: splashBar 1.1s ease-in-out infinite; }
+  .splash-pulso { stroke-dasharray: 18; animation: splashPulso 1.4s ease-in-out infinite; }
+  .splash-nucleo { animation: splashLate 1.4s ease-in-out infinite; transform-origin: 36px 32px; }
+}
+@keyframes splashBar { 0% { transform: translateX(-100%); } 100% { transform: translateX(250%); } }
+@keyframes splashPulso { 0% { stroke-dashoffset: 18; } 60%, 100% { stroke-dashoffset: 0; } }
+@keyframes splashLate { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.18); } }
 </style>
 </head>
 <body>
+<div id="splash" class="splash" aria-hidden="true">
+  <div class="splash-c">
+    <svg class="splash-logo" viewBox="0 0 64 64">
+      <defs><radialGradient id="splashHalo"><stop offset="0" stop-color="#22d3ee" stop-opacity=".35"/><stop offset="1" stop-color="#22d3ee" stop-opacity="0"/></radialGradient></defs>
+      <circle cx="36" cy="32" r="12" fill="url(#splashHalo)"/>
+      <path d="M39.31 20.69 A16 16 0 1 0 39.31 43.31" fill="none" stroke="#e3f2fb" stroke-width="7" stroke-linecap="round"/>
+      <path class="splash-pulso" d="M36 32 H54" stroke="#22d3ee" stroke-width="3" stroke-linecap="round"/>
+      <circle cx="54" cy="32" r="2" fill="#22d3ee" opacity=".6"/>
+      <circle class="splash-nucleo" cx="36" cy="32" r="4" fill="#22d3ee"/>
+    </svg>
+    <div class="splash-t">CONECTEC <b>APP</b></div>
+    <div class="splash-bar"><i></i></div>
+    <div class="splash-hola" id="splashHola"></div>
+  </div>
+  <div class="splash-pie">Desarrollado by <b>TINO</b></div>
+</div>
+<script>setTimeout(function () { var s = document.getElementById("splash"); if (s) s.remove(); }, 8000);</script>
 <div id="appAviso" class="app-aviso" role="status" hidden>
   <span id="appAvisoTxt"></span>
   <button type="button" id="appAvisoBtn"></button>
@@ -2620,19 +2658,39 @@ function mantenimiento() {
   call("mantenimiento").then(() => store.set("pm_mant", hoy), () => {});
 }
 
+// Pantalla de inicio: se queda un mínimo para que no parpadee y nunca más de lo que hace falta
+const SPLASH_T0 = Date.now();
+function cerrarSplash(minimo) {
+  const el = $("splash");
+  if (!el || el.classList.contains("sale")) return;
+  setTimeout(() => {
+    el.classList.add("sale");
+    setTimeout(() => el.remove(), 400);
+  }, Math.max(0, (minimo || 0) - (Date.now() - SPLASH_T0)));
+}
+function primerNombre(n) {
+  const p = String(n || "").trim().split(/\s+/)[0] || "";
+  return p ? p.charAt(0).toUpperCase() + p.slice(1).toLowerCase() : "";
+}
+
 show("vLogin");
 (async () => {
   const saved = store.get("pm_legajo");
-  if (!saved) return;
+  if (!saved) { cerrarSplash(700); return; }
   // Si el celular recuerda la última sesión, entra al instante y la confirma de fondo con el servidor
   let sesion = null;
   try { sesion = JSON.parse(store.get("pm_sesion") || "null"); } catch { sesion = null; }
   if (sesion && sesion.legajo === saved) {
     pzEspera = true; // la pizarra viene con la confirmación del ingreso
     delete sesion.avisos; // (la guardada puede ser vieja)
+    const nom = primerNombre(sesion.nombre);
+    $("splashHola").textContent = nom ? "Hola, " + nom + "…" : "Ingresando…";
     enter(sesion);
+    // Espera la confirmación del servidor como mucho 2,5 s: el menú ya está listo detrás
+    setTimeout(() => cerrarSplash(0), 2500);
     try {
       const u = await call("login", saved);
+      cerrarSplash(1200);
       if (!me || me.legajo !== u.legajo) return; // cerró sesión mientras tanto
       const enMenu = !$("vMenu").hidden;
       me = u;
@@ -2647,6 +2705,7 @@ show("vLogin");
       else if (["pedidos", "combustible", "vacaciones", "feriados"].includes(abierta)) armarTabs(abierta);
       mantenimiento();
     } catch (ex) {
+      cerrarSplash(1200);
       if (pzEspera) { pzEspera = false; if (me) cargarPizarra(); }
       // Legajo dado de baja: vuelve al ingreso. Sin señal: sigue con lo que tenía
       if (/no está registrado/.test(errText(ex))) { logout(); $("loginErr").textContent = errText(ex); $("loginErr").hidden = false; }
@@ -2657,13 +2716,14 @@ show("vLogin");
   }
   $("legajoIn").value = saved;
   $("loginBtn").disabled = true; $("loginBtn").textContent = "Ingresando…";
+  $("splashHola").textContent = "Ingresando…";
   try { enter(await call("login", saved)); mantenimiento(); }
   catch { store.set("pm_legajo", null); }
-  finally { $("loginBtn").disabled = false; $("loginBtn").textContent = "Ingresar"; }
+  finally { $("loginBtn").disabled = false; $("loginBtn").textContent = "Ingresar"; cerrarSplash(1200); }
 })();
 
 // ---------- App instalable (solo en la versión de GitHub): instalar y avisar versiones nuevas ----------
-const VERSION = "20261203-685ed7a0"; // lo completa armar-app.ps1 al publicar
+const VERSION = "20261203-3d1ac706"; // lo completa armar-app.ps1 al publicar
 const aviso = { el: $("appAviso"), txt: $("appAvisoTxt"), btn: $("appAvisoBtn"), accion: null, tipo: "" };
 function mostrarAviso(tipo, texto, boton, accion) {
   if (aviso.tipo === "version" && !aviso.el.hidden && tipo !== "version") return; // la versión nueva tiene prioridad

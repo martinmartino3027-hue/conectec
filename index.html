@@ -179,6 +179,17 @@ a.btn { display: block; text-align: center; text-decoration: none; }
 .pz-item .pz-meta { color: var(--muted); font-size: .74rem; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .pz-item .pz-ok { background: #ef4444; color: #fff; border: 0; border-radius: 8px; padding: 6px 12px; font: inherit; font-size: .8rem; font-weight: 700; cursor: pointer; }
 .pz-item.chau { opacity: 0; transform: translateX(16px); }
+/* Cabecera con imagen (plantillas hechas en Canva, en la carpeta avisos/ de la app) */
+.pz-ban { display: flex; align-items: flex-end; aspect-ratio: 2 / 1; max-height: 150px; width: 100%; border-radius: 10px; background: #0a131d center / cover no-repeat; padding: 8px; }
+.pz-ban span { background: rgba(10, 19, 29, .78); color: #e3f2fb; font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; border-radius: 6px; padding: 3px 8px; }
+.pz-mcard .pz-ban { max-height: 170px; }
+.pz-imgs { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; }
+.pz-imgs label { position: relative; cursor: pointer; }
+.pz-imgs input { position: absolute; opacity: 0; pointer-events: none; }
+.pz-imgs .pz-ban { max-height: none; border: 2px solid transparent; }
+.pz-imgs .pz-sin { display: grid; place-items: center; aspect-ratio: 2 / 1; border: 1px dashed var(--line); border-radius: 10px; color: var(--muted); font-size: .85rem; }
+.pz-imgs input:checked + .pz-ban, .pz-imgs input:checked + .pz-sin { border: 2px solid #22d3ee; }
+.pz-imgs input:focus-visible + * { outline: 2px solid #22d3ee; outline-offset: 2px; }
 .pz-escribir { justify-self: start; background: none; border: 1px dashed #fb923c88; color: #fb923c; border-radius: 8px; padding: 6px 10px; font: inherit; font-size: .8rem; font-weight: 600; cursor: pointer; }
 .pz-opts { display: flex; flex-wrap: wrap; gap: 14px; }
 .pz-opts label { display: flex; align-items: center; gap: 6px; cursor: pointer; font-weight: 500; }
@@ -374,6 +385,24 @@ body.inicio .menu-hi b { font-family: "Space Grotesk", var(--font-display); colo
 .app-card b { display: block; font-family: var(--font-display); font-size: 1.3rem; line-height: 1.15; }
 .app-card small { color: var(--muted); font-size: .88rem; }
 .app-card .go { color: var(--muted); font-size: 1.6rem; }
+/* Menú en secciones: tarjetas de a dos; si en una sección queda una sola en la última fila, va a lo ancho */
+.apps-sec { display: grid; gap: 8px; }
+.apps-sec[hidden] { display: none; }
+.apps-tit { color: var(--muted); font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; padding-left: 2px; }
+.apps-sec .apps { grid-template-columns: 1fr 1fr; gap: 10px; }
+.apps-sec .app-card { grid-template-columns: 1fr; align-content: start; gap: 10px; padding: 14px; min-height: 124px; }
+.apps-sec .app-card[hidden] { display: none; }
+.apps-sec .app-card .ic { width: 44px; height: 44px; border-radius: 12px; }
+.apps-sec .app-card .ic svg { width: 24px; height: 24px; }
+.apps-sec .app-card b { font-size: 1.12rem; }
+.apps-sec .app-card .txt { display: grid; gap: 3px; }
+.apps-sec .app-card .go { display: none; }
+.apps-sec .app-card.ancha { grid-column: 1 / -1; grid-template-columns: 44px 1fr auto; align-items: center; min-height: 0; }
+.apps-sec .app-card.ancha .go { display: block; }
+.app-card .dato { font-size: .8rem; line-height: 1.3; }
+.app-card .dato.ok { color: #4ade80; }
+.app-card .dato.warn { color: #fbbf24; }
+.app-card .dato.alerta { color: #fb7185; font-weight: 600; }
 .app-card.adm .ic { background: var(--return-soft); color: var(--return); }
 .app-card.comb .ic { background: rgba(34, 197, 94, .14); color: #4ade80; }
 body.inicio .app-card.comb .ic { box-shadow: 0 0 14px rgba(74, 222, 128, .22); }
@@ -638,6 +667,7 @@ body.inicio .app-card.croq .ic { box-shadow: 0 0 14px rgba(167, 139, 250, .25); 
     <!-- AVISO URGENTE: tapa el menú hasta que el técnico toca "Entendido" (si hay varios, de a uno) -->
     <div class="pz-modal" id="pzModal" role="alertdialog" aria-modal="true" aria-labelledby="pzMTit" hidden>
       <div class="pz-mcard">
+        <div class="pz-ban" id="pzMBan" hidden></div>
         <div class="pz-mhead"><span>AVISO URGENTE</span><span id="pzMCuenta"></span></div>
         <b id="pzMTit"></b>
         <div class="pz-mtxt" id="pzMTxt"></div>
@@ -645,35 +675,48 @@ body.inicio .app-card.croq .ic { box-shadow: 0 0 14px rgba(167, 139, 250, .25); 
         <button class="pz-mok" type="button" id="pzMOk">Entendido</button>
       </div>
     </div>
-    <div class="apps">
-      <button class="app-card comb" type="button" data-app="combustible" id="appComb">
-        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16"/><path d="M3 21h12"/><path d="M6 9h6"/><path d="M14 11h2a2 2 0 0 1 2 2v3a1.5 1.5 0 0 0 3 0V8.5L18 5.5"/></svg></span>
-        <span><b>Solicitud de combustible</b><small>Carga de combustible para el móvil</small></span><span class="go" aria-hidden="true">›</span>
-      </button>
-      <button class="app-card" type="button" data-app="pedidos" id="appPedidos">
-        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/><path d="M7.5 5.5l9 5"/></svg></span>
-        <span><b>Pedido de materiales</b><small>Materiales, necesito y herramientas</small></span><span class="go" aria-hidden="true">›</span>
-      </button>
-      <button class="app-card croq" type="button" data-app="croquis" id="appCroquis">
-        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg></span>
-        <span><b>Croquis TRD</b><small>Ubicá postes, cliente y CTO en la manzana</small></span><span class="go" aria-hidden="true">›</span>
-      </button>
-      <button class="app-card vac" type="button" data-app="vacaciones" id="appVac">
-        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="15.5" cy="15.5" r="2.2"/><path d="M15.5 11.8v.8M15.5 18.4v.8M11.8 15.5h.8M18.4 15.5h.8"/></svg></span>
-        <span><b>Vacaciones</b><small>Elegí tus semanas en el calendario</small></span><span class="go" aria-hidden="true">›</span>
-      </button>
-      <button class="app-card fer" type="button" data-app="feriados" id="appFer">
-        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8.5 15.5l2 2 5-5"/></svg></span>
-        <span><b>Feriados y domingos</b><small>Contá si trabajás ese día</small></span><span class="go" aria-hidden="true">›</span>
-      </button>
-      <button class="app-card pre" type="button" data-app="presentismo" id="appPre">
-        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M7.5 18v-3M12 18v-5M16.5 18v-2"/></svg></span>
-        <span><b>Presentismo y producción</b><small>Tus días trabajados y pedidos cerrados</small></span><span class="go" aria-hidden="true">›</span>
-      </button>
-      <button class="app-card adm" type="button" data-app="legajos" id="appLegajos">
-        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 11l2 2 4-4"/></svg></span>
-        <span><b>Legajos y permisos</b><small>Elegí qué apps ve cada técnico</small></span><span class="go" aria-hidden="true">›</span>
-      </button>
+    <div class="apps-sec" id="secDia">
+      <div class="apps-tit">Trabajo del día</div>
+      <div class="apps">
+        <button class="app-card comb" type="button" data-app="combustible" id="appComb">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v16"/><path d="M3 21h12"/><path d="M6 9h6"/><path d="M14 11h2a2 2 0 0 1 2 2v3a1.5 1.5 0 0 0 3 0V8.5L18 5.5"/></svg></span>
+          <span class="txt"><b>Combustible</b><small class="dato" id="dComb">Carga para el móvil</small></span><span class="go" aria-hidden="true">›</span>
+        </button>
+        <button class="app-card" type="button" data-app="pedidos" id="appPedidos">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8"/><path d="M12 13v8"/><path d="M7.5 5.5l9 5"/></svg></span>
+          <span class="txt"><b>Materiales</b><small class="dato" id="dPedidos">Antes de las 10, de lunes a viernes</small></span><span class="go" aria-hidden="true">›</span>
+        </button>
+        <button class="app-card croq" type="button" data-app="croquis" id="appCroquis">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg></span>
+          <span class="txt"><b>Croquis TRD</b><small class="dato" id="dCroquis">Postes, cliente y CTO</small></span><span class="go" aria-hidden="true">›</span>
+        </button>
+      </div>
+    </div>
+    <div class="apps-sec" id="secAgenda">
+      <div class="apps-tit">Mi agenda</div>
+      <div class="apps">
+        <button class="app-card pre" type="button" data-app="presentismo" id="appPre">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M7.5 18v-3M12 18v-5M16.5 18v-2"/></svg></span>
+          <span class="txt"><b>Presentismo</b><small class="dato" id="dPre">Tus días y pedidos cerrados</small></span><span class="go" aria-hidden="true">›</span>
+        </button>
+        <button class="app-card vac" type="button" data-app="vacaciones" id="appVac">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="15.5" cy="15.5" r="2.2"/><path d="M15.5 11.8v.8M15.5 18.4v.8M11.8 15.5h.8M18.4 15.5h.8"/></svg></span>
+          <span class="txt"><b>Vacaciones</b><small class="dato" id="dVac">Elegí tus semanas</small></span><span class="go" aria-hidden="true">›</span>
+        </button>
+        <button class="app-card fer" type="button" data-app="feriados" id="appFer">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8.5 15.5l2 2 5-5"/></svg></span>
+          <span class="txt"><b>Feriados y domingos</b><small class="dato" id="dFer">Contá si trabajás ese día</small></span><span class="go" aria-hidden="true">›</span>
+        </button>
+      </div>
+    </div>
+    <div class="apps-sec" id="secAdm">
+      <div class="apps-tit">Administración</div>
+      <div class="apps">
+        <button class="app-card adm" type="button" data-app="legajos" id="appLegajos">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 11l2 2 4-4"/></svg></span>
+          <span class="txt"><b>Legajos y permisos</b><small class="dato" id="dLegajos">Apps y PIN de cada técnico</small></span><span class="go" aria-hidden="true">›</span>
+        </button>
+      </div>
     </div>
     <p class="hint" id="sinApps" hidden>Todavía no tenés ninguna app habilitada. Pedile al administrador que te la habilite.</p>
   </section>
@@ -888,6 +931,9 @@ body.inicio .app-card.croq .ic { box-shadow: 0 0 14px rgba(167, 139, 250, .25); 
           <label><input type="radio" name="pzTipo" value="info" checked> Info <small>(se va al abrirlo)</small></label>
           <label><input type="radio" name="pzTipo" value="urgente"> Urgente <small>(pide "Entendido")</small></label>
         </div>
+      </div>
+      <div class="field"><span class="label">Imagen</span>
+        <div class="pz-imgs" id="pzImgs"></div>
       </div>
       <label class="field"><span class="label">Para quién</span>
         <select class="input" id="pzPara"><option value="TODOS">Todos</option></select>
@@ -1175,7 +1221,7 @@ const SIN_RESPUESTA = "El servidor no respondió. Revisá la señal y probá de 
 const LLAMADAS_LENTAS = ["exportarExcel", "exportarCombustible", "exportarVacaciones", "exportarJornadas", "leerSaldo", "enviarCombustible",
   "subirSeguro", "descargarSeguro", "publicarAviso", "publicarJornada", "mantenimiento"];
 const LLAMADAS_REPETIBLES = ["pronostico", "misAvisos", "misPedidos", "listarPedidos", "datosCombustible", "listarCombustible", "listarPatentes",
-  "listarLegajos", "listarAvisos", "datosVacaciones", "listarVacaciones", "configPush", "configAvisosCierre", "datosJornadas"];
+  "listarLegajos", "listarAvisos", "datosVacaciones", "listarVacaciones", "configPush", "configAvisosCierre", "datosJornadas", "resumenMenu"];
 function llamarUnaVez(fn, args) {
   let reloj = 0;
   const ctl = typeof AbortController === "function" ? new AbortController() : null;
@@ -1207,6 +1253,7 @@ function llamarServidor(fn, args) {
 function call(fn, ...args) {
   if (me && me.cred && args[0] === me.legajo) args[0] = me.cred;
   return llamarServidor(fn, args)
+    .then((r) => { if (RESUMEN_CAMBIA.includes(fn)) resumenT = 0; return r; }) // la tarjeta del menú se actualiza al volver
     .catch((ex) => {
       // Le cambiaron el PIN o cerraron sus sesiones: vuelve al ingreso
       if (String((ex && ex.message) || ex).includes("SESION_VENCIDA") && me) sesionCerrada();
@@ -1368,12 +1415,78 @@ function goMenu() {
   $("appFer").hidden = !puede("feriados");
   $("appPre").hidden = !puede("presentismo");
   $("sinApps").hidden = ["combustible", "pedidos", "croquis", "vacaciones", "feriados", "presentismo", "legajos"].some(puede);
+  // Secciones sin tarjetas visibles no aparecen; si queda una sola en la última fila, va a lo ancho
+  document.querySelectorAll("#vMenu .apps-sec").forEach((sec) => {
+    const vis = [...sec.querySelectorAll(".app-card")].filter((c) => !c.hidden);
+    sec.hidden = !vis.length;
+    vis.forEach((c, i) => c.classList.toggle("ancha", vis.length % 2 === 1 && i === vis.length - 1));
+  });
+  pintarResumen();
+  cargarResumen();
   show("vMenu");
   climaAbierto = false;
   cargarClima();
   cargarPizarra();
   pintarNotif();
   window.scrollTo(0, 0);
+}
+// ---------- Datos en vivo de las tarjetas del menú ----------
+// Se muestra al instante lo último guardado en el celular y se actualiza de fondo (como mucho cada 2 minutos).
+// Después de pedir materiales, combustible, vacaciones o responder un feriado se vuelve a pedir enseguida.
+const RESUMEN_CADA = 120000;
+const RESUMEN_CAMBIA = ["enviarPedido", "enviarCombustible", "reservarVacaciones", "quitarVacaciones", "responderJornada"];
+let resumen = null, resumenT = 0, resumenPidiendo = false;
+function resumenKey() { return "pm_resumen_" + (me ? me.legajo : ""); }
+function leerResumenGuardado() {
+  if (resumen && resumen.legajo === (me && me.legajo)) return resumen;
+  try { const r = JSON.parse(store.get(resumenKey()) || "null"); if (r) { resumen = r; resumenT = 0; } } catch { resumen = null; }
+  return resumen;
+}
+function datoMenu(id, texto, clase) {
+  const el = $(id); if (!el) return;
+  el.textContent = texto;
+  el.className = "dato" + (clase ? " " + clase : "");
+}
+function pintarResumen() {
+  if (!me) return;
+  const r = (leerResumenGuardado() || {}).datos || {};
+  const admin = !!me.pizarra, ahora = new Date();
+  const hoy = hoyIso();
+  const feriadoHoy = (me.feriados || []).some((f) => f.fecha === hoy);
+  const habil = ahora.getDay() >= 1 && ahora.getDay() <= 5 && !feriadoHoy;
+  // Combustible
+  if (r.combHoy) datoMenu("dComb", "Enviada hoy ✓", "ok");
+  else datoMenu("dComb", "Carga para el móvil");
+  // Materiales: se piden antes de las 10, de lunes a viernes
+  if (r.pedidoHoy) datoMenu("dPedidos", "Pedido hoy ✓", "ok");
+  else if (feriadoHoy) datoMenu("dPedidos", "Hoy es feriado: sin pedidos");
+  else if (habil && ahora.getHours() < 10) datoMenu("dPedidos", "Cierra a las 10:00", "warn");
+  else datoMenu("dPedidos", "Antes de las 10, de lunes a viernes");
+  // Presentismo
+  if (admin) datoMenu("dPre", "Estadísticas del equipo");
+  else if (r.presentismo != null) datoMenu("dPre", r.presentismo + "% este mes" + (r.cerrados ? " · " + r.cerrados + " cerrados" : ""), r.presentismo >= 90 ? "ok" : r.presentismo >= 75 ? "warn" : "alerta");
+  else datoMenu("dPre", "Tus días y pedidos cerrados");
+  // Vacaciones
+  if (admin) datoMenu("dVac", "Calendario del equipo");
+  else if (r.vacDias != null) datoMenu("dVac", r.vacDias ? (r.vacDias === 1 ? "Te queda 1 día" : "Te quedan " + r.vacDias + " días") : "Sin días disponibles");
+  else datoMenu("dVac", "Elegí tus semanas");
+  // Feriados y domingos
+  const fe = r.feriados;
+  if (fe && fe.pendientes) datoMenu("dFer", fe.pendientes === 1 ? ddmm(fe.proxima) + " sin responder" : fe.pendientes + " fechas sin responder", "alerta");
+  else if (fe && fe.proxima) datoMenu("dFer", "Respondido ✓", "ok");
+  else datoMenu("dFer", admin ? "Fechas y respuestas" : "Sin fechas para responder");
+}
+function cargarResumen(forzar) {
+  if (!me || resumenPidiendo) return;
+  if (!forzar && resumen && resumen.legajo === me.legajo && Date.now() - resumenT < RESUMEN_CADA) return;
+  resumenPidiendo = true;
+  const leg = me.legajo;
+  call("resumenMenu", leg).then((datos) => {
+    if (!me || me.legajo !== leg || !datos) return;
+    resumen = { legajo: leg, datos }; resumenT = Date.now();
+    store.set(resumenKey(), JSON.stringify(resumen));
+    if (app === "") pintarResumen();
+  }, () => {}).finally(() => { resumenPidiendo = false; });
 }
 // ---------- Pronóstico de la zona (en el menú) ----------
 // La zona es la del último pedido del técnico; si nunca pidió, puede elegirla (queda en el celular).
@@ -2034,6 +2147,13 @@ async function cargarPizarra() {
   try { pzAvisos = (await call("misAvisos", me.legajo)) || []; pzAvisosT = Date.now(); } catch { return; } finally { pzPidiendo = false; }
   if (me && app === "") pintarPizarra();
 }
+// Plantillas de imagen para los avisos (mismo nombre que AVI_IMAGENES en Code.gs)
+const PZ_IMAGENES = { urgente: "Urgente", felicitaciones: "Felicitaciones", capacitacion: "Capacitación", clima: "Corte / clima" };
+function pzBan(img) {
+  return PZ_IMAGENES[img] ? `<span class="pz-ban" style="background-image:url('avisos/${img}.jpg')"><span>${esc(PZ_IMAGENES[img])}</span></span>` : "";
+}
+$("pzImgs").innerHTML = `<label><input type="radio" name="pzImg" value="" checked><span class="pz-sin">Sin imagen</span></label>` +
+  Object.keys(PZ_IMAGENES).map((k) => `<label><input type="radio" name="pzImg" value="${k}">${pzBan(k)}</label>`).join("");
 function pintarPizarra() {
   // Los urgentes van en el cartel que tapa el menú; en la pizarra quedan solo los comunes
   const comunes = pzAvisos.filter((a) => a.tipo !== "urgente");
@@ -2044,7 +2164,7 @@ function pintarPizarra() {
   $("pzLista").innerHTML = comunes.map((a) => {
     const meta = `<span>${esc(a.autor.split(" ")[0] || "")} · ${esc(fechaCorta(a.fecha))}</span>`;
     const txt = a.texto ? `<span class="pz-txt">${esc(a.texto)}</span>` : "";
-    return `<button class="pz-item" type="button" data-pz="${esc(a.id)}"><b>${esc(a.titulo)}</b>${txt}<span class="pz-meta">${meta}<span class="pz-hint">${a.texto ? "Tocá para leer" : "Tocá para marcar leído"}</span></span></button>`;
+    return `<button class="pz-item" type="button" data-pz="${esc(a.id)}">${pzBan(a.imagen)}<b>${esc(a.titulo)}</b>${txt}<span class="pz-meta">${meta}<span class="pz-hint">${a.texto ? "Tocá para leer" : "Tocá para marcar leído"}</span></span></button>`;
   }).join("");
   pintarUrgente();
 }
@@ -2054,6 +2174,8 @@ function pintarUrgente() {
   if (!a) return;
   $("pzMCuenta").textContent = urg.length > 1 ? `1 de ${urg.length}` : "";
   $("pzMTit").textContent = a.titulo;
+  $("pzMBan").hidden = !PZ_IMAGENES[a.imagen];
+  if (PZ_IMAGENES[a.imagen]) { $("pzMBan").style.backgroundImage = `url('avisos/${a.imagen}.jpg')`; $("pzMBan").innerHTML = `<span>${esc(PZ_IMAGENES[a.imagen])}</span>`; }
   $("pzMTxt").textContent = a.texto || "";
   $("pzMTxt").hidden = !a.texto;
   $("pzMMeta").textContent = `${a.autor} · ${fechaCorta(a.fecha)}`;
@@ -2125,6 +2247,7 @@ async function cargarAvisosAdmin() {
       const recordar = a.vigente && a.faltan.length
         ? `<a class="pz-wa" target="_blank" rel="noopener" href="https:\/\/wa.me/?text=${encodeURIComponent(`Recordatorio de la pizarra de CONECTEC: falta que leas "${a.titulo}".${urg ? " Es URGENTE: entrá a la app y tocá Entendido." : " Entrá a la app y leelo."}\nFaltan: ${a.faltan.join(", ")}`)}">Recordar a ${a.faltan.length === 1 ? "1 técnico" : "los " + a.faltan.length} por WhatsApp</a>` : "";
       return `<div class="pz-adm${urg ? " urg" : ""}${a.vigente ? "" : " vencido"}">
+        ${pzBan(a.imagen)}
         <div style="display:flex;justify-content:space-between;gap:8px"><b>${esc(a.titulo)}</b><span class="hint" style="white-space:nowrap">${pct}%</span></div>
         ${a.texto ? `<div class="hint" style="white-space:pre-line">${esc(a.texto)}</div>` : ""}
         <div class="pz-bar"><i style="width:${pct}%"></i></div>
@@ -2184,10 +2307,12 @@ $("pzForm").addEventListener("submit", async (e) => {
     const r = await call("publicarAviso", me.legajo, {
       tipo: (document.querySelector('input[name="pzTipo"]:checked') || {}).value, titulo: $("pzTitulo").value, texto: $("pzTexto").value,
       para, desde: $("pzDesde").value, hasta: $("pzHasta").value,
+      imagen: (document.querySelector('input[name="pzImg"]:checked') || {}).value || "",
     });
     const n = (r && r.celulares) || 0;
     msg.className = "msg ok"; msg.textContent = "Publicado. Ya aparece en la pizarra de los técnicos." + (n ? " Les sonó el celular a " + n + (n === 1 ? " aparato." : " aparatos.") : "");
     $("pzTitulo").value = ""; $("pzTexto").value = "";
+    document.querySelector('input[name="pzImg"][value=""]').checked = true;
     cargarAvisosAdmin();
   } catch (ex) { msg.className = "msg err"; msg.textContent = errText(ex); }
   finally { $("pzBtn").disabled = false; $("pzBtn").textContent = "Publicar en la pizarra"; }
@@ -2723,7 +2848,7 @@ show("vLogin");
 })();
 
 // ---------- App instalable (solo en la versión de GitHub): instalar y avisar versiones nuevas ----------
-const VERSION = "20261203-7d4a23b0"; // lo completa armar-app.ps1 al publicar
+const VERSION = "20261203-4997e924"; // lo completa armar-app.ps1 al publicar
 const aviso = { el: $("appAviso"), txt: $("appAvisoTxt"), btn: $("appAvisoBtn"), accion: null, tipo: "" };
 function mostrarAviso(tipo, texto, boton, accion) {
   if (aviso.tipo === "version" && !aviso.el.hidden && tipo !== "version") return; // la versión nueva tiene prioridad

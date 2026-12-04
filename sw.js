@@ -1,11 +1,11 @@
 // Service worker de CONECTEC APP: guarda la pantalla para que abra rápido.
 // La pantalla siempre se pide primero a internet (así las versiones nuevas llegan solas);
 // si no hay señal, se usa la última guardada. Los datos (servidor de Google) nunca se guardan acá.
-const CACHE = "conectec-20261203-3d1ac706";
-const ARCHIVOS = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png", "favicon-32.png"];
+const CACHE = "conectec-20261203-7d4a23b0";
+const ARCHIVOS = ["./", "index.html", "manifest.webmanifest", "icon-192-v2.png", "icon-512-v2.png", "icon-maskable-512-v2.png", "apple-touch-icon-v2.png", "favicon-32-v2.png"];
 
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ARCHIVOS)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(ARCHIVOS.map((u) => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting()));
 });
 self.addEventListener("activate", (e) => {
   e.waitUntil(caches.keys()
@@ -36,7 +36,7 @@ self.addEventListener("push", (e) => {
   const d = p.data || {}, n = p.notification || {};
   const titulo = d.titulo || n.title || "CONECTEC";
   e.waitUntil(self.registration.showNotification(titulo, {
-    body: d.texto || n.body || "", icon: "icon-192.png", lang: "es-AR",
+    body: d.texto || n.body || "", icon: "icon-192-v2.png", lang: "es-AR",
     data: { ir: d.ir || "" },
   }));
 });

@@ -643,6 +643,44 @@ body.inicio .app-card.croq .ic { box-shadow: 0 0 14px rgba(167, 139, 250, .25); 
 .tino-form { display: flex; gap: 8px; padding: 10px 12px; padding-bottom: calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--surface); }
 .tino-form .input { flex: 1; }
 .tino-form .btn { width: auto; padding-inline: 16px; margin: 0; }
+.tino-cab .tino-cab-txt { width: auto; border-radius: 999px; padding: 0 14px; font: inherit; font-size: .85rem; font-weight: 600; }
+.tino-cab .tino-cab-txt + button { margin-left: 0; }
+.tino-rep-card { display: flex; align-items: center; gap: 12px; border: 1px solid var(--pulse); background: rgba(34,195,227,.1); border-radius: 12px; padding: 12px 14px; }
+.tino-rep-card > div { flex: 1; min-width: 0; }
+.tino-rep-card b { display: block; }
+.tino-rep-card small { display: block; color: var(--muted); font-size: .85rem; line-height: 1.35; margin-top: 2px; }
+.tino-rep-ir { flex: none; border: 0; border-radius: 999px; background: var(--pulse); color: #06222a; font: inherit; font-weight: 700; padding: 8px 16px; cursor: pointer; }
+.tino-rep-barra { height: 4px; background: var(--line); }
+.tino-rep-barra i { display: block; height: 100%; width: 0; background: var(--pulse); transition: width .3s; }
+.tino-rep-q { font-size: 1.1rem; line-height: 1.35; margin: 4px 0 6px; }
+.tino-op { text-align: left; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 10px; padding: 12px 14px; font: inherit; line-height: 1.35; cursor: pointer; }
+.tino-op:disabled { cursor: default; opacity: .75; }
+.tino-op.bien { border-color: var(--ok); background: rgba(111,207,151,.15); opacity: 1; }
+.tino-op.mal { border-color: var(--danger); background: rgba(242,130,122,.12); opacity: 1; }
+.tino-rep-exp { margin: 2px 0; font-weight: 600; }
+.tino-rep-exp.bien { color: var(--ok); } .tino-rep-exp.mal { color: var(--danger); }
+#tinoRepCuerpo .btn, .tino-rep-fin + .btn { margin-top: 6px; }
+.tino-rep-fin { text-align: center; padding: 30px 0 10px; }
+.tino-rep-fin .tr-num { font-family: "Space Grotesk", var(--font-display); font-size: 2.6rem; font-weight: 700; color: var(--pulse); }
+.tp-nav { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.tp-nav button { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: transparent; color: var(--ink); font-size: 1.2rem; cursor: pointer; }
+.tp-nav button:disabled { opacity: .3; cursor: default; }
+.tp-num { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; text-align: center; }
+.tp-num div { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 8px 4px; }
+.tp-num b { display: block; font-size: 1.4rem; }
+.tp-num small { color: var(--muted); font-size: .75rem; }
+.tp-lb { color: var(--muted); font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; margin-top: 6px; }
+.tp-sin { margin: 0; padding-left: 18px; color: var(--return); }
+.tp-tec { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; }
+.tp-tec-cab { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-bottom: 4px; }
+.tp-tec-cab span:not(.tp-tag) { color: var(--muted); font-size: .85rem; }
+.tp-it { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: start; padding: 6px 0; border-top: 1px solid var(--line); font-size: .88rem; line-height: 1.35; }
+.tp-h { color: var(--muted); font-family: var(--font-mono); font-size: .78rem; padding-top: 1px; }
+.tp-tag { font-size: .72rem; font-weight: 600; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+.tp-tag.ok { background: rgba(111,207,151,.18); color: var(--ok); }
+.tp-tag.no { background: rgba(242,130,122,.16); color: var(--danger); }
+.tp-tag.sf { background: rgba(229,154,90,.18); color: var(--return); }
+.tp-tag.vi { background: var(--line); color: var(--muted); }
 .tino-visor { position: fixed; inset: 0; z-index: 70; background: rgba(0,0,0,.92); display: flex; align-items: center; justify-content: center; padding: 12px; cursor: zoom-out; }
 .tino-visor img { max-width: 100%; max-height: 100%; border-radius: 8px; }
 </style>
@@ -720,6 +758,10 @@ body.inicio .app-card.croq .ic { box-shadow: 0 0 14px rgba(167, 139, 250, .25); 
     </div>
     <!-- Zona de planificación de mañana (la trae la tarea de las 15 hs desde DataFlow) -->
     <div class="m-zona" id="mZona" hidden></div>
+    <div class="tino-rep-card" id="tinoRepCard" hidden>
+      <div><b>🧠 Repaso de Tino</b><small id="tinoRepTxt"></small></div>
+      <button type="button" class="tino-rep-ir" id="tinoRepIr">Empezar</button>
+    </div>
     <!-- NOTIFICACIONES: invita a activarlas en este celular (solo en la app instalable y si Firebase está configurado) -->
     <div class="notif-card" id="notifCard" role="status" hidden>
       <span class="notif-ico" aria-hidden="true">🔔</span>
@@ -1248,9 +1290,17 @@ body.inicio .app-card.croq .ic { box-shadow: 0 0 14px rgba(167, 139, 250, .25); 
 </main>
 <div class="tino-capa" id="tinoCapa" role="dialog" aria-modal="true" aria-label="Tino, ayuda con Salesforce" hidden>
   <div class="tino-panel">
-    <div class="tino-cab"><svg class="tino-o tfo" viewBox="0 0 64 64" aria-hidden="true"><circle class="o-cubierta" cx="32" cy="32" r="26.75"/><circle class="o-fibra" style="--n:0" cx="32" cy="20" r="4"/><circle class="o-fibra" style="--n:1" cx="42.39" cy="26" r="4"/><circle class="o-fibra" style="--n:2" cx="42.39" cy="38" r="4"/><circle class="o-fibra" style="--n:3" cx="32" cy="44" r="4"/><circle class="o-fibra" style="--n:4" cx="21.61" cy="38" r="4"/><circle class="o-fibra" style="--n:5" cx="21.61" cy="26" r="4"/><circle class="o-brillo" cx="32" cy="32" r="9"/><circle class="o-nucleo" cx="32" cy="32" r="4.5"/></svg><div><b>Tino</b><small>Ayuda con Salesforce</small></div><button type="button" id="tinoCerrar" aria-label="Cerrar Tino">✕</button></div>
+    <div class="tino-cab"><svg class="tino-o tfo" viewBox="0 0 64 64" aria-hidden="true"><circle class="o-cubierta" cx="32" cy="32" r="26.75"/><circle class="o-fibra" style="--n:0" cx="32" cy="20" r="4"/><circle class="o-fibra" style="--n:1" cx="42.39" cy="26" r="4"/><circle class="o-fibra" style="--n:2" cx="42.39" cy="38" r="4"/><circle class="o-fibra" style="--n:3" cx="32" cy="44" r="4"/><circle class="o-fibra" style="--n:4" cx="21.61" cy="38" r="4"/><circle class="o-fibra" style="--n:5" cx="21.61" cy="26" r="4"/><circle class="o-brillo" cx="32" cy="32" r="9"/><circle class="o-nucleo" cx="32" cy="32" r="4.5"/></svg><div><b>Tino</b><small>Ayuda con Salesforce</small></div><button type="button" class="tino-cab-txt" id="tinoPanelBtn" hidden>Consultas</button><button type="button" id="tinoCerrar" aria-label="Cerrar Tino">✕</button></div>
     <div class="tino-chat" id="tinoChat" aria-live="polite"></div>
+    <div class="tino-chat tino-panel-adm" id="tinoPanel" hidden></div>
     <form class="tino-form" id="tinoForm" autocomplete="off"><input class="input" id="tinoQ" maxlength="300" placeholder="Ej: no me deja cerrar la orden" enterkeyhint="send"><button class="btn" type="submit">Preguntar</button></form>
+  </div>
+</div>
+<div class="tino-capa" id="tinoRepCapa" role="dialog" aria-modal="true" aria-label="Repaso de Tino" hidden>
+  <div class="tino-panel">
+    <div class="tino-cab"><svg class="tino-o tfo" viewBox="0 0 64 64" aria-hidden="true"><circle class="o-cubierta" cx="32" cy="32" r="26.75"/><circle class="o-fibra" style="--n:0" cx="32" cy="20" r="4"/><circle class="o-fibra" style="--n:1" cx="42.39" cy="26" r="4"/><circle class="o-fibra" style="--n:2" cx="42.39" cy="38" r="4"/><circle class="o-fibra" style="--n:3" cx="32" cy="44" r="4"/><circle class="o-fibra" style="--n:4" cx="21.61" cy="38" r="4"/><circle class="o-fibra" style="--n:5" cx="21.61" cy="26" r="4"/><circle class="o-brillo" cx="32" cy="32" r="9"/><circle class="o-nucleo" cx="32" cy="32" r="4.5"/></svg><div><b>Repaso</b><small id="tinoRepPaso"></small></div><button type="button" id="tinoRepCerrar" aria-label="Cerrar repaso">✕</button></div>
+    <div class="tino-rep-barra"><i id="tinoRepBarra"></i></div>
+    <div class="tino-chat" id="tinoRepCuerpo"></div>
   </div>
 </div>
 <div class="tino-visor" id="tinoVisor" hidden><img id="tinoVisorImg" alt="Captura de la ficha"></div>
@@ -1308,7 +1358,7 @@ const SIN_RESPUESTA = "El servidor no respondió. Revisá la señal y probá de 
 const LLAMADAS_LENTAS = ["exportarExcel", "exportarCombustible", "exportarVacaciones", "exportarJornadas", "leerSaldo", "enviarCombustible",
   "subirSeguro", "descargarSeguro", "publicarAviso", "publicarJornada", "mantenimiento"];
 const LLAMADAS_REPETIBLES = ["pronostico", "misAvisos", "misPedidos", "listarPedidos", "datosCombustible", "listarCombustible", "listarPatentes",
-  "listarLegajos", "listarAvisos", "datosVacaciones", "listarVacaciones", "configPush", "configAvisosCierre", "datosJornadas", "resumenMenu", "tinoDatos", "tinoCaptura"];
+  "listarLegajos", "listarAvisos", "datosVacaciones", "listarVacaciones", "configPush", "configAvisosCierre", "datosJornadas", "resumenMenu", "tinoDatos", "tinoCaptura", "tinoPanel"];
 function llamarUnaVez(fn, args) {
   let reloj = 0;
   const ctl = typeof AbortController === "function" ? new AbortController() : null;
@@ -1626,6 +1676,7 @@ function abrirTino() {
   $("tinoGlobo").hidden = true;
   const { st, guardar } = tinoEstado(); st.usado = true; guardar();
   $("tinoCapa").hidden = false;
+  $("tinoPanelBtn").hidden = !(me && me.pizarra);
   document.body.style.overflow = "hidden";
   if ($("tinoChat").childElementCount) return;
   const pal = String((me && me.nombre) || "").trim().split(/\s+/), nom = pal[1] || pal[0] || ""; // "APELLIDO NOMBRE"
@@ -1715,6 +1766,114 @@ function tinoMostrar(f, q, anotar) {
   tinoChips([["👍 Me sirvió", (b) => dar("SIRVIO", b)], ["👎 No me sirvió", (b) => dar("NO_SIRVIO", b)]], c);
   tinoAgregar(c);
 }
+// ---------- Tino: repaso del día siguiente ----------
+// El servidor arma 3 preguntas sobre las fichas que el técnico consultó (último día con consultas).
+// Al terminar se anota en la hoja "TINO repaso"; si no hay señal, se reintenta la próxima vez que abre el menú.
+let tinoRep = null, tinoRepI = 0, tinoRepOk = 0;
+function pintarRepaso(rp) {
+  const card = $("tinoRepCard"), leg = me ? me.legajo : "";
+  let pend = null; try { pend = JSON.parse(store.get("pm_tino_rep_pend_" + leg) || "null"); } catch { pend = null; }
+  if (pend) call("tinoRepasoHecho", me.legajo, pend.de, pend.ok, pend.n).then(() => store.set("pm_tino_rep_pend_" + leg, null), () => {});
+  if (!rp || !rp.preguntas || !rp.preguntas.length || store.get("pm_tino_rep_" + leg) === rp.de) { card.hidden = true; tinoRep = null; return; }
+  tinoRep = rp;
+  const cuando = rp.de === hoyIso(-1) ? "Ayer" : "El " + DIAS[fechaUTC(rp.de).getUTCDay()] + " " + ddmm(rp.de);
+  const t = rp.titulos || [];
+  const sobre = t.length === 1 ? " sobre «" + t[0].charAt(0).toLowerCase() + t[0].slice(1) + "»" : t.length ? " sobre " + t.length + " temas" : "";
+  $("tinoRepTxt").textContent = cuando + " le preguntaste a Tino" + sobre + ". " + rp.preguntas.length + (rp.preguntas.length === 1 ? " pregunta" : " preguntas") + ", 1 minuto.";
+  card.hidden = false;
+}
+$("tinoRepIr").addEventListener("click", () => abrirRepaso());
+$("tinoRepCerrar").addEventListener("click", () => cerrarRepaso());
+function abrirRepaso() {
+  if (!tinoRep) return;
+  tinoRepI = 0; tinoRepOk = 0;
+  $("tinoRepCapa").hidden = false;
+  document.body.style.overflow = "hidden";
+  tinoRepPregunta();
+}
+function cerrarRepaso() {
+  $("tinoRepCapa").hidden = true;
+  document.body.style.overflow = "";
+}
+function tinoRepPregunta() {
+  const q = tinoRep.preguntas[tinoRepI], n = tinoRep.preguntas.length, c = $("tinoRepCuerpo");
+  $("tinoRepPaso").textContent = "Pregunta " + (tinoRepI + 1) + " de " + n;
+  $("tinoRepBarra").style.width = Math.round(tinoRepI * 100 / n) + "%";
+  c.innerHTML = `<h3 class="tino-rep-q">${esc(q.p)}</h3>`;
+  q.ops.forEach((o, i) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "tino-op"; b.textContent = o;
+    b.addEventListener("click", () => responder(i));
+    c.appendChild(b);
+  });
+  c.scrollTop = 0;
+  function responder(i) {
+    c.querySelectorAll(".tino-op").forEach((b, j) => { b.disabled = true; if (j === q.ok) b.classList.add("bien"); else if (j === i) b.classList.add("mal"); });
+    const bien = i === q.ok;
+    if (bien) tinoRepOk++;
+    const m = document.createElement("p");
+    m.className = "tino-rep-exp " + (bien ? "bien" : "mal");
+    m.textContent = (bien ? "¡Bien! " : "No era esa: la correcta está en verde. ") + (q.exp || "");
+    c.appendChild(m);
+    const sig = document.createElement("button");
+    sig.type = "button"; sig.className = "btn"; sig.textContent = tinoRepI + 1 < n ? "Siguiente" : "Ver resultado";
+    sig.addEventListener("click", () => { tinoRepI++; if (tinoRepI < n) tinoRepPregunta(); else tinoRepFin(); });
+    c.appendChild(sig);
+    sig.scrollIntoView({ block: "end", behavior: "smooth" });
+  }
+}
+function tinoRepFin() {
+  const n = tinoRep.preguntas.length, ok = tinoRepOk, de = tinoRep.de, leg = me.legajo, c = $("tinoRepCuerpo");
+  $("tinoRepBarra").style.width = "100%";
+  $("tinoRepPaso").textContent = "Terminado";
+  const msj = ok === n ? "¡Excelente! Lo tenés clarísimo." : ok * 2 >= n ? "¡Bien! Si querés, repasá la ficha en Tino." : "Repasá las fichas en Tino, así la próxima sale perfecta.";
+  c.innerHTML = `<div class="tino-rep-fin"><div class="tr-num">${ok} de ${n}</div><p>${esc(msj)}</p></div>`;
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "btn"; b.textContent = "Volver al menú";
+  b.addEventListener("click", () => cerrarRepaso());
+  c.appendChild(b);
+  store.set("pm_tino_rep_" + leg, de);
+  $("tinoRepCard").hidden = true;
+  call("tinoRepasoHecho", leg, de, ok, n).catch(() => store.set("pm_tino_rep_pend_" + leg, JSON.stringify({ de, ok, n })));
+}
+// ---------- Tino: consultas (solo admins, desde el botón "Consultas" del chat) ----------
+let tinoPanelDia = "";
+$("tinoPanelBtn").addEventListener("click", () => {
+  const ver = $("tinoPanel").hidden;
+  $("tinoPanel").hidden = !ver; $("tinoChat").hidden = ver; $("tinoForm").hidden = ver;
+  $("tinoPanelBtn").textContent = ver ? "Chat" : "Consultas";
+  if (ver) cargarTinoPanel(tinoPanelDia);
+});
+function cargarTinoPanel(dia) {
+  const el = $("tinoPanel");
+  el.innerHTML = '<p class="hint">Cargando consultas…</p>';
+  call("tinoPanel", me.legajo, dia || "").then(pintarTinoPanel, (ex) => { el.innerHTML = `<p class="msg err">${esc((ex && ex.message) || SIN_SENAL)}</p>`; });
+}
+function pintarTinoPanel(r) {
+  tinoPanelDia = r.dia;
+  const mover = (n) => { const d = fechaUTC(r.dia); d.setUTCDate(d.getUTCDate() + n); return ymdUTC(d); };
+  const nom = r.dia === r.hoy ? "Hoy" : mover(1) === r.hoy ? "Ayer" : "";
+  const dia = DIAS[fechaUTC(r.dia).getUTCDay()] + " " + ddmm(r.dia);
+  const ESTADOS = { ok: ["ok", "sirvió"], no: ["no", "no sirvió"], ayuda: ["no", "pidió ayuda"], sin: ["sf", "sin ficha"], vista: ["vi", "sin respuesta"] };
+  const nombre = (s) => String(s || "").toLowerCase().replace(/(^|\s)\S/g, (x) => x.toUpperCase());
+  let h = `<div class="tp-nav"><button type="button" data-d="${mover(-1)}" aria-label="Día anterior">‹</button>
+    <div><b>${esc(nom ? nom + ", " + dia : dia.charAt(0).toUpperCase() + dia.slice(1))}</b></div>
+    <button type="button" data-d="${mover(1)}" aria-label="Día siguiente"${r.dia >= r.hoy ? " disabled" : ""}>›</button></div>
+    <div class="tp-num"><div><b>${r.preguntas}</b><small>preguntas</small></div><div><b>${r.tecnicos}</b><small>técnicos</small></div><div><b>${r.sinFicha.length}</b><small>sin ficha</small></div></div>`;
+  if (!r.lista.length) h += '<p class="hint">Nadie le preguntó a Tino ese día.</p>';
+  if (r.sinFicha.length) h += `<div class="tp-lb">Preguntas sin ficha (para armar)</div><ul class="tp-sin">${r.sinFicha.map((q) => `<li>«${esc(q)}»</li>`).join("")}</ul>`;
+  if (r.lista.length) h += '<div class="tp-lb">Por técnico</div>';
+  r.lista.forEach((t) => {
+    const rep = t.repaso ? `<span class="tp-tag ${t.repaso.aciertos === t.repaso.total ? "ok" : t.repaso.aciertos * 2 >= t.repaso.total ? "vi" : "no"}">repaso ${t.repaso.aciertos}/${t.repaso.total}</span>`
+      : t.repaso === null ? '<span class="tp-tag vi">repaso sin hacer</span>' : "";
+    h += `<div class="tp-tec"><div class="tp-tec-cab"><b>${esc(nombre(t.nombre))}</b><span>${t.items.length} ${t.items.length === 1 ? "pregunta" : "preguntas"}</span>${rep}</div>` +
+      t.items.map((x) => { const e = ESTADOS[x.estado] || ESTADOS.vista;
+        return `<div class="tp-it"><span class="tp-h">${esc(x.hora)}</span><span class="tp-q">«${esc(x.pregunta)}»${x.ficha ? ` → ${esc(x.ficha)}` : ""}</span><span class="tp-tag ${e[0]}">${e[1]}</span></div>`; }).join("") + "</div>";
+  });
+  const el = $("tinoPanel");
+  el.innerHTML = h;
+  el.querySelectorAll(".tp-nav button[data-d]").forEach((b) => b.addEventListener("click", () => cargarTinoPanel(b.dataset.d)));
+}
 function pintarResumen() {
   if (!me) return;
   const r = (leerResumenGuardado() || {}).datos || {};
@@ -1746,6 +1905,7 @@ function pintarResumen() {
   pintarLider(r.lider);
   pintarZona(r.zona);
   pintarTino(r.tino);
+  pintarRepaso(r.repaso);
 }
 // Cartel de aliento para el que más instaló (se puede cerrar; vuelve al día siguiente)
 const MESES_LARGOS = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
@@ -3156,7 +3316,7 @@ show("vLogin");
 })();
 
 // ---------- App instalable (solo en la versión de GitHub): instalar y avisar versiones nuevas ----------
-const VERSION = "20261208-685a8ffc"; // lo completa armar-app.ps1 al publicar
+const VERSION = "20261208-ec47035e"; // lo completa armar-app.ps1 al publicar
 const aviso = { el: $("appAviso"), txt: $("appAvisoTxt"), btn: $("appAvisoBtn"), accion: null, tipo: "" };
 function mostrarAviso(tipo, texto, boton, accion) {
   if (aviso.tipo === "version" && !aviso.el.hidden && tipo !== "version") return; // la versión nueva tiene prioridad

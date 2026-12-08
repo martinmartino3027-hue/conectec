@@ -605,6 +605,46 @@ body.inicio .app-card.croq .ic { box-shadow: 0 0 14px rgba(167, 139, 250, .25); 
 @keyframes splashBar { 0% { transform: translateX(-100%); } 100% { transform: translateX(250%); } }
 @keyframes splashPulso { 0% { stroke-dashoffset: 18; } 60%, 100% { stroke-dashoffset: 0; } }
 @keyframes splashLate { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.18); } }
+
+/* Tino: botón de ayuda con Salesforce (abajo a la derecha del menú), globito y chat */
+.tino-fab-w { position: fixed; right: 16px; bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 40; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; pointer-events: none; }
+.tino-fab-w > * { pointer-events: auto; }
+.tino-fab { position: relative; width: 62px; height: 62px; border-radius: 20px; background: var(--surface); border: 1px solid var(--line); color: var(--ink); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; box-shadow: 0 6px 18px rgba(0,0,0,.35); cursor: pointer; padding: 0; font: inherit; }
+.tino-fab .tfo { width: 28px; height: 28px; margin: 0; }
+.tino-fab span { font-family: "Space Grotesk", var(--font-display); font-size: .62rem; font-weight: 700; letter-spacing: .08em; color: var(--pulse); }
+.tino-fab i { position: absolute; top: -4px; right: -4px; width: 14px; height: 14px; border-radius: 50%; background: #22c55e; border: 2px solid var(--bg); }
+.tino-globo { position: relative; max-width: 220px; margin-right: 4px; background: var(--surface); border: 1px solid var(--pulse); color: var(--ink); font-size: .9rem; line-height: 1.35; padding: 9px 12px; border-radius: 14px 14px 4px 14px; box-shadow: 0 6px 18px rgba(0,0,0,.35); cursor: pointer; animation: tinoEntra .25s ease-out; }
+.tino-globo-x { position: absolute; top: -9px; left: -9px; width: 22px; height: 22px; border-radius: 50%; border: 0; background: var(--line); color: var(--ink); font-size: 12px; line-height: 22px; padding: 0; cursor: pointer; }
+@keyframes tinoEntra { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.tino-capa { position: fixed; inset: 0; z-index: 60; background: var(--bg); display: flex; justify-content: center; }
+.tino-capa[hidden], .tino-visor[hidden], .tino-fab-w[hidden], .tino-globo[hidden] { display: none; }
+.tino-panel { width: 100%; max-width: 560px; height: 100%; display: flex; flex-direction: column; }
+.tino-cab { display: flex; align-items: center; gap: 10px; padding: 12px 14px; padding-top: calc(12px + env(safe-area-inset-top)); border-bottom: 1px solid var(--line); background: var(--surface); }
+.tino-cab .tfo { width: 34px; height: 34px; margin: 0; }
+.tino-cab b { display: block; font-family: "Space Grotesk", var(--font-display); font-size: 1.1rem; }
+.tino-cab small { color: var(--muted); font-size: .8rem; }
+.tino-cab button { margin-left: auto; width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); background: transparent; color: var(--ink); font-size: 1rem; cursor: pointer; }
+.tino-chat { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.tino-msg { max-width: 85%; padding: 9px 12px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); line-height: 1.4; white-space: pre-wrap; }
+.tino-msg.yo { align-self: flex-end; background: var(--accent-soft); border-color: transparent; }
+.tino-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.tino-chip { border: 1px solid var(--pulse); background: transparent; color: var(--ink); border-radius: 999px; padding: 6px 12px; font: inherit; font-size: .88rem; cursor: pointer; }
+.tino-chip:disabled { opacity: .5; cursor: default; }
+.tino-ficha { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+.tino-ficha .cat { color: var(--muted); font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; }
+.tino-ficha h3 { margin: 2px 0 8px; font-size: 1.05rem; }
+.tino-ficha .borr { display: inline-block; font-size: .7rem; font-weight: 700; color: var(--return); border: 1px solid var(--return); border-radius: 4px; padding: 0 5px; margin-left: 6px; vertical-align: 2px; }
+.tino-ficha ol { list-style: none; padding: 0; margin: 0; counter-reset: paso; }
+.tino-ficha li { counter-increment: paso; display: flex; gap: 10px; margin: 7px 0; line-height: 1.4; }
+.tino-ficha li::before { content: counter(paso); flex: none; width: 24px; height: 24px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); font-weight: 700; font-size: .8rem; display: flex; align-items: center; justify-content: center; }
+.tino-cap { display: block; margin: 10px auto 0; max-width: 100%; max-height: 340px; border-radius: 10px; border: 1px solid var(--line); cursor: zoom-in; }
+.tino-cap-esp { margin-top: 10px; color: var(--muted); font-size: .85rem; text-align: center; }
+.tino-ficha .tino-chips { margin-top: 12px; }
+.tino-form { display: flex; gap: 8px; padding: 10px 12px; padding-bottom: calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--surface); }
+.tino-form .input { flex: 1; }
+.tino-form .btn { width: auto; padding-inline: 16px; margin: 0; }
+.tino-visor { position: fixed; inset: 0; z-index: 70; background: rgba(0,0,0,.92); display: flex; align-items: center; justify-content: center; padding: 12px; cursor: zoom-out; }
+.tino-visor img { max-width: 100%; max-height: 100%; border-radius: 8px; }
 </style>
 </head>
 <body>
@@ -753,6 +793,11 @@ body.inicio .app-card.croq .ic { box-shadow: 0 0 14px rgba(167, 139, 250, .25); 
       </div>
     </div>
     <p class="hint" id="sinApps" hidden>Todavía no tenés ninguna app habilitada. Pedile al administrador que te la habilite.</p>
+    <!-- Tino: botón de ayuda con Salesforce (lo muestra pintarTino si hay fichas) -->
+    <div class="tino-fab-w" id="tinoFabW" hidden>
+      <div class="tino-globo" id="tinoGlobo" role="status" hidden><button class="tino-globo-x" id="tinoGloboX" type="button" aria-label="Cerrar">✕</button><span id="tinoGloboTxt"></span></div>
+      <button class="tino-fab" id="tinoFab" type="button" aria-label="Abrir Tino, ayuda con Salesforce"><i aria-hidden="true"></i><svg class="tino-o tfo" viewBox="0 0 64 64" aria-hidden="true"><circle class="o-cubierta" cx="32" cy="32" r="26.75"/><circle class="o-fibra" style="--n:0" cx="32" cy="20" r="4"/><circle class="o-fibra" style="--n:1" cx="42.39" cy="26" r="4"/><circle class="o-fibra" style="--n:2" cx="42.39" cy="38" r="4"/><circle class="o-fibra" style="--n:3" cx="32" cy="44" r="4"/><circle class="o-fibra" style="--n:4" cx="21.61" cy="38" r="4"/><circle class="o-fibra" style="--n:5" cx="21.61" cy="26" r="4"/><circle class="o-brillo" cx="32" cy="32" r="9"/><circle class="o-nucleo" cx="32" cy="32" r="4.5"/></svg><span>TINO</span></button>
+    </div>
   </section>
 
   <nav class="tabs" id="tabs" hidden role="tablist">
@@ -1201,6 +1246,14 @@ body.inicio .app-card.croq .ic { box-shadow: 0 0 14px rgba(167, 139, 250, .25); 
     <span class="tino" role="img" aria-label="TINO">T<svg class="tino-i" viewBox="0 0 20 64" aria-hidden="true"><defs><clipPath id="tinoClip"><rect x="8" y="15" width="4" height="49" rx="2"/></clipPath></defs><circle class="tino-halo" cx="10" cy="8" r="8"/><circle class="tino-dot tino-cab" cx="10" cy="8" r="4.5"/><rect class="tino-track" x="8" y="15" width="4" height="49" rx="2"/><g clip-path="url(#tinoClip)"><rect class="tino-dot tino-seg" x="8" y="31" width="4" height="15" rx="2"/></g></svg>N<svg class="tino-o" viewBox="0 0 64 64" aria-hidden="true"><circle class="o-cubierta" cx="32" cy="32" r="26.75"/><circle class="o-fibra" style="--n:0" cx="32" cy="20" r="4"/><circle class="o-fibra" style="--n:1" cx="42.39" cy="26" r="4"/><circle class="o-fibra" style="--n:2" cx="42.39" cy="38" r="4"/><circle class="o-fibra" style="--n:3" cx="32" cy="44" r="4"/><circle class="o-fibra" style="--n:4" cx="21.61" cy="38" r="4"/><circle class="o-fibra" style="--n:5" cx="21.61" cy="26" r="4"/><circle class="o-brillo" cx="32" cy="32" r="9"/><circle class="o-nucleo" cx="32" cy="32" r="4.5"/></svg></span>
   </footer>
 </main>
+<div class="tino-capa" id="tinoCapa" role="dialog" aria-modal="true" aria-label="Tino, ayuda con Salesforce" hidden>
+  <div class="tino-panel">
+    <div class="tino-cab"><svg class="tino-o tfo" viewBox="0 0 64 64" aria-hidden="true"><circle class="o-cubierta" cx="32" cy="32" r="26.75"/><circle class="o-fibra" style="--n:0" cx="32" cy="20" r="4"/><circle class="o-fibra" style="--n:1" cx="42.39" cy="26" r="4"/><circle class="o-fibra" style="--n:2" cx="42.39" cy="38" r="4"/><circle class="o-fibra" style="--n:3" cx="32" cy="44" r="4"/><circle class="o-fibra" style="--n:4" cx="21.61" cy="38" r="4"/><circle class="o-fibra" style="--n:5" cx="21.61" cy="26" r="4"/><circle class="o-brillo" cx="32" cy="32" r="9"/><circle class="o-nucleo" cx="32" cy="32" r="4.5"/></svg><div><b>Tino</b><small>Ayuda con Salesforce</small></div><button type="button" id="tinoCerrar" aria-label="Cerrar Tino">✕</button></div>
+    <div class="tino-chat" id="tinoChat" aria-live="polite"></div>
+    <form class="tino-form" id="tinoForm" autocomplete="off"><input class="input" id="tinoQ" maxlength="300" placeholder="Ej: no me deja cerrar la orden" enterkeyhint="send"><button class="btn" type="submit">Preguntar</button></form>
+  </div>
+</div>
+<div class="tino-visor" id="tinoVisor" hidden><img id="tinoVisorImg" alt="Captura de la ficha"></div>
 
 <script>
 // Orden y códigos tal cual la planilla "pedidos de materiales.xlsx"
@@ -1255,7 +1308,7 @@ const SIN_RESPUESTA = "El servidor no respondió. Revisá la señal y probá de 
 const LLAMADAS_LENTAS = ["exportarExcel", "exportarCombustible", "exportarVacaciones", "exportarJornadas", "leerSaldo", "enviarCombustible",
   "subirSeguro", "descargarSeguro", "publicarAviso", "publicarJornada", "mantenimiento"];
 const LLAMADAS_REPETIBLES = ["pronostico", "misAvisos", "misPedidos", "listarPedidos", "datosCombustible", "listarCombustible", "listarPatentes",
-  "listarLegajos", "listarAvisos", "datosVacaciones", "listarVacaciones", "configPush", "configAvisosCierre", "datosJornadas", "resumenMenu"];
+  "listarLegajos", "listarAvisos", "datosVacaciones", "listarVacaciones", "configPush", "configAvisosCierre", "datosJornadas", "resumenMenu", "tinoDatos", "tinoCaptura"];
 function llamarUnaVez(fn, args) {
   let reloj = 0;
   const ctl = typeof AbortController === "function" ? new AbortController() : null;
@@ -1455,6 +1508,7 @@ function goMenu() {
     sec.hidden = !vis.length;
     vis.forEach((c, i) => c.classList.toggle("ancha", vis.length % 2 === 1 && i === vis.length - 1));
   });
+  tinoGloboMenu = false;
   pintarResumen();
   cargarResumen();
   show("vMenu");
@@ -1496,6 +1550,171 @@ function pintarZona(z) {
   else { el.hidden = true; return; }
   el.hidden = false;
 }
+// ---------- Tino: ayuda con Salesforce ----------
+// Las fichas las carga Martín en la hoja TINO. La app busca por palabras clave; si no encuentra,
+// el servidor le pregunta a Gemini cuál ficha corresponde. El globito sale como mucho 2 veces por día.
+let tinoFichas = null, tinoGloboMenu = false, tinoGloboReloj = 0;
+const tinoCaps = {};
+const TINO_VACIAS = new Set("que como para con por una uno unos los las del una ese esta este esto hay tengo hago puedo quiero sale salir donde cuando porque".split(" "));
+function tinoNorm(s) { return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
+function tinoPalabras(s) { return tinoNorm(s).split(/[^a-z0-9]+/).filter((w) => w.length > 2 && !TINO_VACIAS.has(w)); }
+function tinoParecida(a, b) { return a === b || (a.length >= 5 && b.length >= 5 && a.slice(0, 5) === b.slice(0, 5)); }
+// {mejor, otras}: la ficha que más se parece a la pregunta (y las que le siguen de cerca)
+function tinoBuscar(q) {
+  const qn = " " + tinoNorm(q).replace(/[^a-z0-9]+/g, " ") + " ", ws = tinoPalabras(q);
+  const notas = (tinoFichas || []).map((f) => {
+    const tit = tinoPalabras(f.titulo.replace(/\(EJEMPLO\)/i, "")), cla = tinoPalabras(f.claves.join(" "));
+    let n = 0;
+    ws.forEach((w) => { if (tit.some((x) => tinoParecida(w, x))) n += 3; else if (cla.some((x) => tinoParecida(w, x))) n += 2; });
+    f.claves.forEach((c) => { const cn = tinoNorm(c).replace(/[^a-z0-9]+/g, " ").trim(); if (cn.includes(" ") && qn.includes(" " + cn + " ")) n += 3; });
+    return { f, n };
+  }).filter((x) => x.n >= 2).sort((a, b) => b.n - a.n);
+  if (!notas.length) return { mejor: null, otras: [] };
+  return { mejor: notas[0].f, otras: notas.slice(1, 3).filter((x) => x.n >= notas[0].n - 1).map((x) => x.f) };
+}
+function tinoEstado() {
+  const k = "pm_tino_" + (me ? me.legajo : ""), hoy = hoyIso();
+  let st = {}; try { st = JSON.parse(store.get(k) || "{}") || {}; } catch { st = {}; }
+  if (st.dia !== hoy) st = { dia: hoy, n: 0, x: false, usado: false, ayer: st.frase || "", frase: "" };
+  return { st, guardar: () => store.set(k, JSON.stringify(st)) };
+}
+function pintarTino(t) {
+  $("tinoFabW").hidden = !t;
+  if (!t) { $("tinoGlobo").hidden = true; return; }
+  if (tinoGloboMenu) return; // una vez por cada vez que se abre el menú
+  tinoGloboMenu = true;
+  const { st, guardar } = tinoEstado();
+  const frases = (t.frases || []).filter(Boolean);
+  if (st.x || st.usado || st.n >= 2 || !frases.length) return;
+  let opciones = frases.filter((f) => f !== st.ayer && f !== st.frase);
+  if (!opciones.length) opciones = frases;
+  const frase = opciones[Math.floor(Math.random() * opciones.length)];
+  st.n++; st.frase = frase; guardar();
+  clearTimeout(tinoGloboReloj);
+  tinoGloboReloj = setTimeout(() => {
+    if (app !== "" || $("vMenu").hidden) return;
+    $("tinoGloboTxt").textContent = frase;
+    $("tinoGlobo").hidden = false;
+    tinoGloboReloj = setTimeout(() => { $("tinoGlobo").hidden = true; }, 8000);
+  }, 1500);
+}
+$("tinoGloboX").addEventListener("click", (e) => {
+  e.stopPropagation();
+  const { st, guardar } = tinoEstado(); st.x = true; guardar();
+  $("tinoGlobo").hidden = true;
+});
+$("tinoGlobo").addEventListener("click", () => abrirTino());
+$("tinoFab").addEventListener("click", () => abrirTino());
+$("tinoCerrar").addEventListener("click", () => cerrarTino());
+$("tinoVisor").addEventListener("click", () => { $("tinoVisor").hidden = true; });
+function tinoAgregar(el) { $("tinoChat").appendChild(el); el.scrollIntoView({ block: "end", behavior: "smooth" }); return el; }
+function tinoMsg(texto, yo) {
+  const d = document.createElement("div");
+  d.className = "tino-msg" + (yo ? " yo" : "");
+  d.textContent = texto;
+  return tinoAgregar(d);
+}
+function tinoChips(lista, dentro) {
+  const d = document.createElement("div");
+  d.className = "tino-chips";
+  lista.forEach(([txt, fn]) => { const b = document.createElement("button"); b.type = "button"; b.className = "tino-chip"; b.textContent = txt; b.addEventListener("click", () => fn(b)); d.appendChild(b); });
+  return dentro ? (dentro.appendChild(d), d) : tinoAgregar(d);
+}
+function tinoTitulo(f) { return f.titulo.replace(/\s*\(EJEMPLO\)\s*/i, " (ejemplo)").trim(); }
+function abrirTino() {
+  clearTimeout(tinoGloboReloj);
+  $("tinoGlobo").hidden = true;
+  const { st, guardar } = tinoEstado(); st.usado = true; guardar();
+  $("tinoCapa").hidden = false;
+  document.body.style.overflow = "hidden";
+  if ($("tinoChat").childElementCount) return;
+  const pal = String((me && me.nombre) || "").trim().split(/\s+/), nom = pal[1] || pal[0] || ""; // "APELLIDO NOMBRE"
+  tinoMsg("Hola" + (nom ? ", " + nom.charAt(0) + nom.slice(1).toLowerCase() : "") + ". ¿Con qué te trabaste en Salesforce? Escribilo como te salga o tocá un tema.");
+  const espera = tinoMsg("Cargando temas…");
+  call("tinoDatos", me.legajo).then((lista) => {
+    tinoFichas = lista || [];
+    store.set("pm_tino_fichas", JSON.stringify(tinoFichas));
+    espera.remove();
+    tinoTemas();
+  }, (ex) => {
+    try { tinoFichas = JSON.parse(store.get("pm_tino_fichas") || "null"); } catch { tinoFichas = null; }
+    espera.remove();
+    if (tinoFichas && tinoFichas.length) tinoTemas();
+    else tinoMsg((ex && ex.message) || SIN_SENAL);
+  });
+}
+function tinoTemas() {
+  if (!tinoFichas.length) { tinoMsg("Todavía no hay fichas cargadas."); return; }
+  tinoChips(tinoFichas.slice(0, 8).map((f) => [tinoTitulo(f), () => tinoMostrar(f, tinoTitulo(f), true)]));
+}
+function cerrarTino() {
+  $("tinoCapa").hidden = true;
+  $("tinoVisor").hidden = true;
+  document.body.style.overflow = "";
+}
+$("tinoForm").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const q = $("tinoQ").value.trim();
+  if (!q) { $("tinoQ").focus(); return; }
+  if (!tinoFichas) return;
+  $("tinoQ").value = "";
+  tinoPreguntar(q);
+});
+function tinoPreguntar(q) {
+  tinoMsg(q, true);
+  const r = tinoBuscar(q);
+  if (r.mejor) {
+    tinoMostrar(r.mejor, q, false);
+    call("tinoPreguntar", me.legajo, q, r.mejor.id).catch(() => {});
+    if (r.otras.length) { tinoMsg("¿O era alguna de estas?"); tinoChips(r.otras.map((f) => [tinoTitulo(f), () => tinoMostrar(f, q, true)])); }
+    return;
+  }
+  const espera = tinoMsg("Buscando…");
+  call("tinoPreguntar", me.legajo, q, "").then((res) => {
+    espera.remove();
+    const f = (tinoFichas || []).find((x) => x.id === (res && res.id));
+    if (f) tinoMostrar(f, q, false); else tinoSinFicha(q);
+  }, (ex) => { espera.remove(); tinoMsg((ex && ex.message) || SIN_SENAL); });
+}
+function tinoSinFicha(q) {
+  tinoMsg("Todavía no tengo una ficha para eso. Probá con otras palabras o pedile ayuda a Martín.");
+  tinoChips([["Pedir ayuda a Martín", (b) => tinoAyuda(b, "", q)]]);
+}
+function tinoAyuda(b, id, q) {
+  b.disabled = true;
+  call("tinoRegistrar", me.legajo, id, q, "AYUDA").then(() => tinoMsg("Listo, le avisé a Martín. Te va a contactar."), (ex) => { b.disabled = false; tinoMsg((ex && ex.message) || SIN_SENAL); });
+}
+// La ficha: título, pasos numerados, captura (se pide al tocar el tema) y "¿te sirvió?"
+function tinoMostrar(f, q, anotar) {
+  if (anotar) call("tinoPreguntar", me.legajo, q, f.id).catch(() => {});
+  const c = document.createElement("div");
+  c.className = "tino-ficha";
+  c.innerHTML = (f.cat ? `<div class="cat">${esc(f.cat)}</div>` : "") +
+    `<h3>${esc(tinoTitulo(f))}${f.borrador ? '<span class="borr">BORRADOR</span>' : ""}</h3>` +
+    `<ol>${f.pasos.map((p) => `<li><span>${esc(p)}</span></li>`).join("")}</ol>`;
+  if (f.cap) {
+    const esp = document.createElement("div");
+    esp.className = "tino-cap-esp"; esp.textContent = "Cargando captura…";
+    c.appendChild(esp);
+    const poner = (url) => {
+      if (!url) { esp.remove(); return; }
+      const img = document.createElement("img");
+      img.className = "tino-cap"; img.alt = "Captura: " + tinoTitulo(f); img.src = url;
+      img.addEventListener("click", () => { $("tinoVisorImg").src = url; $("tinoVisor").hidden = false; });
+      esp.replaceWith(img);
+    };
+    if (tinoCaps[f.id]) setTimeout(() => poner(tinoCaps[f.id]));
+    else call("tinoCaptura", me.legajo, f.id).then((url) => { tinoCaps[f.id] = url; poner(url); }, (ex) => { esp.textContent = (ex && ex.message) || "No se pudo cargar la captura."; });
+  }
+  const dar = (res, b) => {
+    b.parentNode.querySelectorAll("button").forEach((x) => (x.disabled = true));
+    call("tinoRegistrar", me.legajo, f.id, q, res).catch(() => {});
+    if (res === "SIRVIO") tinoMsg("¡Buenísimo! Cualquier otra cosa, acá estoy.");
+    else { tinoMsg("Gracias por avisar, así la mejoramos. ¿Querés que le avise a Martín?"); tinoChips([["Pedir ayuda a Martín", (bb) => tinoAyuda(bb, f.id, q)]]); }
+  };
+  tinoChips([["👍 Me sirvió", (b) => dar("SIRVIO", b)], ["👎 No me sirvió", (b) => dar("NO_SIRVIO", b)]], c);
+  tinoAgregar(c);
+}
 function pintarResumen() {
   if (!me) return;
   const r = (leerResumenGuardado() || {}).datos || {};
@@ -1526,6 +1745,7 @@ function pintarResumen() {
   else datoMenu("dFer", admin ? "Fechas y respuestas" : "Sin fechas para responder");
   pintarLider(r.lider);
   pintarZona(r.zona);
+  pintarTino(r.tino);
 }
 // Cartel de aliento para el que más instaló (se puede cerrar; vuelve al día siguiente)
 const MESES_LARGOS = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
@@ -2936,7 +3156,7 @@ show("vLogin");
 })();
 
 // ---------- App instalable (solo en la versión de GitHub): instalar y avisar versiones nuevas ----------
-const VERSION = "20261208-b0e5041b"; // lo completa armar-app.ps1 al publicar
+const VERSION = "20261208-685a8ffc"; // lo completa armar-app.ps1 al publicar
 const aviso = { el: $("appAviso"), txt: $("appAvisoTxt"), btn: $("appAvisoBtn"), accion: null, tipo: "" };
 function mostrarAviso(tipo, texto, boton, accion) {
   if (aviso.tipo === "version" && !aviso.el.hidden && tipo !== "version") return; // la versión nueva tiene prioridad

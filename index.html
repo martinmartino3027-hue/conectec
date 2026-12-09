@@ -473,8 +473,40 @@ body.inicio .app-card.croq .ic { box-shadow: 0 0 14px rgba(167, 139, 250, .25); 
 /* ---------- Pronóstico en el menú (opción C: mini días en la esquina) ---------- */
 .menu-top { position: relative; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
 .menu-top .menu-hi { min-width: 0; }
-.m-zona { justify-self: start; max-width: 100%; margin-top: -4px; border: 1px solid rgba(34, 211, 238, .45); background: rgba(34, 211, 238, .1); color: #8be6f4; border-radius: 999px; padding: 3px 10px; font-size: .78rem; font-weight: 600; line-height: 1.3; }
-.m-zona b { font-weight: 700; color: var(--ink); }
+/* Encabezado en tarjeta y zona de mañana encimada (diseño con barra abajo) */
+body.inicio .menu-top { padding: 16px 16px 18px; border-radius: 22px; border: 1px solid #1f3442; background: radial-gradient(circle at 90% 0, rgba(34, 211, 238, .2), transparent 60%), linear-gradient(160deg, #13222c, #0f1820); }
+#vMenu.con-zona .menu-top { padding-bottom: 50px; }
+.m-zona { display: flex; gap: 11px; align-items: center; margin: -48px 12px 0; position: relative; z-index: 2; background: #111c24; border: 1px solid rgba(34, 211, 238, .35); border-radius: 16px; padding: 11px 13px; box-shadow: 0 8px 20px rgba(0, 0, 0, .45); color: var(--ink); line-height: 1.25; }
+.m-zona .pin { flex: 0 0 38px; height: 38px; border-radius: 12px; background: rgba(34, 211, 238, .12); color: #22d3ee; display: grid; place-items: center; }
+.m-zona .pin svg { width: 21px; height: 21px; }
+.m-zona small { display: block; color: var(--muted); font-size: .74rem; }
+.m-zona b { display: block; font-size: 1rem; font-weight: 700; color: var(--ink); }
+/* Pestañas del menú: cada bloque dice en cuál va (data-en) */
+#vMenu[data-tab="inicio"] > [data-en]:not([data-en~="inicio"]),
+#vMenu[data-tab="agenda"] > [data-en]:not([data-en~="agenda"]),
+#vMenu[data-tab="avisos"] > [data-en]:not([data-en~="avisos"]),
+#vMenu[data-tab="mes"] > [data-en]:not([data-en~="mes"]) { display: none !important; }
+#vMenu[data-tab="agenda"] .apps-sec .apps, #vMenu[data-tab="mes"] .apps-sec .apps { grid-template-columns: 1fr; }
+#vMenu[data-tab="agenda"] .apps-sec .app-card, #vMenu[data-tab="mes"] .apps-sec .app-card { grid-template-columns: 44px 1fr auto; align-items: center; min-height: 0; }
+#vMenu[data-tab="agenda"] .apps-sec .app-card .go, #vMenu[data-tab="mes"] .apps-sec .app-card .go { display: block; }
+.app-card.avh .ic { background: rgba(251, 146, 60, .16); color: #fb923c; }
+.m-tab-tit { margin: 2px 0 0; font-family: "Space Grotesk", var(--font-display); font-size: 1.6rem; color: #fff; }
+#vMenu[data-tab="agenda"] #secAgenda .apps-tit { display: none; }
+.m-vacio { color: var(--muted); text-align: center; padding: 34px 12px; margin: 0; }
+body.con-nav .wrap { padding-bottom: calc(112px + env(safe-area-inset-bottom)); }
+.m-nav { position: fixed; left: 50%; transform: translateX(-50%); bottom: 0; width: 100%; max-width: 760px; z-index: 39; display: flex; align-items: stretch; height: calc(66px + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom); background: rgba(9, 16, 23, .95); border-top: 1px solid var(--line); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+.m-nav button { position: relative; flex: 1; background: none; border: 0; color: #66788a; font: inherit; font-size: .7rem; font-weight: 600; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; cursor: pointer; padding: 0; }
+.m-nav button[hidden] { display: none; }
+.m-nav svg { width: 23px; height: 23px; }
+.m-nav button.on { color: #22d3ee; }
+.m-nav button.on::before { content: ""; position: absolute; top: -1px; width: 24px; height: 3px; border-radius: 3px; background: #22d3ee; box-shadow: 0 0 8px #22d3ee; }
+.m-nav-tino { flex: 0 0 76px; }
+.m-nav.sin-tino .m-nav-tino { display: none; }
+.m-punto { position: absolute; top: 7px; left: calc(50% + 5px); min-width: 17px; height: 17px; border-radius: 9px; background: #ef4444; color: #fff; font-size: .62rem; font-style: normal; font-weight: 700; line-height: 17px; text-align: center; padding: 0 4px; border: 2px solid #091017; box-sizing: content-box; }
+#vMenu .tino-fab-w { left: 50%; right: auto; transform: translateX(-50%); bottom: calc(18px + env(safe-area-inset-bottom)); align-items: center; }
+#vMenu .tino-fab { width: 62px; height: 62px; border-radius: 19px; background: #0f1d26; border: 1.5px solid #22d3ee; box-shadow: 0 6px 20px rgba(34, 211, 238, .3); }
+#vMenu .tino-fab i { border-color: #091017; }
+#vMenu .tino-globo { margin-right: 0; border-radius: 14px; text-align: center; background: #0f1d26; }
 .clima-mini { flex: none; display: flex; gap: 5px; background: none; border: 0; padding: 0; cursor: pointer; color: var(--ink); }
 .clima-mini .cm { display: grid; justify-items: center; gap: 1px; min-width: 42px; border: 1px solid var(--line); background: var(--surface); border-radius: 10px; padding: 4px 5px 5px; font-size: .72rem; font-weight: 600; line-height: 1.1; }
 .clima-mini .cm svg, .clima-elegir svg { width: 22px; height: 22px; }
@@ -749,37 +781,41 @@ body.inicio .app-card.croq .ic { box-shadow: 0 0 14px rgba(167, 139, 250, .25); 
   </section>
 
   <!-- MENÚ DE APPS: solo aparecen las que tiene habilitadas el legajo -->
-  <section id="vMenu" hidden style="display:grid;gap:14px">
-    <div class="menu-top">
+  <section id="vMenu" hidden style="display:grid;gap:14px" data-tab="inicio">
+    <h2 class="m-tab-tit" data-en="agenda">Mi agenda</h2>
+    <h2 class="m-tab-tit" data-en="avisos">Avisos</h2>
+    <h2 class="m-tab-tit" data-en="mes" id="mMesTit">Mi mes</h2>
+    <div class="menu-top" data-en="inicio">
       <p class="menu-hi">Hola,<b id="mNombre"></b></p>
       <!-- Pronóstico de la zona del último pedido: mini días en la esquina, el detalle se abre al tocar -->
       <button type="button" class="clima-mini" id="mClimaMini" hidden aria-expanded="false" aria-controls="mClima"></button>
       <div class="clima clima-pop" id="mClima" hidden></div>
     </div>
     <!-- Zona de planificación de mañana (la trae la tarea de las 15 hs desde DataFlow) -->
-    <div class="m-zona" id="mZona" hidden></div>
-    <div class="tino-rep-card" id="tinoRepCard" hidden>
+    <div class="m-zona" id="mZona" data-en="inicio" hidden></div>
+    <div class="tino-rep-card" id="tinoRepCard" data-en="inicio" hidden>
       <div><b>🧠 Repaso de Tino</b><small id="tinoRepTxt"></small></div>
       <button type="button" class="tino-rep-ir" id="tinoRepIr">Empezar</button>
     </div>
     <!-- NOTIFICACIONES: invita a activarlas en este celular (solo en la app instalable y si Firebase está configurado) -->
-    <div class="notif-card" id="notifCard" role="status" hidden>
+    <div class="notif-card" id="notifCard" role="status" data-en="inicio avisos" hidden>
       <span class="notif-ico" aria-hidden="true">🔔</span>
       <div><b id="notifTit">Activá las notificaciones</b><p class="hint" id="notifTxt">Así te enterás de los avisos aunque tengas la app cerrada.</p></div>
       <div class="notif-btns"><button class="btn small" id="notifBtn" type="button">Activar</button><button class="btn-x" id="notifX" type="button" aria-label="Ahora no">✕</button></div>
     </div>
     <!-- CARTEL DE ALIENTO: el técnico que más instaló en el mes (o el que terminó primero el mes anterior) -->
-    <div class="lider" id="liderCard" role="status" hidden>
+    <div class="lider" id="liderCard" role="status" data-en="inicio mes" hidden>
       <span class="emo" id="liderEmo" aria-hidden="true">🏆</span>
       <div><b id="liderTit"></b><p id="liderTxt"></p></div>
       <button class="btn-x" id="liderX" type="button" aria-label="Cerrar">✕</button>
     </div>
     <!-- PIZARRA: avisos del supervisor que el técnico todavía no leyó; al leerlos desaparecen -->
-    <div class="pizarra" id="pizarra" hidden>
+    <div class="pizarra" id="pizarra" data-en="avisos" hidden>
       <div class="pz-head"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4.5l-4 4L7 10l-1.5 1.5 7 7L14 17l1.5-4 4-4"/><path d="M9 15l-4.5 4.5"/><path d="M14.5 4L20 9.5"/></svg> PIZARRA</span><span id="pzCuenta"></span></div>
       <div id="pzLista"></div>
       <button class="pz-escribir" type="button" data-app="pizarra" id="pzEscribir" hidden>+ Escribir en la pizarra</button>
     </div>
+    <p class="m-vacio" id="avisosVacio" data-en="avisos" hidden>No tenés avisos nuevos. Cuando el supervisor escriba algo, te aparece acá.</p>
     <!-- AVISO URGENTE: tapa el menú hasta que el técnico toca "Entendido" (si hay varios, de a uno) -->
     <div class="pz-modal" id="pzModal" role="alertdialog" aria-modal="true" aria-labelledby="pzMTit" hidden>
       <div class="pz-mcard">
@@ -791,7 +827,7 @@ body.inicio .app-card.croq .ic { box-shadow: 0 0 14px rgba(167, 139, 250, .25); 
         <button class="pz-mok" type="button" id="pzMOk">Entendido</button>
       </div>
     </div>
-    <div class="apps-sec" id="secDia">
+    <div class="apps-sec" id="secDia" data-en="inicio">
       <div class="apps-tit">Trabajo del día</div>
       <div class="apps">
         <button class="app-card comb" type="button" data-app="combustible" id="appComb">
@@ -808,13 +844,23 @@ body.inicio .app-card.croq .ic { box-shadow: 0 0 14px rgba(167, 139, 250, .25); 
         </button>
       </div>
     </div>
-    <div class="apps-sec" id="secAgenda">
+    <!-- PARA HOY: lo pendiente (feriado sin responder, avisos sin leer); si no hay nada no aparece -->
+    <div class="apps-sec" id="secHoy" data-en="inicio" hidden>
+      <div class="apps-tit">Para hoy</div>
+      <div class="apps">
+        <button class="app-card fer ancha" type="button" data-app="feriados" id="appFerHoy" hidden>
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M8.5 15.5l2 2 5-5"/></svg></span>
+          <span class="txt"><b>Feriados y domingos</b><small class="dato alerta" id="dFerHoy"></small></span><span class="go" aria-hidden="true">›</span>
+        </button>
+        <button class="app-card avh ancha" type="button" id="appAvHoy" hidden>
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M10 21h4"/></svg></span>
+          <span class="txt"><b>Avisos del supervisor</b><small class="dato warn" id="dAvHoy"></small></span><span class="go" aria-hidden="true">›</span>
+        </button>
+      </div>
+    </div>
+    <div class="apps-sec" id="secAgenda" data-en="agenda">
       <div class="apps-tit">Mi agenda</div>
       <div class="apps">
-        <button class="app-card pre" type="button" data-app="presentismo" id="appPre">
-          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M7.5 18v-3M12 18v-5M16.5 18v-2"/></svg></span>
-          <span class="txt"><b>Presentismo y producción</b><small class="dato" id="dPre">Tus días y pedidos cerrados</small></span><span class="go" aria-hidden="true">›</span>
-        </button>
         <button class="app-card vac" type="button" data-app="vacaciones" id="appVac">
           <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="15.5" cy="15.5" r="2.2"/><path d="M15.5 11.8v.8M15.5 18.4v.8M11.8 15.5h.8M18.4 15.5h.8"/></svg></span>
           <span class="txt"><b>Vacaciones</b><small class="dato" id="dVac">Elegí tus semanas</small></span><span class="go" aria-hidden="true">›</span>
@@ -825,7 +871,16 @@ body.inicio .app-card.croq .ic { box-shadow: 0 0 14px rgba(167, 139, 250, .25); 
         </button>
       </div>
     </div>
-    <div class="apps-sec" id="secAdm">
+    <div class="apps-sec" id="secMes" data-en="mes">
+      <div class="apps-tit">Este mes</div>
+      <div class="apps">
+        <button class="app-card pre" type="button" data-app="presentismo" id="appPre">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M7.5 18v-3M12 18v-5M16.5 18v-2"/></svg></span>
+          <span class="txt"><b>Presentismo y producción</b><small class="dato" id="dPre">Tus días y pedidos cerrados</small></span><span class="go" aria-hidden="true">›</span>
+        </button>
+      </div>
+    </div>
+    <div class="apps-sec" id="secAdm" data-en="mes">
       <div class="apps-tit">Administración</div>
       <div class="apps">
         <button class="app-card adm" type="button" data-app="legajos" id="appLegajos">
@@ -834,7 +889,15 @@ body.inicio .app-card.croq .ic { box-shadow: 0 0 14px rgba(167, 139, 250, .25); 
         </button>
       </div>
     </div>
-    <p class="hint" id="sinApps" hidden>Todavía no tenés ninguna app habilitada. Pedile al administrador que te la habilite.</p>
+    <p class="hint" id="sinApps" data-en="inicio" hidden>Todavía no tenés ninguna app habilitada. Pedile al administrador que te la habilite.</p>
+    <!-- Barra de abajo: Inicio · Mi agenda · (TINO) · Avisos · Mi mes -->
+    <nav class="m-nav" id="mNav" aria-label="Secciones del menú">
+      <button type="button" data-mtab="inicio" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></svg><span>Inicio</span></button>
+      <button type="button" data-mtab="agenda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg><span>Mi agenda</span><i class="m-punto" id="navAgPunto" hidden>1</i></button>
+      <span class="m-nav-tino" aria-hidden="true"></span>
+      <button type="button" data-mtab="avisos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M10 21h4"/></svg><span>Avisos</span><i class="m-punto" id="navAvPunto" hidden></i></button>
+      <button type="button" data-mtab="mes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span id="navMesTxt">Mi mes</span></button>
+    </nav>
     <!-- Tino: botón de ayuda con Salesforce (lo muestra pintarTino si hay fichas) -->
     <div class="tino-fab-w" id="tinoFabW" hidden>
       <div class="tino-globo" id="tinoGlobo" role="status" hidden><button class="tino-globo-x" id="tinoGloboX" type="button" aria-label="Cerrar">✕</button><span id="tinoGloboTxt"></span></div>
@@ -1506,6 +1569,7 @@ function show(...ids) {
   // Diseño "Pulso de fibra" en el ingreso y el menú; en el ingreso el logo grande reemplaza la barra
   document.body.classList.toggle("inicio", ids.includes("vLogin") || ids.includes("vMenu"));
   document.body.classList.toggle("en-login", ids.includes("vLogin"));
+  document.body.classList.toggle("con-nav", ids.includes("vMenu"));
 }
 function goTab(v) {
   document.querySelectorAll(".tab").forEach((t) => t.setAttribute("aria-selected", String(t.dataset.v === v)));
@@ -1553,11 +1617,12 @@ function goMenu() {
   $("appPre").hidden = !puede("presentismo");
   $("sinApps").hidden = ["combustible", "pedidos", "croquis", "vacaciones", "feriados", "presentismo", "legajos"].some(puede);
   // Secciones sin tarjetas visibles no aparecen; si queda una sola en la última fila, va a lo ancho
-  document.querySelectorAll("#vMenu .apps-sec").forEach((sec) => {
+  document.querySelectorAll("#vMenu .apps-sec:not(#secHoy)").forEach((sec) => {
     const vis = [...sec.querySelectorAll(".app-card")].filter((c) => !c.hidden);
     sec.hidden = !vis.length;
     vis.forEach((c, i) => c.classList.toggle("ancha", vis.length % 2 === 1 && i === vis.length - 1));
   });
+  pintarNav();
   tinoGloboMenu = false;
   pintarResumen();
   cargarResumen();
@@ -1568,6 +1633,32 @@ function goMenu() {
   pintarNotif();
   window.scrollTo(0, 0);
 }
+// ---------- Barra de abajo del menú (pestañas) ----------
+// Vuelve a la última pestaña usada; al entrar con otro legajo arranca en Inicio.
+let menuTab = "inicio", menuTabLeg = "";
+function pintarNav() {
+  if (menuTabLeg !== me.legajo) { menuTab = "inicio"; menuTabLeg = me.legajo; }
+  const admin = !!me.pizarra;
+  const hay = { inicio: true, agenda: puede("vacaciones") || puede("feriados"), avisos: true, mes: puede("presentismo") || puede("legajos") };
+  document.querySelectorAll("#mNav [data-mtab]").forEach((b) => { b.hidden = !hay[b.dataset.mtab]; });
+  $("navMesTxt").textContent = admin ? "Panel" : "Mi mes";
+  $("mMesTit").textContent = admin ? "Panel" : "Mi mes";
+  if (!hay[menuTab]) menuTab = "inicio";
+  verTab(menuTab, true);
+}
+function verTab(t, quieto) {
+  menuTab = t;
+  $("vMenu").dataset.tab = t;
+  document.querySelectorAll("#mNav [data-mtab]").forEach((b) => {
+    b.classList.toggle("on", b.dataset.mtab === t);
+    if (b.dataset.mtab === t) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
+  });
+  if (t !== "inicio") { $("tinoGlobo").hidden = true; verClima(false); }
+  if (!quieto) window.scrollTo(0, 0);
+}
+document.querySelectorAll("#mNav [data-mtab]").forEach((b) => b.addEventListener("click", () => verTab(b.dataset.mtab)));
+$("appAvHoy").addEventListener("click", () => verTab("avisos"));
+function pintarHoy() { $("secHoy").hidden = $("appFerHoy").hidden && $("appAvHoy").hidden; }
 // ---------- Datos en vivo de las tarjetas del menú ----------
 // Se muestra al instante lo último guardado en el celular y se actualiza de fondo (como mucho cada 2 minutos).
 // Después de pedir materiales, combustible, vacaciones o responder un feriado se vuelve a pedir enseguida.
@@ -1595,8 +1686,11 @@ function pintarZona(z) {
   if (!z || !z.fecha || z.fecha < hoyIso()) { el.hidden = true; return; }
   const man = fechaUTC(hoyIso()); man.setUTCDate(man.getUTCDate() + 1);
   const dia = z.fecha === hoyIso() ? "Hoy" : z.fecha === ymdUTC(man) ? "Mañana" : `${DIAS[fechaUTC(z.fecha).getUTCDay()][0].toUpperCase()}${DIAS[fechaUTC(z.fecha).getUTCDay()].slice(1)} ${z.fecha.slice(8, 10)}/${z.fecha.slice(5, 7)}`;
-  if (z.zona) { el.innerHTML = `📍 ${esc(dia)}: <b>${esc(zonaLinda(z.zona))}</b>`; el.title = z.zona; }
-  else if (z.tecnicos) { el.innerHTML = `📍 ${esc(dia)}: <b>${z.tecnicos} técnicos en ${z.zonas} zonas</b>`; el.title = ""; }
+  const dn = DIAS[fechaUTC(z.fecha).getUTCDay()], fechaTxt = `${dn[0].toUpperCase()}${dn.slice(1)} ${z.fecha.slice(8, 10)}/${z.fecha.slice(5, 7)}`;
+  const cuando = dia === "Hoy" || dia === "Mañana" ? `${dia.toLowerCase()} · ${fechaTxt}` : `del ${fechaTxt}`;
+  const pin = `<span class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span>`;
+  if (z.zona) { el.innerHTML = `${pin}<span><small>Tu zona ${esc(cuando)}</small><b>${esc(zonaLinda(z.zona))}</b></span>`; el.title = z.zona; }
+  else if (z.tecnicos) { el.innerHTML = `${pin}<span><small>Planificación ${esc(cuando)}</small><b>${z.tecnicos} técnicos en ${z.zonas} zonas</b></span>`; el.title = ""; }
   else { el.hidden = true; return; }
   el.hidden = false;
 }
@@ -1630,6 +1724,7 @@ function tinoEstado() {
 }
 function pintarTino(t) {
   $("tinoFabW").hidden = !t;
+  $("mNav").classList.toggle("sin-tino", !t);
   if (!t) { $("tinoGlobo").hidden = true; return; }
   if (tinoGloboMenu) return; // una vez por cada vez que se abre el menú
   tinoGloboMenu = true;
@@ -1642,7 +1737,7 @@ function pintarTino(t) {
   st.n++; st.frase = frase; guardar();
   clearTimeout(tinoGloboReloj);
   tinoGloboReloj = setTimeout(() => {
-    if (app !== "" || $("vMenu").hidden) return;
+    if (app !== "" || $("vMenu").hidden || menuTab !== "inicio") return;
     $("tinoGloboTxt").textContent = frase;
     $("tinoGlobo").hidden = false;
     tinoGloboReloj = setTimeout(() => { $("tinoGlobo").hidden = true; }, 8000);
@@ -1902,8 +1997,14 @@ function pintarResumen() {
   if (fe && fe.pendientes) datoMenu("dFer", fe.pendientes === 1 ? ddmm(fe.proxima) + " sin responder" : fe.pendientes + " fechas sin responder", "alerta");
   else if (fe && fe.proxima) datoMenu("dFer", "Respondido ✓", "ok");
   else datoMenu("dFer", admin ? "Fechas y respuestas" : "Sin fechas para responder");
+  const ferPend = !!(fe && fe.pendientes && puede("feriados"));
+  $("appFerHoy").hidden = !ferPend;
+  $("navAgPunto").hidden = !ferPend;
+  if (ferPend) { $("dFerHoy").textContent = $("dFer").textContent; $("navAgPunto").textContent = fe.pendientes > 9 ? "9+" : fe.pendientes; }
+  pintarHoy();
   pintarLider(r.lider);
   pintarZona(r.zona);
+  $("vMenu").classList.toggle("con-zona", !$("mZona").hidden);
   pintarTino(r.tino);
   pintarRepaso(r.repaso);
 }
@@ -2613,6 +2714,10 @@ function pintarPizarra() {
   $("pizarra").hidden = !n && !admin;
   $("pzEscribir").hidden = !admin;
   $("pzCuenta").textContent = n ? (n === 1 ? "1 sin leer" : n + " sin leer") : "";
+  $("navAvPunto").hidden = !n; $("navAvPunto").textContent = n > 9 ? "9+" : n;
+  $("appAvHoy").hidden = !n; $("dAvHoy").textContent = n === 1 ? "1 aviso sin leer" : n + " avisos sin leer";
+  $("avisosVacio").hidden = !$("pizarra").hidden;
+  pintarHoy();
   $("pzLista").innerHTML = comunes.map((a) => {
     if (a.id.indexOf("AUS-") === 0) {
       const anotar = puede("feriados") ? `<span class="pz-anotar" role="button" tabindex="0" data-anotar="1">Anotarme</span>` : "";
@@ -3316,7 +3421,7 @@ show("vLogin");
 })();
 
 // ---------- App instalable (solo en la versión de GitHub): instalar y avisar versiones nuevas ----------
-const VERSION = "20261208-ec47035e"; // lo completa armar-app.ps1 al publicar
+const VERSION = "20261208-015e4ff7"; // lo completa armar-app.ps1 al publicar
 const aviso = { el: $("appAviso"), txt: $("appAvisoTxt"), btn: $("appAvisoBtn"), accion: null, tipo: "" };
 function mostrarAviso(tipo, texto, boton, accion) {
   if (aviso.tipo === "version" && !aviso.el.hidden && tipo !== "version") return; // la versión nueva tiene prioridad

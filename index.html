@@ -492,6 +492,7 @@ body.inicio .menu-top { padding: 16px 16px 18px; border-radius: 22px; border: 1p
 .app-card.avh .ic { background: rgba(251, 146, 60, .16); color: #fb923c; }
 .m-tab-tit { margin: 2px 0 0; font-family: "Space Grotesk", var(--font-display); font-size: 1.6rem; color: #fff; }
 #vMenu[data-tab="agenda"] #secAgenda .apps-tit { display: none; }
+#vPedido input.falta { border-color: #f87171 !important; box-shadow: 0 0 0 2px rgba(248, 113, 113, .35); }
 .m-vacio { color: var(--muted); text-align: center; padding: 34px 12px; margin: 0; }
 body.con-nav .wrap { padding-bottom: calc(112px + env(safe-area-inset-bottom)); }
 .m-nav { position: fixed; left: 50%; transform: translateX(-50%); bottom: 0; width: 100%; max-width: 760px; z-index: 39; display: flex; align-items: stretch; height: calc(66px + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom); background: rgba(9, 16, 23, .95); border-top: 1px solid var(--line); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
@@ -953,7 +954,7 @@ body.con-nav .wrap { padding-bottom: calc(112px + env(safe-area-inset-bottom)); 
       <p class="hint">Silicona, mechas y lápiz limpiador son consumibles: no hace falta explicar el motivo. Las herramientas se envían solo por WhatsApp, no salen en el Excel.</p>
     </section>
 
-    <div id="pedErr" class="msg err" hidden></div>
+    <div id="pedErr" class="msg err" role="alert" hidden></div>
     <button class="btn" type="submit" id="sendBtn">Enviar pedido</button>
   </form>
 
@@ -2273,6 +2274,16 @@ $("vPedido").addEventListener("submit", async (e) => {
   if (!zona) { err.textContent = "Elegí la zona de trabajo."; err.hidden = false; $("zonas").scrollIntoView({ block: "center" }); return; }
   const materiales = {};
   MATS.forEach((m, i) => { materiales[m.k] = { tiene: readNum("t_" + i), devuelve: readNum("d_" + i) }; });
+  // Si devuelve algo, tiene que decir cuántos tiene (y no puede devolver más de lo que tiene)
+  document.querySelectorAll("#vPedido input.falta").forEach((x) => x.classList.remove("falta"));
+  const malDev = MATS.map((m, i) => ({ m, i, r: materiales[m.k] })).filter(({ r }) => r.devuelve !== "" && r.devuelve > 0 && (r.tiene === "" || r.devuelve > r.tiene));
+  if (malDev.length) {
+    malDev.forEach(({ i }) => { $("t_" + i).classList.add("falta"); $("d_" + i).classList.add("falta"); });
+    const sinTiene = malDev.filter(({ r }) => r.tiene === "").map(({ m }) => m.label), deMas = malDev.filter(({ r }) => r.tiene !== "").map(({ m }) => m.label);
+    err.textContent = (sinTiene.length ? `Completá cuántos tenés en: ${sinTiene.join(", ")}. Si devolvés algo, tenés que cargar también lo que tenés.` : "") +
+      (deMas.length ? `${sinTiene.length ? " " : ""}No podés devolver más de lo que tenés en: ${deMas.join(", ")}.` : "");
+    err.hidden = false; $("t_" + malDev[0].i).focus(); return;
+  }
   const necesita = NECESITA.filter((_, i) => $("n_" + i).checked);
   const herramientas = herrTildadas();
   const motivo = $("motivo").value.trim();
@@ -3422,7 +3433,7 @@ show("vLogin");
 })();
 
 // ---------- App instalable (solo en la versión de GitHub): instalar y avisar versiones nuevas ----------
-const VERSION = "20261208-304c9e15"; // lo completa armar-app.ps1 al publicar
+const VERSION = "20261209-6436d6d3"; // lo completa armar-app.ps1 al publicar
 const aviso = { el: $("appAviso"), txt: $("appAvisoTxt"), btn: $("appAvisoBtn"), accion: null, tipo: "" };
 function mostrarAviso(tipo, texto, boton, accion) {
   if (aviso.tipo === "version" && !aviso.el.hidden && tipo !== "version") return; // la versión nueva tiene prioridad

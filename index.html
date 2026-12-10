@@ -366,6 +366,13 @@ body.inicio .app-card.pre .ic { box-shadow: 0 0 14px rgba(52, 211, 153, .22); }
 .pres-det a { color: var(--accent); font-weight: 700; text-decoration: none; white-space: nowrap; }
 .pres-ref { display: flex; gap: 14px; margin: 6px 0 0; }
 .pres-ref i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 5px; vertical-align: -1px; }
+.pres-ref { flex-wrap: wrap; }
+.pres-chip { margin: 0; justify-self: start; font-size: .82rem; color: var(--ok); background: rgba(74,222,128,.1); border: 1px solid rgba(74,222,128,.35); border-radius: 999px; padding: 4px 10px; }
+.pres-chip[hidden] { display: none; }
+.pres-casa { display: inline-block; font-size: .72rem; font-weight: 700; border-radius: 6px; padding: 1px 6px; margin-top: 3px; }
+.pres-casa.en { background: rgba(96,165,250,.18); color: #93c5fd; }
+.pres-casa.salio { background: rgba(74,222,128,.15); color: var(--ok); }
+.pres-mapa .pin.casa, .pin-casa { background: #60a5fa; }
 .notif-card .notif-ico { font-size: 1.4rem; line-height: 1; }
 .notif-card > div:nth-child(2) { flex: 1; min-width: 0; }
 .notif-card p { margin: 2px 0 0; }
@@ -831,9 +838,10 @@ body.con-nav .wrap { padding-bottom: calc(112px + env(safe-area-inset-bottom)); 
     </div>
     <div class="notif-card" id="presCard" role="status" data-en="inicio" hidden>
       <span class="notif-ico" aria-hidden="true">📍</span>
-      <div><b>Presente al abrir la app</b><p class="hint">La primera vez que abrís la app en el día queda registrada tu hora y tu ubicación. No te seguimos el resto del día.</p></div>
+      <div><b>Presente al abrir la app</b><p class="hint">La primera vez que abrís la app en el día queda registrada tu hora y tu ubicación, y si estás en tu casa. Mientras estés en tu casa, cada vez que la abras se revisa de nuevo. Cuando salís, no se te sigue más.</p></div>
       <div class="notif-btns"><button class="btn small" id="presOk" type="button">Entendido</button></div>
     </div>
+    <p class="pres-chip" id="presChip" data-en="inicio" hidden></p>
     <!-- CARTEL DE ALIENTO: el técnico que más instaló en el mes (o el que terminó primero el mes anterior) -->
     <div class="lider" id="liderCard" role="status" data-en="inicio mes" hidden>
       <span class="emo" id="liderEmo" aria-hidden="true">🏆</span>
@@ -1287,7 +1295,7 @@ body.con-nav .wrap { padding-bottom: calc(112px + env(safe-area-inset-bottom)); 
     <div id="presMapaW" hidden>
       <div class="pres-mapa" id="presMapa"></div>
       <div class="pres-det" id="presDet" hidden></div>
-      <p class="hint pres-ref"><span><i class="pin-temp"></i>Antes de las 8</span><span><i class="pin-tarde"></i>Después de las 8</span></p>
+      <p class="hint pres-ref"><span><i class="pin-temp"></i>Antes de las 8</span><span><i class="pin-tarde"></i>Después de las 8</span><span><i class="pin-casa"></i>En casa</span></p>
     </div>
     <div class="list" id="presLista"><p class="hint">Cargando…</p></div>
     <p class="hint">Solo vos ves esta pantalla. Se guarda la primera vez que cada técnico abre la app en el día.</p>
@@ -2225,18 +2233,32 @@ async function presenteHoy() {
   if (!me || me.pizarra || me.admin || me.super || presMandando) return;
   const leg = me.legajo, k = "pres_" + leg, hoy = hoyAR(), est = store.get(k) || "";
   if (est === hoy + "|1") return;
-  const avisado = !!store.get("pres_aviso");
+  const avisado = !!store.get("pres_aviso2");
   $("presCard").hidden = avisado;
-  if (!avisado && est === hoy + "|0") return; // ya quedó la hora; la ubicación cuando toque "Entendido"
+  pintarPresChip();
+  if (!avisado && est.startsWith(hoy + "|")) return; // ya quedó la hora; la ubicación cuando toque "Entendido"
+  // "fecha|C" = figura en su casa: se vuelve a mirar al abrir la app, como mucho cada 5 minutos
+  if (est === hoy + "|C" && Date.now() - Number(store.get("pres_t") || 0) < 5 * 60000) return;
   presMandando = true;
   try {
     const c = avisado ? await pedirUbicacion() : null;
-    if (!c && est === hoy + "|0") return; // sigue sin ubicación y la hora ya está
+    if (!c && est.startsWith(hoy + "|")) return; // sin ubicación nueva y la hora ya está
     const r = await call("marcarPresente", leg, c ? c.lat : null, c ? c.lng : null, c ? c.prec : null);
-    if (me && me.legajo === leg) store.set(k, hoy + "|" + (r && r.ubicacion ? 1 : 0));
+    if (me && me.legajo === leg && r) {
+      store.set(k, hoy + "|" + (r.enCasa ? "C" : r.ubicacion ? 1 : 0));
+      store.set("pres_t", String(Date.now()));
+      store.set("pres_hora_" + leg, hoy + "|" + r.hora);
+      pintarPresChip();
+    }
   } catch (ex) { /* sin señal: se intenta la próxima vez que abra */ } finally { presMandando = false; }
 }
-$("presOk").addEventListener("click", () => { store.set("pres_aviso", "1"); $("presCard").hidden = true; presenteHoy(); });
+// Al técnico le queda a la vista que su presente quedó registrado
+function pintarPresChip() {
+  const v = me && !me.pizarra && !me.admin && !me.super ? (store.get("pres_hora_" + me.legajo) || "").split("|") : [];
+  $("presChip").hidden = v[0] !== hoyAR();
+  if (v[0] === hoyAR()) $("presChip").textContent = "✓ Presente registrado a las " + v[1];
+}
+$("presOk").addEventListener("click", () => { store.set("pres_aviso2", "1"); $("presCard").hidden = true; presenteHoy(); });
 // Si la app quedó abierta de un día para el otro, al volver a mirarla cuenta como apertura
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") presenteHoy(); });
 
@@ -2248,6 +2270,10 @@ function presTitDia(d, hoy) {
   const txt = DIAS_SEM[f.getDay()] + " " + d.slice(8, 10) + "/" + d.slice(5, 7);
   return d === hoy ? "Hoy · " + txt : txt;
 }
+// En casa / salió (solo los que tienen el domicilio cargado en la hoja Domicilios)
+const presCasaTxt = (x) => x.casa === "EN CASA" ? `<br><span class="pres-casa en">🏠 En casa</span>` :
+  x.casa === "SALIÓ" ? `<br><span class="pres-casa salio">🚐 Salió ${esc(x.salio)}</span>` :
+  x.casa === "FUERA" ? `<br><span class="pres-casa salio">🚐 Fuera de casa</span>` : "";
 const presTarde = (h) => String(h || "") >= "08:00";
 const presIniciales = (n) => String(n || "").split(/\s+/).filter(Boolean).slice(0, 2).map((p) => p[0]).join("").toUpperCase();
 const presMapsUrl = (x) => "https:\/\/www.google.com/maps/search/?api=1&query=" + x.lat + "," + x.lng;
@@ -2267,11 +2293,11 @@ function pintarPresentes() {
   document.querySelector('[data-presdia="1"]').disabled = d.dia >= d.hoy;
   document.querySelectorAll("[data-presmodo]").forEach((b) => b.classList.toggle("on", b.dataset.presmodo === presModo));
   $("presKpis").innerHTML = preKpi("Abrieron", String(d.lista.length), "ok") +
-    preKpi("Sin ubicación", String(d.sinUbic), d.sinUbic ? "" : "") + preKpi("Todavía no", String(d.todavia.length), d.todavia.length ? "mal" : "");
+    preKpi("En casa", String(d.enCasa || 0), d.enCasa ? "mal" : "") + preKpi("Todavía no", String(d.todavia.length), d.todavia.length ? "mal" : "");
   const enMapa = presModo === "mapa";
   $("presMapaW").hidden = !enMapa;
   if (enMapa) pintarMapaPres(); else { $("presDet").hidden = true; }
-  const fila = (x) => `<div class="pres-fila"><span><span class="nm">${esc(x.nombre)}</span><small>${x.lat === null ? "No permitió la ubicación" : esc(x.lugar || "Ubicación guardada")}${x.zona ? " · zona " + esc(x.zona) : ""}</small></span>
+  const fila = (x) => `<div class="pres-fila"><span><span class="nm">${esc(x.nombre)}</span><small>${x.lat === null ? "No permitió la ubicación" : esc(x.lugar || "Ubicación guardada")}${x.zona ? " · zona " + esc(x.zona) : ""}</small>${presCasaTxt(x)}</span>
     <span class="hr${presTarde(x.hora) ? " tarde" : ""}">${esc(x.hora)}</span>${x.lat === null ? "" : `<a href="${presMapsUrl(x)}" target="_blank" rel="noopener" aria-label="Ver en Maps dónde abrió ${esc(x.nombre)}">📍 Ver</a>`}</div>`;
   const simple = (x, extra) => `<div class="pres-fila"><span><span class="nm">${esc(x.nombre)}</span><small>${extra}${x.zona ? (extra ? " · " : "") + "zona " + esc(x.zona) : ""}</small></span></div>`;
   let h = "";
@@ -2306,7 +2332,7 @@ function pintarMapaPres() {
       h += `<img alt="" src="https:\/\/tile.openstreetmap.org/${z}/${((tx % n) + n) % n}/${ty}.png" style="left:${Math.round(tx * T - x0)}px;top:${Math.round(ty * T - y0)}px">`;
     }
   }
-  h += pts.map((x, i) => `<button type="button" class="pin${presTarde(x.hora) ? " tarde" : ""}${presSel === x.legajo ? " sel" : ""}" data-prespin="${esc(x.legajo)}" style="left:${Math.round(p[i].x - x0)}px;top:${Math.round(p[i].y - y0)}px" aria-label="${esc(x.nombre)} ${esc(x.hora)}">${esc(presIniciales(x.nombre))}</button>`).join("");
+  h += pts.map((x, i) => `<button type="button" class="pin${x.casa === "EN CASA" ? " casa" : presTarde(x.hora) ? " tarde" : ""}${presSel === x.legajo ? " sel" : ""}" data-prespin="${esc(x.legajo)}" style="left:${Math.round(p[i].x - x0)}px;top:${Math.round(p[i].y - y0)}px" aria-label="${esc(x.nombre)} ${esc(x.hora)}">${esc(presIniciales(x.nombre))}</button>`).join("");
   el.innerHTML = h + osm;
   const s = pts.find((x) => x.legajo === presSel);
   $("presDet").hidden = !s;
@@ -2357,6 +2383,7 @@ function irA(ir) {
   if (ir === "combustible" && puede("combustible")) { openApp("combustible"); if (me.adminComb) goTab("vCombAdmin"); }
   else if (ir === "pedidos" && puede("pedidos")) { openApp("pedidos"); if (me.admin) goTab("vAdmin"); }
   else if (ir === "feriados" && puede("feriados")) { openApp("feriados"); goTab("vFer"); }
+  else if (ir === "presentes" && puede("presentes")) openApp("presentes");
   else goMenu();
 }
 function logout() {
@@ -3605,7 +3632,7 @@ show("vLogin");
 })();
 
 // ---------- App instalable (solo en la versión de GitHub): instalar y avisar versiones nuevas ----------
-const VERSION = "20261210-6adbfa50"; // lo completa armar-app.ps1 al publicar
+const VERSION = "20261210-f2f4cf44"; // lo completa armar-app.ps1 al publicar
 const aviso = { el: $("appAviso"), txt: $("appAvisoTxt"), btn: $("appAvisoBtn"), accion: null, tipo: "" };
 function mostrarAviso(tipo, texto, boton, accion) {
   if (aviso.tipo === "version" && !aviso.el.hidden && tipo !== "version") return; // la versión nueva tiene prioridad

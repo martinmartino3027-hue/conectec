@@ -433,6 +433,9 @@ body.inicio .app-card.pre .ic { box-shadow: 0 0 14px rgba(52, 211, 153, .22); }
 .btn-wa { display: inline-flex; align-items: center; justify-content: center; gap: 6px; background: #25d366; color: #05230f; border: 0; border-radius: 10px; font: inherit; font-weight: 700; font-size: .86rem; padding: 9px 12px; cursor: pointer; }
 .btn-wa.linea { background: none; border: 1px solid #25d366; color: #4ade80; font-weight: 600; }
 .btn-wa.chico { padding: 6px 10px; font-size: .78rem; }
+#presWa { width: 100%; margin-top: 10px; }
+.pres-wa-modo { margin-top: 6px; }
+.pres-wa-modo button { font-size: .8rem; padding: 6px 8px; }
 .sup-wa { display: grid; gap: 8px; border: 1px solid rgba(37,211,102,.35); border-radius: 12px; padding: 10px; }
 .sup-wa .hint { margin: 0; }
 .sup-ed-add { display: grid; grid-template-columns: 1fr 1fr auto; gap: 6px; }
@@ -1383,6 +1386,8 @@ body.con-nav .wrap { padding-bottom: calc(112px + env(safe-area-inset-bottom)); 
     <div class="vac-nav"><button type="button" data-presdia="-1" aria-label="Día anterior">‹</button><b id="presTit">Hoy</b><button type="button" data-presdia="1" aria-label="Día siguiente">›</button></div>
     <div class="pres-modo"><button type="button" data-presmodo="lista" class="on">Lista</button><button type="button" data-presmodo="mapa">Mapa</button></div>
     <div class="pre-kpis" id="presKpis"></div>
+    <button type="button" class="btn-wa" id="presWa">🟢 Mandar presentes por WhatsApp</button>
+    <div class="pres-modo pres-wa-modo"><button type="button" data-preswa="resumen" class="on">Resumen</button><button type="button" data-preswa="lista">Con la lista completa</button></div>
     <div id="presMsg" class="msg" hidden></div>
     <div id="presMapaW" hidden>
       <div class="pres-mapa" id="presMapa"></div>
@@ -2844,7 +2849,7 @@ function pintarSupMenu(r) {
 }
 
 // ---------- Presentes hoy (solo super admin) ----------
-let presDia = "", presSel = "", presModo = "lista", presDatos = null;
+let presDia = "", presSel = "", presModo = "lista", presDatos = null, presWaModo = "resumen";
 const DIAS_SEM = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
 function presTitDia(d, hoy) {
   const f = new Date(d + "T12:00:00");
@@ -2888,6 +2893,32 @@ function pintarPresentes() {
   if (d.vacaciones.length) h += `<p class="pres-sub">De vacaciones (${d.vacaciones.length})</p>` + d.vacaciones.map((x) => simple(x, "Vacaciones")).join("");
   $("presLista").innerHTML = h;
 }
+// Parte de presentes por WhatsApp: se abre WhatsApp con el texto y se elige el contacto o grupo
+function presParteWa(completo) {
+  const d = presDatos, l = [], nom = (x) => supNom(x.nombre), z = (x) => (x.zona ? " · " + x.zona : "");
+  const ahora = d.dia === d.hoy ? " (" + new Date().toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: TZ }) + ")" : "";
+  const total = d.lista.length + d.todavia.length;
+  l.push(`✅ *Presentes – ${DIAS_SEM[new Date(d.dia + "T12:00:00").getDay()]} ${d.dia.slice(8, 10)}/${d.dia.slice(5, 7)}*${ahora}`, "");
+  l.push(`Abrieron: *${d.lista.length} de ${total}*`);
+  if (d.vacaciones.length) l.push(`🏖️ De vacaciones: ${d.vacaciones.length}`);
+  const tarde = d.lista.filter((x) => presTarde(x.hora)), casa = d.lista.filter((x) => x.casa === "EN CASA");
+  if (tarde.length) l.push("", `*⏰ Después de las 8 (${tarde.length})*`, tarde.map((x) => `• ${nom(x)} · ${x.hora}${z(x)}`).join("\n"));
+  if (casa.length) l.push("", `*🏠 ${d.dia === d.hoy ? "Todavía en casa" : "En casa"} (${casa.length})*`, casa.map((x) => `• ${nom(x)}${z(x)}`).join("\n"));
+  if (d.todavia.length) l.push("", `*❌ ${d.dia === d.hoy ? "No abrieron la app" : "No abrieron"} (${d.todavia.length})*`, d.todavia.map((x) => `• ${nom(x)}${z(x)}`).join("\n"));
+  const zonas = {};
+  d.lista.forEach((x) => { const k = x.zona || "Sin zona"; zonas[k] = zonas[k] || [0, 0]; zonas[k][0]++; zonas[k][1]++; });
+  d.todavia.forEach((x) => { const k = x.zona || "Sin zona"; zonas[k] = zonas[k] || [0, 0]; zonas[k][1]++; });
+  const zs = Object.keys(zonas).sort();
+  if (zs.length > 1) l.push("", "*Por zona*: " + zs.map((k) => `${k} ${zonas[k][0]}/${zonas[k][1]}`).join(" · "));
+  if (completo && d.lista.length) l.push("", `*Abrieron (${d.lista.length})*`, d.lista.slice().sort((a, b) => String(a.hora).localeCompare(String(b.hora))).map((x) => `• ${x.hora} ${nom(x)}${z(x)}`).join("\n"));
+  l.push("— " + supNom(me.nombre));
+  return l.join("\n");
+}
+$("presWa").addEventListener("click", () => { if (presDatos) waAbrir(presParteWa(presWaModo === "lista")); });
+document.querySelectorAll("[data-preswa]").forEach((b) => b.addEventListener("click", () => {
+  presWaModo = b.dataset.preswa;
+  document.querySelectorAll("[data-preswa]").forEach((x) => x.classList.toggle("on", x === b));
+}));
 // Mapa con los puntos: mosaicos de OpenStreetMap y los pines encima (sin librerías)
 function pintarMapaPres() {
   const el = $("presMapa"), pts = presDatos.lista.filter((x) => x.lat !== null);
@@ -4262,7 +4293,7 @@ show("vLogin");
 })();
 
 // ---------- App instalable (solo en la versión de GitHub): instalar y avisar versiones nuevas ----------
-const VERSION = "20261211-6f96eb1a"; // lo completa armar-app.ps1 al publicar
+const VERSION = "20261211-d47cdf0f"; // lo completa armar-app.ps1 al publicar
 const aviso = { el: $("appAviso"), txt: $("appAvisoTxt"), btn: $("appAvisoBtn"), accion: null, tipo: "" };
 function mostrarAviso(tipo, texto, boton, accion) {
   if (aviso.tipo === "version" && !aviso.el.hidden && tipo !== "version") return; // la versión nueva tiene prioridad

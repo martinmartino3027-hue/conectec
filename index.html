@@ -201,6 +201,11 @@ a.btn { display: block; text-align: center; text-decoration: none; }
 .pz-adm.vencido { opacity: .6; }
 .pz-bar { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
 .pz-bar i { display: block; height: 100%; background: var(--accent); }
+.pz-adm .pz-atxt.corto { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.pz-vermas { justify-self: start; background: none; border: 0; padding: 0; color: #22d3ee; font: inherit; font-size: .82rem; font-weight: 600; cursor: pointer; }
+.pz-cuenta { font-size: .75rem; color: var(--muted); text-align: right; }
+.pz-cuenta.lleno { color: #fb923c; }
+.pz-editando { border: 1px solid #22d3ee; border-radius: 10px; padding: 8px 10px; font-size: .84rem; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .pz-adm details summary { cursor: pointer; color: var(--muted); font-size: .82rem; }
 /* Vacaciones */
 .app-card.vac .ic { background: rgba(251, 191, 36, .16); color: #fbbf24; }
@@ -1151,8 +1156,9 @@ body.con-nav .wrap { padding-bottom: calc(112px + env(safe-area-inset-bottom)); 
       <p class="hint">El aviso aparece arriba del menú de cada técnico. Cuando lo lee (o toca <b>Entendido</b> si es urgente) deja de verlo.</p>
     </div>
     <form id="pzForm" autocomplete="off" style="display:grid;gap:12px">
-      <label class="field"><span class="label">Título</span><input class="input" id="pzTitulo" maxlength="80" required placeholder="Mañana se trabaja hasta las 13 h"></label>
-      <label class="field"><span class="label">Texto (opcional)</span><textarea class="input" id="pzTexto" maxlength="600" rows="3" placeholder="Por el corte programado en la zona SUR…"></textarea></label>
+      <div class="pz-editando" id="pzEditando" hidden><span id="pzEditTxt">Editando un aviso</span><button class="btn secondary small" type="button" id="pzEditCancel">Cancelar</button></div>
+      <label class="field"><span class="label">Título</span><input class="input" id="pzTitulo" maxlength="120" required placeholder="Mañana se trabaja hasta las 13 h"></label>
+      <label class="field"><span class="label">Texto (opcional)</span><textarea class="input" id="pzTexto" maxlength="3000" rows="5" placeholder="Por el corte programado en la zona SUR…"></textarea><span class="pz-cuenta" id="pzCuentaTxt">0 / 3.000 · *entre asteriscos* = negrita</span></label>
       <div class="field"><span class="label">Tipo</span>
         <div class="pz-opts">
           <label><input type="radio" name="pzTipo" value="info" checked> Info <small>(se va al abrirlo)</small></label>
@@ -1456,6 +1462,8 @@ const CIERRE = {
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+// Texto de un aviso: primero se escapa todo y después *así* queda en negrita
+const avisoHtml = (s) => esc(s).replace(/\*(?=\S)([^*\n]+?)(?<=\S)\*/g, "<b>$1</b>");
 const fmtFecha = (iso) => new Date(iso).toLocaleString("es-AR", { timeZone: TZ, day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" });
 const hoyAR = () => new Intl.DateTimeFormat("en-CA", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
 const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} } };
@@ -2932,11 +2940,11 @@ function pintarPizarra() {
   $("pzLista").innerHTML = comunes.map((a) => {
     if (a.id.indexOf("AUS-") === 0) {
       const anotar = puede("feriados") ? `<span class="pz-anotar" role="button" tabindex="0" data-anotar="1">Anotarme</span>` : "";
-      return `<button class="pz-item aus" type="button" data-pz="${esc(a.id)}"><b>${esc(a.titulo)}</b><span class="pz-txt">${esc(a.texto || "")}</span>${anotar}<span class="pz-meta"><span>CONECTEC · ${esc(fechaCorta(a.fecha))}</span><span class="pz-hint">Tocá para marcar leído</span></span></button>`;
+      return `<button class="pz-item aus" type="button" data-pz="${esc(a.id)}"><b>${esc(a.titulo)}</b><span class="pz-txt">${avisoHtml(a.texto || "")}</span>${anotar}<span class="pz-meta"><span>CONECTEC · ${esc(fechaCorta(a.fecha))}</span><span class="pz-hint">Tocá para marcar leído</span></span></button>`;
     }
     const meta = `<span>${esc(a.autor.split(" ")[0] || "")} · ${esc(fechaCorta(a.fecha))}</span>`;
-    const txt = a.texto ? `<span class="pz-txt">${esc(a.texto)}</span>` : "";
-    return `<button class="pz-item" type="button" data-pz="${esc(a.id)}">${pzBan(a.imagen)}<b>${esc(a.titulo)}</b>${txt}<span class="pz-meta">${meta}<span class="pz-hint">${a.texto ? "Tocá para leer" : "Tocá para marcar leído"}</span></span></button>`;
+    const txt = a.texto ? `<span class="pz-txt">${avisoHtml(a.texto)}</span>` : "";
+    return `<button class="pz-item" type="button" data-pz="${esc(a.id)}">${pzBan(a.imagen)}<b>${esc(a.titulo)}</b>${txt}<span class="pz-meta">${meta}<span class="pz-hint">${a.texto ? (a.texto.length > 120 || a.texto.includes("\n") ? "Tocá para ver más" : "Tocá para leer") : "Tocá para marcar leído"}</span></span></button>`;
   }).join("");
   pintarUrgente();
 }
@@ -2948,7 +2956,7 @@ function pintarUrgente() {
   $("pzMTit").textContent = a.titulo;
   $("pzMBan").hidden = !PZ_IMAGENES[a.imagen];
   if (PZ_IMAGENES[a.imagen]) { $("pzMBan").style.backgroundImage = `url('avisos/${a.imagen}.jpg')`; $("pzMBan").innerHTML = `<span>${esc(PZ_IMAGENES[a.imagen])}</span>`; }
-  $("pzMTxt").textContent = a.texto || "";
+  $("pzMTxt").innerHTML = avisoHtml(a.texto || "");
   $("pzMTxt").hidden = !a.texto;
   $("pzMMeta").textContent = `${a.autor} · ${fechaCorta(a.fecha)}`;
   $("pzMOk").disabled = false;
@@ -2994,7 +3002,7 @@ $("pzLista").addEventListener("click", (e) => {
 });
 
 // ---------- Pizarra: escribir avisos (administradores) ----------
-let pzLegs = [], pzSel = [];
+let pzLegs = [], pzSel = [], pzAdmAvisos = [], pzEditId = "";
 const pzLegTxt = (l) => `${l.nombre} · ${l.legajo}`;
 function pzParaTxt(p) {
   if (p === "TODOS") return "Todos";
@@ -3010,6 +3018,7 @@ async function prepararPizarra() {
   $("pzForm").reset(); pzSel = []; pintarChips();
   $("pzDesde").value = hoyIso(0); $("pzHasta").value = hoyIso(7);
   $("pzLegsWrap").hidden = true; $("pzMsg").hidden = true;
+  pzSalirEdicion(); pzContar();
   await cargarAvisosAdmin();
 }
 async function cargarAvisosAdmin() {
@@ -3022,6 +3031,7 @@ async function cargarAvisosAdmin() {
     sel.value = actual || "TODOS";
     $("pzLegList").innerHTML = pzLegs.map((l) => `<option value="${esc(pzLegTxt(l))}"></option>`).join("");
     pintarResumenPz(r.resumen);
+    pzAdmAvisos = r.avisos;
     $("pzAdminList").innerHTML = r.avisos.length ? r.avisos.map((a) => {
       const pct = a.total ? Math.round((a.leidos / a.total) * 100) : 0;
       const futuro = a.desde > hoyIso(), urg = a.tipo === "urgente", verbo = urg ? "dieron Entendido" : "leyeron";
@@ -3033,7 +3043,7 @@ async function cargarAvisosAdmin() {
       return `<div class="pz-adm${urg ? " urg" : ""}${a.vigente ? "" : " vencido"}">
         ${pzBan(a.imagen)}
         <div style="display:flex;justify-content:space-between;gap:8px"><b>${esc(a.titulo)}</b><span class="hint" style="white-space:nowrap">${pct}%</span></div>
-        ${a.texto ? `<div class="hint" style="white-space:pre-line">${esc(a.texto)}</div>` : ""}
+        ${a.texto ? `<div class="hint pz-atxt${a.texto.length > 220 ? " corto" : ""}" style="white-space:pre-line">${avisoHtml(a.texto)}</div>${a.texto.length > 220 ? `<button class="pz-vermas" type="button" data-pzvermas="1">Ver más</button>` : ""}` : ""}
         <div class="pz-bar"><i style="width:${pct}%"></i></div>
         <div class="hint">${futuro ? `Se muestra desde el ${esc(ddmm(a.desde))} · ${a.total} técnicos` : `${a.leidos} de ${a.total} ${verbo}${tiempos ? " · " + tiempos : ""}`}</div>
         ${zonas}
@@ -3041,7 +3051,7 @@ async function cargarAvisosAdmin() {
         ${a.faltan.length ? `<details><summary>Faltan ${a.faltan.length}</summary><div class="hint" style="margin-top:4px">${a.faltan.map(esc).join(", ")}</div></details>` : `<div class="hint">✓ Lo leyeron todos</div>`}
         ${leyeron}
         ${recordar}
-        <div><button class="btn danger small" type="button" data-pzquitar="${esc(a.id)}">Quitar de la pizarra</button></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">${a.vigente || futuro ? `<button class="btn secondary small" type="button" data-pzeditar="${esc(a.id)}">Editar</button>` : ""}<button class="btn danger small" type="button" data-pzquitar="${esc(a.id)}">Quitar de la pizarra</button></div>
       </div>`;
     }).join("") : `<p class="hint">Todavía no publicaste avisos.</p>`;
   } catch (ex) { $("pzAdminList").innerHTML = `<p class="hint">${esc(errText(ex))}</p>`; }
@@ -3094,14 +3104,58 @@ $("pzForm").addEventListener("submit", async (e) => {
       imagen: (document.querySelector('input[name="pzImg"]:checked') || {}).value || "",
     });
     const n = (r && r.celulares) || 0;
-    msg.className = "msg ok"; msg.textContent = "Publicado. Ya aparece en la pizarra de los técnicos." + (n ? " Les sonó el celular a " + n + (n === 1 ? " aparato." : " aparatos.") : "");
-    $("pzTitulo").value = ""; $("pzTexto").value = "";
+    let editado = "";
+    if (pzEditId) {
+      // Editar = publicar la versión corregida y sacar la anterior, así no quedan dos iguales
+      editado = pzEditId; pzSalirEdicion();
+      try { await call("quitarAviso", me.legajo, editado); } catch (ex2) { msg.className = "msg err"; msg.textContent = "Se publicó la versión nueva, pero no pude quitar la anterior: " + errText(ex2) + ". Quitala desde la lista."; cargarAvisosAdmin(); return; }
+    }
+    msg.className = "msg ok"; msg.textContent = (editado ? "Cambios guardados. La versión anterior ya no aparece." : "Publicado. Ya aparece en la pizarra de los técnicos.") + (n ? " Les sonó el celular a " + n + (n === 1 ? " aparato." : " aparatos.") : "");
+    $("pzTitulo").value = ""; $("pzTexto").value = ""; pzContar();
     document.querySelector('input[name="pzImg"][value=""]').checked = true;
     cargarAvisosAdmin();
   } catch (ex) { msg.className = "msg err"; msg.textContent = errText(ex); }
-  finally { $("pzBtn").disabled = false; $("pzBtn").textContent = "Publicar en la pizarra"; }
+  finally { $("pzBtn").disabled = false; $("pzBtn").textContent = pzEditId ? "Guardar cambios" : "Publicar en la pizarra"; }
 });
+// Contador de caracteres del texto
+function pzContar() {
+  const n = $("pzTexto").value.length, c = $("pzCuentaTxt");
+  c.textContent = `${n.toLocaleString("es-AR")} / 3.000 · *entre asteriscos* = negrita`;
+  c.classList.toggle("lleno", n > 2700);
+}
+$("pzTexto").addEventListener("input", pzContar);
+function pzSalirEdicion() {
+  pzEditId = ""; $("pzEditando").hidden = true;
+  $("pzBtn").textContent = "Publicar en la pizarra";
+}
+$("pzEditCancel").addEventListener("click", () => {
+  pzSalirEdicion(); $("pzTitulo").value = ""; $("pzTexto").value = ""; pzContar();
+  pzSel = []; pintarChips(); $("pzPara").value = "TODOS"; $("pzLegsWrap").hidden = true; $("pzMsg").hidden = true;
+  $("pzDesde").value = hoyIso(0); $("pzHasta").value = hoyIso(7);
+});
+// Editar: carga el aviso en el formulario de arriba
+function pzEditar(id) {
+  const a = pzAdmAvisos.find((x) => x.id === id); if (!a) return;
+  pzEditId = id;
+  $("pzTitulo").value = a.titulo || ""; $("pzTexto").value = a.texto || ""; pzContar();
+  const t = document.querySelector(`input[name="pzTipo"][value="${a.tipo === "urgente" ? "urgente" : "info"}"]`); if (t) t.checked = true;
+  const im = document.querySelector(`input[name="pzImg"][value="${PZ_IMAGENES[a.imagen] ? a.imagen : ""}"]`); if (im) im.checked = true;
+  const p = a.para || "TODOS";
+  if (p.startsWith("LEG:")) { $("pzPara").value = "LEG"; pzSel = p.slice(4).split(",").filter(Boolean); }
+  else { $("pzPara").value = [...$("pzPara").options].some((o) => o.value === p) ? p : "TODOS"; pzSel = []; }
+  pintarChips(); $("pzLegsWrap").hidden = $("pzPara").value !== "LEG";
+  $("pzDesde").value = a.desde && a.desde > hoyIso() ? a.desde : hoyIso(0);
+  $("pzHasta").value = a.hasta || "";
+  $("pzEditTxt").textContent = `Editando "${a.titulo}". Al guardar se reemplaza el anterior y las lecturas empiezan de cero.`;
+  $("pzEditando").hidden = false; $("pzMsg").hidden = true;
+  $("pzBtn").textContent = "Guardar cambios";
+  $("pzForm").scrollIntoView({ behavior: "smooth", block: "start" });
+}
 $("pzAdminList").addEventListener("click", (e) => {
+  const vm = e.target.closest("[data-pzvermas]");
+  if (vm) { const t = vm.previousElementSibling; const abierto = t.classList.toggle("corto"); vm.textContent = abierto ? "Ver más" : "Ver menos"; return; }
+  const ed = e.target.closest("[data-pzeditar]");
+  if (ed) { pzEditar(ed.dataset.pzeditar); return; }
   const b = e.target.closest("[data-pzquitar]"); if (!b) return;
   armOrRun(b, "Confirmar", () => call("quitarAviso", me.legajo, b.dataset.pzquitar).then(cargarAvisosAdmin, (ex) => { b.disabled = false; $("pzAdminList").insertAdjacentHTML("afterbegin", `<p class="msg err">${esc(errText(ex))}</p>`); }));
 });
@@ -3632,7 +3686,7 @@ show("vLogin");
 })();
 
 // ---------- App instalable (solo en la versión de GitHub): instalar y avisar versiones nuevas ----------
-const VERSION = "20261210-f2f4cf44"; // lo completa armar-app.ps1 al publicar
+const VERSION = "20261211-7a0dea64"; // lo completa armar-app.ps1 al publicar
 const aviso = { el: $("appAviso"), txt: $("appAvisoTxt"), btn: $("appAvisoBtn"), accion: null, tipo: "" };
 function mostrarAviso(tipo, texto, boton, accion) {
   if (aviso.tipo === "version" && !aviso.el.hidden && tipo !== "version") return; // la versión nueva tiene prioridad

@@ -75,6 +75,7 @@ button, input, select { font: inherit; color: inherit; }
 .msg { padding: 10px 12px; border-radius: 8px; font-size: .92rem; }
 .msg.err { background: var(--return-soft); color: var(--danger); }
 .msg.ok { background: var(--accent-soft); color: var(--ink); }
+.msg.warn { background: rgba(251,191,36,.14); color: var(--ink); }
 .aviso { margin: 0; padding: 10px 14px; border-left: 4px solid var(--accent); background: var(--accent-soft); border-radius: 8px; font-size: .92rem; }
 .cerrado { border: 2px solid var(--return); background: var(--return-soft); }
 .cerrado h2 { color: var(--return); }
@@ -377,6 +378,67 @@ body.inicio .app-card.pre .ic { box-shadow: 0 0 14px rgba(52, 211, 153, .22); }
 .pres-casa { display: inline-block; font-size: .72rem; font-weight: 700; border-radius: 6px; padding: 1px 6px; margin-top: 3px; }
 .pres-casa.en { background: rgba(96,165,250,.18); color: #93c5fd; }
 .pres-casa.salio { background: rgba(74,222,128,.15); color: var(--ok); }
+/* Supervisión de calle */
+.app-card.sup .ic, .app-card.ctl .ic { background: rgba(250, 204, 21, .15); color: #facc15; }
+.app-card.sup:hover, .app-card.ctl:hover { border-color: #facc15; }
+.ubi-card { border-color: #facc15; background: rgba(250, 204, 21, .1); }
+.sup-volver { justify-self: start; border: 0; background: none; color: var(--accent); font: inherit; font-weight: 700; padding: 0; cursor: pointer; }
+.sup-tit { margin: 6px 0 0; font-size: .75rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); display: flex; justify-content: space-between; gap: 8px; }
+.sup-tit span { letter-spacing: 0; text-transform: none; font-weight: 600; }
+.sup-zonas button { border: 1px solid var(--line); border-radius: 999px; background: none; color: var(--ink); font: inherit; font-size: .85rem; font-weight: 600; padding: 5px 12px; cursor: pointer; }
+.sup-zonas button.on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.sup-tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.sup-tiles button { display: flex; flex-direction: column; align-items: center; gap: 4px; text-align: center; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 14px; padding: 14px 8px; font: inherit; font-weight: 700; font-size: .9rem; line-height: 1.2; cursor: pointer; }
+.sup-tiles button > span { font-size: 1.6rem; }
+.sup-tiles small { font-size: .75rem; font-weight: 600; color: #fbbf24; min-height: 1em; }
+.sup-card { border: 1px solid var(--line); background: var(--bg); border-radius: 12px; padding: 10px 12px; display: grid; gap: 8px; }
+.sup-fila { display: flex; align-items: center; gap: 10px; }
+.sup-fila > div { flex: 1; min-width: 0; }
+.sup-fila b { display: block; }
+.sup-fila small { color: var(--muted); font-size: .82rem; }
+.sup-tag { flex: none; font-size: .72rem; font-weight: 800; border-radius: 999px; padding: 3px 9px; white-space: nowrap; }
+.sup-tag.up { background: rgba(74,222,128,.15); color: var(--ok); }
+.sup-tag.dn { background: rgba(248,113,113,.15); color: var(--danger); }
+.sup-tag.eq { background: rgba(251,191,36,.15); color: #fbbf24; }
+.sup-bar { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; margin-top: 5px; }
+.sup-bar i { display: block; height: 100%; background: var(--danger); }
+.sup-bar i.med { background: #fbbf24; }
+.sup-dias { display: grid; grid-template-columns: repeat(auto-fill, minmax(62px, 1fr)); gap: 6px; text-align: center; }
+.sup-dia { border: 1px solid var(--line); border-radius: 10px; padding: 6px 2px; font-size: .72rem; color: var(--muted); }
+.sup-dia b { display: block; font-family: var(--font-display); font-size: 1.25rem; color: var(--ink); }
+.sup-dia.antes { border-style: dashed; }
+.sup-nota { font-size: .85rem; border-left: 3px solid var(--accent); padding-left: 8px; color: var(--ink); }
+.sup-nota small { color: var(--muted); }
+.sup-acc { display: flex; flex-wrap: wrap; gap: 6px; }
+.sup-acc .btn { width: auto; margin: 0; }
+.sup-grupo { margin: 8px 0 2px; font-size: .75rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.sup-item { display: flex; align-items: center; gap: 8px; padding: 7px 0; border-bottom: 1px solid var(--line); }
+.sup-item > span { flex: 1; min-width: 0; }
+.sup-seg { display: flex; gap: 4px; flex: none; }
+.sup-seg button { border: 1px solid var(--line); background: none; color: var(--muted); font: inherit; font-size: .8rem; font-weight: 700; border-radius: 8px; padding: 6px 8px; cursor: pointer; }
+.sup-seg button.on.v0 { background: var(--ok); border-color: var(--ok); color: #06220f; }
+.sup-seg button.on.v1 { background: #fbbf24; border-color: #fbbf24; color: #2a1d02; }
+.sup-seg button.on.v2 { background: var(--danger); border-color: var(--danger); color: #2a0606; }
+.sup-fotos { display: flex; gap: 8px; flex-wrap: wrap; }
+.sup-fotos img, .sup-fotos button { width: 70px; height: 70px; border-radius: 10px; object-fit: cover; border: 1px solid var(--line); }
+.sup-fotos button { border: 2px dashed var(--line); background: none; color: var(--muted); font-size: 1.5rem; cursor: pointer; }
+.sup-fotos .q { position: relative; }
+.sup-fotos .q i { position: absolute; top: -6px; right: -6px; width: 22px; height: 22px; border-radius: 50%; background: var(--line); color: var(--ink); font-style: normal; font-size: 12px; line-height: 22px; text-align: center; cursor: pointer; }
+.sup-res { display: flex; align-items: center; gap: 12px; }
+.sup-res b { font-family: var(--font-display); font-size: 2rem; }
+.sup-res small { color: var(--muted); }
+.sup-falta { border-radius: 10px; background: rgba(248,113,113,.12); color: var(--ink); padding: 8px 10px; font-size: .88rem; }
+.sup-falta b { color: var(--danger); }
+.sup-ok { color: var(--ok); }
+.sup-ed-add { display: grid; grid-template-columns: 1fr 1fr auto; gap: 6px; }
+.sup-ed-it { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.sup-ed-it span { flex: 1; }
+.sup-ver-fotos { display: flex; gap: 6px; }
+.sup-ver-fotos button { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 8px; padding: 5px 9px; font: inherit; font-size: .8rem; cursor: pointer; }
+.sup-visor { position: fixed; inset: 0; z-index: 70; background: rgba(0,0,0,.88); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.sup-visor[hidden] { display: none; }
+.sup-visor img { max-width: 100%; max-height: 100%; border-radius: 10px; }
+.sup-visor .btn-x { position: absolute; top: 14px; right: 14px; }
 .pres-mapa .pin.casa, .pin-casa { background: #60a5fa; }
 .notif-card .notif-ico { font-size: 1.4rem; line-height: 1; }
 .notif-card > div:nth-child(2) { flex: 1; min-width: 0; }
@@ -847,6 +909,12 @@ body.con-nav .wrap { padding-bottom: calc(112px + env(safe-area-inset-bottom)); 
       <div class="notif-btns"><button class="btn small" id="presOk" type="button">Entendido</button></div>
     </div>
     <p class="pres-chip" id="presChip" data-en="inicio" hidden></p>
+    <!-- SUPERVISIÓN: el supervisor de calle le pidió la ubicación al técnico -->
+    <div class="notif-card ubi-card" id="ubiCard" role="alert" data-en="inicio avisos" hidden>
+      <span class="notif-ico" aria-hidden="true">📍</span>
+      <div><b id="ubiTit">Tu supervisor te pide la ubicación</b><p class="hint" id="ubiTxt">Mandásela con un toque así te encuentra en la calle.</p></div>
+      <div class="notif-btns"><button class="btn small" id="ubiBtn" type="button">Mandar</button></div>
+    </div>
     <!-- CARTEL DE ALIENTO: el técnico que más instaló en el mes (o el que terminó primero el mes anterior) -->
     <div class="lider" id="liderCard" role="status" data-en="inicio mes" hidden>
       <span class="emo" id="liderEmo" aria-hidden="true">🏆</span>
@@ -888,6 +956,15 @@ body.con-nav .wrap { padding-bottom: calc(112px + env(safe-area-inset-bottom)); 
         </button>
       </div>
     </div>
+    <div class="apps-sec" id="secSup" data-en="inicio">
+      <div class="apps-tit">Supervisión</div>
+      <div class="apps">
+        <button class="app-card sup ancha" type="button" data-app="supervision" id="appSup">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>
+          <span class="txt"><b>Supervisión de calle</b><small class="dato" id="dSup">Producción, calidad y herramientas</small></span><span class="go" aria-hidden="true">›</span>
+        </button>
+      </div>
+    </div>
     <!-- PARA HOY: lo pendiente (feriado sin responder, avisos sin leer); si no hay nada no aparece -->
     <div class="apps-sec" id="secHoy" data-en="inicio" hidden>
       <div class="apps-tit">Para hoy</div>
@@ -921,6 +998,10 @@ body.con-nav .wrap { padding-bottom: calc(112px + env(safe-area-inset-bottom)); 
         <button class="app-card pre" type="button" data-app="presentismo" id="appPre">
           <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M7.5 18v-3M12 18v-5M16.5 18v-2"/></svg></span>
           <span class="txt"><b>Presentismo y producción</b><small class="dato" id="dPre">Tus días y pedidos cerrados</small></span><span class="go" aria-hidden="true">›</span>
+        </button>
+        <button class="app-card ctl" type="button" data-app="controles" id="appCtl" hidden>
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></span>
+          <span class="txt"><b>Mis controles</b><small class="dato" id="dCtl">Calidad y herramientas</small></span><span class="go" aria-hidden="true">›</span>
         </button>
       </div>
     </div>
@@ -1307,11 +1388,80 @@ body.con-nav .wrap { padding-bottom: calc(112px + env(safe-area-inset-bottom)); 
     <p class="hint">Solo vos ves esta pantalla. Se guarda la primera vez que cada técnico abre la app en el día.</p>
   </section>
 
+  <!-- SUPERVISIÓN DE CALLE (supervisores y los que tienen "Ve supervisión") -->
+  <section id="vSup" class="panel" hidden>
+    <button type="button" class="sup-volver" id="supVolver" hidden>‹ Supervisión</button>
+    <div id="supMsg" class="msg" hidden></div>
+    <div class="chips sup-zonas" id="supZonas"></div>
+    <div id="supInicio">
+      <p class="sup-tit">Para hoy</p>
+      <div class="list" id="supHoy"><p class="hint">Cargando…</p></div>
+      <div class="sup-tiles">
+        <button type="button" data-supir="prod"><span aria-hidden="true">📉</span>Baja producción<small id="supTProd"></small></button>
+        <button type="button" data-supir="CALIDAD"><span aria-hidden="true">🔧</span>Calidad de instalación<small id="supTCal"></small></button>
+        <button type="button" data-supir="HERRAMIENTAS"><span aria-hidden="true">🦺</span>Herramientas y seguridad<small id="supTHer"></small></button>
+        <button type="button" data-supir="ubi"><span aria-hidden="true">📍</span>Ubicación de los técnicos<small id="supTUbi"></small></button>
+      </div>
+      <button type="button" class="btn secondary small" id="supEditar" hidden>✏️ Editar los ítems de los controles</button>
+    </div>
+    <div id="supProd" hidden>
+      <h2>Baja producción</h2>
+      <p class="sup-tit">En seguimiento</p>
+      <div class="list" id="supSegs"></div>
+      <p class="sup-tit" id="supBajosTit">Más bajos</p>
+      <div class="list" id="supBajos"></div>
+    </div>
+    <div id="supCtl" hidden>
+      <h2 id="supCtlTit">Control</h2>
+      <form id="supCtlForm" autocomplete="off" style="display:grid;gap:10px">
+        <label class="field"><span class="label">Técnico</span><select class="input" id="supCtlTec" required></select></label>
+        <label class="field" id="supCtlOrdenW"><span class="label">Número de orden</span><input class="input mono" id="supCtlOrden" inputmode="numeric" maxlength="30"></label>
+        <div id="supCtlItems"></div>
+        <label class="field"><span class="label">Observaciones (opcional)</span><textarea class="input" id="supCtlObs" rows="2" maxlength="600"></textarea></label>
+        <div class="field"><span class="label">Fotos (hasta 3, opcional)</span>
+          <div class="sup-fotos" id="supCtlFotos"></div>
+          <input type="file" id="supCtlFoto" accept="image/*" capture="environment" hidden>
+        </div>
+        <div class="sup-res" id="supCtlRes"></div>
+        <div id="supCtlMsg" class="msg" hidden></div>
+        <button class="btn" type="submit" id="supCtlBtn">Guardar control</button>
+      </form>
+      <p class="sup-tit">Últimos controles</p>
+      <div class="list" id="supCtlHist"></div>
+    </div>
+    <div id="supUbi" hidden>
+      <h2>Ubicación de los técnicos</h2>
+      <p class="hint">Tocá <b>Pedir</b>: al técnico le llega una notificación y te la manda con un toque. Te avisa cuando llega.</p>
+      <input class="input" id="supUbiBuscar" type="search" placeholder="Buscar técnico" aria-label="Buscar técnico">
+      <div class="list" id="supUbiLista"></div>
+    </div>
+    <div id="supItemsEd" hidden>
+      <h2>Ítems de los controles</h2>
+      <div class="pres-modo"><button type="button" data-supl="CALIDAD" class="on">Calidad</button><button type="button" data-supl="HERRAMIENTAS">Herramientas y seguridad</button></div>
+      <p class="hint">Agregá o sacá ítems. Los controles que ya se hicieron no cambian.</p>
+      <div id="supEdLista"></div>
+      <div class="sup-ed-add"><input class="input" id="supEdGrupo" list="supEdGrupos" placeholder="Grupo (ej. Seguridad)" maxlength="40"><datalist id="supEdGrupos"></datalist>
+        <input class="input" id="supEdItem" placeholder="Ítem nuevo" maxlength="80"><button class="btn small" type="button" id="supEdAdd">Agregar</button></div>
+      <div id="supEdMsg" class="msg" hidden></div>
+      <button class="btn" type="button" id="supEdGuardar">Guardar ítems</button>
+    </div>
+  </section>
+
+  <!-- TÉCNICO: MIS CONTROLES (calidad y herramientas que le hizo el supervisor) -->
+  <section id="vCtl" class="panel" hidden>
+    <h2>Mis controles</h2>
+    <button class="btn secondary small" type="button" id="ctlUbi">📍 Mandar mi ubicación al supervisor</button>
+    <div id="ctlMsg" class="msg" hidden></div>
+    <div class="list" id="ctlLista"><p class="hint">Cargando…</p></div>
+  </section>
+  <!-- Foto de un control en grande -->
+  <div class="sup-visor" id="supVisor" hidden><img id="supVisorImg" alt="Foto del control"><button type="button" class="btn-x" id="supVisorX" aria-label="Cerrar">✕</button></div>
+
   <!-- ADMIN: LEGAJOS -->
   <section id="vLegajos" class="panel" hidden>
     <div>
       <h2>Legajos y permisos</h2>
-      <p class="hint">Tildá qué apps ve cada legajo. <b>Admin</b> = administrador de pedidos y combustible (ve las solicitudes, exporta a Excel y puede cargar a cualquier hora). Los cambios se guardan solos.</p>
+      <p class="hint">Tildá qué apps ve cada legajo. <b>Admin</b> = administrador de pedidos y combustible (ve las solicitudes, exporta a Excel y puede cargar a cualquier hora). <b>Superv.</b> = supervisor de calle (hace los controles). <b>Ve sup.</b> = ve los controles y seguimientos sin hacerlos. Los cambios se guardan solos.</p>
     </div>
     <div class="pin-box">
       <div><b>PIN obligatorio</b><p class="hint" id="pinEstado">Cargando…</p></div>
@@ -1339,6 +1489,8 @@ body.con-nav .wrap { padding-bottom: calc(112px + env(safe-area-inset-bottom)); 
           <label><input type="checkbox" id="aFer"> Feriados</label>
           <label><input type="checkbox" id="aPre"> Presentismo</label>
           <label><input type="checkbox" id="aTin"> TINO</label>
+          <label><input type="checkbox" id="aSup"> Supervisor de calle</label>
+          <label><input type="checkbox" id="aVsu"> Ve supervisión</label>
           <label><input type="checkbox" id="aAdm"> Admin</label>
         </div>
         <button class="btn small" type="submit" id="addBtn">Agregar legajo</button>
@@ -1347,7 +1499,7 @@ body.con-nav .wrap { padding-bottom: calc(112px + env(safe-area-inset-bottom)); 
     <div id="addMsg" class="msg" hidden></div>
     <input class="input" id="legBuscar" type="search" placeholder="Buscar por nombre o legajo" aria-label="Buscar legajo">
     <div class="leg-table-wrap">
-      <table class="leg"><thead><tr><th>Técnico</th><th class="c">Comb.</th><th class="c">Pedidos</th><th class="c">Croquis</th><th class="c">Vac.</th><th class="c">Fer.</th><th class="c">Pres.</th><th class="c">TINO</th><th class="c">Admin</th><th></th></tr></thead><tbody id="legBody"></tbody></table>
+      <table class="leg"><thead><tr><th>Técnico</th><th class="c">Comb.</th><th class="c">Pedidos</th><th class="c">Croquis</th><th class="c">Vac.</th><th class="c">Fer.</th><th class="c">Pres.</th><th class="c">TINO</th><th class="c" title="Supervisor de calle: hace los controles">Superv.</th><th class="c" title="Ve los controles y seguimientos de supervisión">Ve sup.</th><th class="c">Admin</th><th></th></tr></thead><tbody id="legBody"></tbody></table>
     </div>
   </section>
 
@@ -1488,7 +1640,7 @@ const SIN_RESPUESTA = "El servidor no respondió. Revisá la señal y probá de 
 const LLAMADAS_LENTAS = ["exportarExcel", "exportarCombustible", "exportarVacaciones", "exportarJornadas", "leerSaldo", "enviarCombustible",
   "subirSeguro", "descargarSeguro", "publicarAviso", "publicarJornada", "mantenimiento"];
 const LLAMADAS_REPETIBLES = ["pronostico", "misAvisos", "misPedidos", "listarPedidos", "datosCombustible", "listarCombustible", "listarPatentes",
-  "listarLegajos", "listarAvisos", "datosVacaciones", "listarVacaciones", "configPush", "configAvisosCierre", "datosJornadas", "resumenMenu", "tinoDatos", "tinoCaptura", "tinoPanel", "presentesHoy"];
+  "listarLegajos", "listarAvisos", "datosVacaciones", "listarVacaciones", "configPush", "configAvisosCierre", "datosJornadas", "resumenMenu", "tinoDatos", "tinoCaptura", "tinoPanel", "presentesHoy", "supDatos", "misControles", "supFoto"];
 function llamarUnaVez(fn, args) {
   let reloj = 0;
   const ctl = typeof AbortController === "function" ? new AbortController() : null;
@@ -1617,7 +1769,7 @@ function combView() {
 }
 
 // ---------- Vistas ----------
-const VIEWS = ["vLogin", "vMenu", "vPedido", "vCerrado", "vEnviado", "vMios", "vAdmin", "vLegajos", "vCroquis", "vComb", "vCombEnviado", "vCombMios", "vCombAdmin", "vCombPat", "vPizarra", "vVac", "vVacAdmin", "vFer", "vFerAdmin", "vPre", "vPreAdmin", "vPresentes"];
+const VIEWS = ["vLogin", "vMenu", "vPedido", "vCerrado", "vEnviado", "vMios", "vAdmin", "vLegajos", "vCroquis", "vComb", "vCombEnviado", "vCombMios", "vCombAdmin", "vCombPat", "vPizarra", "vVac", "vVacAdmin", "vFer", "vFerAdmin", "vPre", "vPreAdmin", "vPresentes", "vSup", "vCtl"];
 const AVISOS = {
   pedidos: "<b>Los pedidos de materiales se realizan antes de las 10 AM, de lunes a viernes.</b> Los feriados no se realizan pedidos.",
   combustible: "<b>Las solicitudes de combustible se realizan antes de las 8:30 AM, de lunes a viernes.</b> Los feriados no se realizan solicitudes.",
@@ -1663,11 +1815,15 @@ const APPS = {
   feriados: "Feriados y domingos",
   presentismo: "Presentismo y producción",
   presentes: "Presentes hoy",
+  supervision: "Supervisión de calle",
+  controles: "Mis controles",
 };
 function puede(app) {
   if (!me) return false;
   if (app === "legajos" || app === "presentes") return !!me.super;
   if (app === "pizarra") return !!me.pizarra;
+  if (app === "supervision") return !!(me.apps && (me.apps.supervision || me.apps.verSup));
+  if (app === "controles") return !me.pizarra && !(me.apps && me.apps.supervision);
   if (app === "vacAdmin") return !!(me.pizarra && me.apps && me.apps.vacaciones);
   if (app === "ferAdmin") return !!(me.pizarra && me.apps && me.apps.feriados);
   return !!(me.apps && me.apps[app]);
@@ -1684,7 +1840,9 @@ function goMenu() {
   $("appVac").hidden = !puede("vacaciones");
   $("appFer").hidden = !puede("feriados");
   $("appPre").hidden = !puede("presentismo");
-  $("sinApps").hidden = ["combustible", "pedidos", "croquis", "vacaciones", "feriados", "presentismo", "legajos"].some(puede);
+  $("appSup").hidden = !puede("supervision");
+  pintarSupMenu((leerResumenGuardado() || {}).datos || {});
+  $("sinApps").hidden = ["combustible", "pedidos", "croquis", "vacaciones", "feriados", "presentismo", "legajos", "supervision"].some(puede);
   // Secciones sin tarjetas visibles no aparecen; si queda una sola en la última fila, va a lo ancho
   document.querySelectorAll("#vMenu .apps-sec:not(#secHoy)").forEach((sec) => {
     const vis = [...sec.querySelectorAll(".app-card")].filter((c) => !c.hidden);
@@ -1708,7 +1866,7 @@ let menuTab = "inicio", menuTabLeg = "";
 function pintarNav() {
   if (menuTabLeg !== me.legajo) { menuTab = "inicio"; menuTabLeg = me.legajo; }
   const admin = !!me.pizarra;
-  const hay = { inicio: true, agenda: puede("vacaciones") || puede("feriados"), avisos: true, mes: puede("presentismo") || puede("legajos") };
+  const hay = { inicio: true, agenda: puede("vacaciones") || puede("feriados"), avisos: true, mes: puede("presentismo") || puede("legajos") || !$("appCtl").hidden };
   document.querySelectorAll("#mNav [data-mtab]").forEach((b) => { b.hidden = !hay[b.dataset.mtab]; });
   $("navMesTxt").textContent = admin ? "Panel" : "Mi mes";
   $("mMesTit").textContent = admin ? "Panel" : "Mi mes";
@@ -2076,6 +2234,7 @@ function pintarResumen() {
   $("vMenu").classList.toggle("con-zona", !$("mZona").hidden);
   pintarTino(r.tino);
   pintarRepaso(r.repaso);
+  pintarSupMenu(r);
 }
 // Cartel de aliento para el que más instaló (se puede cerrar; vuelve al día siguiente)
 const MESES_LARGOS = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
@@ -2214,6 +2373,8 @@ function openApp(a) {
   if (a === "croquis") { show("vCroquis"); kRender(); }
   if (a === "legajos") { show("vLegajos"); cargarLegajos(); }
   if (a === "presentes") { presDia = ""; presSel = ""; show("vPresentes"); cargarPresentes(); }
+  if (a === "supervision") { supVista = "inicio"; supNotaAbierta = ""; show("vSup"); pintarSup(); cargarSup(); }
+  if (a === "controles") { show("vCtl"); cargarCtl(); }
   if (a === "pizarra") { show("vPizarra"); prepararPizarra(); }
   if (a === "vacaciones") { vacPara = ""; $("vacPara").value = ""; goTab("vVac"); }
   if (a === "feriados") goTab(puede("ferAdmin") ? "vFerAdmin" : "vFer");
@@ -2237,8 +2398,9 @@ function pedirUbicacion() {
   });
 }
 async function presenteHoy() {
-  if (me && (me.pizarra || me.admin || me.super)) $("presCard").hidden = true;
-  if (!me || me.pizarra || me.admin || me.super || presMandando) return;
+  const noTec = me && (me.pizarra || me.admin || me.super || (me.apps && me.apps.supervision)); // supervisores y admins no marcan presente
+  if (noTec) $("presCard").hidden = true;
+  if (!me || noTec || presMandando) return;
   const leg = me.legajo, k = "pres_" + leg, hoy = hoyAR(), est = store.get(k) || "";
   if (est === hoy + "|1") return;
   const avisado = !!store.get("pres_aviso2");
@@ -2269,6 +2431,344 @@ function pintarPresChip() {
 $("presOk").addEventListener("click", () => { store.set("pres_aviso2", "1"); $("presCard").hidden = true; presenteHoy(); });
 // Si la app quedó abierta de un día para el otro, al volver a mirarla cuenta como apertura
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") presenteHoy(); });
+
+// ---------- Supervisión de calle ----------
+// Supervisor (Legajos "Superv."): seguimiento de baja producción, controles de calidad y de herramientas, pedir ubicación.
+// "Ve sup.": ve todo sin hacer controles. El super admin además edita los ítems de los controles.
+let supD = null, supZona = "", supVista = "inicio", supVals = {}, supFotos = [], supEdL = "CALIDAD", supEd = null, supNotaAbierta = "";
+const SUP_OPC = { CALIDAD: [["BIEN", "Bien"], ["REGULAR", "Reg."], ["MAL", "Mal"]], HERRAMIENTAS: [["TIENE", "Tiene"], ["FALTA", "Falta"], ["MAL", "Mal"]] };
+const SUP_TIT = { CALIDAD: "Calidad de instalación", HERRAMIENTAS: "Herramientas y seguridad" };
+const supNom = (n) => String(n || "").trim().split(/\s+/).slice(0, 2).map((s) => s.charAt(0) + s.slice(1).toLowerCase()).join(" ");
+const supNum = (x) => (x == null ? "–" : String(x).replace(".", ","));
+const supDM = (f) => (f ? f.slice(8, 10) + "/" + f.slice(5, 7) : "");
+const supDiasDesde = (f, hoy) => Math.round((new Date(hoy + "T12:00:00") - new Date(f + "T12:00:00")) / 864e5);
+function supMsg(txt, tipo, id) { const m = $(id || "supMsg"); m.className = "msg " + (tipo || "ok"); m.textContent = txt; m.hidden = !txt; }
+const supTecDe = (leg) => (supD && supD.tecnicos.find((t) => t.legajo === leg)) || null;
+const supEnZona = (leg) => { if (!supZona) return true; const t = supTecDe(leg); return !!t && t.zona === supZona; };
+async function cargarSup() {
+  supMsg("");
+  if (!supD) $("supHoy").innerHTML = `<p class="hint">Cargando…</p>`;
+  try { supD = await call("supDatos", me.legajo); pintarSup(); }
+  catch (ex) { supMsg(errText(ex), "err"); $("supHoy").innerHTML = ""; }
+}
+function supIr(v) {
+  supVista = v; supMsg("");
+  if (v === "CALIDAD" || v === "HERRAMIENTAS") supNuevoCtl();
+  if (v === "items") { supEd = JSON.parse(JSON.stringify(supD.items)); supEdL = "CALIDAD"; }
+  pintarSup();
+  window.scrollTo(0, 0);
+}
+function pintarSup() {
+  const d = supD; if (!d) return;
+  const v = supVista, ctl = v === "CALIDAD" || v === "HERRAMIENTAS";
+  $("supVolver").hidden = v === "inicio";
+  $("supInicio").hidden = v !== "inicio"; $("supProd").hidden = v !== "prod"; $("supCtl").hidden = !ctl;
+  $("supUbi").hidden = v !== "ubi"; $("supItemsEd").hidden = v !== "items";
+  $("supZonas").innerHTML = ["", ...d.zonas].map((z) => `<button type="button" data-supzona="${esc(z)}" class="${z === supZona ? "on" : ""}">${z ? esc(z) : "Todas"}</button>`).join("");
+  $("supZonas").hidden = v === "items";
+  if (v === "inicio") pintarSupInicio();
+  if (v === "prod") pintarSupProd();
+  if (ctl) pintarSupCtl();
+  if (v === "ubi") pintarSupUbi();
+  if (v === "items") pintarSupItems();
+}
+function supTag(s) {
+  if (!s.hechos) return `<span class="sup-tag eq">Sin datos aún</span>`;
+  return s.tendencia === "MEJORA" ? `<span class="sup-tag up">↑ +${supNum(s.dif)}</span>` : s.tendencia === "BAJA" ? `<span class="sup-tag dn">↓ ${supNum(s.dif)}</span>` : `<span class="sup-tag eq">= igual</span>`;
+}
+function pintarSupInicio() {
+  const d = supD, h = [];
+  const segs = d.seguimientos.filter((s) => s.estado === "ABIERTO" && supEnZona(s.legajo));
+  segs.forEach((s) => h.push(`<button type="button" class="sup-card" data-supir="prod" style="text-align:left;font:inherit;color:inherit;cursor:pointer"><div class="sup-fila"><div><b>${esc(supNom(s.nombre))}</b><small>Seguimiento · ${s.hechos >= s.min ? "cumplió los " + s.min + " días" : "día " + s.hechos + " de " + s.min}</small></div>${supTag(s)}</div></button>`));
+  const tecs = d.tecnicos.filter((t) => supEnZona(t.legajo));
+  tecs.filter((t) => t.ubi).sort((a, b) => b.ubi.hora.localeCompare(a.ubi.hora)).slice(0, 5).forEach((t) =>
+    h.push(`<div class="sup-card"><div class="sup-fila"><div><b>${esc(supNom(t.nombre))}</b><small>📍 Mandó su ubicación ${esc(t.ubi.hora)}${t.ubi.lugar ? " · " + esc(t.ubi.lugar) : ""}</small></div><a class="btn small" style="width:auto;margin:0" href="${presMapsUrl(t.ubi)}" target="_blank" rel="noopener">Ver</a></div></div>`));
+  const sinHerr = tecs.filter((t) => !t.herr || supDiasDesde(t.herr, d.hoy) > d.herrDias).length;
+  if (sinHerr) h.push(`<button type="button" class="sup-card" data-supir="HERRAMIENTAS" style="text-align:left;font:inherit;color:inherit;cursor:pointer"><div class="sup-fila"><div><b>🦺 ${sinHerr} técnico${sinHerr === 1 ? "" : "s"} sin control de herramientas</b><small>En los últimos ${d.herrDias} días</small></div><span class="sup-tag dn">Revisar</span></div></button>`);
+  $("supHoy").innerHTML = h.join("") || `<p class="hint">No hay nada pendiente.</p>`;
+  // Datos de las tarjetas
+  $("supTProd").textContent = segs.length ? segs.length + " en seguimiento" : "";
+  const mes = d.hoy.slice(0, 7), cal = d.controles.filter((c) => c.tipo === "CALIDAD" && c.fecha.slice(0, 7) === mes && supEnZona(c.legajo));
+  $("supTCal").textContent = cal.length ? Math.round(cal.reduce((s, c) => s + (c.puntaje || 0), 0) / cal.length) + "% este mes" : "";
+  const ult = {};
+  d.controles.forEach((c) => { if (c.tipo === "HERRAMIENTAS" && !ult[c.legajo]) ult[c.legajo] = c; });
+  const falt = Object.values(ult).filter((c) => c.corregir && supEnZona(c.legajo)).length;
+  $("supTHer").textContent = falt ? falt + " con faltantes" : "";
+  const ped = tecs.filter((t) => t.pedida).length;
+  $("supTUbi").textContent = ped ? ped + " pedida" + (ped === 1 ? "" : "s") : "";
+  $("supEditar").hidden = !d.editaItems;
+}
+function pintarSupProd() {
+  const d = supD, sup = d.supervisor;
+  const segs = d.seguimientos.filter((s) => supEnZona(s.legajo)).sort((a, b) => (a.estado === b.estado ? b.desde.localeCompare(a.desde) : a.estado === "ABIERTO" ? -1 : 1));
+  $("supSegs").innerHTML = segs.map((s) => {
+    const abierto = s.estado === "ABIERTO";
+    const dias = s.dias.map((x) => `<div class="sup-dia">${esc(supDM(x.f))}<b>${x.n}</b>cerrados</div>`).join("");
+    const faltan = Math.max(0, s.min - s.hechos);
+    const vacios = abierto ? Array.from({ length: faltan }, () => `<div class="sup-dia"><b>–</b>falta</div>`).join("") : "";
+    const notas = s.notas.map((n) => `<div class="sup-nota">${esc(n.texto)}<br><small>${esc(supDM(n.fecha))} ${esc(n.hora)} · ${esc(supNom(n.por))}</small></div>`).join("");
+    const nota = supNotaAbierta === s.id ? `<div class="sup-acc"><input class="input" id="supNotaIn" maxlength="500" placeholder="Ej.: lo acompañé 2 visitas, le cuesta el empalme" style="flex:1"><button class="btn small" type="button" data-supnotaok="${esc(s.id)}">Guardar</button></div>` : "";
+    const acc = abierto && sup ? `<div class="sup-acc"><button class="btn secondary small" type="button" data-supnota="${esc(s.id)}">+ Anotar visita</button>${faltan ? `<span class="hint" style="align-self:center">${faltan === 1 ? "Falta 1 día trabajado" : "Faltan " + faltan + " días trabajados"}</span>` : `<button class="btn small" type="button" data-supcerrar="${esc(s.id)}" data-res="MEJORÓ">Cerrar: mejoró</button><button class="btn secondary small" type="button" data-supcerrar="${esc(s.id)}" data-res="NO MEJORÓ">No mejoró</button>`}</div>` : "";
+    const estado = abierto ? `Desde el ${esc(supDM(s.desde))} · mínimo ${s.min} días` : `Cerrado el ${esc(supDM(s.cerrado))} · ${esc(s.resultado || "")}`;
+    return `<div class="sup-card"><div class="sup-fila"><div><b>${esc(supNom(s.nombre))}</b><small>${estado} · ${esc(supNom(s.supervisor))}</small></div>${supTag(s)}</div>
+      <div class="sup-dias"><div class="sup-dia antes">Antes<b>${supNum(s.antes)}</b>por día</div>${dias}${vacios}</div>${notas}${nota}${acc}</div>`;
+  }).join("") || `<p class="hint">No hay técnicos en seguimiento${supZona ? " en " + esc(supZona) : ""}.</p>`;
+  const enSeg = {};
+  d.seguimientos.forEach((s) => { if (s.estado === "ABIERTO") enSeg[s.legajo] = s; });
+  $("supBajosTit").innerHTML = `Más bajos · últimos ${d.produccion.dias} días <span>equipo: ${supNum(d.produccion.equipo)} por día</span>`;
+  const lista = d.produccion.lista.filter((x) => supEnZona(x.legajo));
+  $("supBajos").innerHTML = lista.map((x) => {
+    const pct = d.produccion.equipo ? Math.min(100, Math.round((x.prom / d.produccion.equipo) * 100)) : 0;
+    const der = enSeg[x.legajo] ? `<span class="sup-tag eq">En seguimiento</span>` : sup ? `<button class="btn small" type="button" style="width:auto;margin:0" data-supseguir="${esc(x.legajo)}">Seguir</button>` : "";
+    return `<div class="sup-card"><div class="sup-fila"><div><b>${esc(supNom(x.nombre))}</b><small>${supNum(x.prom)} por día · ${x.dias} días trabajados${x.zona ? " · " + esc(x.zona) : ""}</small><div class="sup-bar"><i class="${pct >= 75 ? "med" : ""}" style="width:${pct}%"></i></div></div>${der}</div></div>`;
+  }).join("") || `<p class="hint">Todavía no hay datos de producción${supZona ? " para " + esc(supZona) : ""}.</p>`;
+}
+// ----- Controles -----
+function supNuevoCtl() {
+  supVals = {}; supFotos = [];
+  (supD.items[supVista] || []).forEach((x, i) => { supVals[i] = SUP_OPC[supVista][0][0]; }); // arranca todo bien: se marca solo lo que falla
+  $("supCtlOrden").value = ""; $("supCtlObs").value = ""; supMsg("", "", "supCtlMsg");
+}
+function supResultado() {
+  const T = supVista, its = supD.items[T] || [];
+  const malos = its.map((x, i) => ({ x, v: supVals[i] })).filter((o) => o.v && o.v !== SUP_OPC[T][0][0]);
+  const pts = its.reduce((s, x, i) => s + (supVals[i] === SUP_OPC[T][0][0] ? 1 : supVals[i] === "REGULAR" ? 0.5 : 0), 0);
+  const pct = its.length ? Math.round((pts * 100) / its.length) : 0;
+  const lbl = (v) => (SUP_OPC[T].find((o) => o[0] === v) || [, ""])[1].toLowerCase().replace("reg.", "regular");
+  const txt = malos.map((o) => esc(o.x.i) + " (" + lbl(o.v) + (T === "HERRAMIENTAS" && o.v === "MAL" ? " estado" : "") + ")").join(" · ");
+  if (T === "CALIDAD") $("supCtlRes").innerHTML = `<b style="color:${pct >= 85 ? "var(--ok)" : pct >= 60 ? "#fbbf24" : "var(--danger)"}">${pct}%</b><small>${malos.length ? "Para corregir: " + txt + ".<br>" : "Todo bien. "}Al técnico le llega un aviso con el resultado.</small>`;
+  else $("supCtlRes").innerHTML = malos.length ? `<div class="sup-falta"><b>Para reponer:</b> ${txt}</div>` : `<small class="sup-ok">✓ Tiene todo en orden</small>`;
+}
+function pintarSupCtl() {
+  const d = supD, T = supVista, sup = d.supervisor;
+  $("supCtlTit").textContent = SUP_TIT[T];
+  $("supCtlForm").hidden = !sup;
+  $("supCtlOrdenW").hidden = T !== "CALIDAD";
+  if (sup) {
+    const actual = $("supCtlTec").value;
+    const tecs = d.tecnicos.filter((t) => supEnZona(t.legajo));
+    $("supCtlTec").innerHTML = `<option value="">Elegí el técnico…</option>` + tecs.map((t) => {
+      const extra = T === "HERRAMIENTAS" ? (t.herr ? " · último control " + supDM(t.herr) : " · nunca revisado") : t.zona ? " · " + t.zona : "";
+      return `<option value="${esc(t.legajo)}">${esc(supNom(t.nombre) + extra)}</option>`;
+    }).join("");
+    if (tecs.some((t) => t.legajo === actual)) $("supCtlTec").value = actual;
+    let grupo = "";
+    $("supCtlItems").innerHTML = (d.items[T] || []).map((x, i) => {
+      const g = x.g !== grupo ? `<p class="sup-grupo">${esc(x.g)}</p>` : "";
+      grupo = x.g;
+      return g + `<div class="sup-item"><span>${esc(x.i)}</span><div class="sup-seg">${SUP_OPC[T].map((o, k) => `<button type="button" class="v${k}${supVals[i] === o[0] ? " on" : ""}" data-supv="${i}" data-val="${o[0]}">${o[1]}</button>`).join("")}</div></div>`;
+    }).join("") || `<p class="hint">No hay ítems cargados para este control.</p>`;
+    pintarSupFotos();
+    supResultado();
+  }
+  // Historial del tipo (zona elegida)
+  const hist = d.controles.filter((c) => c.tipo === T && supEnZona(c.legajo)).slice(0, 25);
+  $("supCtlHist").innerHTML = hist.map((c) => ctlTarjeta(c, true)).join("") || `<p class="hint">Todavía no hay controles${supZona ? " en " + esc(supZona) : ""}.</p>`;
+}
+// Tarjeta de un control (la usan el supervisor y el técnico)
+function ctlTarjeta(c, conNombre) {
+  const cal = c.tipo === "CALIDAD";
+  const tit = conNombre ? esc(supNom(c.nombre)) : cal ? "🔧 Calidad de instalación" : "🦺 Herramientas y seguridad";
+  const sub = `${esc(supDM(c.fecha))} ${esc(c.hora)}${cal && c.orden ? " · orden " + esc(c.orden) : ""} · ${esc(supNom(c.supervisor))}`;
+  const der = cal ? `<span class="sup-tag ${c.puntaje >= 85 ? "up" : c.puntaje >= 60 ? "eq" : "dn"}">${c.puntaje}%</span>` : c.corregir ? `<span class="sup-tag dn">Faltantes</span>` : `<span class="sup-tag up">Completo</span>`;
+  const corr = c.corregir ? `<div class="sup-falta"><b>${cal ? "Para corregir" : "Para reponer"}:</b> ${esc(c.corregir)}</div>` : "";
+  const obs = c.obs ? `<div class="sup-nota">${esc(c.obs)}</div>` : "";
+  const fotos = c.fotos.length ? `<div class="sup-ver-fotos">${c.fotos.map((f, i) => `<button type="button" data-supfoto="${esc(f)}" data-ctl="${esc(c.id)}">📷 Foto ${i + 1}</button>`).join("")}</div>` : "";
+  return `<div class="sup-card"><div class="sup-fila"><div><b>${tit}</b><small>${sub}</small></div>${der}</div>${corr}${obs}${fotos}</div>`;
+}
+function pintarSupFotos() {
+  $("supCtlFotos").innerHTML = supFotos.map((f, i) => `<span class="q"><img src="${f}" alt="Foto ${i + 1}"><i data-supfotox="${i}" role="button" aria-label="Sacar foto">✕</i></span>`).join("") +
+    (supFotos.length < 3 ? `<button type="button" id="supFotoAdd" aria-label="Agregar foto">+</button>` : "");
+}
+// Foto achicada en el celular (máx. 1280 px) para que suba rápido
+async function achicarFoto(f, max) {
+  const url = URL.createObjectURL(f), img = new Image();
+  await new Promise((ok, ko) => { img.onload = ok; img.onerror = ko; img.src = url; });
+  const k = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement("canvas");
+  c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+  c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+  URL.revokeObjectURL(url);
+  return c.toDataURL("image/jpeg", 0.75);
+}
+$("supCtlFoto").addEventListener("change", async () => {
+  const f = $("supCtlFoto").files && $("supCtlFoto").files[0];
+  $("supCtlFoto").value = "";
+  if (!f || supFotos.length >= 3) return;
+  try { supFotos.push(await achicarFoto(f, 1280)); pintarSupFotos(); }
+  catch { supMsg("No se pudo leer la foto. Probá con otra.", "err", "supCtlMsg"); }
+});
+$("supCtlFotos").addEventListener("click", (e) => {
+  if (e.target.closest("#supFotoAdd")) { $("supCtlFoto").click(); return; }
+  const x = e.target.closest("[data-supfotox]");
+  if (x) { supFotos.splice(Number(x.dataset.supfotox), 1); pintarSupFotos(); }
+});
+$("supCtlItems").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-supv]"); if (!b) return;
+  supVals[b.dataset.supv] = b.dataset.val;
+  b.parentNode.querySelectorAll("button").forEach((x) => x.classList.toggle("on", x === b));
+  supResultado();
+});
+$("supCtlForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const T = supVista, leg = $("supCtlTec").value, btn = $("supCtlBtn");
+  if (!leg) return supMsg("Elegí el técnico.", "err", "supCtlMsg");
+  if (T === "CALIDAD" && !$("supCtlOrden").value.trim()) return supMsg("Escribí el número de orden.", "err", "supCtlMsg");
+  const valores = (supD.items[T] || []).map((x, i) => ({ g: x.g, i: x.i, v: supVals[i] }));
+  btn.disabled = true; btn.textContent = supFotos.length ? "Subiendo fotos…" : "Guardando…";
+  try {
+    const c = await call("supGuardarControl", me.legajo, T, leg, $("supCtlOrden").value.trim(), valores, $("supCtlObs").value.trim(), supFotos);
+    if (c) supD.controles.unshift(c);
+    if (T === "HERRAMIENTAS") { const t = supTecDe(leg); if (t) t.herr = supD.hoy; }
+    supNuevoCtl(); $("supCtlTec").value = "";
+    pintarSupCtl();
+    supMsg("Control guardado. " + supNom((c || {}).nombre || "") + " lo ve en Mis controles y le llega un aviso.", "ok", "supCtlMsg");
+  } catch (ex) { supMsg(errText(ex), "err", "supCtlMsg"); }
+  finally { btn.disabled = false; btn.textContent = "Guardar control"; }
+});
+// ----- Ubicación -----
+function pintarSupUbi() {
+  const d = supD, q = $("supUbiBuscar").value.trim().toLowerCase();
+  const tecs = d.tecnicos.filter((t) => supEnZona(t.legajo) && (!q || t.nombre.toLowerCase().includes(q)));
+  tecs.sort((a, b) => (b.ubi ? 1 : 0) - (a.ubi ? 1 : 0) || (b.pedida ? 1 : 0) - (a.pedida ? 1 : 0) || a.nombre.localeCompare(b.nombre));
+  $("supUbiLista").innerHTML = tecs.map((t) => {
+    const est = t.ubi ? `📍 ${esc(t.ubi.hora)}${t.ubi.lugar ? " · " + esc(t.ubi.lugar) : ""}` : t.pedida ? `Pedida a las ${esc(t.pedida)} · esperando…` : t.zona ? esc(t.zona) : "";
+    const ver = t.ubi ? `<a class="btn small" style="width:auto;margin:0" href="${presMapsUrl(t.ubi)}" target="_blank" rel="noopener">Ver</a>` : "";
+    const pedir = d.supervisor ? `<button class="btn secondary small" type="button" style="width:auto;margin:0" data-supubi="${esc(t.legajo)}">${t.pedida || t.ubi ? "Pedir de nuevo" : "Pedir"}</button>` : "";
+    return `<div class="sup-card"><div class="sup-fila"><div><b>${esc(supNom(t.nombre))}</b><small>${est}</small></div>${ver}${pedir}</div></div>`;
+  }).join("") || `<p class="hint">No hay técnicos${q ? " con ese nombre" : ""}.</p>`;
+}
+$("supUbiBuscar").addEventListener("input", pintarSupUbi);
+// ----- Editar ítems (super admin) -----
+function pintarSupItems() {
+  document.querySelectorAll("[data-supl]").forEach((b) => b.classList.toggle("on", b.dataset.supl === supEdL));
+  const its = supEd[supEdL] || [];
+  let grupo = "";
+  $("supEdLista").innerHTML = its.map((x, i) => {
+    const g = x.g !== grupo ? `<p class="sup-grupo">${esc(x.g)}</p>` : "";
+    grupo = x.g;
+    return g + `<div class="sup-ed-it"><span>${esc(x.i)}</span><button class="btn-x" type="button" data-supedx="${i}" aria-label="Sacar ${esc(x.i)}">✕</button></div>`;
+  }).join("") || `<p class="hint">Sin ítems.</p>`;
+  const grupos = [...new Set(its.map((x) => x.g))];
+  $("supEdGrupos").innerHTML = grupos.map((g) => `<option value="${esc(g)}"></option>`).join("");
+  if (!$("supEdGrupo").value) $("supEdGrupo").value = grupos[grupos.length - 1] || "General";
+}
+document.querySelectorAll("[data-supl]").forEach((b) => b.addEventListener("click", () => { supEdL = b.dataset.supl; $("supEdGrupo").value = ""; supMsg("", "", "supEdMsg"); pintarSupItems(); }));
+$("supEdLista").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-supedx]"); if (!b) return;
+  supEd[supEdL].splice(Number(b.dataset.supedx), 1); pintarSupItems();
+});
+$("supEdAdd").addEventListener("click", () => {
+  const g = $("supEdGrupo").value.trim() || "General", i = $("supEdItem").value.trim();
+  if (!i) return;
+  const its = supEd[supEdL], ult = its.map((x) => x.g).lastIndexOf(g);
+  its.splice(ult < 0 ? its.length : ult + 1, 0, { g, i }); // va al final de su grupo
+  $("supEdItem").value = ""; pintarSupItems(); $("supEdItem").focus();
+});
+$("supEdGuardar").addEventListener("click", async () => {
+  const b = $("supEdGuardar"); b.disabled = true;
+  try {
+    // Guarda las dos listas que hayan cambiado (se puede editar una y pasar a la otra antes de guardar)
+    for (const L of ["CALIDAD", "HERRAMIENTAS"]) { if (JSON.stringify(supEd[L]) !== JSON.stringify(supD.items[L])) supD.items = await call("supItems", me.legajo, L, supEd[L]); }
+    supEd = JSON.parse(JSON.stringify(supD.items)); pintarSupItems(); supMsg("Ítems guardados. Los próximos controles ya los usan.", "ok", "supEdMsg");
+  }
+  catch (ex) { supMsg(errText(ex), "err", "supEdMsg"); }
+  finally { b.disabled = false; }
+});
+// ----- Botones de toda la pantalla -----
+$("supVolver").addEventListener("click", () => supIr("inicio"));
+$("supEditar").addEventListener("click", () => supIr("items"));
+$("vSup").addEventListener("click", async (e) => {
+  const z = e.target.closest("[data-supzona]");
+  if (z) { supZona = z.dataset.supzona; pintarSup(); return; }
+  const ir = e.target.closest("[data-supir]");
+  if (ir) { supIr(ir.dataset.supir); return; }
+  const seg = e.target.closest("[data-supseguir]");
+  if (seg) {
+    seg.disabled = true;
+    try { await call("supSeguir", me.legajo, seg.dataset.supseguir, 3); await cargarSup(); supMsg("Seguimiento iniciado: se compara con su promedio de antes durante al menos 3 días trabajados."); }
+    catch (ex) { seg.disabled = false; supMsg(errText(ex), "err"); }
+    return;
+  }
+  const na = e.target.closest("[data-supnota]");
+  if (na) { supNotaAbierta = supNotaAbierta === na.dataset.supnota ? "" : na.dataset.supnota; pintarSupProd(); const i = $("supNotaIn"); if (i) i.focus(); return; }
+  const nok = e.target.closest("[data-supnotaok]");
+  if (nok) {
+    const txt = ($("supNotaIn") || {}).value || "";
+    if (!txt.trim()) return;
+    nok.disabled = true;
+    try { await call("supNota", me.legajo, nok.dataset.supnotaok, txt.trim()); supNotaAbierta = ""; await cargarSup(); }
+    catch (ex) { nok.disabled = false; supMsg(errText(ex), "err"); }
+    return;
+  }
+  const ce = e.target.closest("[data-supcerrar]");
+  if (ce) {
+    armOrRun(ce, "¿Seguro? Tocá de nuevo", async () => {
+      try { await call("supCerrarSeg", me.legajo, ce.dataset.supcerrar, ce.dataset.res); await cargarSup(); supMsg("Seguimiento cerrado."); }
+      catch (ex) { ce.disabled = false; supMsg(errText(ex), "err"); }
+    });
+    return;
+  }
+  const ub = e.target.closest("[data-supubi]");
+  if (ub) {
+    ub.disabled = true; ub.textContent = "Pidiendo…";
+    try {
+      const r = await call("supPedirUbicacion", me.legajo, ub.dataset.supubi);
+      const t = supTecDe(ub.dataset.supubi);
+      if (t) t.pedida = new Date().toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "America/Argentina/Buenos_Aires" });
+      pintarSupUbi();
+      supMsg(r && r.notificado ? "Listo: le llegó la notificación a " + supNom(t ? t.nombre : "") + ". Te aviso cuando la mande." : supNom(t ? t.nombre : "") + " no tiene las notificaciones activadas: la va a ver cuando abra la app. Avisale por WhatsApp.", r && r.notificado ? "ok" : "warn");
+    } catch (ex) { ub.disabled = false; ub.textContent = "Pedir"; supMsg(errText(ex), "err"); }
+    return;
+  }
+  const fo = e.target.closest("[data-supfoto]");
+  if (fo) verFotoCtl(fo);
+});
+async function verFotoCtl(b) {
+  const old = b.textContent; b.disabled = true; b.textContent = "Abriendo…";
+  try { $("supVisorImg").src = await call("supFoto", me.legajo, b.dataset.ctl, b.dataset.supfoto); $("supVisor").hidden = false; }
+  catch (ex) { alert(errText(ex)); }
+  finally { b.disabled = false; b.textContent = old; }
+}
+$("supVisorX").addEventListener("click", () => { $("supVisor").hidden = true; $("supVisorImg").src = ""; });
+$("supVisor").addEventListener("click", (e) => { if (e.target === $("supVisor")) $("supVisorX").click(); });
+
+// ---------- Técnico: mis controles y mandar la ubicación ----------
+async function cargarCtl() {
+  $("ctlMsg").hidden = true;
+  try {
+    const l = await call("misControles", me.legajo);
+    $("ctlLista").innerHTML = l.map((c) => ctlTarjeta(c, false)).join("") || `<p class="hint">Todavía no tenés controles. Cuando el supervisor revise una instalación o tus herramientas, te aparece acá.</p>`;
+  } catch (ex) { $("ctlLista").innerHTML = ""; supMsg(errText(ex), "err", "ctlMsg"); }
+}
+$("ctlLista").addEventListener("click", (e) => { const fo = e.target.closest("[data-supfoto]"); if (fo) verFotoCtl(fo); });
+async function mandarUbicacion(btn, msgId) {
+  const old = btn.textContent; btn.disabled = true; btn.textContent = "Buscando tu ubicación…";
+  try {
+    const c = await pedirUbicacion();
+    if (!c) throw new Error("No pude obtener tu ubicación. Prendé el GPS y dale permiso de ubicación a la app.");
+    btn.textContent = "Mandando…";
+    const r = await call("enviarUbicacion", me.legajo, c.lat, c.lng, c.prec);
+    // Ya no está pendiente: se saca del resumen guardado
+    if (resumen && resumen.datos) { delete resumen.datos.ubicPedida; store.set(resumenKey(), JSON.stringify(resumen)); }
+    $("ubiCard").hidden = true;
+    if (msgId) supMsg("Ubicación enviada a las " + r.hora + (r.lugar ? " (" + r.lugar + ")" : "") + ".", "ok", msgId);
+    else { $("presChip").hidden = false; $("presChip").textContent = "✓ Ubicación enviada al supervisor a las " + r.hora; }
+  } catch (ex) {
+    if (msgId) supMsg(errText(ex), "err", msgId);
+    else { $("ubiTxt").textContent = errText(ex); }
+  } finally { btn.disabled = false; btn.textContent = old; }
+}
+$("ubiBtn").addEventListener("click", () => mandarUbicacion($("ubiBtn"), ""));
+$("ctlUbi").addEventListener("click", () => mandarUbicacion($("ctlUbi"), "ctlMsg"));
+function pintarSupMenu(r) {
+  const p = r.ubicPedida;
+  $("ubiCard").hidden = !p || !!me.pizarra;
+  if (p) { $("ubiTit").textContent = p.por + " te pide tu ubicación"; $("ubiTxt").textContent = "Te la pidió a las " + p.hora + ". Mandásela con un toque así te encuentra en la calle."; }
+  const c = r.controles;
+  $("appCtl").hidden = !c || !puede("controles");
+  if (c) datoMenu("dCtl", (c.tipo === "CALIDAD" ? "Última calidad: " + c.puntaje + "%" : "Último: herramientas") + " · " + supDM(c.ultimo));
+  $("secMes").hidden = $("appPre").hidden && $("appCtl").hidden;
+}
 
 // ---------- Presentes hoy (solo super admin) ----------
 let presDia = "", presSel = "", presModo = "lista", presDatos = null;
@@ -2392,6 +2892,9 @@ function irA(ir) {
   else if (ir === "pedidos" && puede("pedidos")) { openApp("pedidos"); if (me.admin) goTab("vAdmin"); }
   else if (ir === "feriados" && puede("feriados")) { openApp("feriados"); goTab("vFer"); }
   else if (ir === "presentes" && puede("presentes")) openApp("presentes");
+  else if (ir === "supervision" && puede("supervision")) openApp("supervision");
+  else if (ir === "controles" && puede("controles")) openApp("controles");
+  else if (ir === "ubicacion") { goMenu(); cargarResumen(true); }
   else goMenu();
 }
 function logout() {
@@ -2869,19 +3372,19 @@ async function cargarPedidos() {
 async function cargarLegajos() {
   if (!me || !me.super) return;
   cargarAvisosCierre();
-  $("legBody").innerHTML = `<tr><td colspan="10" class="hint">Cargando…</td></tr>`;
+  $("legBody").innerHTML = `<tr><td colspan="12" class="hint">Cargando…</td></tr>`;
   try {
     const rows = await call("listarLegajos", me.legajo);
     const ck = (l, campo) => `<td class="c"><input type="checkbox" data-perm="${campo}" data-leg="${esc(l.legajo)}" aria-label="${campo} ${esc(l.nombre)}"${l[campo] ? " checked" : ""}${l.super ? " disabled" : ""}></td>`;
     const pinLinea = (l) => `<div class="pin-linea">${l.pin ? '<span class="pin-ok">✓ PIN</span>' : '<span class="hint">Sin PIN</span>'}${l.cel ? '<span title="Tiene las notificaciones activadas" aria-label="Notificaciones activadas">🔔</span>' : ""}<button class="btn-pin${l.pin ? "" : " sin"}" type="button" data-pin="${esc(l.legajo)}" aria-label="${l.pin ? "PIN nuevo" : "Generar PIN"} para ${esc(l.nombre)}">${l.pin ? "Nuevo PIN" : "Generar PIN"}</button></div>`;
     $("legBody").innerHTML = rows.map((l) => `<tr data-q="${esc((l.nombre + " " + l.legajo).toLowerCase())}">
       <td><div class="nm">${esc(l.nombre)}${l.super ? ' <span class="badge">SUPER ADMIN</span>' : ""}</div><div class="lg">${esc(l.legajo)}</div>${pinLinea(l)}</td>
-      ${ck(l, "combustible")}${ck(l, "pedidos")}${ck(l, "croquis")}${ck(l, "vacaciones")}${ck(l, "feriados")}${ck(l, "presentismo")}${ck(l, "tino")}${ck(l, "admin")}
+      ${ck(l, "combustible")}${ck(l, "pedidos")}${ck(l, "croquis")}${ck(l, "vacaciones")}${ck(l, "feriados")}${ck(l, "presentismo")}${ck(l, "tino")}${ck(l, "supervision")}${ck(l, "verSup")}${ck(l, "admin")}
       <td class="r">${l.super ? "" : `<button class="btn-x" type="button" data-dleg="${esc(l.legajo)}" aria-label="Quitar ${esc(l.nombre)}">✕</button>`}</td></tr>`).join("");
     legRows = rows;
     pintarPinEstado();
     filtrarLegajos();
-  } catch (ex) { $("legBody").innerHTML = `<tr><td colspan="10">${esc(errText(ex))}</td></tr>`; }
+  } catch (ex) { $("legBody").innerHTML = `<tr><td colspan="12">${esc(errText(ex))}</td></tr>`; }
 }
 // ---------- PIN (solo super admin) ----------
 let legRows = [];
@@ -3404,7 +3907,7 @@ $("addForm").addEventListener("submit", async (e) => {
   msg.hidden = true;
   $("addBtn").disabled = true;
   try {
-    const l = await call("agregarLegajo", me.legajo, $("aLeg").value.trim(), $("aNom").value.trim(), { combustible: $("aCmb").checked, pedidos: $("aPed").checked, croquis: $("aCro").checked, vacaciones: $("aVac").checked, feriados: $("aFer").checked, presentismo: $("aPre").checked, tino: $("aTin").checked, admin: $("aAdm").checked });
+    const l = await call("agregarLegajo", me.legajo, $("aLeg").value.trim(), $("aNom").value.trim(), { combustible: $("aCmb").checked, pedidos: $("aPed").checked, croquis: $("aCro").checked, vacaciones: $("aVac").checked, feriados: $("aFer").checked, presentismo: $("aPre").checked, tino: $("aTin").checked, supervision: $("aSup").checked, verSup: $("aVsu").checked, admin: $("aAdm").checked });
     msg.className = "msg ok"; msg.textContent = `Agregado: ${l.legajo} · ${l.nombre}`;
     $("addForm").reset();
     cargarLegajos();
@@ -3686,7 +4189,7 @@ show("vLogin");
 })();
 
 // ---------- App instalable (solo en la versión de GitHub): instalar y avisar versiones nuevas ----------
-const VERSION = "20261211-7a0dea64"; // lo completa armar-app.ps1 al publicar
+const VERSION = "20261211-7b03ff55"; // lo completa armar-app.ps1 al publicar
 const aviso = { el: $("appAviso"), txt: $("appAvisoTxt"), btn: $("appAvisoBtn"), accion: null, tipo: "" };
 function mostrarAviso(tipo, texto, boton, accion) {
   if (aviso.tipo === "version" && !aviso.el.hidden && tipo !== "version") return; // la versión nueva tiene prioridad

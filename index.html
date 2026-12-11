@@ -430,6 +430,11 @@ body.inicio .app-card.pre .ic { box-shadow: 0 0 14px rgba(52, 211, 153, .22); }
 .sup-falta { border-radius: 10px; background: rgba(248,113,113,.12); color: var(--ink); padding: 8px 10px; font-size: .88rem; }
 .sup-falta b { color: var(--danger); }
 .sup-ok { color: var(--ok); }
+.btn-wa { display: inline-flex; align-items: center; justify-content: center; gap: 6px; background: #25d366; color: #05230f; border: 0; border-radius: 10px; font: inherit; font-weight: 700; font-size: .86rem; padding: 9px 12px; cursor: pointer; }
+.btn-wa.linea { background: none; border: 1px solid #25d366; color: #4ade80; font-weight: 600; }
+.btn-wa.chico { padding: 6px 10px; font-size: .78rem; }
+.sup-wa { display: grid; gap: 8px; border: 1px solid rgba(37,211,102,.35); border-radius: 12px; padding: 10px; }
+.sup-wa .hint { margin: 0; }
 .sup-ed-add { display: grid; grid-template-columns: 1fr 1fr auto; gap: 6px; }
 .sup-ed-it { display: flex; align-items: center; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--line); }
 .sup-ed-it span { flex: 1; }
@@ -1395,6 +1400,7 @@ body.con-nav .wrap { padding-bottom: calc(112px + env(safe-area-inset-bottom)); 
     <div class="chips sup-zonas" id="supZonas"></div>
     <div id="supInicio">
       <p class="sup-tit">Para hoy</p>
+      <button type="button" class="btn-wa linea" id="supWaDia">🟢 Mandar resumen del día por WhatsApp</button>
       <div class="list" id="supHoy"><p class="hint">Cargando…</p></div>
       <div class="sup-tiles">
         <button type="button" data-supir="prod"><span aria-hidden="true">📉</span>Baja producción<small id="supTProd"></small></button>
@@ -1424,6 +1430,7 @@ body.con-nav .wrap { padding-bottom: calc(112px + env(safe-area-inset-bottom)); 
         </div>
         <div class="sup-res" id="supCtlRes"></div>
         <div id="supCtlMsg" class="msg" hidden></div>
+        <div class="sup-wa" id="supCtlWa" hidden></div>
         <button class="btn" type="submit" id="supCtlBtn">Guardar control</button>
       </form>
       <p class="sup-tit">Últimos controles</p>
@@ -2435,7 +2442,7 @@ document.addEventListener("visibilitychange", () => { if (document.visibilitySta
 // ---------- Supervisión de calle ----------
 // Supervisor (Legajos "Superv."): seguimiento de baja producción, controles de calidad y de herramientas, pedir ubicación.
 // "Ve sup.": ve todo sin hacer controles. El super admin además edita los ítems de los controles.
-let supD = null, supZona = "", supVista = "inicio", supVals = {}, supFotos = [], supEdL = "CALIDAD", supEd = null, supNotaAbierta = "";
+let supD = null, supZona = "", supVista = "inicio", supVals = {}, supFotos = [], supEdL = "CALIDAD", supEd = null, supNotaAbierta = "", supUltimo = null;
 const SUP_OPC = { CALIDAD: [["BIEN", "Bien"], ["REGULAR", "Reg."], ["MAL", "Mal"]], HERRAMIENTAS: [["TIENE", "Tiene"], ["FALTA", "Falta"], ["MAL", "Mal"]] };
 const SUP_TIT = { CALIDAD: "Calidad de instalación", HERRAMIENTAS: "Herramientas y seguridad" };
 const supNom = (n) => String(n || "").trim().split(/\s+/).slice(0, 2).map((s) => s.charAt(0) + s.slice(1).toLowerCase()).join(" ");
@@ -2452,7 +2459,7 @@ async function cargarSup() {
   catch (ex) { supMsg(errText(ex), "err"); $("supHoy").innerHTML = ""; }
 }
 function supIr(v) {
-  supVista = v; supMsg("");
+  supVista = v; supMsg(""); supUltimo = null;
   if (v === "CALIDAD" || v === "HERRAMIENTAS") supNuevoCtl();
   if (v === "items") { supEd = JSON.parse(JSON.stringify(supD.items)); supEdL = "CALIDAD"; }
   pintarSup();
@@ -2508,7 +2515,7 @@ function pintarSupProd() {
     const vacios = abierto ? Array.from({ length: faltan }, () => `<div class="sup-dia"><b>–</b>falta</div>`).join("") : "";
     const notas = s.notas.map((n) => `<div class="sup-nota">${esc(n.texto)}<br><small>${esc(supDM(n.fecha))} ${esc(n.hora)} · ${esc(supNom(n.por))}</small></div>`).join("");
     const nota = supNotaAbierta === s.id ? `<div class="sup-acc"><input class="input" id="supNotaIn" maxlength="500" placeholder="Ej.: lo acompañé 2 visitas, le cuesta el empalme" style="flex:1"><button class="btn small" type="button" data-supnotaok="${esc(s.id)}">Guardar</button></div>` : "";
-    const acc = abierto && sup ? `<div class="sup-acc"><button class="btn secondary small" type="button" data-supnota="${esc(s.id)}">+ Anotar visita</button>${faltan ? `<span class="hint" style="align-self:center">${faltan === 1 ? "Falta 1 día trabajado" : "Faltan " + faltan + " días trabajados"}</span>` : `<button class="btn small" type="button" data-supcerrar="${esc(s.id)}" data-res="MEJORÓ">Cerrar: mejoró</button><button class="btn secondary small" type="button" data-supcerrar="${esc(s.id)}" data-res="NO MEJORÓ">No mejoró</button>`}</div>` : "";
+    const acc = abierto && sup ? `<div class="sup-acc"><button class="btn secondary small" type="button" data-supnota="${esc(s.id)}">+ Anotar visita</button><button class="btn-wa chico" type="button" data-supwaseg="${esc(s.id)}">🟢 WhatsApp</button>${faltan ? `<span class="hint" style="align-self:center">${faltan === 1 ? "Falta 1 día trabajado" : "Faltan " + faltan + " días trabajados"}</span>` : `<button class="btn small" type="button" data-supcerrar="${esc(s.id)}" data-res="MEJORÓ">Cerrar: mejoró</button><button class="btn secondary small" type="button" data-supcerrar="${esc(s.id)}" data-res="NO MEJORÓ">No mejoró</button>`}</div>` : "";
     const estado = abierto ? `Desde el ${esc(supDM(s.desde))} · mínimo ${s.min} días` : `Cerrado el ${esc(supDM(s.cerrado))} · ${esc(s.resultado || "")}`;
     return `<div class="sup-card"><div class="sup-fila"><div><b>${esc(supNom(s.nombre))}</b><small>${estado} · ${esc(supNom(s.supervisor))}</small></div>${supTag(s)}</div>
       <div class="sup-dias"><div class="sup-dia antes">Antes<b>${supNum(s.antes)}</b>por día</div>${dias}${vacios}</div>${notas}${nota}${acc}</div>`;
@@ -2561,6 +2568,11 @@ function pintarSupCtl() {
     pintarSupFotos();
     supResultado();
   }
+  const u = supUltimo && supUltimo.c.tipo === T ? supUltimo : null;
+  $("supCtlWa").hidden = !u;
+  if (u) $("supCtlWa").innerHTML = `<p class="hint">Mandale el resultado a ${esc(supNom(u.c.nombre))} (o a quien quieras): se abre WhatsApp con el mensaje escrito y elegís el contacto.</p>
+    <button class="btn-wa" type="button" data-supwaultimo="0">🟢 Mandar por WhatsApp</button>
+    ${u.fotos.length ? `<button class="btn-wa linea" type="button" data-supwaultimo="1">📷 Mandar con las fotos</button>` : ""}`;
   // Historial del tipo (zona elegida)
   const hist = d.controles.filter((c) => c.tipo === T && supEnZona(c.legajo)).slice(0, 25);
   $("supCtlHist").innerHTML = hist.map((c) => ctlTarjeta(c, true)).join("") || `<p class="hint">Todavía no hay controles${supZona ? " en " + esc(supZona) : ""}.</p>`;
@@ -2574,7 +2586,8 @@ function ctlTarjeta(c, conNombre) {
   const corr = c.corregir ? `<div class="sup-falta"><b>${cal ? "Para corregir" : "Para reponer"}:</b> ${esc(c.corregir)}</div>` : "";
   const obs = c.obs ? `<div class="sup-nota">${esc(c.obs)}</div>` : "";
   const fotos = c.fotos.length ? `<div class="sup-ver-fotos">${c.fotos.map((f, i) => `<button type="button" data-supfoto="${esc(f)}" data-ctl="${esc(c.id)}">📷 Foto ${i + 1}</button>`).join("")}</div>` : "";
-  return `<div class="sup-card"><div class="sup-fila"><div><b>${tit}</b><small>${sub}</small></div>${der}</div>${corr}${obs}${fotos}</div>`;
+  const wa = conNombre ? `<div><button class="btn-wa chico" type="button" data-supwactl="${esc(c.id)}">🟢 Mandar por WhatsApp</button></div>` : "";
+  return `<div class="sup-card"><div class="sup-fila"><div><b>${tit}</b><small>${sub}</small></div>${der}</div>${corr}${obs}${fotos}${wa}</div>`;
 }
 function pintarSupFotos() {
   $("supCtlFotos").innerHTML = supFotos.map((f, i) => `<span class="q"><img src="${f}" alt="Foto ${i + 1}"><i data-supfotox="${i}" role="button" aria-label="Sacar foto">✕</i></span>`).join("") +
@@ -2619,7 +2632,9 @@ $("supCtlForm").addEventListener("submit", async (e) => {
     const c = await call("supGuardarControl", me.legajo, T, leg, $("supCtlOrden").value.trim(), valores, $("supCtlObs").value.trim(), supFotos);
     if (c) supD.controles.unshift(c);
     if (T === "HERRAMIENTAS") { const t = supTecDe(leg); if (t) t.herr = supD.hoy; }
+    const fotosGuardadas = supFotos.slice();
     supNuevoCtl(); $("supCtlTec").value = "";
+    if (c) supUltimo = { c, fotos: fotosGuardadas };
     pintarSupCtl();
     supMsg("Control guardado. " + supNom((c || {}).nombre || "") + " lo ve en Mis controles y le llega un aviso.", "ok", "supCtlMsg");
   } catch (ex) { supMsg(errText(ex), "err", "supCtlMsg"); }
@@ -2632,7 +2647,7 @@ function pintarSupUbi() {
   tecs.sort((a, b) => (b.ubi ? 1 : 0) - (a.ubi ? 1 : 0) || (b.pedida ? 1 : 0) - (a.pedida ? 1 : 0) || a.nombre.localeCompare(b.nombre));
   $("supUbiLista").innerHTML = tecs.map((t) => {
     const est = t.ubi ? `📍 ${esc(t.ubi.hora)}${t.ubi.lugar ? " · " + esc(t.ubi.lugar) : ""}` : t.pedida ? `Pedida a las ${esc(t.pedida)} · esperando…` : t.zona ? esc(t.zona) : "";
-    const ver = t.ubi ? `<a class="btn small" style="width:auto;margin:0" href="${presMapsUrl(t.ubi)}" target="_blank" rel="noopener">Ver</a>` : "";
+    const ver = t.ubi ? `<a class="btn small" style="width:auto;margin:0" href="${presMapsUrl(t.ubi)}" target="_blank" rel="noopener">Ver</a><button class="btn-wa chico" type="button" data-supwaubi="${esc(t.legajo)}" aria-label="Mandar por WhatsApp">🟢</button>` : "";
     const pedir = d.supervisor ? `<button class="btn secondary small" type="button" style="width:auto;margin:0" data-supubi="${esc(t.legajo)}">${t.pedida || t.ubi ? "Pedir de nuevo" : "Pedir"}</button>` : "";
     return `<div class="sup-card"><div class="sup-fila"><div><b>${esc(supNom(t.nombre))}</b><small>${est}</small></div>${ver}${pedir}</div></div>`;
   }).join("") || `<p class="hint">No hay técnicos${q ? " con ese nombre" : ""}.</p>`;
@@ -2717,12 +2732,70 @@ $("vSup").addEventListener("click", async (e) => {
       if (t) t.pedida = new Date().toLocaleTimeString("es-AR", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "America/Argentina/Buenos_Aires" });
       pintarSupUbi();
       supMsg(r && r.notificado ? "Listo: le llegó la notificación a " + supNom(t ? t.nombre : "") + ". Te aviso cuando la mande." : supNom(t ? t.nombre : "") + " no tiene las notificaciones activadas: la va a ver cuando abra la app. Avisale por WhatsApp.", r && r.notificado ? "ok" : "warn");
+      if (!(r && r.notificado)) $("supMsg").insertAdjacentHTML("beforeend", ` <button class="btn-wa chico" type="button" data-supwapedido="${esc(ub.dataset.supubi)}">🟢 Avisarle</button>`);
     } catch (ex) { ub.disabled = false; ub.textContent = "Pedir"; supMsg(errText(ex), "err"); }
     return;
   }
   const fo = e.target.closest("[data-supfoto]");
-  if (fo) verFotoCtl(fo);
+  if (fo) { verFotoCtl(fo); return; }
+  // ----- WhatsApp -----
+  const wu = e.target.closest("[data-supwaultimo]");
+  if (wu && supUltimo) { const txt = waControl(supUltimo.c); if (wu.dataset.supwaultimo === "1") waCompartir(txt, supUltimo.fotos); else waAbrir(txt); return; }
+  const wc = e.target.closest("[data-supwactl]");
+  if (wc) { const c = supD.controles.find((x) => x.id === wc.dataset.supwactl); if (c) waAbrir(waControl(c)); return; }
+  const ws = e.target.closest("[data-supwaseg]");
+  if (ws) { const s = supD.seguimientos.find((x) => x.id === ws.dataset.supwaseg); if (s) waAbrir(waSeguimiento(s)); return; }
+  const wb = e.target.closest("[data-supwaubi]");
+  if (wb) { const t = supTecDe(wb.dataset.supwaubi); if (t && t.ubi) waAbrir(`📍 *Ubicación de ${supNom(t.nombre)}*\nRecibida ${t.ubi.hora}${t.ubi.lugar ? " · " + t.ubi.lugar : ""}\n${presMapsUrl(t.ubi)}`); return; }
+  const wp = e.target.closest("[data-supwapedido]");
+  if (wp) { const t = supTecDe(wp.dataset.supwapedido); waAbrir(`Hola ${supNom(t ? t.nombre : "").split(" ")[1] || ""}, necesito tu ubicación 📍\nAbrí la app CONECTEC y tocá *Mandar* en el cartel de arriba.\n— ${waFirma(me.nombre)}`); return; }
 });
+$("supWaDia").addEventListener("click", () => { if (supD) waAbrir(waResumenDia()); });
+// ----- Mensajes de WhatsApp: se abre WhatsApp con el texto escrito y el supervisor elige el contacto -----
+function waAbrir(txt) { window.open("https:\/\/wa.me/?text=" + encodeURIComponent(txt), "_blank", "noopener"); }
+async function waCompartir(txt, fotos) {
+  try {
+    const files = await Promise.all(fotos.map(async (f, i) => new File([await (await fetch(f)).blob()], "control-" + (i + 1) + ".jpg", { type: "image/jpeg" })));
+    if (navigator.canShare && navigator.canShare({ files })) { await navigator.share({ files, text: txt }); return; }
+  } catch (ex) { if (ex && ex.name === "AbortError") return; }
+  waAbrir(txt);
+  supMsg("Este celular no deja adjuntar las fotos desde la app: se mandó solo el texto.", "warn", "supCtlMsg");
+}
+// Firma "Nombre Apellido" (en la planilla está APELLIDO NOMBRE)
+const waFirma = (n) => { const p = supNom(n).split(" "); return p.length > 1 ? p[1] + " " + p[0] : p[0]; };
+const waLista = (s) => String(s || "").split(" · ").filter(Boolean).map((x) => "• " + x).join("\n");
+function waControl(c) {
+  const cal = c.tipo === "CALIDAD", l = [];
+  l.push(cal ? "🔧 *Control de calidad – CONECTEC*" : "🦺 *Herramientas y seguridad – CONECTEC*");
+  l.push("Técnico: " + supNom(c.nombre));
+  l.push((cal && c.orden ? "Orden: " + c.orden + " · " : "") + supDM(c.fecha) + " " + c.hora);
+  if (cal) l.push("Resultado: *" + c.puntaje + "%*");
+  if (c.corregir) l.push("", cal ? "*Para corregir:*" : "*Para reponer:*", waLista(c.corregir));
+  else l.push("", cal ? "✅ Todo bien" : "✅ Tiene todo en orden");
+  if (c.obs) l.push("", "Obs.: " + c.obs);
+  l.push("— " + waFirma(c.supervisor) + ", supervisor");
+  return l.join("\n");
+}
+function waSeguimiento(s) {
+  const n = supNom(s.nombre);
+  if (!s.hechos) return `📈 *Seguimiento de producción*\n${n}: arrancamos el seguimiento. Antes venías cerrando ${supNum(s.antes)} por día; vamos a ver cómo te va estos ${s.min} días. 💪`;
+  const msj = s.tendencia === "MEJORA" ? "¡Vas mejorando! 👏" : s.tendencia === "BAJA" ? "Vamos a ponerle pilas, cualquier cosa avisame. 💪" : "Vas igual que antes, apretemos un poco más. 💪";
+  return `📈 *Seguimiento de producción*\n${n}: estos días cerraste *${supNum(s.prom)} por día* (antes ${supNum(s.antes)}). ${msj}\nDía ${Math.min(s.hechos, s.min)} de ${s.min}.\n— ${waFirma(me.nombre)}`;
+}
+function waResumenDia() {
+  const d = supD, hoy = d.controles.filter((c) => c.fecha === d.hoy && supEnZona(c.legajo)), l = [];
+  l.push(`📋 *Supervisión ${supDM(d.hoy)} – ${waFirma(me.nombre)}*${supZona ? " · " + supZona : ""}`);
+  const cal = hoy.filter((c) => c.tipo === "CALIDAD"), her = hoy.filter((c) => c.tipo === "HERRAMIENTAS");
+  l.push("", `*Calidad* (${cal.length})`);
+  l.push(cal.length ? cal.map((c) => `• ${supNom(c.nombre)} · ${c.orden} · ${c.puntaje}%${c.puntaje < 85 ? " ⚠️" : " ✅"}`).join("\n") : "• Sin controles");
+  l.push("", `*Herramientas* (${her.length})`);
+  l.push(her.length ? her.map((c) => `• ${supNom(c.nombre)} · ${c.corregir ? "falta: " + c.corregir + " ⚠️" : "completo ✅"}`).join("\n") : "• Sin controles");
+  const segs = d.seguimientos.filter((s) => s.estado === "ABIERTO" && supEnZona(s.legajo));
+  if (segs.length) l.push("", "*Seguimiento*", segs.map((s) => `• ${supNom(s.nombre)} · día ${Math.min(s.hechos, s.min)} de ${s.min}${s.hechos ? " · " + (s.tendencia === "MEJORA" ? "↑" : s.tendencia === "BAJA" ? "↓" : "=") + " " + supNum(s.prom) + "/día (antes " + supNum(s.antes) + ")" : ""}`).join("\n"));
+  const tecs = d.tecnicos.filter((t) => supEnZona(t.legajo)), rec = tecs.filter((t) => t.ubi).length, ped = tecs.filter((t) => t.pedida).length;
+  if (rec || ped) l.push("", `*Ubicaciones*: ${rec} recibida${rec === 1 ? "" : "s"}${ped ? ", " + ped + " esperando" : ""}`);
+  return l.join("\n");
+}
 async function verFotoCtl(b) {
   const old = b.textContent; b.disabled = true; b.textContent = "Abriendo…";
   try { $("supVisorImg").src = await call("supFoto", me.legajo, b.dataset.ctl, b.dataset.supfoto); $("supVisor").hidden = false; }
@@ -4189,7 +4262,7 @@ show("vLogin");
 })();
 
 // ---------- App instalable (solo en la versión de GitHub): instalar y avisar versiones nuevas ----------
-const VERSION = "20261211-7b03ff55"; // lo completa armar-app.ps1 al publicar
+const VERSION = "20261211-6f96eb1a"; // lo completa armar-app.ps1 al publicar
 const aviso = { el: $("appAviso"), txt: $("appAvisoTxt"), btn: $("appAvisoBtn"), accion: null, tipo: "" };
 function mostrarAviso(tipo, texto, boton, accion) {
   if (aviso.tipo === "version" && !aviso.el.hidden && tipo !== "version") return; // la versión nueva tiene prioridad

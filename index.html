@@ -282,6 +282,57 @@ body.inicio .app-card.pre .ic { box-shadow: 0 0 14px rgba(52, 211, 153, .22); }
 .prom.bajo { background: rgba(251, 113, 133, .16); color: #fb7185; }
 .pre-kpi.verde { background: rgba(74, 222, 128, .14); }
 .pre-kpi.verde b { color: #4ade80; }
+/* Estadísticas del admin en Presentismo y producción */
+#preAdmKpis { grid-template-columns: 1fr 1fr; }
+.pre-kpi .cmp { display: block; font-size: .75rem; font-weight: 700; color: var(--muted); }
+.pre-kpi .cmp.sube { color: #4ade80; } .pre-kpi .cmp.baja { color: #fb7185; }
+.pst { display: grid; gap: 10px; }
+.pst:empty { display: none; }
+.pst-box { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; background: var(--bg); }
+.pst-box h3 { margin: 0 0 8px; font-size: .92rem; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.pst-box h3 small { font-weight: 500; color: var(--muted); font-size: .78rem; }
+.pst-nota { margin: 6px 0 0; font-size: .75rem; color: var(--muted); line-height: 1.35; }
+.pst-proy { display: flex; align-items: center; gap: 12px; }
+.pst-proy b { font-family: var(--font-display); font-size: 2rem; line-height: 1; }
+.pst-proy p { margin: 0; font-size: .85rem; color: var(--muted); line-height: 1.35; }
+.pst-proy .sube { color: #4ade80; font-weight: 700; } .pst-proy .baja { color: #fb7185; font-weight: 700; }
+.pst-dias { position: relative; display: flex; align-items: flex-end; gap: 2px; height: 110px; border-bottom: 1px solid var(--line); }
+.pst-dias span { flex: 1; height: 100%; display: flex; align-items: flex-end; }
+.pst-dias span i { display: block; width: 100%; background: var(--accent); border-radius: 3px 3px 0 0; min-height: 1px; }
+.pst-dias span.sab i { opacity: .55; }
+.pst-dias span.no i { background: transparent; }
+.pst-dias span:hover i { outline: 2px solid var(--ink); outline-offset: 1px; }
+.pst-prom { position: absolute; left: 0; right: 0; border-top: 1.5px dashed var(--muted); pointer-events: none; }
+.pst-ejes { display: flex; gap: 2px; margin-top: 3px; }
+.pst-ejes span { flex: 1; text-align: center; font-size: .62rem; color: var(--muted); }
+.pst-tz { width: 100%; border-collapse: collapse; font-size: .85rem; }
+.pst-tz th { font-size: .72rem; color: var(--muted); font-weight: 600; text-align: right; padding: 0 0 4px; }
+.pst-tz th:first-child, .pst-tz td:first-child { text-align: left; }
+.pst-tz td { padding: 5px 0; border-top: 1px solid var(--line); text-align: right; font-weight: 600; }
+.pst-tz td:first-child { font-weight: 700; }
+.pst-tz .bb { display: inline-block; height: 6px; border-radius: 3px; background: var(--accent); vertical-align: middle; margin-right: 6px; }
+.pst-dist { display: flex; height: 20px; gap: 2px; border-radius: 6px; overflow: hidden; margin: 2px 0 8px; }
+.pst-dist i { display: block; }
+.pst-dl { display: grid; gap: 4px; font-size: .85rem; }
+.pst-dl span { display: flex; align-items: center; gap: 8px; }
+.pst-dl span::before { content: ""; width: 11px; height: 11px; border-radius: 3px; background: var(--k); flex: none; }
+.pst-dl b { font-family: var(--font-display); min-width: 22px; }
+.pst-sem { display: flex; gap: 6px; align-items: flex-end; height: 84px; }
+.pst-sem div { flex: 1; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 3px; font-size: .72rem; color: var(--muted); font-weight: 600; }
+.pst-sem i { display: block; width: 100%; background: var(--muted); opacity: .45; border-radius: 3px 3px 0 0; }
+.pst-sem .max i { background: #fb7185; opacity: 1; }
+.pst-sem b { color: var(--ink); font-size: .78rem; }
+.pst-li { display: flex; justify-content: space-between; gap: 10px; font-size: .85rem; padding: 6px 0; border-top: 1px solid var(--line); }
+.pst-li:first-of-type { border-top: 0; padding-top: 0; }
+.pst-li span { color: var(--muted); }
+.pst-al { display: flex; gap: 10px; font-size: .85rem; line-height: 1.35; padding: 8px 0; border-top: 1px solid var(--line); }
+.pst-al:first-of-type { border-top: 0; padding-top: 0; }
+.pst-al .ic { flex: none; width: 22px; height: 22px; border-radius: 6px; display: grid; place-items: center; font-weight: 800; font-size: .8rem; }
+.pst-al .ic.r { background: rgba(251, 113, 133, .16); color: #fb7185; }
+.pst-al .ic.a { background: rgba(251, 191, 36, .16); color: #fbbf24; }
+.pst-al .ic.v { background: rgba(74, 222, 128, .16); color: #4ade80; }
+.pst-al b { display: block; }
+.pst-al span { color: var(--muted); }
 /* Aviso de ausencia en la pizarra */
 .pz-item.aus { border-left-color: #fb7185; background: rgba(251, 113, 133, .08); border-radius: 0 8px 8px 0; padding-right: 8px; }
 .pz-item.aus b { color: #fecdd3; }
@@ -1361,6 +1412,7 @@ body.con-nav .wrap { padding-bottom: calc(112px + env(safe-area-inset-bottom)); 
     <div class="vac-nav"><button type="button" data-premes="-1" aria-label="Mes anterior">‹</button><b id="preAdmMesTit">…</b><button type="button" data-premes="1" aria-label="Mes siguiente">›</button></div>
     <div class="pre-kpis" id="preAdmKpis"></div>
     <p class="hint" id="preAdmNota"></p>
+    <div class="pst" id="preStats"></div>
     <div id="preAdmMsg" class="msg" hidden></div>
     <div id="preDet" class="notif-adm" hidden>
       <div class="fer-top"><b id="preDetNom"></b><button class="btn-x" type="button" id="preDetX" aria-label="Volver a la lista">✕</button></div>
@@ -4293,7 +4345,7 @@ show("vLogin");
 })();
 
 // ---------- App instalable (solo en la versión de GitHub): instalar y avisar versiones nuevas ----------
-const VERSION = "20261211-d47cdf0f"; // lo completa armar-app.ps1 al publicar
+const VERSION = "20261212-39b4f1e8"; // lo completa armar-app.ps1 al publicar
 const aviso = { el: $("appAviso"), txt: $("appAvisoTxt"), btn: $("appAvisoBtn"), accion: null, tipo: "" };
 function mostrarAviso(tipo, texto, boton, accion) {
   if (aviso.tipo === "version" && !aviso.el.hidden && tipo !== "version") return; // la versión nueva tiene prioridad
@@ -4597,7 +4649,117 @@ function preCalHtml(t, hoy, editable) {
     return `<${tag} class="${cls}"${puedeEditar ? ` type="button" data-predia="${d.f}"` : ""} aria-label="${esc(tit)}" title="${esc(tit)}"><span>${Number(d.f.slice(8))}</span>${txt ? `<b>${txt}</b>` : ""}</${tag}>`;
   }).join("");
 }
-function preKpi(label, valor, clase, caja) { return `<div class="pre-kpi${caja ? " " + caja : ""}"><span>${esc(label)}</span><b class="${clase || ""}">${esc(valor)}</b></div>`; }
+function preKpi(label, valor, clase, caja, sub) { return `<div class="pre-kpi${caja ? " " + caja : ""}"><span>${esc(label)}</span><b class="${clase || ""}">${esc(valor)}</b>${sub || ""}</div>`; }
+// ---------- Estadísticas del admin (debajo de los números del mes) ----------
+const PRE_MES_C = ["ene.", "feb.", "mar.", "abr.", "may.", "jun.", "jul.", "ago.", "sep.", "oct.", "nov.", "dic."];
+const preNum = (n) => Number(n).toLocaleString("es-AR");
+const preDec = (n) => Number(n).toFixed(1).replace(".", ",");
+// "GOMEZ LUCAS" -> "Gomez L."
+function preCorto(n) {
+  const w = String(n || "").trim().split(/\s+/);
+  const cap = (x) => x.charAt(0).toUpperCase() + x.slice(1).toLowerCase();
+  return cap(w[0] || "") + (w[1] ? " " + w[1].charAt(0).toUpperCase() + "." : "");
+}
+function preY(arr) { return arr.length < 2 ? arr.join("") : arr.slice(0, -1).join(", ") + " y " + arr[arr.length - 1]; }
+// "▲ 2 puntos vs. nov." comparado con el mes anterior
+function preCmp(act, ant, unidad, dec, mesAnt) {
+  if (act == null || ant == null) return "";
+  const dif = dec ? Math.round((act - ant) * 10) / 10 : Math.round(act - ant);
+  const m = PRE_MES_C[Number(mesAnt.slice(5, 7)) - 1];
+  if (!dif) return `<span class="cmp">= igual que ${m}</span>`;
+  const v = dec ? preDec(Math.abs(dif)) : Math.abs(dif);
+  return `<span class="cmp ${dif > 0 ? "sube" : "baja"}">${dif > 0 ? "▲" : "▼"} ${v}${unidad} vs. ${m}</span>`;
+}
+function preStatsHtml(d) {
+  const g = d.global, an = d.anterior, h = [];
+  const mesActual = d.mes === d.hoy.slice(0, 7);
+  // Proyección a fin de mes
+  if (mesActual && d.habilesConDatos && g.cerrados) {
+    const proy = g.cerrados + Math.round((g.cerrados / d.habilesConDatos) * (d.habilesFaltan || 0));
+    let cmp = "";
+    if (an && an.cerrados) {
+      const pct = Math.round(((proy - an.cerrados) * 100) / an.cerrados);
+      const ma = preTitMes(an.mes);
+      cmp = `<br>${esc(ma.charAt(0).toUpperCase() + ma.slice(1))} cerró con ${preNum(an.cerrados)}: <span class="${pct >= 0 ? "sube" : "baja"}">${pct === 0 ? "casi lo mismo" : pct > 0 ? "un " + pct + "% más" : "un " + -pct + "% menos"}</span>.`;
+    }
+    const f = d.habilesFaltan || 0;
+    h.push(`<div class="pst-box"><h3>Si siguen a este ritmo</h3><div class="pst-proy"><b>${preNum(proy)}</b><p>instalaciones a fin de mes.${cmp}</p></div>
+      <p class="pst-nota">${f === 1 ? "Falta 1 día hábil" : "Faltan " + f + " días hábiles"}, sin contar domingos ni feriados.</p></div>`);
+  }
+  // Instalaciones por día
+  const dias = (d.porDia || []).filter((x) => !mesActual || x.f <= (g.ultimoDia || d.hoy));
+  if (dias.some((x) => x.cerrados)) {
+    const no = new Set(d.noHabiles || []), max = Math.max(...dias.map((x) => x.cerrados), 1);
+    const prom = d.habilesConDatos ? g.cerrados / d.habilesConDatos : 0;
+    const barras = dias.map((x) => {
+      const sab = new Date(x.f + "T12:00:00").getDay() === 6, fe = x.f.slice(8, 10) + "/" + x.f.slice(5, 7);
+      return `<span class="${no.has(x.f) ? "no" : sab ? "sab" : ""}" title="${fe}: ${x.cerrados} instalacion${x.cerrados === 1 ? "" : "es"}"><i style="height:${Math.round((x.cerrados / max) * 100)}%"></i></span>`;
+    }).join("");
+    const ejes = dias.map((x) => { const n = Number(x.f.slice(8, 10)); return `<span>${n === 1 || n % 5 === 0 ? n : ""}</span>`; }).join("");
+    h.push(`<div class="pst-box"><h3>Instalaciones por día${prom ? `<small>promedio ${Math.round(prom)} por día hábil</small>` : ""}</h3>
+      <div class="pst-dias">${barras}${prom ? `<div class="pst-prom" style="bottom:${((prom / max) * 100).toFixed(1)}%"></div>` : ""}</div>
+      <div class="pst-ejes">${ejes}</div><p class="pst-nota">La línea punteada es el promedio. Más claro: sábado. Vacío: domingo o feriado. Tocá una barra para ver el número.</p></div>`);
+  }
+  // Por zona
+  const zs = {};
+  d.tecnicos.forEach((t) => {
+    const z = String(t.zona || "").trim() || "Sin zona";
+    const o = zs[z] || (zs[z] = { n: 0, p: 0, a: 0, c: 0 });
+    o.n++; o.p += t.presentes; o.a += t.ausentes; o.c += t.cerrados;
+  });
+  const zl = Object.entries(zs).sort((a, b) => b[1].c - a[1].c);
+  if (zl.length > 1) {
+    const mx = Math.max(...zl.map((z) => z[1].c), 1), cap = (x) => (x.length <= 4 ? x.toUpperCase() : x.charAt(0).toUpperCase() + x.slice(1).toLowerCase());
+    h.push(`<div class="pst-box"><h3>Por zona</h3><table class="pst-tz"><thead><tr><th>Zona</th><th>Téc.</th><th>Pres.</th><th>Cerrados</th><th>Prom.</th></tr></thead><tbody>${zl.map(([z, o]) =>
+      `<tr><td>${esc(cap(z))}</td><td>${o.n}</td><td>${o.p + o.a ? Math.round((o.p * 100) / (o.p + o.a)) + "%" : "—"}</td><td><span class="bb" style="width:${Math.round((o.c / mx) * 44)}px"></span>${preNum(o.c)}</td><td>${o.p ? preDec(o.c / o.p) : "—"}</td></tr>`).join("")}</tbody></table></div>`);
+  }
+  // Cómo rinde el equipo (mismo criterio de colores que el ranking)
+  const pr = d.tecnicos.map((t) => t.promedio).filter((p) => p != null);
+  if (pr.length) {
+    const v = pr.filter((p) => p >= 3.5).length, a = pr.filter((p) => p >= 3 && p < 3.5).length, r = pr.length - v - a;
+    const seg = (n, c) => (n ? `<i style="flex:${n};background:${c}"></i>` : "");
+    h.push(`<div class="pst-box"><h3>Cómo rinde el equipo<small>${pr.length} técnico${pr.length === 1 ? "" : "s"}</small></h3>
+      <div class="pst-dist">${seg(v, "#4ade80")}${seg(a, "#fbbf24")}${seg(r, "#fb7185")}</div>
+      <div class="pst-dl"><span style="--k:#4ade80"><b>${v}</b>hacen 3,5 o más por día</span><span style="--k:#fbbf24"><b>${a}</b>entre 3 y 3,5</span><span style="--k:#fb7185"><b>${r}</b>menos de 3</span></div></div>`);
+  }
+  // Ausencias por día de la semana
+  const sem = d.ausSemana || [];
+  const dl = [[1, "Lun", "lunes"], [2, "Mar", "martes"], [3, "Mié", "miércoles"], [4, "Jue", "jueves"], [5, "Vie", "viernes"], [6, "Sáb", "sábados"]];
+  const tot = dl.reduce((s, x) => s + (sem[x[0]] || 0), 0);
+  if (tot) {
+    const mx = Math.max(...dl.map((x) => sem[x[0]] || 0)), top = dl.filter((x) => (sem[x[0]] || 0) === mx);
+    const segundo = Math.max(0, ...dl.filter((x) => (sem[x[0]] || 0) !== mx).map((x) => sem[x[0]] || 0));
+    const nota = top.length > 1 ? "Hay empate en el día con más faltas." : `Los ${top[0][2]} faltan ${segundo && mx >= segundo * 2 ? "más del doble que cualquier otro día" : "más que el resto de la semana"}.`;
+    h.push(`<div class="pst-box"><h3>Ausencias por día de la semana</h3><div class="pst-sem">${dl.map((x) => {
+      const n = sem[x[0]] || 0;
+      return `<div class="${n === mx ? "max" : ""}"><b>${n}</b><i style="height:${Math.round((n / mx) * 56)}px"></i>${x[1]}</div>`;
+    }).join("")}</div><p class="pst-nota">${nota}</p></div>`);
+  }
+  // Llegadas
+  const ll = d.llegadas;
+  if (ll) {
+    const t0 = ll.masTarde && ll.masTarde[0];
+    h.push(`<div class="pst-box"><h3>Llegadas</h3>
+      <div class="pst-li"><span>Hora promedio en que abren la app</span><b>${esc(ll.promedio)}</b></div>
+      <div class="pst-li"><span>Abren después de las 8, por día</span><b>${preDec(ll.tardePorDia).replace(",0", "")}</b></div>
+      <div class="pst-li"><span>Más veces tarde este mes</span><b>${t0 ? esc(preCorto(t0.nombre)) + " (" + t0.n + ")" : "Nadie"}</b></div></div>`);
+  }
+  // Para mirar: faltas, los que bajaron y los que mejoraron
+  const al = [];
+  const faltas = d.tecnicos.filter((t) => t.ausentes >= 3).sort((a, b) => b.ausentes - a.ausentes);
+  const lista = (arr) => esc(preY(arr.length > 4 ? arr.slice(0, 4).concat(arr.length - 4 + " más") : arr));
+  if (faltas.length) al.push(["r", "!", `${faltas.length === 1 ? "1 técnico" : faltas.length + " técnicos"} con 3 faltas o más`, lista(faltas.map((t) => preCorto(t.nombre) + " (" + t.ausentes + ")"))]);
+  if (an && an.prom) {
+    const comp = d.tecnicos.filter((t) => t.promedio != null && t.presentes >= 5 && an.prom[t.legajo] != null).map((t) => ({ t, ant: an.prom[t.legajo], r: t.promedio / an.prom[t.legajo] }));
+    const txt = (x) => preCorto(x.t.nombre) + " (de " + preDec(x.ant) + " a " + preDec(x.t.promedio) + ")";
+    const bajan = comp.filter((x) => x.r <= 0.8).sort((a, b) => a.r - b.r), suben = comp.filter((x) => x.r >= 1.2).sort((a, b) => b.r - a.r);
+    if (bajan.length) al.push(["a", "▼", `${bajan.length === 1 ? "1 bajó" : bajan.length + " bajaron"} más del 20% su promedio`, lista(bajan.map(txt))]);
+    if (suben.length) al.push(["v", "▲", `${suben.length === 1 ? "1 mejoró" : suben.length + " mejoraron"} más del 20% su promedio`, lista(suben.map(txt))]);
+  }
+  h.push(`<div class="pst-box"><h3>Para mirar</h3>${al.length ? al.map(([c, ic, t, x]) => `<div class="pst-al"><span class="ic ${c}">${ic}</span><div><b>${esc(t)}</b><span>${x}</span></div></div>`).join("")
+    : `<p class="pst-nota" style="margin:0">Nada para marcar: nadie tiene 3 faltas ni cambió mucho su promedio.</p>`}${an ? "" : `<p class="pst-nota">La comparación con el mes anterior aparece cuando haya datos de ese mes.</p>`}</div>`);
+  return h.join("");
+}
 function preKpisTec(t) {
   return preKpi("Ausentismo", t.ausentismo == null ? "—" : t.ausentismo + "%", t.ausentismo > 10 ? "mal" : t.ausentismo == null ? "" : "ok") +
     preKpi("Pedidos cerrados", String(t.cerrados)) + preKpi("Días trabajados", String(t.presentes));
@@ -4629,10 +4791,14 @@ function pintarPre() {
   }
   $("preAdmMesTit").textContent = preTitMes(d.mes);
   const g = d.global;
-  $("preAdmKpis").innerHTML = preKpi("Presentismo", g.presentismo == null ? "—" : g.presentismo + "%", g.presentismo == null ? "" : g.presentismo >= 90 ? "ok" : "mal") +
-    preKpi("Pedidos cerrados", String(g.cerrados)) + preKpi("Promedio por día", g.porDia == null ? "—" : Number(g.porDia).toFixed(1).replace(".", ","), "", g.porDia > 3.5 ? "verde" : "") +
-    preKpi(g.ultimoDia ? "Ausentes " + g.ultimoDia.slice(8, 10) + "/" + g.ultimoDia.slice(5, 7) : "Ausentes", String(g.ausentesUlt.length), g.ausentesUlt.length ? "mal" : "ok");
-  $("preAdmNota").textContent = (g.ausentesUlt.length ? "Ausentes el " + preEtiqueta(g.ultimoDia).toLowerCase() + ": " + g.ausentesUlt.join(", ") + ". " : "") + preNota(d);
+  const an = d.anterior, hd = d.habilesConDatos;
+  $("preAdmKpis").innerHTML = preKpi("Presentismo", g.presentismo == null ? "—" : g.presentismo + "%", g.presentismo == null ? "" : g.presentismo >= 90 ? "ok" : "mal", "", an ? preCmp(g.presentismo, an.presentismo, " puntos", false, an.mes) : "") +
+    preKpi("Pedidos cerrados", preNum(g.cerrados), "", "", hd ? `<span class="cmp">en ${hd} día${hd === 1 ? "" : "s"} hábil${hd === 1 ? "" : "es"}</span>` : "") +
+    preKpi("Promedio por día", g.porDia == null ? "—" : Number(g.porDia).toFixed(1).replace(".", ","), "", g.porDia > 3.5 ? "verde" : "", an ? preCmp(g.porDia, an.porDia, "", true, an.mes) : "") +
+    preKpi(g.ultimoDia ? "Ausentes " + g.ultimoDia.slice(8, 10) + "/" + g.ultimoDia.slice(5, 7) : "Ausentes", String(g.ausentesUlt.length), g.ausentesUlt.length ? "mal" : "ok", "",
+      g.ausentesUlt.length && g.ausentesUlt.length <= 4 ? `<span class="cmp">${esc(preY(g.ausentesUlt.map(preCorto)))}</span>` : "");
+  $("preStats").innerHTML = preStatsHtml(d);
+  $("preAdmNota").textContent = (g.ausentesUlt.length > 4 ? "Ausentes el " + preEtiqueta(g.ultimoDia).toLowerCase() + ": " + g.ausentesUlt.join(", ") + ". " : "") + preNota(d);
   // Detalle de un técnico
   const t = d.detalle;
   $("preDet").hidden = !t;

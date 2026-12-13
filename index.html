@@ -282,6 +282,71 @@ body.inicio .app-card.pre .ic { box-shadow: 0 0 14px rgba(52, 211, 153, .22); }
 .prom.bajo { background: rgba(251, 113, 133, .16); color: #fb7185; }
 .pre-kpi.verde { background: rgba(74, 222, 128, .14); }
 .pre-kpi.verde b { color: #4ade80; }
+.app-card.cert .ic { background: rgba(34, 211, 238, .14); color: #22d3ee; }
+/* Certificación de instalaciones */
+.ct-form { display: grid; gap: 14px; }
+.ct-form h2 { margin: 0; }
+.ct-sa { display: flex; align-items: center; border: 1px solid var(--line); background: var(--bg); border-radius: 8px; padding-left: 12px; }
+.ct-sa span { color: var(--muted); font-weight: 700; }
+.ct-sa .input { border: 0; background: transparent; padding-left: 4px; }
+.ct-tipos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.ct-tipos button { border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 10px; padding: 10px 4px; font: inherit; font-weight: 700; font-size: .85rem; line-height: 1.15; cursor: pointer; }
+.ct-tipos button small { display: block; font-weight: 500; color: var(--muted); font-size: .72rem; margin-top: 2px; }
+.ct-tipos button[aria-checked="true"] { background: var(--accent-soft); border-color: var(--accent); }
+.ct-eqs { display: grid; gap: 8px; }
+.ct-eqs:empty { display: none; }
+.ct-eq { border: 1px solid var(--line); border-radius: 10px; padding: 10px; display: grid; gap: 6px; }
+.ct-eq-t { display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: .88rem; }
+.ct-eq-t button { background: none; border: 0; color: var(--danger); font: inherit; font-size: .8rem; font-weight: 700; cursor: pointer; padding: 0; }
+.ct-ser { display: flex; gap: 6px; }
+.ct-ser .input { flex: 1; text-transform: uppercase; min-width: 0; }
+.ct-ser .input::placeholder { text-transform: none; }
+#ctDia { display: grid; gap: 8px; }
+.ct-ser button { flex: none; width: 46px; border: 0; border-radius: 8px; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; cursor: pointer; }
+.ct-ser button svg { width: 22px; height: 22px; }
+.ct-add { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: .88rem; color: var(--muted); font-weight: 600; }
+.ct-add[hidden] { display: none; }
+.ct-add button { border: 1px dashed var(--accent); background: transparent; color: var(--accent); border-radius: 8px; padding: 6px 12px; font: inherit; font-weight: 700; cursor: pointer; }
+.ct-falta { border-radius: 10px; padding: 10px 12px; background: rgba(251, 191, 36, .12); border: 1px solid rgba(251, 191, 36, .45); display: grid; gap: 6px; }
+.ct-falta[hidden] { display: none; }
+.ct-falta b { color: #fbbf24; }
+.ct-falta button { border: 0; border-radius: 8px; background: #fbbf24; color: #2a1f05; font: inherit; font-weight: 800; font-size: .85rem; padding: 5px 10px; cursor: pointer; }
+.ct-falta .ct-fl { display: flex; flex-wrap: wrap; gap: 6px; }
+.ct-dia { display: grid; gap: 10px; border-top: 1px solid var(--line); padding-top: 14px; }
+.ct-big { display: flex; align-items: baseline; gap: 8px; }
+.ct-big b { font-family: var(--font-display); font-size: 2.4rem; line-height: 1; }
+.ct-big span { color: var(--muted); }
+.ct-cnt { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 6px; }
+.ct-cnt div { border: 1px solid var(--line); border-radius: 10px; padding: 7px; text-align: center; }
+.ct-cnt b { display: block; font-family: var(--font-display); font-size: 1.4rem; }
+.ct-cnt span { font-size: .72rem; color: var(--muted); font-weight: 600; }
+.ct-ped { border: 1px solid var(--line); border-radius: 10px; padding: 9px 10px; display: grid; grid-template-columns: 1fr auto; gap: 3px 8px; font-size: .88rem; }
+.ct-ped b { font-family: ui-monospace, Consolas, monospace; }
+.ct-ped small { grid-column: 1 / -1; color: var(--muted); font-size: .78rem; overflow-wrap: anywhere; }
+.ct-tp { font-size: .7rem; font-weight: 800; border-radius: 6px; padding: 2px 6px; align-self: start; background: var(--accent-soft); color: var(--accent); }
+.ct-tp.iptv { background: rgba(167, 139, 250, .16); color: #a78bfa; }
+.ct-tp.amb { background: rgba(229, 154, 90, .16); color: var(--return); }
+.ct-acc { grid-column: 1 / -1; display: flex; gap: 14px; margin-top: 2px; align-items: center; }
+.ct-acc button { background: none; border: 0; padding: 0; font: inherit; font-size: .8rem; font-weight: 700; color: var(--accent); cursor: pointer; }
+.ct-acc button.del { color: var(--danger); }
+.ct-gok { color: var(--ok); font-weight: 700; font-size: .75rem; margin-right: auto; }
+.ct-tbl { width: 100%; border-collapse: collapse; font-size: .85rem; }
+.ct-tbl th { font-size: .7rem; color: var(--muted); font-weight: 600; text-align: right; padding: 0 0 5px; }
+.ct-tbl th:first-child, .ct-tbl td:first-child { text-align: left; }
+.ct-tbl td { padding: 6px 0; border-top: 1px solid var(--line); text-align: right; font-weight: 600; }
+.ct-tbl td.x { color: #fbbf24; }
+.ct-scan { position: fixed; inset: 0; z-index: 90; background: #05090b; color: #e4ecec; display: flex; flex-direction: column; }
+.ct-scan[hidden] { display: none; }
+.ct-scan-top { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; }
+.ct-scan-top .btn-x { color: #e4ecec; }
+.ct-cam { position: relative; flex: 1; overflow: hidden; }
+.ct-cam video { width: 100%; height: 100%; object-fit: cover; }
+.ct-marco { position: absolute; left: 50%; top: 50%; width: min(82vw, 340px); height: 150px; transform: translate(-50%, -50%); border: 3px solid #3fb3ac; border-radius: 14px; box-shadow: 0 0 0 9999px rgba(0, 0, 0, .45); }
+.ct-scan-tx { text-align: center; padding: 12px 24px; margin: 0; }
+.ct-leido { margin: 0 14px 16px; border: 1px solid #3fb3ac; border-radius: 14px; padding: 12px; background: #1a2327; }
+.ct-leido small { color: #94a5a9; }
+.ct-leido b { display: block; font-size: 1.15rem; margin: 3px 0 10px; word-break: break-all; }
+.ct-leido-bs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 /* Estadísticas del admin en Presentismo y producción */
 #preAdmKpis { grid-template-columns: 1fr 1fr; }
 .pre-kpi .cmp { display: block; font-size: .75rem; font-weight: 700; color: var(--muted); }
@@ -1013,6 +1078,10 @@ body.con-nav .wrap { padding-bottom: calc(112px + env(safe-area-inset-bottom)); 
           <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg></span>
           <span class="txt"><b>Croquis TRD</b><small class="dato" id="dCroquis">Postes, cliente y CTO</small></span><span class="go" aria-hidden="true">›</span>
         </button>
+        <button class="app-card cert" type="button" data-app="certificacion" id="appCert">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+          <span class="txt"><b>Certificar instalación</b><small class="dato" id="dCert">Cita SA y seriados</small></span><span class="go" aria-hidden="true">›</span>
+        </button>
       </div>
     </div>
     <div class="apps-sec" id="secSup" data-en="inicio">
@@ -1568,6 +1637,67 @@ body.con-nav .wrap { padding-bottom: calc(112px + env(safe-area-inset-bottom)); 
   </section>
 
   <!-- CROQUIS TRD -->
+  <!-- CERTIFICACIÓN DE INSTALACIONES -->
+  <section id="vCert" class="panel" hidden>
+    <div class="ct-falta" id="ctFalta" hidden></div>
+    <form id="ctForm" class="ct-form" autocomplete="off" novalidate>
+      <h2 id="ctTit">Certificar instalación</h2>
+      <p class="hint" id="ctFechaTxt" hidden></p>
+      <div class="field">
+        <label class="label" for="ctSa">Cita SA</label>
+        <div class="ct-sa"><span aria-hidden="true">SA-</span><input class="input mono" id="ctSa" inputmode="numeric" maxlength="14" placeholder="4418392"></div>
+      </div>
+      <div class="field">
+        <label class="label" for="ctCli">ID cliente</label>
+        <input class="input mono" id="ctCli" inputmode="numeric" maxlength="14" placeholder="1063391911">
+      </div>
+      <div class="field">
+        <span class="label">Tipo de instalación</span>
+        <div class="ct-tipos" role="radiogroup" aria-label="Tipo de instalación">
+          <button type="button" role="radio" data-cttipo="FIBRA SOLA" aria-checked="false">FIBRA SOLA<small>módem</small></button>
+          <button type="button" role="radio" data-cttipo="IPTV" aria-checked="false">IPTV<small>deco</small></button>
+          <button type="button" role="radio" data-cttipo="FIBRA+IPTV" aria-checked="false">FIBRA + IPTV<small>módem y deco</small></button>
+        </div>
+      </div>
+      <div class="ct-eqs" id="ctEqs"></div>
+      <div class="ct-add" id="ctAdd" hidden>
+        <span>+ Agregar equipo:</span>
+        <button type="button" data-ctadd="DECO">Deco</button>
+        <button type="button" data-ctadd="REPE">Repetidor</button>
+      </div>
+      <div id="ctErr" class="msg err" hidden></div>
+      <button class="btn" type="submit" id="ctSend">Certificar</button>
+      <button class="btn secondary" type="button" id="ctCancel" hidden>Cancelar la corrección</button>
+      <p class="hint">Si un seriado ya está cargado en otra cita, la app te avisa antes de guardar.</p>
+    </form>
+    <div id="ctOk" class="msg ok" hidden></div>
+    <div class="ct-dia">
+      <div class="vac-nav"><button type="button" data-ctdia="-1" aria-label="Día anterior">‹</button><b id="ctDiaTit">Hoy</b><button type="button" data-ctdia="1" aria-label="Día siguiente">›</button></div>
+      <div id="ctDia"><p class="hint">Cargando…</p></div>
+    </div>
+  </section>
+
+  <section id="vCertAdmin" class="panel" hidden>
+    <div class="vac-nav"><button type="button" data-ctmes="-1" aria-label="Mes anterior">‹</button><b id="ctMesTit">…</b><button type="button" data-ctmes="1" aria-label="Mes siguiente">›</button></div>
+    <div id="ctAdm"><p class="hint">Cargando…</p></div>
+    <div class="filters" style="grid-template-columns:1fr"><button class="btn small" type="button" id="ctExport">Exportar el mes a Excel con seriados</button></div>
+    <div id="ctExportMsg" class="msg" hidden></div>
+    <div id="ctExportLinks" class="links" hidden>
+      <a class="btn" id="ctXlsx" href="#" target="_blank" rel="noopener">Descargar Excel</a>
+      <a class="btn secondary" id="ctSheet" href="#" target="_blank" rel="noopener">Abrir en Google Sheets</a>
+    </div>
+  </section>
+
+  <div class="ct-scan" id="ctScan" hidden role="dialog" aria-modal="true" aria-label="Escanear seriado">
+    <div class="ct-scan-top"><b>Escanear seriado</b><button type="button" class="btn-x" id="ctScanX" aria-label="Cerrar">✕</button></div>
+    <div class="ct-cam"><video id="ctVideo" playsinline muted></video><div class="ct-marco" aria-hidden="true"></div></div>
+    <p class="ct-scan-tx" id="ctScanTx">Apuntá la cámara al código de barras de la etiqueta del equipo.</p>
+    <div class="ct-leido" id="ctLeido" hidden>
+      <small>Leído</small><b class="mono" id="ctLeidoTxt"></b>
+      <div class="ct-leido-bs"><button type="button" class="btn secondary" id="ctOtra">Leer de nuevo</button><button type="button" class="btn" id="ctUsar">Usar este</button></div>
+    </div>
+  </div>
+
   <section id="vCroquis" hidden>
     <details class="panel" open>
       <summary>Datos de la orden</summary>
@@ -1833,7 +1963,7 @@ function combView() {
 }
 
 // ---------- Vistas ----------
-const VIEWS = ["vLogin", "vMenu", "vPedido", "vCerrado", "vEnviado", "vMios", "vAdmin", "vLegajos", "vCroquis", "vComb", "vCombEnviado", "vCombMios", "vCombAdmin", "vCombPat", "vPizarra", "vVac", "vVacAdmin", "vFer", "vFerAdmin", "vPre", "vPreAdmin", "vPresentes", "vSup", "vCtl"];
+const VIEWS = ["vLogin", "vMenu", "vPedido", "vCerrado", "vEnviado", "vMios", "vAdmin", "vLegajos", "vCroquis", "vComb", "vCombEnviado", "vCombMios", "vCombAdmin", "vCombPat", "vPizarra", "vVac", "vVacAdmin", "vFer", "vFerAdmin", "vPre", "vPreAdmin", "vPresentes", "vSup", "vCtl", "vCert", "vCertAdmin"];
 const AVISOS = {
   pedidos: "<b>Los pedidos de materiales se realizan antes de las 10 AM, de lunes a viernes.</b> Los feriados no se realizan pedidos.",
   combustible: "<b>Las solicitudes de combustible se realizan antes de las 8:30 AM, de lunes a viernes.</b> Los feriados no se realizan solicitudes.",
@@ -1881,6 +2011,7 @@ const APPS = {
   presentes: "Presentes hoy",
   supervision: "Supervisión de calle",
   controles: "Mis controles",
+  certificacion: "Certificación de instalaciones",
 };
 function puede(app) {
   if (!me) return false;
@@ -1899,6 +2030,7 @@ function goMenu() {
   $("appComb").hidden = !puede("combustible");
   $("appPedidos").hidden = !puede("pedidos");
   $("appCroquis").hidden = !puede("croquis");
+  $("appCert").hidden = !puede("certificacion");
   $("appLegajos").hidden = !puede("legajos");
   $("appPresentes").hidden = !puede("presentes");
   $("appVac").hidden = !puede("vacaciones");
@@ -1906,7 +2038,7 @@ function goMenu() {
   $("appPre").hidden = !puede("presentismo");
   $("appSup").hidden = !puede("supervision");
   pintarSupMenu((leerResumenGuardado() || {}).datos || {});
-  $("sinApps").hidden = ["combustible", "pedidos", "croquis", "vacaciones", "feriados", "presentismo", "legajos", "supervision"].some(puede);
+  $("sinApps").hidden = ["combustible", "pedidos", "croquis", "vacaciones", "feriados", "presentismo", "legajos", "supervision", "certificacion"].some(puede);
   // Secciones sin tarjetas visibles no aparecen; si queda una sola en la última fila, va a lo ancho
   document.querySelectorAll("#vMenu .apps-sec:not(#secHoy)").forEach((sec) => {
     const vis = [...sec.querySelectorAll(".app-card")].filter((c) => !c.hidden);
@@ -1954,7 +2086,7 @@ function pintarHoy() { $("secHoy").hidden = $("appFerHoy").hidden && $("appAvHoy
 // Se muestra al instante lo último guardado en el celular y se actualiza de fondo (como mucho cada 2 minutos).
 // Después de pedir materiales, combustible, vacaciones o responder un feriado se vuelve a pedir enseguida.
 const RESUMEN_CADA = 120000;
-const RESUMEN_CAMBIA = ["enviarPedido", "enviarCombustible", "reservarVacaciones", "quitarVacaciones", "responderJornada"];
+const RESUMEN_CAMBIA = ["enviarPedido", "enviarCombustible", "reservarVacaciones", "quitarVacaciones", "responderJornada", "guardarCert", "borrarCert"];
 let resumen = null, resumenT = 0, resumenPidiendo = false;
 function resumenKey() { return "pm_resumen_" + (me ? me.legajo : ""); }
 function leerResumenGuardado() {
@@ -2275,6 +2407,12 @@ function pintarResumen() {
   else if (feriadoHoy) datoMenu("dPedidos", "Hoy es feriado: sin pedidos");
   else if (habil && ahora.getHours() < 10) datoMenu("dPedidos", "Cierra a las 10:00", "warn");
   else datoMenu("dPedidos", "Antes de las 10, de lunes a viernes");
+  // Certificación de instalaciones
+  const ce = r.cert;
+  if (admin) datoMenu("dCert", "Control contra Gantt y equipos");
+  else if (ce && ce.faltan) datoMenu("dCert", ce.faltan === 1 ? "Te falta certificar 1 pedido" : "Te faltan certificar " + ce.faltan + " pedidos", "alerta");
+  else if (ce && ce.hoy) datoMenu("dCert", "Hoy: " + ce.hoy + (ce.hoy === 1 ? " certificada" : " certificadas"), "ok");
+  else datoMenu("dCert", "Cita SA y seriados");
   // Presentismo
   if (admin) datoMenu("dPre", "Estadísticas del equipo");
   else if (r.presentismo != null) datoMenu("dPre", r.presentismo + "% este mes" + (r.cerrados ? " · " + r.cerrados + " cerrados" : ""), r.presentismo >= 90 ? "ok" : r.presentismo >= 75 ? "warn" : "alerta");
@@ -2443,6 +2581,7 @@ function openApp(a) {
   if (a === "vacaciones") { vacPara = ""; $("vacPara").value = ""; goTab("vVac"); }
   if (a === "feriados") goTab(puede("ferAdmin") ? "vFerAdmin" : "vFer");
   if (a === "presentismo") { preMes = ""; preSel = ""; show(me.pizarra ? "vPreAdmin" : "vPre"); cargarPre(); }
+  if (a === "certificacion") { if (me.pizarra) { ctMes = ""; show("vCertAdmin"); cargarCertAdmin(); } else { ctDia = ""; ctNuevo(); $("ctOk").hidden = true; show("vCert"); cargarCert(); } }
   window.scrollTo(0, 0);
 }
 document.querySelectorAll("[data-app]").forEach((b) => b.addEventListener("click", () => openApp(b.dataset.app)));
@@ -3050,6 +3189,7 @@ function irA(ir) {
   else if (ir === "presentes" && puede("presentes")) openApp("presentes");
   else if (ir === "supervision" && puede("supervision")) openApp("supervision");
   else if (ir === "controles" && puede("controles")) openApp("controles");
+  else if (ir === "certificacion" && puede("certificacion")) openApp("certificacion");
   else if (ir === "ubicacion") { goMenu(); cargarResumen(true); }
   else goMenu();
 }
@@ -4345,7 +4485,7 @@ show("vLogin");
 })();
 
 // ---------- App instalable (solo en la versión de GitHub): instalar y avisar versiones nuevas ----------
-const VERSION = "20261212-39b4f1e8"; // lo completa armar-app.ps1 al publicar
+const VERSION = "20261213-3d859aef"; // lo completa armar-app.ps1 al publicar
 const aviso = { el: $("appAviso"), txt: $("appAvisoTxt"), btn: $("appAvisoBtn"), accion: null, tipo: "" };
 function mostrarAviso(tipo, texto, boton, accion) {
   if (aviso.tipo === "version" && !aviso.el.hidden && tipo !== "version") return; // la versión nueva tiene prioridad
@@ -4859,6 +4999,249 @@ $("preExport").addEventListener("click", async () => {
     $("preExportLinks").hidden = false;
   } catch (ex) { preAviso("preExportMsg", errText(ex), "err"); }
   finally { b.disabled = false; b.textContent = "Exportar el mes a Excel"; }
+});
+
+// ---------- Certificación de instalaciones ----------
+const CT_EQ = { MODEM: "Módem", DECO: "Deco", REPE: "Repetidor" };
+const CT_ICO_SCAN = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7V5a1 1 0 0 1 1-1h2M17 4h2a1 1 0 0 1 1 1v2M20 17v2a1 1 0 0 1-1 1h-2M7 20H5a1 1 0 0 1-1-1v-2M8 8v8M11 8v8M14 8v8M17 8v8"/></svg>`;
+const CT_DIAS = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
+let ctDia = "", ctMes = "", ctDatos = null, ctTipo = "", ctEdit = "", ctFecha = "";
+let ctEqs = []; // [{t, s, base}] base = lo pide el tipo de instalación (no se puede quitar)
+function ctBase(tipo) { return tipo === "FIBRA SOLA" ? ["MODEM"] : tipo === "IPTV" ? ["DECO"] : tipo === "FIBRA+IPTV" ? ["MODEM", "DECO"] : []; }
+// Al cambiar el tipo se mantienen los seriados ya escritos de los equipos que siguen
+function ctSetTipo(tipo) {
+  const viejos = ctEqs.filter((e) => e.s);
+  ctTipo = tipo;
+  document.querySelectorAll("[data-cttipo]").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.cttipo === tipo)));
+  const base = ctBase(tipo).map((t) => { const i = viejos.findIndex((e) => e.t === t); return { t, s: i >= 0 ? viejos.splice(i, 1)[0].s : "", base: true }; });
+  ctEqs = base.concat(viejos.filter((e) => e.t !== "MODEM").map((e) => ({ t: e.t, s: e.s, base: false })));
+  ctPintarEqs();
+}
+function ctPintarEqs() {
+  const n = {};
+  $("ctEqs").innerHTML = ctEqs.map((e, i) => {
+    n[e.t] = (n[e.t] || 0) + 1;
+    const nom = CT_EQ[e.t] + (e.t !== "MODEM" && ctEqs.filter((x) => x.t === e.t).length > 1 ? " " + n[e.t] : "");
+    return `<div class="ct-eq"><div class="ct-eq-t"><span>${esc(nom)}${e.t === "MODEM" ? " (ONT)" : ""}</span>${e.base ? "" : `<button type="button" data-ctquitar="${i}">Quitar</button>`}</div>
+      <div class="ct-ser"><input class="input mono" data-ctser="${i}" value="${esc(e.s)}" maxlength="30" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="Escribilo o escanealo" aria-label="Seriado: ${esc(nom)}"><button type="button" data-ctscan="${i}" aria-label="Escanear el seriado: ${esc(nom)}">${CT_ICO_SCAN}</button></div></div>`;
+  }).join("");
+  $("ctAdd").hidden = !ctTipo;
+}
+function ctNuevo(sa, fecha) {
+  ctEdit = ""; ctFecha = fecha || ""; ctEqs = []; ctTipo = "";
+  $("ctSa").value = sa ? String(sa).replace(/^SA-/, "") : ""; $("ctCli").value = "";
+  $("ctSa").disabled = false;
+  document.querySelectorAll("[data-cttipo]").forEach((b) => b.setAttribute("aria-checked", "false"));
+  ctPintarEqs();
+  $("ctTit").textContent = "Certificar instalación";
+  $("ctSend").textContent = "Certificar";
+  $("ctCancel").hidden = true;
+  $("ctFechaTxt").hidden = !ctFecha || ctFecha === hoyIso();
+  $("ctFechaTxt").textContent = ctFecha ? "Instalación del " + ddmm(ctFecha) + "." : "";
+  $("ctErr").hidden = true;
+}
+function ctCorregir(c) {
+  ctNuevo();
+  ctEdit = c.sa;
+  $("ctSa").value = c.sa.replace(/^SA-/, ""); $("ctSa").disabled = true;
+  $("ctCli").value = c.cliente;
+  ctTipo = c.tipo;
+  document.querySelectorAll("[data-cttipo]").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.cttipo === c.tipo)));
+  const base = ctBase(c.tipo).slice();
+  ctEqs = c.equipos.map((e) => { const i = base.indexOf(e.t); if (i >= 0) base.splice(i, 1); return { t: e.t, s: e.s, base: i >= 0 }; });
+  base.forEach((t) => ctEqs.push({ t, s: "", base: true }));
+  ctPintarEqs();
+  $("ctTit").textContent = "Corregir " + c.sa;
+  $("ctSend").textContent = "Guardar la corrección";
+  $("ctCancel").hidden = false;
+  $("ctForm").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+async function cargarCert() {
+  try {
+    const d = await call("certMias", me.legajo, ctDia);
+    ctDatos = d; ctDia = d.fecha;
+    pintarCert();
+  } catch (ex) { $("ctDia").innerHTML = `<p class="msg err">${esc(errText(ex))}</p>`; }
+}
+function pintarCert() {
+  const d = ctDatos;
+  if (!d) return;
+  // Lo que falta certificar: Gantt lo tiene cerrado y no está cargado
+  const f = d.faltan || [];
+  $("ctFalta").hidden = !f.length;
+  if (f.length) $("ctFalta").innerHTML = `<b>${f.length === 1 ? "Te falta certificar 1 pedido" : "Te faltan certificar " + f.length + " pedidos"}</b>
+    <span class="hint">Gantt los muestra cerrados y no están cargados. Tocá uno para certificarlo.</span>
+    <div class="ct-fl">${f.map((x) => `<button type="button" data-ctfalta="${esc(x.sa)}" data-ctfecha="${esc(x.fecha)}">${esc(x.sa)} · ${esc(ddmm(x.fecha).slice(0, 5))}</button>`).join("")}</div>`;
+  $("ctDiaTit").textContent = d.fecha === d.hoy ? "Hoy" : CT_DIAS[new Date(d.fecha + "T12:00:00").getDay()] + " " + ddmm(d.fecha).slice(0, 5);
+  document.querySelector('[data-ctdia="1"]').disabled = d.fecha >= d.hoy;
+  const L = d.lista, cuenta = (t) => L.filter((c) => c.tipo === t).length;
+  const eq = (t) => L.reduce((s, c) => s + c.equipos.filter((e) => e.t === t).length, 0);
+  let h = `<div class="ct-big"><b>${L.length}</b><span>${L.length === 1 ? "instalación certificada" : "instalaciones certificadas"}</span></div>`;
+  if (d.gantt != null) h += `<p class="hint">Gantt: ${d.gantt} cerrado${d.gantt === 1 ? "" : "s"} ese día.</p>`;
+  else if (d.ganttLeido) h += `<p class="hint">Gantt no tiene pedidos cerrados tuyos ese día.</p>`;
+  else h += `<p class="hint">El control contra Gantt se hace a la noche.</p>`;
+  if (L.length) {
+    h += `<div class="ct-cnt"><div><b>${cuenta("FIBRA SOLA")}</b><span>Fibra sola</span></div><div><b>${cuenta("IPTV")}</b><span>IPTV</span></div><div><b>${cuenta("FIBRA+IPTV")}</b><span>Fibra + IPTV</span></div></div>
+      <div class="ct-cnt"><div><b>${eq("MODEM")}</b><span>Módems</span></div><div><b>${eq("DECO")}</b><span>Decos</span></div><div><b>${eq("REPE")}</b><span>Repetidores</span></div></div>`;
+    h += `<div class="list">${L.map((c, i) => {
+      const cls = c.tipo === "IPTV" ? " iptv" : c.tipo === "FIBRA+IPTV" ? " amb" : "";
+      const eqs = c.equipos.map((e) => CT_EQ[e.t] + " " + e.s).join(" · ");
+      return `<div class="ct-ped"><b>${esc(c.sa)}</b><span class="ct-tp${cls}">${esc(c.tipo === "FIBRA+IPTV" ? "F + IPTV" : c.tipo === "FIBRA SOLA" ? "FIBRA" : c.tipo)}</span>
+        <small>Cliente ${esc(c.cliente)} · ${esc(eqs)}</small>
+        <div class="ct-acc">${c.gantt ? `<span class="ct-gok">✓ Coincide con Gantt</span>` : ""}<button type="button" data-ctcorr="${i}">Corregir</button><button type="button" class="del" data-ctdel="${i}">Borrar</button></div></div>`;
+    }).join("")}</div>`;
+  }
+  $("ctDia").innerHTML = h;
+}
+document.querySelectorAll("[data-cttipo]").forEach((b) => b.addEventListener("click", () => ctSetTipo(b.dataset.cttipo)));
+document.querySelectorAll("[data-ctadd]").forEach((b) => b.addEventListener("click", () => {
+  ctEqs.push({ t: b.dataset.ctadd, s: "", base: false });
+  ctPintarEqs();
+  const ins = $("ctEqs").querySelectorAll("[data-ctser]");
+  if (ins.length) ins[ins.length - 1].focus();
+}));
+$("ctEqs").addEventListener("input", (e) => { const i = e.target.dataset.ctser; if (i != null && ctEqs[i]) ctEqs[i].s = e.target.value; });
+$("ctEqs").addEventListener("click", (e) => {
+  const q = e.target.closest("[data-ctquitar]");
+  if (q) { ctEqs.splice(Number(q.dataset.ctquitar), 1); ctPintarEqs(); return; }
+  const sc = e.target.closest("[data-ctscan]");
+  if (sc) ctEscanear(Number(sc.dataset.ctscan));
+});
+$("ctCancel").addEventListener("click", () => ctNuevo());
+$("ctFalta").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-ctfalta]");
+  if (!b) return;
+  ctNuevo(b.dataset.ctfalta, b.dataset.ctfecha);
+  $("ctForm").scrollIntoView({ behavior: "smooth", block: "start" });
+  $("ctCli").focus();
+});
+$("ctDia").addEventListener("click", async (e) => {
+  const c = e.target.closest("[data-ctcorr]"), d = e.target.closest("[data-ctdel]");
+  if (c) ctCorregir(ctDatos.lista[Number(c.dataset.ctcorr)]);
+  if (d) {
+    const x = ctDatos.lista[Number(d.dataset.ctdel)];
+    if (!confirm("¿Borrar la certificación de " + x.sa + "?")) return;
+    d.disabled = true;
+    try { await call("borrarCert", me.legajo, x.sa); if (ctEdit === x.sa) ctNuevo(); await cargarCert(); }
+    catch (ex) { d.disabled = false; alert(errText(ex)); }
+  }
+});
+document.querySelectorAll("[data-ctdia]").forEach((b) => b.addEventListener("click", () => {
+  const base = new Date((ctDia || hoyIso()) + "T12:00:00");
+  base.setDate(base.getDate() + Number(b.dataset.ctdia));
+  ctDia = base.toLocaleDateString("en-CA");
+  $("ctDia").innerHTML = `<p class="hint">Cargando…</p>`;
+  cargarCert();
+}));
+$("ctForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  $("ctErr").hidden = true; $("ctOk").hidden = true;
+  const sa = $("ctSa").value.replace(/\D/g, ""), cli = $("ctCli").value.replace(/\D/g, "");
+  const faltaEq = ctEqs.find((x) => x.base && !x.s.trim());
+  let err = "";
+  if (!sa) err = "Escribí la Cita SA.";
+  else if (!cli) err = "Escribí el ID cliente.";
+  else if (!ctTipo) err = "Elegí el tipo de instalación.";
+  else if (faltaEq) err = "Falta el seriado del " + CT_EQ[faltaEq.t].toLowerCase() + ".";
+  if (err) { $("ctErr").textContent = err; $("ctErr").hidden = false; return; }
+  const b = $("ctSend"), txt = b.textContent;
+  b.disabled = true; b.textContent = "Guardando…";
+  try {
+    const r = await call("guardarCert", me.legajo, { sa, cliente: cli, tipo: ctTipo, fecha: ctFecha || "", equipos: ctEqs.filter((x) => x.s.trim()).map((x) => ({ t: x.t, s: x.s })) });
+    ctDia = r.fecha;
+    ctNuevo();
+    $("ctOk").textContent = r.nuevo ? "Listo: " + r.sa + " quedó certificada." : "Listo: se guardó la corrección de " + r.sa + ".";
+    $("ctOk").hidden = false;
+    await cargarCert();
+  } catch (ex) { $("ctErr").textContent = errText(ex); $("ctErr").hidden = false; b.textContent = txt; }
+  finally { b.disabled = false; }
+});
+// Escáner con la cámara (BarcodeDetector: Chrome de Android). Si el celular no puede, se escribe a mano.
+let ctCam = null, ctScanI = -1, ctScanT = 0;
+async function ctEscanear(i) {
+  ctScanI = i;
+  if (!("BarcodeDetector" in window) || !navigator.mediaDevices) { alert("Este celular no puede leer códigos con la cámara. Escribí el seriado a mano."); return; }
+  $("ctLeido").hidden = true;
+  $("ctScanTx").textContent = "Apuntá la cámara al código de barras de la etiqueta del equipo.";
+  $("ctScan").hidden = false;
+  try {
+    if (!ctCam) ctCam = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "environment" }, audio: false });
+    $("ctVideo").srcObject = ctCam;
+    await $("ctVideo").play();
+    const fmts = await BarcodeDetector.getSupportedFormats();
+    const det = new BarcodeDetector({ formats: fmts.filter((f) => ["code_128", "code_39", "code_93", "codabar", "ean_13", "ean_8", "itf", "upc_a", "qr_code", "data_matrix"].includes(f)) });
+    const leer = async () => {
+      if ($("ctScan").hidden || !$("ctLeido").hidden) return;
+      try {
+        const cods = await det.detect($("ctVideo"));
+        const c = cods.map((x) => String(x.rawValue || "").toUpperCase().replace(/[\s\-_.:]/g, "")).find((v) => /^[A-Z0-9]{4,30}$/.test(v));
+        if (c) { $("ctLeidoTxt").textContent = c; $("ctLeido").hidden = false; if (navigator.vibrate) navigator.vibrate(60); return; }
+      } catch (ex) { /* sigue intentando */ }
+      ctScanT = setTimeout(leer, 250);
+    };
+    leer();
+  } catch (ex) {
+    $("ctScanTx").textContent = "No se pudo abrir la cámara. Revisá el permiso de la cámara o escribí el seriado a mano.";
+  }
+}
+function ctCerrarScan() {
+  clearTimeout(ctScanT);
+  if (ctCam) ctCam.getTracks().forEach((t) => t.stop());
+  ctCam = null;
+  $("ctScan").hidden = true;
+}
+$("ctScanX").addEventListener("click", ctCerrarScan);
+$("ctOtra").addEventListener("click", () => { $("ctLeido").hidden = true; ctEscanear(ctScanI); });
+$("ctUsar").addEventListener("click", () => {
+  const v = $("ctLeidoTxt").textContent;
+  ctCerrarScan();
+  if (ctEqs[ctScanI]) { ctEqs[ctScanI].s = v; ctPintarEqs(); }
+});
+// Admin: control contra Gantt y consumo de equipos
+async function cargarCertAdmin() {
+  $("ctExportLinks").hidden = true; $("ctExportMsg").hidden = true;
+  try {
+    const d = await call("certAdmin", me.legajo, ctMes);
+    ctMes = d.mes;
+    pintarCertAdmin(d);
+  } catch (ex) { $("ctAdm").innerHTML = `<p class="msg err">${esc(errText(ex))}</p>`; }
+}
+function pintarCertAdmin(d) {
+  $("ctMesTit").textContent = preTitMes(d.mes);
+  document.querySelector('[data-ctmes="1"]').disabled = d.mes >= d.hoy.slice(0, 7);
+  const T = d.total, corto = (n) => preCorto(n);
+  let h = `<div class="pre-kpis" style="grid-template-columns:1fr 1fr">${preKpi("Certificadas", preNum(T.cert))}${preKpi("Cerradas en Gantt", preNum(T.gantt))}${preKpi("Falta certificar", String(T.faltan), T.faltan ? "mal" : "ok")}${preKpi("Equipos usados", preNum(T.modem + T.deco + T.repe), "", "", `<span class="cmp">${T.modem} módems · ${T.deco} decos · ${T.repe} repes</span>`)}</div>`;
+  if (!d.desde) h += `<p class="hint">El control contra Gantt arranca cuando la tarea de cerrados mande los SA. Desde ese día se le avisa a cada técnico lo que le falta.</p>`;
+  const conFalta = d.tecnicos.filter((t) => t.faltan.length);
+  if (conFalta.length) h += `<div class="ct-falta"><b>${conFalta.length === 1 ? "1 técnico tiene" : conFalta.length + " técnicos tienen"} pedidos sin certificar</b><span class="hint">${esc(preY(conFalta.map((t) => corto(t.nombre) + " (" + t.faltan.length + ")")))}. Ya les llegó el aviso.</span></div>`;
+  if (!d.tecnicos.length) { $("ctAdm").innerHTML = h + `<p class="hint">Todavía no hay certificaciones este mes.</p>`; return; }
+  h += `<div class="pst-box"><h3>Cerradas en Gantt contra certificadas${d.desde > d.mes + "-01" ? `<small>desde el ${esc(ddmm(d.desde).slice(0, 5))}</small>` : ""}</h3><table class="ct-tbl"><thead><tr><th>Técnico</th><th>Gantt</th><th>Cert.</th><th>Falta</th></tr></thead><tbody>${d.tecnicos.map((t) =>
+    `<tr><td>${esc(corto(t.nombre))}</td><td>${t.gantt}</td><td>${t.cert}</td><td class="${t.faltan.length ? "x" : ""}">${t.faltan.length || "—"}</td></tr>`).join("")}</tbody></table></div>`;
+  const tot = (t) => t.equipos.MODEM + t.equipos.DECO + t.equipos.REPE;
+  h += `<div class="pst-box"><h3>Consumo de equipos<small>en el mes</small></h3><table class="ct-tbl"><thead><tr><th>Técnico</th><th>Módems</th><th>Decos</th><th>Repes</th></tr></thead><tbody>${d.tecnicos.slice().sort((a, b) => tot(b) - tot(a)).map((t) =>
+    `<tr><td>${esc(corto(t.nombre))}</td><td>${t.equipos.MODEM}</td><td>${t.equipos.DECO}</td><td>${t.equipos.REPE}</td></tr>`).join("")}</tbody></table></div>`;
+  h += `<div class="pst-box"><h3>Tipos de instalación</h3><table class="ct-tbl"><thead><tr><th>Técnico</th><th>Fibra</th><th>IPTV</th><th>F + IPTV</th></tr></thead><tbody>${d.tecnicos.map((t) =>
+    `<tr><td>${esc(corto(t.nombre))}</td><td>${t.tipos["FIBRA SOLA"]}</td><td>${t.tipos.IPTV}</td><td>${t.tipos["FIBRA+IPTV"]}</td></tr>`).join("")}</tbody></table></div>`;
+  if (conFalta.length) h += `<details class="pst-box"><summary style="cursor:pointer;font-weight:700">Ver qué SA faltan</summary>${conFalta.map((t) => `<p class="hint" style="margin-top:8px"><b>${esc(corto(t.nombre))}:</b> ${t.faltan.map((x) => esc(x.sa) + " (" + esc(ddmm(x.fecha).slice(0, 5)) + ")").join(", ")}</p>`).join("")}</details>`;
+  if (d.ultima) h += `<p class="hint">Última lectura de Gantt: ${esc(ddmm(d.ultima.slice(0, 10)).slice(0, 5))} ${esc(d.ultima.slice(11))}.</p>`;
+  $("ctAdm").innerHTML = h;
+}
+document.querySelectorAll("[data-ctmes]").forEach((b) => b.addEventListener("click", () => {
+  ctMes = preMover(ctMes, Number(b.dataset.ctmes));
+  $("ctAdm").innerHTML = `<p class="hint">Cargando…</p>`;
+  cargarCertAdmin();
+}));
+$("ctExport").addEventListener("click", async () => {
+  const b = $("ctExport");
+  b.disabled = true; b.textContent = "Armando el Excel…";
+  $("ctExportLinks").hidden = true;
+  try {
+    const r = await call("exportarCert", me.legajo, ctMes);
+    $("ctXlsx").href = r.xlsx; $("ctSheet").href = r.hoja;
+    preAviso("ctExportMsg", `Excel listo: ${r.filas} equipo${r.filas === 1 ? "" : "s"}.`, "ok");
+    $("ctExportLinks").hidden = false;
+  } catch (ex) { preAviso("ctExportMsg", errText(ex), "err"); }
+  finally { b.disabled = false; b.textContent = "Exportar el mes a Excel con seriados"; }
 });
 </script>
 </body>

@@ -335,6 +335,12 @@ body.inicio .app-card.pre .ic { box-shadow: 0 0 14px rgba(52, 211, 153, .22); }
 .ct-tbl th:first-child, .ct-tbl td:first-child { text-align: left; }
 .ct-tbl td { padding: 6px 0; border-top: 1px solid var(--line); text-align: right; font-weight: 600; }
 .ct-tbl td.x { color: #fbbf24; }
+.ct-tbl tr.ct-click { cursor: pointer; }
+.ct-tbl tr.ct-click:hover td, .ct-tbl tr.ct-click.sel td { background: var(--accent-soft); }
+.ct-ver { color: var(--accent); font-weight: 800; }
+.ct-det { display: grid; gap: 8px; margin-top: 10px; border-top: 1px solid var(--line); padding-top: 10px; }
+.ct-det .ct-ped { align-items: center; }
+.ct-fec { width: auto; padding: 4px 8px; font-size: .85rem; }
 .ct-scan { position: fixed; inset: 0; z-index: 90; background: #05090b; color: #e4ecec; display: flex; flex-direction: column; }
 .ct-scan[hidden] { display: none; }
 .ct-scan-top { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; }
@@ -1642,7 +1648,11 @@ body.con-nav .wrap { padding-bottom: calc(112px + env(safe-area-inset-bottom)); 
     <div class="ct-falta" id="ctFalta" hidden></div>
     <form id="ctForm" class="ct-form" autocomplete="off" novalidate>
       <h2 id="ctTit">Certificar instalación</h2>
-      <p class="hint" id="ctFechaTxt" hidden></p>
+      <div class="field">
+        <label class="label" for="ctFechaIn">Fecha de la instalación</label>
+        <input class="input" type="date" id="ctFechaIn">
+        <p class="hint">Viene con la de hoy. Si te olvidaste de cargar una de otro día, cambiala.</p>
+      </div>
       <div class="field">
         <label class="label" for="ctSa">Cita SA</label>
         <div class="ct-sa"><span aria-hidden="true">SA-</span><input class="input mono" id="ctSa" inputmode="numeric" maxlength="14" placeholder="4418392"></div>
@@ -2581,7 +2591,7 @@ function openApp(a) {
   if (a === "vacaciones") { vacPara = ""; $("vacPara").value = ""; goTab("vVac"); }
   if (a === "feriados") goTab(puede("ferAdmin") ? "vFerAdmin" : "vFer");
   if (a === "presentismo") { preMes = ""; preSel = ""; show(me.pizarra ? "vPreAdmin" : "vPre"); cargarPre(); }
-  if (a === "certificacion") { if (me.pizarra) { ctMes = ""; show("vCertAdmin"); cargarCertAdmin(); } else { ctDia = ""; ctNuevo(); $("ctOk").hidden = true; show("vCert"); cargarCert(); } }
+  if (a === "certificacion") { if (me.pizarra) { ctMes = ""; ctTec = ""; show("vCertAdmin"); cargarCertAdmin(); } else { ctDia = ""; ctNuevo(); $("ctOk").hidden = true; show("vCert"); cargarCert(); } }
   window.scrollTo(0, 0);
 }
 document.querySelectorAll("[data-app]").forEach((b) => b.addEventListener("click", () => openApp(b.dataset.app)));
@@ -4485,7 +4495,7 @@ show("vLogin");
 })();
 
 // ---------- App instalable (solo en la versión de GitHub): instalar y avisar versiones nuevas ----------
-const VERSION = "20261213-3d859aef"; // lo completa armar-app.ps1 al publicar
+const VERSION = "20261214-e0db1e8f"; // lo completa armar-app.ps1 al publicar
 const aviso = { el: $("appAviso"), txt: $("appAvisoTxt"), btn: $("appAvisoBtn"), accion: null, tipo: "" };
 function mostrarAviso(tipo, texto, boton, accion) {
   if (aviso.tipo === "version" && !aviso.el.hidden && tipo !== "version") return; // la versión nueva tiene prioridad
@@ -5036,8 +5046,8 @@ function ctNuevo(sa, fecha) {
   $("ctTit").textContent = "Certificar instalación";
   $("ctSend").textContent = "Certificar";
   $("ctCancel").hidden = true;
-  $("ctFechaTxt").hidden = !ctFecha || ctFecha === hoyIso();
-  $("ctFechaTxt").textContent = ctFecha ? "Instalación del " + ddmm(ctFecha) + "." : "";
+  $("ctFechaIn").max = hoyIso(); $("ctFechaIn").min = hoyIso(-30);
+  $("ctFechaIn").value = ctFecha || hoyIso();
   $("ctErr").hidden = true;
 }
 function ctCorregir(c) {
@@ -5045,6 +5055,7 @@ function ctCorregir(c) {
   ctEdit = c.sa;
   $("ctSa").value = c.sa.replace(/^SA-/, ""); $("ctSa").disabled = true;
   $("ctCli").value = c.cliente;
+  if (c.fecha) $("ctFechaIn").value = c.fecha;
   ctTipo = c.tipo;
   document.querySelectorAll("[data-cttipo]").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.cttipo === c.tipo)));
   const base = ctBase(c.tipo).slice();
@@ -5142,12 +5153,14 @@ $("ctForm").addEventListener("submit", async (e) => {
   if (!sa) err = "Escribí la Cita SA.";
   else if (!cli) err = "Escribí el ID cliente.";
   else if (!ctTipo) err = "Elegí el tipo de instalación.";
+  else if (!$("ctFechaIn").value) err = "Elegí la fecha de la instalación.";
+  else if ($("ctFechaIn").value > hoyIso()) err = "La fecha no puede ser posterior a hoy.";
   else if (faltaEq) err = "Falta el seriado del " + CT_EQ[faltaEq.t].toLowerCase() + ".";
   if (err) { $("ctErr").textContent = err; $("ctErr").hidden = false; return; }
   const b = $("ctSend"), txt = b.textContent;
   b.disabled = true; b.textContent = "Guardando…";
   try {
-    const r = await call("guardarCert", me.legajo, { sa, cliente: cli, tipo: ctTipo, fecha: ctFecha || "", equipos: ctEqs.filter((x) => x.s.trim()).map((x) => ({ t: x.t, s: x.s })) });
+    const r = await call("guardarCert", me.legajo, { sa, cliente: cli, tipo: ctTipo, fecha: $("ctFechaIn").value || "", equipos: ctEqs.filter((x) => x.s.trim()).map((x) => ({ t: x.t, s: x.s })) });
     ctDia = r.fecha;
     ctNuevo();
     $("ctOk").textContent = r.nuevo ? "Listo: " + r.sa + " quedó certificada." : "Listo: se guardó la corrección de " + r.sa + ".";
@@ -5216,7 +5229,8 @@ function pintarCertAdmin(d) {
   if (conFalta.length) h += `<div class="ct-falta"><b>${conFalta.length === 1 ? "1 técnico tiene" : conFalta.length + " técnicos tienen"} pedidos sin certificar</b><span class="hint">${esc(preY(conFalta.map((t) => corto(t.nombre) + " (" + t.faltan.length + ")")))}. Ya les llegó el aviso.</span></div>`;
   if (!d.tecnicos.length) { $("ctAdm").innerHTML = h + `<p class="hint">Todavía no hay certificaciones este mes.</p>`; return; }
   h += `<div class="pst-box"><h3>Cerradas en Gantt contra certificadas${d.desde > d.mes + "-01" ? `<small>desde el ${esc(ddmm(d.desde).slice(0, 5))}</small>` : ""}</h3><table class="ct-tbl"><thead><tr><th>Técnico</th><th>Gantt</th><th>Cert.</th><th>Falta</th></tr></thead><tbody>${d.tecnicos.map((t) =>
-    `<tr><td>${esc(corto(t.nombre))}</td><td>${t.gantt}</td><td>${t.cert}</td><td class="${t.faltan.length ? "x" : ""}">${t.faltan.length || "—"}</td></tr>`).join("")}</tbody></table></div>`;
+    `<tr class="ct-click${ctTec === t.legajo ? " sel" : ""}" data-cttec="${esc(t.legajo)}" tabindex="0"><td>${esc(corto(t.nombre))} <span class="ct-ver">›</span></td><td>${t.gantt}</td><td>${t.cert}</td><td class="${t.faltan.length ? "x" : ""}">${t.faltan.length || "—"}</td></tr>`).join("")}</tbody></table>
+    <p class="hint" style="margin-top:6px">Tocá un técnico para ver lo que cargó y corregir fechas.</p><div id="ctTecDet"></div></div>`;
   const tot = (t) => t.equipos.MODEM + t.equipos.DECO + t.equipos.REPE;
   h += `<div class="pst-box"><h3>Consumo de equipos<small>en el mes</small></h3><table class="ct-tbl"><thead><tr><th>Técnico</th><th>Módems</th><th>Decos</th><th>Repes</th></tr></thead><tbody>${d.tecnicos.slice().sort((a, b) => tot(b) - tot(a)).map((t) =>
     `<tr><td>${esc(corto(t.nombre))}</td><td>${t.equipos.MODEM}</td><td>${t.equipos.DECO}</td><td>${t.equipos.REPE}</td></tr>`).join("")}</tbody></table></div>`;
@@ -5225,7 +5239,44 @@ function pintarCertAdmin(d) {
   if (conFalta.length) h += `<details class="pst-box"><summary style="cursor:pointer;font-weight:700">Ver qué SA faltan</summary>${conFalta.map((t) => `<p class="hint" style="margin-top:8px"><b>${esc(corto(t.nombre))}:</b> ${t.faltan.map((x) => esc(x.sa) + " (" + esc(ddmm(x.fecha).slice(0, 5)) + ")").join(", ")}</p>`).join("")}</details>`;
   if (d.ultima) h += `<p class="hint">Última lectura de Gantt: ${esc(ddmm(d.ultima.slice(0, 10)).slice(0, 5))} ${esc(d.ultima.slice(11))}.</p>`;
   $("ctAdm").innerHTML = h;
+  if (ctTec) cargarCertTec(ctTec);
 }
+// Admin: lo que cargó un técnico en el mes, con la fecha editable
+async function cargarCertTec(leg) {
+  const box = $("ctTecDet");
+  if (!box) return;
+  box.innerHTML = `<p class="hint">Cargando…</p>`;
+  try {
+    const L = await call("certDeTecnico", me.legajo, ctMes, leg);
+    if (ctTec !== leg) return;
+    const mn = hoyIso(-30), mx = hoyIso();
+    box.innerHTML = `<div class="ct-det"><div class="fer-top"><b>${esc(ctTecNom)}: ${L.length} certificada${L.length === 1 ? "" : "s"}</b><button class="btn-x" type="button" data-cttecx aria-label="Cerrar">✕</button></div>` +
+      (L.length ? L.map((c) => `<div class="ct-ped"><b>${esc(c.sa)}</b><input class="input ct-fec" type="date" value="${esc(c.fecha)}" min="${mn}" max="${mx}" data-ctfec="${esc(c.sa)}" aria-label="Fecha de ${esc(c.sa)}"${c.fecha < mn ? " disabled" : ""}>
+        <small>${esc(c.tipo)} · cliente ${esc(c.cliente)} · ${esc(c.equipos.map((e) => CT_EQ[e.t] + " " + e.s).join(" · "))}</small></div>`).join("") : `<p class="hint">No cargó certificaciones este mes.</p>`) +
+      `<p class="hint">Cambiá la fecha y se guarda sola. Solo se pueden poner fechas de los últimos 30 días.</p></div>`;
+  } catch (ex) { box.innerHTML = `<p class="msg err">${esc(errText(ex))}</p>`; }
+}
+let ctTec = "", ctTecNom = "";
+$("ctAdm").addEventListener("click", (e) => {
+  if (e.target.closest("[data-cttecx]")) { ctTec = ""; $("ctTecDet").innerHTML = ""; document.querySelectorAll(".ct-click.sel").forEach((r) => r.classList.remove("sel")); return; }
+  const r = e.target.closest("[data-cttec]");
+  if (!r) return;
+  ctTec = r.dataset.cttec; ctTecNom = r.cells[0].textContent.replace("›", "").trim();
+  document.querySelectorAll(".ct-click").forEach((x) => x.classList.toggle("sel", x === r));
+  cargarCertTec(ctTec);
+});
+$("ctAdm").addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.closest("[data-cttec]")) e.target.click(); });
+$("ctAdm").addEventListener("change", async (e) => {
+  const i = e.target.closest("[data-ctfec]");
+  if (!i || !i.value) return;
+  i.disabled = true;
+  try {
+    await call("certCambiarFecha", me.legajo, i.dataset.ctfec, i.value);
+    i.classList.add("ok-flash");
+    const d = await call("certAdmin", me.legajo, ctMes);
+    pintarCertAdmin(d);
+  } catch (ex) { alert(errText(ex)); i.disabled = false; cargarCertTec(ctTec); }
+});
 document.querySelectorAll("[data-ctmes]").forEach((b) => b.addEventListener("click", () => {
   ctMes = preMover(ctMes, Number(b.dataset.ctmes));
   $("ctAdm").innerHTML = `<p class="hint">Cargando…</p>`;

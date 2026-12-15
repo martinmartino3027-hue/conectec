@@ -815,7 +815,12 @@ body.con-nav .wrap { padding-bottom: calc(112px + env(safe-area-inset-bottom)); 
 .pc-it.on { background: var(--accent-soft); }
 .pc-nav { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 8px 10px; background: none; border: 0; color: #b7c6c8; font-size: .9rem; font-weight: 600; text-align: left; cursor: pointer; border-radius: 9px; }
 .pc-it.on .pc-nav { color: var(--ink); }
-.pc-nav svg { width: 18px; height: 18px; flex: none; }
+.pc-nav svg { width: 18px; height: 18px; flex: none; color: var(--accent); }
+.pc-nav[data-pccol~=comb] svg { color: #4ade80; } .pc-nav[data-pccol~=croq] svg { color: #a78bfa; }
+.pc-nav[data-pccol~=cert] svg { color: #22d3ee; } .pc-nav[data-pccol~=vac] svg { color: #fbbf24; }
+.pc-nav[data-pccol~=fer] svg { color: #fb7185; } .pc-nav[data-pccol~=pre] svg { color: #34d399; }
+.pc-nav[data-pccol~=sup] svg, .pc-nav[data-pccol~=ctl] svg { color: #facc15; } .pc-nav[data-pccol~=adm] svg { color: var(--return); }
+.pc-nav[data-pcir] svg { color: #b7c6c8; } .pc-it.on .pc-nav[data-pcir] svg { color: var(--accent); }
 .pc-nav span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pc-nav em { margin-left: auto; font-style: normal; background: #ef4444; color: #fff; font-size: .68rem; font-weight: 700; border-radius: 99px; padding: 0 6px; }
 .pc-star { flex: none; width: 30px; height: 30px; margin-right: 2px; border: 0; border-radius: 8px; background: none; color: #4a5c62; font-size: .95rem; cursor: pointer; }
@@ -2272,6 +2277,8 @@ function pcGuardar(l) {
   try { if (l) localStorage.setItem("pc_ini_" + me.legajo, JSON.stringify(l)); else localStorage.removeItem("pc_ini_" + me.legajo); } catch (e) { /* idem */ }
   pintarFav(); pintarSide();
 }
+// El color de cada módulo sale de la clase de su tarjeta del menú (comb, croq, cert, vac, fer, pre, sup, ctl, adm)
+function pcColor(id) { const c = id && $(id); return c ? [...c.classList].filter((x) => !["app-card", "ancha"].includes(x)).join(" ") : "pz"; }
 function pcIcono(k, id) { const c = id && $(id) && $(id).querySelector(".ic"); return c ? c.innerHTML : IC_PIZARRA; }
 function pintarSide() {
   if (!me) return;
@@ -2283,7 +2290,7 @@ function pintarSide() {
     `<div class="pc-grp">Módulos</div>` +
     pcDisp().map(([k, nom, id]) => {
       const f = fav.includes(k);
-      return it(`data-pcapp="${k}"`, pcIcono(k, id), nom, app === k || (k === "feriados" && app === "feriados")) +
+      return it(`data-pcapp="${k}" data-pccol="${pcColor(id)}"`, pcIcono(k, id), nom, app === k || (k === "feriados" && app === "feriados")) +
         `<button type="button" class="pc-star" data-pcstar="${k}" aria-pressed="${f}" aria-label="${f ? "Sacar" : "Agregar"} ${esc(nom)} ${f ? "del" : "al"} inicio" title="${f ? "Sacar del inicio" : "Agregar al inicio"}">${f ? "★" : "☆"}</button></div>`;
     }).join("");
 }
@@ -2298,8 +2305,8 @@ function pintarFav() {
       const [, n, id] = nom[k], orig = id && $(id) && $(id).querySelector(".dato");
       const dato = orig ? `<small class="${esc(orig.className)}">${esc(orig.textContent)}</small>` : `<small class="dato">Avisos para los técnicos</small>`;
       const cuerpo = `<span class="ic">${pcIcono(k, id)}</span><span class="txt"><b>${esc(n)}</b>${dato}</span>`;
-      if (!pcEditando) return `<button class="app-card pc-card" type="button" data-pcapp="${k}">${cuerpo}</button>`;
-      return `<div class="app-card pc-card edit" draggable="true" data-pcfav="${k}">${cuerpo}<span class="pc-x">
+      if (!pcEditando) return `<button class="app-card pc-card ${pcColor(id)}" type="button" data-pcapp="${k}">${cuerpo}</button>`;
+      return `<div class="app-card pc-card ${pcColor(id)} edit" draggable="true" data-pcfav="${k}">${cuerpo}<span class="pc-x">
         <button type="button" data-pcmov="${k}|-1" aria-label="Mover ${esc(n)} antes" ${i === 0 ? "disabled" : ""}>‹</button>
         <button type="button" data-pcmov="${k}|1" aria-label="Mover ${esc(n)} después" ${i === fav.length - 1 ? "disabled" : ""}>›</button>
         <button type="button" data-pcsacar="${k}" aria-label="Sacar ${esc(n)} del inicio">✕</button></span></div>`;
@@ -4908,7 +4915,7 @@ show("vLogin");
 })();
 
 // ---------- App instalable (solo en la versión de GitHub): instalar y avisar versiones nuevas ----------
-const VERSION = "20261215-7c272d81"; // lo completa armar-app.ps1 al publicar
+const VERSION = "20261215-ffd70e11"; // lo completa armar-app.ps1 al publicar
 const aviso = { el: $("appAviso"), txt: $("appAvisoTxt"), btn: $("appAvisoBtn"), accion: null, tipo: "" };
 function mostrarAviso(tipo, texto, boton, accion) {
   if (aviso.tipo === "version" && !aviso.el.hidden && tipo !== "version") return; // la versión nueva tiene prioridad

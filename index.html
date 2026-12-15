@@ -789,6 +789,63 @@ body.inicio .menu-top { padding: 16px 16px 18px; border-radius: 22px; border: 1p
 #vPedido input.falta { border-color: #f87171 !important; box-shadow: 0 0 0 2px rgba(248, 113, 113, .35); }
 .m-vacio { color: var(--muted); text-align: center; padding: 34px 12px; margin: 0; }
 body.con-nav .wrap { padding-bottom: calc(112px + env(safe-area-inset-bottom)); }
+/* ---------- PC (pantalla de 1024 px o más) ---------- */
+.pc-side, .pc-ini { display: none !important; }
+@media (min-width: 1024px) {
+  body.pc-on { padding-left: 236px; }
+  body.pc-on .pc-side { display: flex !important; flex-direction: column; gap: 2px; position: fixed; left: 0; top: 0; bottom: 0; width: 236px; z-index: 41; overflow-y: auto; padding: 14px 10px 18px; background: #0b141b; border-right: 1px solid var(--line); }
+  body.pc-on .bar-in, body.pc-on .wrap { max-width: 880px; }
+  body.pc-on.pc-ancho .bar-in, body.pc-on.pc-ancho .wrap { max-width: 1240px; }
+  body.pc-on .wrap { padding-left: 28px; padding-right: 28px; }
+  body.pc-on .m-nav { display: none; }
+  body.pc-on.con-nav .wrap { padding-bottom: 56px; }
+  body.pc-on #vMenu .tino-fab-w { left: auto; right: 24px; transform: none; }
+  body.pc-on #vMenu[data-tab="inicio"] #secDia, body.pc-on #vMenu[data-tab="inicio"] #secSup, body.pc-on #vMenu[data-tab="inicio"] #sinApps { display: none !important; }
+  body.pc-on .pc-ini { display: grid !important; }
+  body.pc-on .clima-pop { left: auto; width: min(520px, 100%); }
+  body.pc-on .pm-split { display: grid; grid-template-columns: minmax(300px, 400px) 1fr; gap: 16px; align-items: start; }
+  body.pc-on .pm-split > .pm-det { position: sticky; top: 70px; }
+  body.pc-on .pm-split [data-pmvolver] { display: none; }
+}
+.pc-logo { display: flex; align-items: center; gap: 8px; font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; letter-spacing: .04em; margin: 2px 8px 12px; }
+.pc-logo i { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+.pc-grp { font-size: .68rem; letter-spacing: .08em; color: var(--muted); font-weight: 700; margin: 12px 10px 3px; text-transform: uppercase; }
+.pc-it { display: flex; align-items: center; border-radius: 9px; }
+.pc-it:hover { background: rgba(255, 255, 255, .04); }
+.pc-it.on { background: var(--accent-soft); }
+.pc-nav { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 8px 10px; background: none; border: 0; color: #b7c6c8; font-size: .9rem; font-weight: 600; text-align: left; cursor: pointer; border-radius: 9px; }
+.pc-it.on .pc-nav { color: var(--ink); }
+.pc-nav svg { width: 18px; height: 18px; flex: none; }
+.pc-nav span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pc-nav em { margin-left: auto; font-style: normal; background: #ef4444; color: #fff; font-size: .68rem; font-weight: 700; border-radius: 99px; padding: 0 6px; }
+.pc-star { flex: none; width: 30px; height: 30px; margin-right: 2px; border: 0; border-radius: 8px; background: none; color: #4a5c62; font-size: .95rem; cursor: pointer; }
+.pc-star[aria-pressed=true] { color: #fbbf24; }
+.pc-star:hover { background: rgba(255, 255, 255, .06); color: #fbbf24; }
+.pc-ini-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.pc-ed { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 9px; padding: 6px 12px; font-size: .85rem; font-weight: 700; cursor: pointer; }
+.pc-ed[aria-pressed=true] { background: var(--accent); border-color: var(--accent); color: #06121a; }
+.pc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.pc-grid .app-card { grid-template-columns: 1fr; align-content: start; gap: 10px; padding: 14px; min-height: 124px; position: relative; }
+.pc-grid .app-card .ic { width: 44px; height: 44px; border-radius: 12px; }
+.pc-grid .app-card .ic svg { width: 24px; height: 24px; }
+.pc-grid .app-card b { font-size: 1.12rem; }
+.pc-grid .app-card .txt { display: grid; gap: 3px; }
+.pc-grid .app-card .go { display: none; }
+.pc-card.edit { border-style: dashed; cursor: grab; }
+.pc-card.edit.arr { opacity: .45; }
+.pc-card.edit.sobre { border-color: var(--accent); }
+.pc-card .pc-x { position: absolute; top: 8px; right: 8px; display: flex; gap: 4px; }
+.pc-card .pc-x button { width: 28px; height: 28px; border-radius: 8px; border: 0; background: rgba(255, 255, 255, .08); color: var(--ink); cursor: pointer; font-size: .85rem; }
+.pc-card .pc-x button:hover { background: rgba(255, 255, 255, .16); }
+.pc-card .pc-x button:disabled { opacity: .3; cursor: default; }
+.pc-vacio { border: 1px dashed var(--line); border-radius: 14px; padding: 22px; color: var(--muted); text-align: center; grid-column: 1 / -1; }
+.pc-pick { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 14px; display: grid; gap: 8px; }
+.pc-pick b { font-size: .95rem; }
+.pc-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.pc-chips button { border: 1px solid var(--line); background: transparent; color: #c9d6d6; border-radius: 99px; padding: 5px 12px; font-size: .85rem; font-weight: 600; cursor: pointer; }
+.pc-chips button:hover { border-color: var(--accent); color: var(--ink); }
+.pc-chips button small { color: var(--muted); font-weight: 500; margin-left: 4px; }
+.pc-chips .pc-reset { border-style: dashed; }
 .m-nav { position: fixed; left: 50%; transform: translateX(-50%); bottom: 0; width: 100%; max-width: 760px; z-index: 39; display: flex; align-items: stretch; height: calc(66px + env(safe-area-inset-bottom)); padding-bottom: env(safe-area-inset-bottom); background: rgba(9, 16, 23, .95); border-top: 1px solid var(--line); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
 .m-nav button { position: relative; flex: 1; background: none; border: 0; color: #66788a; font: inherit; font-size: .7rem; font-weight: 600; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; cursor: pointer; padding: 0; }
 .m-nav button[hidden] { display: none; }
@@ -808,6 +865,34 @@ body.con-nav .wrap { padding-bottom: calc(112px + env(safe-area-inset-bottom)); 
 .clima-mini .cm.r { border-color: rgba(245, 158, 11, .75); background: rgba(245, 158, 11, .16); color: #f3c66b; }
 .clima-mini .cm.ok { border-color: rgba(52, 211, 153, .55); background: rgba(52, 211, 153, .1); color: #7fd8b4; }
 .clima-mini[aria-expanded=true] .cm { border-color: var(--accent); }
+/* Hoy: un poco más grande que los otros días, con el ícono animado */
+.clima-mini .cm.hoy { min-width: 66px; padding: 5px 7px 6px; gap: 2px; }
+.clima-mini .cm.hoy svg { width: 32px; height: 32px; overflow: visible; }
+.clima-mini .cm.hoy b { font-family: var(--font-display); font-size: 1.05rem; font-weight: 700; line-height: 1; color: var(--ink); }
+.clima-mini .cm.hoy small { font-size: .66rem; font-weight: 700; opacity: .9; }
+.clima-mini .cm.hoy.sol { border-color: rgba(251, 191, 36, .6); background: rgba(251, 191, 36, .1); color: #f6d57a; }
+.clima-mini .cm.hoy.t { border-color: rgba(165, 180, 252, .7); background: rgba(165, 180, 252, .14); color: #c4b5fd; }
+@keyframes waGira { to { transform: rotate(360deg); } }
+@keyframes waLate { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.08); } }
+@keyframes waFlota { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(1.5px); } }
+@keyframes waCae { 0% { transform: translateY(-2px); opacity: 0; } 25% { opacity: 1; } 100% { transform: translateY(6px); opacity: 0; } }
+@keyframes waRayo { 0%, 84%, 100% { opacity: .2; } 87%, 92% { opacity: 1; } }
+@media (prefers-reduced-motion: no-preference) {
+  .wa-rayos { transform-box: view-box; transform-origin: 16px 16px; animation: waGira 14s linear infinite; }
+  .wa-sol { transform-box: fill-box; transform-origin: center; animation: waLate 3s ease-in-out infinite; }
+  .wa-nube { animation: waFlota 4.5s ease-in-out infinite; }
+  .wa-gota { animation: waCae 1.1s linear infinite; }
+  .wa-gota:nth-child(2) { animation-delay: .37s; } .wa-gota:nth-child(3) { animation-delay: .74s; }
+  .wa-bolt { animation: waRayo 3.2s infinite; }
+}
+/* Detalle: lluvia hora por hora */
+.clima-h { display: grid; gap: 4px; }
+.clima-h .lab { display: flex; justify-content: space-between; font-size: .75rem; color: var(--muted); font-weight: 600; }
+.clima-hb { display: flex; align-items: flex-end; gap: 3px; height: 44px; border-bottom: 1px solid var(--line); }
+.clima-hb i { flex: 1; border-radius: 3px 3px 0 0; background: #38bdf8; min-height: 2px; }
+.clima-hb i.ya { opacity: .35; }
+.clima-hb i.no { background: var(--line); }
+.clima-he { display: flex; gap: 3px; } .clima-he span { flex: 1; text-align: center; font-size: .62rem; color: var(--muted); }
 .clima-elegir { display: flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 5px 10px 5px 7px; font-size: .8rem; font-weight: 600; }
 .clima-pop { position: absolute; left: 0; right: 0; top: calc(100% + 8px); z-index: 4; background: #0e1824; border-color: #2c4248; box-shadow: 0 14px 30px rgba(0, 0, 0, .5); }
 .clima-x { background: none; border: 0; color: var(--muted); font-size: 1rem; line-height: 1; cursor: pointer; padding: 0 0 0 6px; }
@@ -1036,6 +1121,8 @@ body.con-nav .wrap { padding-bottom: calc(112px + env(safe-area-inset-bottom)); 
   <button type="button" id="appAvisoX" aria-label="Cerrar aviso">✕</button>
 </div>
 
+<!-- PC: menú de la izquierda con todos los módulos (en el celular no aparece) -->
+<nav class="pc-side" id="pcSide" aria-label="Módulos"></nav>
 <header class="bar">
   <div class="bar-in">
     <button class="btn-ghost" id="menuBtn" type="button" hidden aria-label="Volver al menú">‹ Menú</button>
@@ -1177,6 +1264,12 @@ body.con-nav .wrap { padding-bottom: calc(112px + env(safe-area-inset-bottom)); 
           <span class="txt"><b>Avisos del supervisor</b><small class="dato warn" id="dAvHoy"></small></span><span class="go" aria-hidden="true">›</span>
         </button>
       </div>
+    </div>
+    <!-- PC: inicio armado por cada uno con los módulos que más usa -->
+    <div class="apps-sec pc-ini" id="secFav" data-en="inicio">
+      <div class="pc-ini-top"><div class="apps-tit" id="pcIniTit">Tu inicio</div><button type="button" class="pc-ed" id="pcEditar" aria-pressed="false">✎ Editar inicio</button></div>
+      <div class="pc-grid" id="pcGrid"></div>
+      <div class="pc-pick" id="pcPick" hidden></div>
     </div>
     <div class="apps-sec" id="secAgenda" data-en="agenda">
       <div class="apps-tit">Mi agenda</div>
@@ -2068,7 +2161,11 @@ function show(...ids) {
   document.body.classList.toggle("inicio", ids.includes("vLogin") || ids.includes("vMenu"));
   document.body.classList.toggle("en-login", ids.includes("vLogin"));
   document.body.classList.toggle("con-nav", ids.includes("vMenu"));
+  document.body.classList.toggle("pc-on", !!me && !ids.includes("vLogin"));
+  document.body.classList.toggle("pc-ancho", ids.some((v) => PC_ANCHAS.includes(v)));
 }
+// En PC estas pantallas usan todo el ancho (listas y tablas); los formularios quedan angostos
+const PC_ANCHAS = ["vMenu", "vAdmin", "vLegajos", "vPresentes", "vPreAdmin", "vCertAdmin", "vCombAdmin", "vSup", "vFerAdmin", "vVacAdmin", "vCroquis"];
 function goTab(v) {
   document.querySelectorAll(".tab").forEach((t) => t.setAttribute("aria-selected", String(t.dataset.v === v)));
   if (v === "vPedido") show(pedidoView(), "vMios");
@@ -2131,6 +2228,7 @@ function goMenu() {
     vis.forEach((c, i) => c.classList.toggle("ancha", vis.length % 2 === 1 && i === vis.length - 1));
   });
   pintarNav();
+  pintarFav();
   tinoGloboMenu = false;
   pintarResumen();
   cargarResumen();
@@ -2141,6 +2239,115 @@ function goMenu() {
   pintarNotif();
   window.scrollTo(0, 0);
 }
+// ---------- PC: menú de la izquierda e inicio a medida ----------
+// El inicio de PC se guarda en esta PC por legajo ("pc_ini_<legajo>"). Si nunca se editó, muestra los módulos
+// que más se abrieron en esta PC ("pc_uso_<legajo>"), y si todavía no hay uso, en el orden de siempre.
+const PC_MODS = [
+  ["combustible", "Combustible", "appComb"], ["pedidos", "Materiales", "appPedidos"], ["croquis", "Croquis TRD", "appCroquis"],
+  ["certificacion", "Certificar instalación", "appCert"], ["presentismo", "Presentismo y producción", "appPre"], ["controles", "Mis controles", "appCtl"],
+  ["supervision", "Supervisión de calle", "appSup"], ["vacaciones", "Vacaciones", "appVac"], ["feriados", "Feriados y domingos", "appFer"],
+  ["pizarra", "Pizarra", ""], ["presentes", "Presentes hoy", "appPresentes"], ["legajos", "Legajos y permisos", "appLegajos"],
+];
+const PC_MAX = 8;
+const IC_PIZARRA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M7 9h6M7 12h9M9 21l3-4 3 4"/></svg>';
+const IC_INICIO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>';
+const IC_AVISOS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M10 21h4"/></svg>';
+let pcEditando = false, pcArr = "";
+const esPC = () => window.matchMedia("(min-width: 1024px)").matches;
+function pcLeer(k) { try { return JSON.parse(localStorage.getItem(k + me.legajo) || "null"); } catch (e) { return null; } }
+function pcDisp() { return PC_MODS.filter(([k, , id]) => (k === "controles" ? puede(k) && !$(id).hidden : puede(k))); }
+function pcContar(a) {
+  if (!me || !esPC()) return;
+  const u = pcLeer("pc_uso_") || {};
+  u[a] = (u[a] || 0) + 1;
+  try { localStorage.setItem("pc_uso_" + me.legajo, JSON.stringify(u)); } catch (e) { /* sin lugar: no pasa nada */ }
+}
+function pcFavs() {
+  const disp = pcDisp().map((m) => m[0]), guard = pcLeer("pc_ini_");
+  if (Array.isArray(guard)) return guard.filter((k) => disp.includes(k));
+  const u = pcLeer("pc_uso_") || {};
+  return disp.map((k, i) => [k, u[k] || 0, i]).sort((a, b) => b[1] - a[1] || a[2] - b[2]).slice(0, PC_MAX).map((x) => x[0]);
+}
+function pcGuardar(l) {
+  try { if (l) localStorage.setItem("pc_ini_" + me.legajo, JSON.stringify(l)); else localStorage.removeItem("pc_ini_" + me.legajo); } catch (e) { /* idem */ }
+  pintarFav(); pintarSide();
+}
+function pcIcono(k, id) { const c = id && $(id) && $(id).querySelector(".ic"); return c ? c.innerHTML : IC_PIZARRA; }
+function pintarSide() {
+  if (!me) return;
+  const fav = pcFavs(), av = $("navAvPunto"), nAv = av && !av.hidden ? av.textContent.trim() : "";
+  const it = (attr, ic, txt, on, extra) => `<div class="pc-it${on ? " on" : ""}"><button type="button" class="pc-nav" ${attr}${on ? ' aria-current="page"' : ""}>${ic}<span>${esc(txt)}</span>${extra || ""}</button>`;
+  $("pcSide").innerHTML = `<div class="pc-logo"><i></i>CONECTEC</div>` +
+    it('data-pcir="inicio"', IC_INICIO, "Inicio", !app && menuTab === "inicio") + "</div>" +
+    it('data-pcir="avisos"', IC_AVISOS, "Avisos", !app && menuTab === "avisos", nAv ? `<em>${esc(nAv)}</em>` : "") + "</div>" +
+    `<div class="pc-grp">Módulos</div>` +
+    pcDisp().map(([k, nom, id]) => {
+      const f = fav.includes(k);
+      return it(`data-pcapp="${k}"`, pcIcono(k, id), nom, app === k || (k === "feriados" && app === "feriados")) +
+        `<button type="button" class="pc-star" data-pcstar="${k}" aria-pressed="${f}" aria-label="${f ? "Sacar" : "Agregar"} ${esc(nom)} ${f ? "del" : "al"} inicio" title="${f ? "Sacar del inicio" : "Agregar al inicio"}">${f ? "★" : "☆"}</button></div>`;
+    }).join("");
+}
+function pintarFav() {
+  if (!me) return;
+  const disp = pcDisp(), fav = pcFavs(), u = pcLeer("pc_uso_") || {}, nom = Object.fromEntries(disp.map((m) => [m[0], m]));
+  $("pcEditar").textContent = pcEditando ? "Listo" : "✎ Editar inicio";
+  $("pcEditar").setAttribute("aria-pressed", String(pcEditando));
+  $("pcIniTit").textContent = pcEditando ? "Editando tu inicio" : "Tu inicio";
+  $("pcGrid").innerHTML = !fav.length ? `<p class="pc-vacio">Tu inicio está vacío. Tocá ✎ Editar inicio o la ☆ de un módulo para agregarlo.</p>` :
+    fav.map((k, i) => {
+      const [, n, id] = nom[k], orig = id && $(id) && $(id).querySelector(".dato");
+      const dato = orig ? `<small class="${esc(orig.className)}">${esc(orig.textContent)}</small>` : `<small class="dato">Avisos para los técnicos</small>`;
+      const cuerpo = `<span class="ic">${pcIcono(k, id)}</span><span class="txt"><b>${esc(n)}</b>${dato}</span>`;
+      if (!pcEditando) return `<button class="app-card pc-card" type="button" data-pcapp="${k}">${cuerpo}</button>`;
+      return `<div class="app-card pc-card edit" draggable="true" data-pcfav="${k}">${cuerpo}<span class="pc-x">
+        <button type="button" data-pcmov="${k}|-1" aria-label="Mover ${esc(n)} antes" ${i === 0 ? "disabled" : ""}>‹</button>
+        <button type="button" data-pcmov="${k}|1" aria-label="Mover ${esc(n)} después" ${i === fav.length - 1 ? "disabled" : ""}>›</button>
+        <button type="button" data-pcsacar="${k}" aria-label="Sacar ${esc(n)} del inicio">✕</button></span></div>`;
+    }).join("");
+  const resto = disp.filter((m) => !fav.includes(m[0]));
+  $("pcPick").hidden = !pcEditando;
+  $("pcPick").innerHTML = `<b>Agregar al inicio</b><div class="pc-chips">` +
+    (resto.length ? resto.map(([k, n]) => `<button type="button" data-pcadd="${k}">+ ${esc(n)}${u[k] ? `<small>abierto ${u[k]} ${u[k] === 1 ? "vez" : "veces"}</small>` : ""}</button>`).join("") : `<span class="hint">Ya están todos.</span>`) +
+    `<button type="button" class="pc-reset" data-pcreset="1">↺ Volver a los que más uso</button></div>`;
+}
+// Si cambia el texto de una tarjeta del menú (ej. "Enviada hoy ✓"), el inicio de PC lo copia
+let pcPend = false;
+const pcObs = new MutationObserver(() => {
+  if (pcPend) return; pcPend = true;
+  requestAnimationFrame(() => { pcPend = false; if (me && !pcEditando) pintarFav(); });
+});
+PC_MODS.forEach(([, , id]) => { const d = id && $(id) && $(id).querySelector(".dato"); if (d) pcObs.observe(d, { childList: true, characterData: true, subtree: true, attributes: true }); });
+new MutationObserver(() => { if (me) pintarSide(); }).observe($("navAvPunto"), { childList: true, characterData: true, subtree: true, attributes: true });
+$("pcEditar").addEventListener("click", () => { pcEditando = !pcEditando; pintarFav(); });
+function pcMover(k, paso) {
+  const l = pcFavs(), i = l.indexOf(k), j = i + paso;
+  if (i < 0 || j < 0 || j >= l.length) return;
+  [l[i], l[j]] = [l[j], l[i]]; pcGuardar(l);
+  const b = document.querySelector(`[data-pcmov="${k}|${paso}"]`) || document.querySelector(`[data-pcfav="${k}"] [data-pcsacar]`);
+  if (b) b.focus();
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest("[data-pcapp],[data-pcir],[data-pcstar],[data-pcsacar],[data-pcadd],[data-pcreset],[data-pcmov]");
+  if (!b || !me) return;
+  const d = b.dataset;
+  if (d.pcapp) openApp(d.pcapp);
+  else if (d.pcir) { if (app) goMenu(); verTab(d.pcir); }
+  else if (d.pcstar) { const l = pcFavs(), i = l.indexOf(d.pcstar); if (i >= 0) l.splice(i, 1); else l.push(d.pcstar); pcGuardar(l); const s = document.querySelector(`[data-pcstar="${d.pcstar}"]`); if (s) s.focus(); }
+  else if (d.pcsacar) { pcGuardar(pcFavs().filter((k) => k !== d.pcsacar)); $("pcEditar").focus(); }
+  else if (d.pcadd) pcGuardar([...pcFavs(), d.pcadd]);
+  else if (d.pcreset) pcGuardar(null);
+  else if (d.pcmov) { const [k, p] = d.pcmov.split("|"); pcMover(k, Number(p)); }
+});
+// Arrastrar para ordenar (con el mouse); con el teclado están ‹ ›
+$("pcGrid").addEventListener("dragstart", (e) => { const c = e.target.closest("[data-pcfav]"); if (!c) return; pcArr = c.dataset.pcfav; c.classList.add("arr"); e.dataTransfer.effectAllowed = "move"; try { e.dataTransfer.setData("text/plain", pcArr); } catch (x) { /* algunos navegadores */ } });
+$("pcGrid").addEventListener("dragend", () => { pcArr = ""; document.querySelectorAll(".pc-card.arr,.pc-card.sobre").forEach((c) => c.classList.remove("arr", "sobre")); });
+$("pcGrid").addEventListener("dragover", (e) => { const c = e.target.closest("[data-pcfav]"); if (!c || !pcArr) return; e.preventDefault(); document.querySelectorAll(".pc-card.sobre").forEach((x) => x !== c && x.classList.remove("sobre")); c.classList.add("sobre"); });
+$("pcGrid").addEventListener("drop", (e) => {
+  const c = e.target.closest("[data-pcfav]"); if (!c || !pcArr) return; e.preventDefault();
+  const l = pcFavs().filter((k) => k !== pcArr), i = l.indexOf(c.dataset.pcfav);
+  l.splice(i < 0 ? l.length : i + (pcFavs().indexOf(pcArr) < pcFavs().indexOf(c.dataset.pcfav) ? 1 : 0), 0, pcArr);
+  pcArr = ""; pcGuardar(l);
+});
 // ---------- Barra de abajo del menú (pestañas) ----------
 // Vuelve a la última pestaña usada; al entrar con otro legajo arranca en Inicio.
 let menuTab = "inicio", menuTabLeg = "";
@@ -2162,6 +2369,7 @@ function verTab(t, quieto) {
     if (b.dataset.mtab === t) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
   });
   if (t !== "inicio") { $("tinoGlobo").hidden = true; verClima(false); }
+  pintarSide();
   if (!quieto) window.scrollTo(0, 0);
 }
 document.querySelectorAll("#mNav [data-mtab]").forEach((b) => b.addEventListener("click", () => verTab(b.dataset.mtab)));
@@ -2573,6 +2781,30 @@ const ICONOS_CLIMA = (() => {
     tormenta: s(nubeAlta("#a5b4fc") + '<path stroke="#fbbf24" d="M17 20l-3 5h4l-3 5"/><path stroke="#38bdf8" d="M10 23l-1 3M23 23l-1 3"/>'),
   };
 })();
+// Los mismos íconos, animados (para el día grande): el sol gira, la nube se mueve, caen gotas, el rayo titila
+const ICONOS_ANIM = (() => {
+  const s = (c) => `<svg viewBox="0 0 32 32" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${c}</svg>`;
+  const nube = (c, alta) => `<g class="wa-nube"><path stroke="${c}" fill="${c}" fill-opacity=".25" d="${alta ? "M9 19h14a5 5 0 0 0 .6-10A7 7 0 0 0 10 7.5 5.8 5.8 0 0 0 9 19z" : "M9 24h14a5 5 0 0 0 .6-10A7 7 0 0 0 10 12.5 5.8 5.8 0 0 0 9 24z"}"/></g>`;
+  return {
+    sol: s('<g class="wa-rayos"><path stroke="#fbbf24" d="M16 3v3M16 26v3M3 16h3M26 16h3M6.8 6.8l2.1 2.1M23.1 23.1l2.1 2.1M6.8 25.2l2.1-2.1M23.1 8.9l2.1-2.1"/></g><circle class="wa-sol" cx="16" cy="16" r="6" stroke="#fbbf24" fill="#fbbf24" fill-opacity=".35"/>'),
+    parcial: s('<circle class="wa-sol" cx="11" cy="12" r="4" stroke="#fbbf24" fill="#fbbf24" fill-opacity=".35"/>' + nube("#cbd5e1")),
+    nublado: s(nube("#cbd5e1")),
+    niebla: s(nube("#cbd5e1", true) + '<path stroke="#94a3b8" d="M7 23h18M9 27h14"/>'),
+    lluvia: s(nube("#93c5fd", true) + '<g stroke="#38bdf8"><path class="wa-gota" d="M11 23l-1.5 4"/><path class="wa-gota" d="M16 23l-1.5 4"/><path class="wa-gota" d="M21 23l-1.5 4"/></g>'),
+    tormenta: s(nube("#a5b4fc", true) + '<path class="wa-bolt" stroke="#fbbf24" fill="#fbbf24" d="M17 20l-3 5h4l-3 5"/>'),
+  };
+})();
+// Lluvia hora por hora de un día (si el servidor ya la manda)
+function climaHorasHtml(d, esHoy) {
+  if (!d || !Array.isArray(d.horas) || !d.horas.length) return "";
+  const pct = d.horasEn !== "mm", max = pct ? 100 : Math.max(2, ...d.horas.map((x) => x.v));
+  const ahora = esHoy ? Number(new Intl.DateTimeFormat("en-GB", { timeZone: TZ, hour: "2-digit", hour12: false }).format(new Date())) : -1;
+  const pico = d.horas.reduce((a, x) => (x.v > a.v ? x : a), d.horas[0]);
+  const fmt = (v) => (pct ? v + " %" : v + " mm");
+  return `<div class="clima-h"><div class="lab"><span>Lluvia por hora · ${esc(d.nombre)}</span><span>${pico.v ? "máx. " + fmt(pico.v) + " a las " + pico.h : "nada"}</span></div>
+    <div class="clima-hb" role="img" aria-label="Lluvia por hora de ${esc(d.nombre)}: ${d.horas.map((x) => x.h + " h " + fmt(x.v)).join(", ")}">${d.horas.map((x) => `<i class="${x.v ? "" : "no"}${x.h < ahora ? " ya" : ""}" style="height:${Math.max(4, Math.round((x.v * 100) / max))}%" title="${x.h} h: ${fmt(x.v)}"></i>`).join("")}</div>
+    <div class="clima-he">${d.horas.map((x, i) => `<span>${i % 2 === 0 ? x.h : ""}</span>`).join("")}</div></div>`;
+}
 const CLIMA_KEY = "pm_clima";
 // Opción C: tres mini días en la esquina (al lado del saludo); al tocarlos se abre el detalle
 let climaAbierto = false;
@@ -2594,13 +2826,25 @@ function pintarClima(r) {
       <div class="clima-z">${ZONAS.map((z) => `<button type="button" data-zclima="${z}">${z}</button>`).join("")}</div>`;
   } else {
     const algunaLluvia = r.dias.some((d) => d.llueve);
-    mini.innerHTML = r.dias.map((d, i) => `<span class="cm${d.llueve ? " r" : algunaLluvia ? "" : " ok"}">${ICONOS_CLIMA[d.icono] || ICONOS_CLIMA.sol}${i === 0 ? "Hoy" : DIA_CORTO[new Date(d.fecha + "T12:00:00Z").getUTCDay()]}</span>`).join("");
+    // El día grande es hoy; si ya terminó la jornada, mañana
+    const g = r.dias[0] && r.dias[0].terminada && r.dias[1] ? 1 : 0;
+    mini.innerHTML = r.dias.map((d, i) => {
+      const nom = i === 0 ? "Hoy" : i === 1 && g === 1 ? "Mañana" : DIA_CORTO[new Date(d.fecha + "T12:00:00Z").getUTCDay()];
+      const cls = d.llueve ? (d.tormenta ? " r t" : " r") : algunaLluvia ? "" : " ok";
+      if (i < g) return "";
+      if (i === g) {
+        const dato = d.prob == null ? (d.llueve ? d.mm + " mm" : "sin lluvia") : d.prob + " %";
+        return `<span class="cm hoy${cls}${!d.llueve && (d.icono === "sol" || d.icono === "parcial") ? " sol" : ""}">${ICONOS_ANIM[d.icono] || ICONOS_ANIM.sol}${d.tmax == null ? "" : `<b>${d.tmax}°</b>`}<small>${nom} · ${dato}</small></span>`;
+      }
+      return `<span class="cm${cls}">${ICONOS_CLIMA[d.icono] || ICONOS_CLIMA.sol}${nom}</span>`;
+    }).join("");
     mini.setAttribute("aria-label", "Pronóstico zona " + r.zona + ": " + r.aviso.texto + " Tocá para ver el detalle.");
     el.innerHTML = `<div class="clima-t"><span>Pronóstico · Zona ${esc(r.zona)}</span>${r.propia ? "" : `<button type="button" class="clima-cz" data-zclima="">Cambiar zona</button>`}${cerrar}</div>
     <div class="clima-d">${r.dias.map((d) => `<div class="clima-dia${d.llueve ? " r" : ""}">
       <span class="n">${esc(d.nombre)}</span>${ICONOS_CLIMA[d.icono] || ICONOS_CLIMA.sol}
       <span class="p">${d.terminada ? "—" : d.prob == null ? d.mm + " mm" : d.prob + "%"}</span><span class="e l">${d.terminada ? "Terminó la jornada" : d.tormenta ? "Tormenta" : d.llueve ? "Lluvia" : "Sin lluvia"}</span>
       ${d.tmax == null ? "" : `<span class="e">${d.tmax}° / ${d.tmin}°</span>`}</div>`).join("")}</div>
+    ${climaHorasHtml(r.dias[g], g === 0)}
     <div class="clima-av ${r.aviso.tipo}">${esc(r.aviso.texto)}</div>
     <div class="clima-loc">Abarca: ${esc(r.localidades)}${r.actualizado ? ` · Actualizado ${esc(r.actualizado)}` : ""}${r.fuente ? ` · Fuente: ${esc(r.fuente)}` : ""}</div>`;
   }
@@ -2666,7 +2910,9 @@ function openApp(a) {
   if (a === "vacaciones") { vacPara = ""; $("vacPara").value = ""; goTab("vVac"); }
   if (a === "feriados") goTab(puede("ferAdmin") ? "vFerAdmin" : "vFer");
   if (a === "presentismo") { preMes = ""; preSel = ""; show(me.pizarra ? "vPreAdmin" : "vPre"); cargarPre(); }
+  pcContar(a);
   if (a === "certificacion") { if (me.pizarra) { ctMes = ""; ctTec = ""; show("vCertAdmin"); cargarCertAdmin(); } else { ctDia = ""; ctNuevo(); $("ctOk").hidden = true; show("vCert"); cargarCert(); } }
+  pintarSide();
   window.scrollTo(0, 0);
 }
 document.querySelectorAll("[data-app]").forEach((b) => b.addEventListener("click", () => openApp(b.dataset.app)));
@@ -3799,6 +4045,11 @@ function pmWaTexto(d, t) {
 function pmPintar() {
   const t = pmDatos && pmSel ? pmDatos.tecnicos.find((x) => x.legajo === pmSel) : null;
   if (pmSel && !t) pmSel = "";
+  if (pmDatos && esPC()) {
+    // PC: la lista a la izquierda y el detalle del técnico elegido al costado
+    $("pmTec").innerHTML = `<div class="pm-split"><div>${pmListaHtml(pmDatos)}</div><div class="pm-det">${t ? pmDetalleHtml(pmDatos, t) : `<p class="pc-vacio">Elegí un técnico de la lista para ver su detalle.</p>`}</div></div>`;
+    return;
+  }
   $("pmTec").innerHTML = !pmDatos ? `<p class="hint">Cargando…</p>` : t ? pmDetalleHtml(pmDatos, t) : pmListaHtml(pmDatos);
 }
 async function cargarPmTec() {
@@ -4657,7 +4908,7 @@ show("vLogin");
 })();
 
 // ---------- App instalable (solo en la versión de GitHub): instalar y avisar versiones nuevas ----------
-const VERSION = "20261215-d1d0373a"; // lo completa armar-app.ps1 al publicar
+const VERSION = "20261215-7c272d81"; // lo completa armar-app.ps1 al publicar
 const aviso = { el: $("appAviso"), txt: $("appAvisoTxt"), btn: $("appAvisoBtn"), accion: null, tipo: "" };
 function mostrarAviso(tipo, texto, boton, accion) {
   if (aviso.tipo === "version" && !aviso.el.hidden && tipo !== "version") return; // la versión nueva tiene prioridad

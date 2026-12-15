@@ -289,6 +289,11 @@ body.inicio .app-card.pre .ic { box-shadow: 0 0 14px rgba(52, 211, 153, .22); }
 .ct-sa { display: flex; align-items: center; border: 1px solid var(--line); background: var(--bg); border-radius: 8px; padding-left: 12px; }
 .ct-sa span { color: var(--muted); font-weight: 700; }
 .ct-sa .input { border: 0; background: transparent; padding-left: 4px; }
+.ct-sa.bad { border-color: var(--danger); box-shadow: 0 0 0 3px color-mix(in srgb, var(--danger) 18%, transparent); }
+.ct-sa.good { border-color: var(--ok); }
+.ct-sa-msg { font-size: 13px; font-weight: 600; margin: 6px 0 0; }
+.ct-sa-msg.bad { color: var(--danger); }
+.ct-sa-msg.good { color: var(--ok); }
 .ct-tipos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
 .ct-tipos button { border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 10px; padding: 10px 4px; font: inherit; font-weight: 700; font-size: .85rem; line-height: 1.15; cursor: pointer; }
 .ct-tipos button small { display: block; font-weight: 500; color: var(--muted); font-size: .72rem; margin-top: 2px; }
@@ -394,6 +399,31 @@ body.inicio .app-card.pre .ic { box-shadow: 0 0 14px rgba(52, 211, 153, .22); }
 #preDet, #vPre, #vPreAdmin { grid-template-columns: minmax(0, 1fr); }
 .pst-mini { display: flex; height: 7px; width: 60px; gap: 1px; border-radius: 3px; overflow: hidden; margin-left: auto; background: var(--line); }
 .pst:empty { display: none; }
+/* Materiales por técnico (Solicitudes → Por técnico) */
+.pm { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); }
+.pm-rap { display: flex; flex-wrap: wrap; gap: 6px; }
+.pm-rap button { border: 1px solid var(--line); background: var(--bg); color: var(--muted); font: inherit; font-size: .85rem; font-weight: 600; padding: 5px 10px; border-radius: 8px; cursor: pointer; }
+.pm-rap button.on { border-color: var(--accent); color: var(--ink); }
+.pm .pre-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pm .pst-box h3 { flex-wrap: wrap; justify-content: flex-start; column-gap: 8px; }
+.pm .pst-box h3 small { flex: 1 1 auto; text-align: right; }
+.pm-tec { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; width: 100%; text-align: left; border: 0; border-top: 1px solid var(--line); background: none; color: inherit; font: inherit; padding: 8px 0; cursor: pointer; }
+.pm-tec:first-of-type { border-top: 0; padding-top: 0; }
+.pm-tec b { font-size: .9rem; }
+.pm-tec .n { font-family: var(--font-display); font-size: 1.25rem; font-weight: 800; text-align: right; }
+.pm-tec small { grid-column: 1 / -1; color: var(--muted); font-size: .78rem; }
+.pm-tec .w { color: var(--return); font-weight: 600; }
+.pm-tec:hover b, .pm-tec:focus-visible b { text-decoration: underline; }
+.pm-br { display: grid; grid-template-columns: 96px minmax(0, 1fr) 30px; gap: 8px; align-items: center; font-size: .82rem; padding: 2px 0; }
+.pm-br i { display: block; height: 9px; border-radius: 0 4px 4px 0; background: var(--return); min-width: 2px; }
+.pm-br.t i { background: var(--accent); }
+.pm-br em { font-style: normal; font-weight: 700; text-align: right; }
+.pm-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.pm-chips span { font-size: .8rem; border: 1px solid var(--line); border-radius: 999px; padding: 3px 9px; }
+.pm-chips b { color: var(--accent); margin-left: 3px; }
+.pm-volver { justify-self: start; }
+.pm-tit { margin: 0; font-family: var(--font-display); font-size: 1.2rem; }
+.pm-tit small { font-family: var(--font-body, inherit); font-size: .8rem; color: var(--muted); font-weight: 500; }
 .pst-box { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; background: var(--bg); }
 .pst-box h3 { margin: 0 0 8px; font-size: .92rem; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
 .pst-box h3 small { font-weight: 500; color: var(--muted); font-size: .78rem; }
@@ -1379,11 +1409,15 @@ body.con-nav .wrap { padding-bottom: calc(112px + env(safe-area-inset-bottom)); 
   <!-- ADMIN: SOLICITUDES -->
   <section id="vAdmin" class="panel" hidden>
     <h2>Solicitudes</h2>
+    <div class="pres-modo" role="tablist" aria-label="Vista de solicitudes"><button type="button" role="tab" data-pedvista="lista" class="on" aria-selected="true">Solicitudes</button><button type="button" role="tab" data-pedvista="tec" aria-selected="false">Por técnico</button></div>
+    <div class="pm-rap" id="pmRap" hidden><button type="button" data-pmrap="0">Hoy</button><button type="button" data-pmrap="6">7 días</button><button type="button" data-pmrap="29">30 días</button><button type="button" data-pmrap="mes">Este mes</button></div>
     <div class="filters">
       <label class="field"><span class="label">Desde</span><input class="input" type="date" id="fDesde"></label>
       <label class="field"><span class="label">Hasta</span><input class="input" type="date" id="fHasta"></label>
       <label class="field"><span class="label">Zona</span><select class="input" id="fZona"><option value="">Todas</option></select></label>
     </div>
+    <div id="pmTec" class="pm" hidden></div>
+    <div id="pedLista">
     <div class="row-actions">
       <span class="count" id="fCount"></span>
       <div class="gap">
@@ -1397,6 +1431,7 @@ body.con-nav .wrap { padding-bottom: calc(112px + env(safe-area-inset-bottom)); 
       <a class="btn secondary" id="sheetLink" href="#" target="_blank" rel="noopener">Abrir en Google Sheets</a>
     </div>
     <div class="list" id="pedList"></div>
+    </div>
   </section>
 
   <!-- ADMIN: PIZARRA (escribir avisos y ver quién los leyó) -->
@@ -1694,7 +1729,8 @@ body.con-nav .wrap { padding-bottom: calc(112px + env(safe-area-inset-bottom)); 
       </div>
       <div class="field">
         <label class="label" for="ctSa">Cita SA</label>
-        <div class="ct-sa"><span aria-hidden="true">SA-</span><input class="input mono" id="ctSa" inputmode="numeric" maxlength="14" placeholder="4418392"></div>
+        <div class="ct-sa" id="ctSaBox"><span aria-hidden="true">SA-</span><input class="input mono" id="ctSa" inputmode="numeric" maxlength="14" placeholder="4418392" aria-describedby="ctSaMsg"></div>
+        <p class="ct-sa-msg" id="ctSaMsg" aria-live="polite" hidden></p>
       </div>
       <div class="field">
         <label class="label" for="ctCli">ID cliente</label>
@@ -2038,7 +2074,7 @@ function goTab(v) {
   if (v === "vPedido") show(pedidoView(), "vMios");
   else if (v === "vComb") show(combView(), "vCombMios");
   else show(v);
-  if (v === "vAdmin") cargarPedidos();
+  if (v === "vAdmin") { if (pmVista === "tec") cargarPmTec(); else cargarPedidos(); }
   if (v === "vCombAdmin") cargarComb();
   if (v === "vCombPat") cargarPatentes();
   if (v === "vVac") cargarVac();
@@ -3714,6 +3750,93 @@ async function cargarPedidos() {
     $("pedList").innerHTML = n ? pedidosAdmin.map((p) => pedidoCard(p, true)).join("") : `<p class="hint">No hay solicitudes en este período. Cuando un técnico envíe un pedido aparece acá.</p>`;
   } catch (ex) { $("fCount").textContent = errText(ex); }
 }
+// ---------- Materiales por técnico (pestaña de Solicitudes) ----------
+let pmVista = "lista", pmDatos = null, pmSel = "";
+const pmMat = (k) => { const m = MATS.find((x) => x.k === k); return m ? m.label : k; };
+const pmCuando = (t) => t.diasSin === 0 ? "hoy" : t.diasSin === 1 ? "ayer" : fmtDia(t.ultima);
+function fmtDia(f) { return f ? f.slice(8, 10) + "/" + f.slice(5, 7) : ""; }
+function pmBarras(lista, cls) {
+  if (!lista.length) return `<p class="hint">Nada en este período.</p>`;
+  const max = Math.max(...lista.map((x) => x.n), 1);
+  return lista.map((x) => `<div class="pm-br ${cls || ""}"><span>${esc(pmMat(x.k))}</span><i style="width:${Math.max(2, Math.round((x.n * 100) / max))}%"></i><em>${x.n}</em></div>`).join("");
+}
+function pmPeriodo(d) { return d.desde === d.hasta ? fmtDia(d.desde) : fmtDia(d.desde) + " al " + fmtDia(d.hasta); }
+function pmListaHtml(d) {
+  const g = d.total;
+  if (!g.solicitudes) return `<p class="hint">No hay solicitudes del ${esc(pmPeriodo(d))}${$("fZona").value ? " en " + esc($("fZona").value) : ""}. Probá con un período más largo.</p>`;
+  const kpi = (l, v) => `<div class="pre-kpi"><span>${l}</span><b>${v}</b></div>`;
+  const filas = d.tecnicos.map((t) => {
+    const herr = t.herr ? `${t.herr >= 3 ? '<span class="w">' : ""}${t.herr} herramienta${t.herr > 1 ? "s" : ""}${t.herr >= 3 ? "</span>" : ""}` : "sin herramientas";
+    const ult = t.diasSin >= 10 ? `<span class="w">hace ${t.diasSin} días que no pide</span>` : "última: " + esc(pmCuando(t));
+    return `<button type="button" class="pm-tec" data-pmtec="${esc(t.legajo)}"><b>${esc(t.nombre)}</b><span class="n">${t.n}</span><small>solicitud${t.n > 1 ? "es" : ""} · ${t.devueltos ? t.devueltos + " devuelto" + (t.devueltos > 1 ? "s" : "") : "nada devuelto"} · ${herr} · ${ult}</small></button>`;
+  }).join("");
+  return `<div class="pre-kpis">${kpi("Solicitudes", g.solicitudes)}${kpi("Técnicos que pidieron", g.tecnicos)}${kpi("Materiales devueltos", g.devueltos)}${kpi("Herramientas reemplazadas", g.herramientas)}</div>
+    <div class="pst-box"><h3>Por técnico <small>del ${esc(pmPeriodo(d))} · tocá uno para ver el detalle</small></h3>${filas}</div>
+    <div class="pst-box"><h3>Lo que más devuelven</h3>${pmBarras(d.devuelven.slice(0, 6))}</div>`;
+}
+function pmDetalleHtml(d, t) {
+  const kpi = (l, v) => `<div class="pre-kpi"><span>${l}</span><b>${v}</b></div>`;
+  const tiene = t.tiene ? d.mats.filter((k) => t.tiene[k] !== undefined).map((k) => ({ k, n: t.tiene[k] })).sort((a, b) => b.n - a.n) : [];
+  const her = t.herramientas.length ? t.herramientas.map((h) => `<div class="pst-li"><b>${esc(h.h)}</b><span>${esc(fmtDia(h.dia))}${h.motivo ? " · “" + esc(h.motivo) + "”" : ""}</span></div>`).join("") : `<p class="hint">No reemplazó herramientas en este período.</p>`;
+  const nec = t.necesita.length ? `<div class="pm-chips">${t.necesita.map((x) => `<span>${esc(x.k)}<b>${x.n}</b></span>`).join("")}</div>` : `<p class="hint">No pidió insumos en este período.</p>`;
+  return `<button type="button" class="btn secondary small pm-volver" data-pmvolver>‹ Todos los técnicos</button>
+    <h3 class="pm-tit">${esc(t.nombre)} <small>· ${esc(t.legajo)} · ${esc(t.zona)}</small></h3>
+    <div class="pre-kpis">${kpi("Solicitudes", t.n)}${kpi("Instalaciones cerradas", t.cerrados)}</div>
+    <div class="pst-box"><h3>Lo que tiene ahora <small>${t.tiene ? "según su pedido del " + esc(fmtDia(t.tieneDia)) : ""}</small></h3>${!t.tiene ? `<p class="hint">No cargó cantidades en este período.</p>` : tiene.some((x) => x.n > 0) ? pmBarras(tiene.filter((x) => x.n > 0), "t") : `<p class="hint">Cargó todo en 0.</p>`}</div>
+    <div class="pst-box"><h3>Devolvió <small>del ${esc(pmPeriodo(d))}</small></h3>${pmBarras(t.devuelve)}</div>
+    <div class="pst-box"><h3>Lo que más pide</h3>${nec}</div>
+    <div class="pst-box"><h3>Herramientas reemplazadas</h3>${her}</div>
+    <button type="button" class="btn wa" data-pmwa>Mandar este resumen por WhatsApp</button>`;
+}
+function pmWaTexto(d, t) {
+  const l = [`📦 *Materiales de ${t.nombre}* (${t.legajo} · ${t.zona})`, `Del ${pmPeriodo(d)}: ${t.n} solicitud${t.n > 1 ? "es" : ""} · ${t.cerrados} instalaciones cerradas`];
+  if (t.tiene) { const x = d.mats.filter((k) => t.tiene[k] > 0).map((k) => `${pmMat(k)} ${t.tiene[k]}`); l.push("", `*Tiene* (pedido del ${fmtDia(t.tieneDia)}): ${x.length ? x.join(", ") : "todo en 0"}`); }
+  if (t.devuelve.length) l.push(`*Devolvió:* ${t.devuelve.map((x) => `${pmMat(x.k)} ${x.n}`).join(", ")}`);
+  if (t.necesita.length) l.push(`*Pidió:* ${t.necesita.map((x) => `${x.k} ×${x.n}`).join(", ")}`);
+  if (t.herramientas.length) l.push(`*Herramientas reemplazadas:* ${t.herramientas.map((h) => `${h.h} (${fmtDia(h.dia)})`).join(", ")}`);
+  return l.join("\n");
+}
+function pmPintar() {
+  const t = pmDatos && pmSel ? pmDatos.tecnicos.find((x) => x.legajo === pmSel) : null;
+  if (pmSel && !t) pmSel = "";
+  $("pmTec").innerHTML = !pmDatos ? `<p class="hint">Cargando…</p>` : t ? pmDetalleHtml(pmDatos, t) : pmListaHtml(pmDatos);
+}
+async function cargarPmTec() {
+  if (!me || !me.admin) return;
+  $("pmTec").innerHTML = `<p class="hint">Cargando…</p>`;
+  try { pmDatos = await call("estadisticasPedidos", me.legajo, $("fDesde").value, $("fHasta").value, $("fZona").value); pmPintar(); }
+  catch (ex) { $("pmTec").innerHTML = `<p class="hint">${esc(errText(ex))}</p>`; }
+}
+function pmRapMarcar() {
+  const h = hoyAR(), d = $("fDesde").value;
+  document.querySelectorAll("[data-pmrap]").forEach((b) => {
+    const r = b.dataset.pmrap, desde = r === "mes" ? h.slice(0, 8) + "01" : hoyIso(-Number(r));
+    b.classList.toggle("on", $("fHasta").value === h && d === desde);
+  });
+}
+function pmCambiarVista(v) {
+  pmVista = v;
+  document.querySelectorAll("[data-pedvista]").forEach((b) => { const on = b.dataset.pedvista === v; b.classList.toggle("on", on); b.setAttribute("aria-selected", String(on)); });
+  $("pedLista").hidden = v !== "lista"; $("pmTec").hidden = $("pmRap").hidden = v !== "tec";
+  if (v === "tec") {
+    // La primera vez: los últimos 30 días (si estaba en "hoy")
+    if ($("fDesde").value === hoyAR() && $("fHasta").value === hoyAR()) { $("fDesde").value = hoyIso(-29); }
+    pmSel = ""; pmRapMarcar(); cargarPmTec();
+  } else cargarPedidos();
+}
+document.querySelectorAll("[data-pedvista]").forEach((b) => b.addEventListener("click", () => pmCambiarVista(b.dataset.pedvista)));
+$("pmRap").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-pmrap]"); if (!b) return;
+  const r = b.dataset.pmrap, h = hoyAR();
+  $("fHasta").value = h; $("fDesde").value = r === "mes" ? h.slice(0, 8) + "01" : hoyIso(-Number(r));
+  pmRapMarcar(); cargarPmTec();
+});
+$("pmTec").addEventListener("click", (e) => {
+  const tb = e.target.closest("[data-pmtec]");
+  if (tb) { pmSel = tb.dataset.pmtec; pmPintar(); $("pmTec").scrollIntoView({ block: "start" }); return; }
+  if (e.target.closest("[data-pmvolver]")) { pmSel = ""; pmPintar(); return; }
+  if (e.target.closest("[data-pmwa]")) { const t = pmDatos.tecnicos.find((x) => x.legajo === pmSel); if (t) waAbrir(pmWaTexto(pmDatos, t)); }
+});
 async function cargarLegajos() {
   if (!me || !me.super) return;
   cargarAvisosCierre();
@@ -4215,7 +4338,7 @@ $("legBody").addEventListener("change", async (e) => {
   catch (ex) { c.checked = !c.checked; $("addMsg").className = "msg err"; $("addMsg").textContent = errText(ex); $("addMsg").hidden = false; }
   finally { tr.classList.remove("saving"); c.disabled = false; }
 });
-["fDesde", "fHasta", "fZona"].forEach((id) => $(id).addEventListener("change", cargarPedidos));
+["fDesde", "fHasta", "fZona"].forEach((id) => $(id).addEventListener("change", () => { if (pmVista === "tec") { pmRapMarcar(); cargarPmTec(); } else cargarPedidos(); }));
 $("refreshBtn").addEventListener("click", cargarPedidos);
 
 // Botones de borrado con confirmación en dos toques
@@ -4534,7 +4657,7 @@ show("vLogin");
 })();
 
 // ---------- App instalable (solo en la versión de GitHub): instalar y avisar versiones nuevas ----------
-const VERSION = "20261214-7acff274"; // lo completa armar-app.ps1 al publicar
+const VERSION = "20261215-d1d0373a"; // lo completa armar-app.ps1 al publicar
 const aviso = { el: $("appAviso"), txt: $("appAvisoTxt"), btn: $("appAvisoBtn"), accion: null, tipo: "" };
 function mostrarAviso(tipo, texto, boton, accion) {
   if (aviso.tipo === "version" && !aviso.el.hidden && tipo !== "version") return; // la versión nueva tiene prioridad
@@ -5173,10 +5296,23 @@ function ctPintarEqs() {
   }).join("");
   $("ctAdd").hidden = !ctTipo;
 }
+// El SA tiene 7 números o más: avisa mientras lo escriben (en rojo recién al salir del campo o al guardar)
+const CT_SA_MIN = 7;
+function ctSaRevisar(fuerte) {
+  const box = $("ctSaBox"), msg = $("ctSaMsg"), n = $("ctSa").value.replace(/\D/g, "").length;
+  box.classList.remove("bad", "good"); msg.className = "ct-sa-msg"; msg.hidden = true;
+  if (!n || $("ctSa").disabled) return;
+  if (n >= CT_SA_MIN) { box.classList.add("good"); msg.classList.add("good"); msg.textContent = "✓ " + n + " números"; msg.hidden = false; return; }
+  if (!fuerte && !box.dataset.tocado) return;
+  box.classList.add("bad"); msg.classList.add("bad"); msg.hidden = false;
+  msg.textContent = "⚠ Tiene " + n + " número" + (n === 1 ? "" : "s") + ". El SA tiene que tener " + CT_SA_MIN + " o más (ej. SA-4418392).";
+}
+$("ctSa").addEventListener("input", () => { $("ctSa").value = $("ctSa").value.replace(/\D/g, ""); ctSaRevisar(false); });
+$("ctSa").addEventListener("blur", () => { if ($("ctSa").value) $("ctSaBox").dataset.tocado = "1"; ctSaRevisar(false); });
 function ctNuevo(sa, fecha) {
   ctEdit = ""; ctFecha = fecha || ""; ctEqs = []; ctTipo = "";
   $("ctSa").value = sa ? String(sa).replace(/^SA-/, "") : ""; $("ctCli").value = "";
-  $("ctSa").disabled = false;
+  $("ctSa").disabled = false; delete $("ctSaBox").dataset.tocado; ctSaRevisar(false);
   document.querySelectorAll("[data-cttipo]").forEach((b) => b.setAttribute("aria-checked", "false"));
   ctPintarEqs();
   $("ctTit").textContent = "Certificar instalación";
@@ -5189,7 +5325,7 @@ function ctNuevo(sa, fecha) {
 function ctCorregir(c) {
   ctNuevo();
   ctEdit = c.sa;
-  $("ctSa").value = c.sa.replace(/^SA-/, ""); $("ctSa").disabled = true;
+  $("ctSa").value = c.sa.replace(/^SA-/, ""); $("ctSa").disabled = true; ctSaRevisar(false);
   $("ctCli").value = c.cliente;
   if (c.fecha) $("ctFechaIn").value = c.fecha;
   ctTipo = c.tipo;
@@ -5287,6 +5423,7 @@ $("ctForm").addEventListener("submit", async (e) => {
   const faltaEq = ctEqs.find((x) => x.base && !x.s.trim());
   let err = "";
   if (!sa) err = "Escribí la Cita SA.";
+  else if (!ctEdit && sa.length < CT_SA_MIN) { ctSaRevisar(true); err = "La Cita SA tiene " + sa.length + " números. Tiene que tener " + CT_SA_MIN + " o más (ej.: SA-4418392)."; }
   else if (!cli) err = "Escribí el ID cliente.";
   else if (!ctTipo) err = "Elegí el tipo de instalación.";
   else if (!$("ctFechaIn").value) err = "Elegí la fecha de la instalación.";

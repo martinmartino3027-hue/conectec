@@ -358,6 +358,12 @@ body.inicio .app-card.pre .ic { box-shadow: 0 0 14px rgba(52, 211, 153, .22); }
 .ct-leido small { color: #94a5a9; }
 .ct-leido b { display: block; font-size: 1.15rem; margin: 3px 0 10px; word-break: break-all; }
 .ct-leido-bs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ct-leido.bad { border-color: #f2827a; }
+.ct-leido.bad b { color: #f2827a; }
+.ct-leido-av { margin: 0 0 10px; border: 1px solid rgba(242, 130, 122, .5); background: rgba(242, 130, 122, .1); border-radius: 10px; padding: 9px 11px; font-size: .88rem; line-height: 1.4; color: #e4ecec; }
+.ct-leido-av strong { display: block; color: #f2827a; }
+.ct-ser .input.bad { border-color: var(--danger); box-shadow: 0 0 0 2px rgba(242, 130, 122, .25); }
+.ct-ser .input.good { border-color: var(--ok); }
 /* Estadísticas del admin en Presentismo y producción */
 #preAdmKpis { grid-template-columns: 1fr 1fr; }
 .pre-kpi .cmp { display: block; font-size: .75rem; font-weight: 700; color: var(--muted); }
@@ -1877,6 +1883,7 @@ body.con-nav .wrap { padding-bottom: calc(112px + env(safe-area-inset-bottom)); 
     <p class="ct-scan-tx" id="ctScanTx">Apuntá la cámara al código de barras de la etiqueta del equipo.</p>
     <div class="ct-leido" id="ctLeido" hidden>
       <small>Leído</small><b class="mono" id="ctLeidoTxt"></b>
+      <p class="ct-leido-av" id="ctLeidoAv" role="alert" hidden><strong>Este no es el seriado del deco</strong>El seriado del deco empieza con T4. Seguramente leíste la MAC: buscá en la etiqueta el código que dice S/N.</p>
       <div class="ct-leido-bs"><button type="button" class="btn secondary" id="ctOtra">Leer de nuevo</button><button type="button" class="btn" id="ctUsar">Usar este</button></div>
     </div>
   </div>
@@ -4915,7 +4922,7 @@ show("vLogin");
 })();
 
 // ---------- App instalable (solo en la versión de GitHub): instalar y avisar versiones nuevas ----------
-const VERSION = "20261217-7a46b60a"; // lo completa armar-app.ps1 al publicar
+const VERSION = "20261217-83e12898"; // lo completa armar-app.ps1 al publicar
 const aviso = { el: $("appAviso"), txt: $("appAvisoTxt"), btn: $("appAvisoBtn"), accion: null, tipo: "" };
 function mostrarAviso(tipo, texto, boton, accion) {
   if (aviso.tipo === "version" && !aviso.el.hidden && tipo !== "version") return; // la versión nueva tiene prioridad
@@ -5544,14 +5551,36 @@ function ctSetTipo(tipo) {
   ctEqs = base.concat(viejos.filter((e) => e.t !== "MODEM").map((e) => ({ t: e.t, s: e.s, base: false })));
   ctPintarEqs();
 }
+// El seriado del deco empieza con T4. Si el lector agrega "SN" adelante (SNT4…), se saca.
+function ctSerLimpio(s) { return String(s || "").toUpperCase().replace(/[\s\-_.:]/g, ""); }
+function ctDecoArreglar(e) {
+  const s = ctSerLimpio(e.s);
+  if (/^SNT4/.test(s)) { e.s = s.slice(2); e.sn = true; }
+}
+function ctDecoMal(e) { return e.t === "DECO" && ctSerLimpio(e.s) !== "" && !/^T4/.test(ctSerLimpio(e.s)); }
+// Estado del campo de un deco: rojo recién después de salir del campo (o al guardar), verde si está bien
+function ctDecoEstado(e) {
+  if (e.t !== "DECO" || !ctSerLimpio(e.s)) return { cls: "", msg: "" };
+  if (ctDecoMal(e)) return e.tocado ? { cls: "bad", msg: "El seriado del deco empieza con T4. Revisá la etiqueta: buscá el S/N." } : { cls: "", msg: "" };
+  return { cls: "good", msg: e.sn ? '✓ Le saqué el "SN" del principio' : "✓ Seriado de deco" };
+}
+function ctDecoPintar(i) {
+  const e = ctEqs[i], inp = document.querySelector(`[data-ctser="${i}"]`), msg = document.querySelector(`[data-ctmsg="${i}"]`);
+  if (!e || !inp || !msg) return;
+  const st = ctDecoEstado(e);
+  inp.classList.toggle("bad", st.cls === "bad"); inp.classList.toggle("good", st.cls === "good");
+  if (st.cls === "bad") inp.setAttribute("aria-invalid", "true"); else inp.removeAttribute("aria-invalid");
+  msg.textContent = st.msg; msg.className = "ct-sa-msg " + st.cls; msg.hidden = !st.msg;
+}
 function ctPintarEqs() {
   const n = {};
   $("ctEqs").innerHTML = ctEqs.map((e, i) => {
     n[e.t] = (n[e.t] || 0) + 1;
     const nom = CT_EQ[e.t] + (e.t !== "MODEM" && ctEqs.filter((x) => x.t === e.t).length > 1 ? " " + n[e.t] : "");
     return `<div class="ct-eq"><div class="ct-eq-t"><span>${esc(nom)}${e.t === "MODEM" ? " (ONT)" : ""}</span>${e.base ? "" : `<button type="button" data-ctquitar="${i}">Quitar</button>`}</div>
-      <div class="ct-ser"><input class="input mono" data-ctser="${i}" value="${esc(e.s)}" maxlength="30" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="Escribilo o escanealo" aria-label="Seriado: ${esc(nom)}"><button type="button" data-ctscan="${i}" aria-label="Escanear el seriado: ${esc(nom)}">${CT_ICO_SCAN}</button></div></div>`;
+      <div class="ct-ser"><input class="input mono" data-ctser="${i}" value="${esc(e.s)}" maxlength="30" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="Escribilo o escanealo" aria-label="Seriado: ${esc(nom)}"${e.t === "DECO" ? ` aria-describedby="ctMsg${i}"` : ""}><button type="button" data-ctscan="${i}" aria-label="Escanear el seriado: ${esc(nom)}">${CT_ICO_SCAN}</button></div>${e.t === "DECO" ? `<p class="ct-sa-msg" id="ctMsg${i}" data-ctmsg="${i}" aria-live="polite" hidden></p>` : ""}</div>`;
   }).join("");
+  ctEqs.forEach((e, i) => ctDecoPintar(i));
   $("ctAdd").hidden = !ctTipo;
 }
 // El SA tiene 7 números o más: avisa mientras lo escriben (en rojo recién al salir del campo o al guardar)
@@ -5589,7 +5618,7 @@ function ctCorregir(c) {
   ctTipo = c.tipo;
   document.querySelectorAll("[data-cttipo]").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.cttipo === c.tipo)));
   const base = ctBase(c.tipo).slice();
-  ctEqs = c.equipos.map((e) => { const i = base.indexOf(e.t); if (i >= 0) base.splice(i, 1); return { t: e.t, s: e.s, base: i >= 0 }; });
+  ctEqs = c.equipos.map((e) => { const i = base.indexOf(e.t); if (i >= 0) base.splice(i, 1); return { t: e.t, s: e.s, base: i >= 0, tocado: true }; });
   base.forEach((t) => ctEqs.push({ t, s: "", base: true }));
   ctPintarEqs();
   $("ctTit").textContent = "Corregir " + c.sa;
@@ -5641,7 +5670,15 @@ document.querySelectorAll("[data-ctadd]").forEach((b) => b.addEventListener("cli
   const ins = $("ctEqs").querySelectorAll("[data-ctser]");
   if (ins.length) ins[ins.length - 1].focus();
 }));
-$("ctEqs").addEventListener("input", (e) => { const i = e.target.dataset.ctser; if (i != null && ctEqs[i]) ctEqs[i].s = e.target.value; });
+$("ctEqs").addEventListener("input", (e) => { const i = e.target.dataset.ctser; if (i != null && ctEqs[i]) { ctEqs[i].s = e.target.value; ctEqs[i].sn = false; ctDecoPintar(i); } });
+// Al salir del campo: saca el "SN" del principio y, si sigue sin empezar con T4, lo marca en rojo
+$("ctEqs").addEventListener("change", (e) => {
+  const i = e.target.dataset.ctser, q = i != null && ctEqs[i];
+  if (!q || q.t !== "DECO") return;
+  ctDecoArreglar(q); q.tocado = true;
+  if (e.target.value !== q.s) e.target.value = q.s;
+  ctDecoPintar(i);
+});
 $("ctEqs").addEventListener("click", (e) => {
   const q = e.target.closest("[data-ctquitar]");
   if (q) { ctEqs.splice(Number(q.dataset.ctquitar), 1); ctPintarEqs(); return; }
@@ -5687,6 +5724,11 @@ $("ctForm").addEventListener("submit", async (e) => {
   else if (!$("ctFechaIn").value) err = "Elegí la fecha de la instalación.";
   else if ($("ctFechaIn").value > hoyIso()) err = "La fecha no puede ser posterior a hoy.";
   else if (faltaEq) err = "Falta el seriado del " + CT_EQ[faltaEq.t].toLowerCase() + ".";
+  else {
+    ctEqs.forEach((x) => { if (x.t === "DECO") { ctDecoArreglar(x); x.tocado = true; } });
+    const decos = ctEqs.filter((x) => x.t === "DECO"), mal = decos.find(ctDecoMal);
+    if (mal) { ctPintarEqs(); err = "El seriado del deco" + (decos.length > 1 ? " " + (decos.indexOf(mal) + 1) : "") + " tiene que empezar con T4."; }
+  }
   if (err) { $("ctErr").textContent = err; $("ctErr").hidden = false; return; }
   const b = $("ctSend"), txt = b.textContent;
   b.disabled = true; b.textContent = "Guardando…";
@@ -5719,7 +5761,15 @@ async function ctEscanear(i) {
       try {
         const cods = await det.detect($("ctVideo"));
         const c = cods.map((x) => String(x.rawValue || "").toUpperCase().replace(/[\s\-_.:]/g, "")).find((v) => /^[A-Z0-9]{4,30}$/.test(v));
-        if (c) { $("ctLeidoTxt").textContent = c; $("ctLeido").hidden = false; if (navigator.vibrate) navigator.vibrate(60); return; }
+        if (c) {
+          // Deco: saca el "SN" del principio; si no empieza con T4 no deja usarlo
+          const deco = ctEqs[ctScanI] && ctEqs[ctScanI].t === "DECO", v = deco && /^SNT4/.test(c) ? c.slice(2) : c, mal = deco && !/^T4/.test(v);
+          $("ctLeidoTxt").textContent = v; $("ctLeido").hidden = false;
+          $("ctLeido").classList.toggle("bad", mal); $("ctLeidoAv").hidden = !mal; $("ctUsar").disabled = mal;
+          $("ctLeido").dataset.sn = deco && v !== c ? "1" : "";
+          if (navigator.vibrate) navigator.vibrate(mal ? [60, 80, 60] : 60);
+          return;
+        }
       } catch (ex) { /* sigue intentando */ }
       ctScanT = setTimeout(leer, 250);
     };
@@ -5739,7 +5789,7 @@ $("ctOtra").addEventListener("click", () => { $("ctLeido").hidden = true; ctEsca
 $("ctUsar").addEventListener("click", () => {
   const v = $("ctLeidoTxt").textContent;
   ctCerrarScan();
-  if (ctEqs[ctScanI]) { ctEqs[ctScanI].s = v; ctPintarEqs(); }
+  if (ctEqs[ctScanI]) { ctEqs[ctScanI].s = v; ctEqs[ctScanI].sn = $("ctLeido").dataset.sn === "1"; ctEqs[ctScanI].tocado = true; ctPintarEqs(); }
 });
 // Admin: control contra Gantt y consumo de equipos
 async function cargarCertAdmin() {

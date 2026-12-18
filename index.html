@@ -424,6 +424,32 @@ body.inicio .app-card.pre .ic { box-shadow: 0 0 14px rgba(52, 211, 153, .22); }
 .pm-br i { display: block; height: 9px; border-radius: 0 4px 4px 0; background: var(--return); min-width: 2px; }
 .pm-br.t i { background: var(--accent); }
 .pm-br em { font-style: normal; font-weight: 700; text-align: right; }
+.pm-res { display: grid; gap: 10px; }
+.pm-per { margin: 0; font-size: .8rem; color: var(--muted); }
+.pre-kpi .cmp { font-weight: 600; }
+.pm-als { display: grid; gap: 6px; }
+.pm-al { display: block; width: 100%; text-align: left; font: inherit; color: inherit; background: none; border: 0; border-left: 3px solid var(--return); padding: 3px 0 3px 10px; font-size: .85rem; line-height: 1.35; }
+.pm-al.r { border-left-color: var(--danger); }
+button.pm-al { cursor: pointer; }
+button.pm-al:hover b, button.pm-al:focus-visible b { text-decoration: underline; }
+.pm-al span { color: var(--muted); }
+.pm-rt { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; }
+.pm-rt .tr { flex: 0 0 28%; height: 7px; background: var(--line); border-radius: 4px; overflow: hidden; }
+.pm-rt .tr i { display: block; height: 100%; background: var(--accent); border-radius: 0 4px 4px 0; }
+.pm-rt .tr i.w { background: var(--return); }
+.pm-rt em { font-style: normal; font-size: .78rem; color: var(--muted); }
+.pm-rt .w { color: var(--return); font-weight: 700; }
+.pm-tec.on { box-shadow: inset 3px 0 0 var(--accent); padding-left: 8px; }
+.pm-in { display: grid; grid-template-columns: 110px minmax(0, 1fr) 30px 46px; gap: 8px; align-items: center; font-size: .82rem; padding: 2px 0; }
+.pm-in i { display: block; height: 9px; border-radius: 0 4px 4px 0; background: var(--accent); }
+.pm-in em { font-style: normal; font-weight: 700; text-align: right; }
+.pm-in small { text-align: right; color: var(--muted); font-size: .75rem; }
+.pm-dias { display: flex; align-items: flex-end; gap: 2px; height: 110px; border-bottom: 1px solid var(--line); }
+.pm-dias i { flex: 1; min-width: 2px; background: var(--accent); opacity: .8; border-radius: 3px 3px 0 0; cursor: pointer; }
+.pm-dias i.lu { opacity: 1; filter: brightness(1.35); }
+.pm-dias i.c { background: var(--line); opacity: 1; }
+.pm-dias i.sel { outline: 2px solid var(--ink); outline-offset: 1px; }
+.pm-ejes { display: flex; justify-content: space-between; font-size: .72rem; color: var(--muted); margin-top: 3px; }
 .pm-chips { display: flex; flex-wrap: wrap; gap: 5px; }
 .pm-chips span { font-size: .8rem; border: 1px solid var(--line); border-radius: 999px; padding: 3px 9px; }
 .pm-chips b { color: var(--accent); margin-left: 3px; }
@@ -811,7 +837,9 @@ body.con-nav .wrap { padding-bottom: calc(112px + env(safe-area-inset-bottom)); 
   body.pc-on .clima-pop { left: auto; width: min(520px, 100%); }
   body.pc-on .pm-split { display: grid; grid-template-columns: minmax(300px, 400px) 1fr; gap: 16px; align-items: start; }
   body.pc-on .pm-split > .pm-det { position: sticky; top: 70px; }
-  body.pc-on .pm-split [data-pmvolver] { display: none; }
+  body.pc-on .pm-split { margin-top: 10px; grid-template-columns: minmax(360px, 1fr) minmax(360px, 1fr); }
+  body.pc-on .pm-det { display: grid; gap: 10px; }
+  body.pc-on .pm-res .pre-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 .pc-logo { display: flex; align-items: center; gap: 8px; font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; letter-spacing: .04em; margin: 2px 8px 12px; }
 .pc-logo i { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent); }
@@ -4021,25 +4049,105 @@ function pmBarras(lista, cls) {
   return lista.map((x) => `<div class="pm-br ${cls || ""}"><span>${esc(pmMat(x.k))}</span><i style="width:${Math.max(2, Math.round((x.n * 100) / max))}%"></i><em>${x.n}</em></div>`).join("");
 }
 function pmPeriodo(d) { return d.desde === d.hasta ? fmtDia(d.desde) : fmtDia(d.desde) + " al " + fmtDia(d.hasta); }
-function pmListaHtml(d) {
-  const g = d.total;
-  if (!g.solicitudes) return `<p class="hint">No hay solicitudes del ${esc(pmPeriodo(d))}${$("fZona").value ? " en " + esc($("fZona").value) : ""}. Probá con un período más largo.</p>`;
-  const kpi = (l, v) => `<div class="pre-kpi"><span>${l}</span><b>${v}</b></div>`;
-  const filas = d.tecnicos.map((t) => {
+// Comparación con el período anterior: "↑ 18% (eran 120)" o "↓ 4 (eran 13)" si son pocos
+function pmCmp(n, a, corto) {
+  if (n === a) return corto ? "igual" : "igual que antes";
+  if (!a) return corto ? "nuevo" : `antes: 0`;
+  const dif = n - a, flecha = dif > 0 ? "↑" : "↓";
+  const v = a >= 20 ? Math.abs(Math.round((dif * 100) / a)) + "%" : Math.abs(dif);
+  if (v === "0%") return corto ? "igual" : "igual que antes";
+  return `${flecha} ${v}${corto ? "" : ` (eran ${a.toLocaleString("es-AR")})`}`;
+}
+function pmResumenHtml(d, soloAlertas) {
+  const g = d.total, a = d.antes || {};
+  const kpi = (l, v, ant) => `<div class="pre-kpi"><span>${l}</span><b>${Number(v).toLocaleString("es-AR")}</b>${ant === undefined ? "" : `<span class="cmp">${esc(pmCmp(v, ant))}</span>`}</div>`;
+  const al = (d.alertas || []).map((x) => {
+    const tec = d.tecnicos.some((t) => t.legajo === x.legajo);
+    let txt = "";
+    if (x.tipo === "seguido") txt = `<b>${esc(x.nombre)}</b> pidió ${x.n} veces en 7 días (del ${fmtDia(x.desde)} al ${fmtDia(x.hasta)}). <span>Cerró ${x.cerrados} instalaci${x.cerrados === 1 ? "ón" : "ones"} en ese tiempo.</span>`;
+    else if (x.tipo === "nopide") txt = `<b>${esc(x.nombre)}</b> no pide hace ${x.dias} días pero cerró ${x.cerrados} instalaciones desde su último pedido.`;
+    else txt = `<b>${esc(x.nombre)}</b> pidió ${esc(x.h)} ${x.n} veces en el período.${x.motivos.length ? ` <span>Motivo: ${x.motivos.map((m) => "“" + esc(m) + "”").join(", ")}.</span>` : ""}`;
+    const cls = `pm-al${x.tipo === "seguido" ? " r" : ""}`;
+    return tec ? `<button type="button" class="${cls}" data-pmtec="${esc(x.legajo)}">${txt}</button>` : `<div class="${cls}">${txt}</div>`;
+  }).join("");
+  const n = (d.alertas || []).length;
+  const caja = `<div class="pst-box"><h3>Para revisar <small>${n ? n + " caso" + (n > 1 ? "s" : "") : ""}</small></h3>${n ? `<div class="pm-als">${al}</div>` : `<p class="hint">Nada raro en este período.</p>`}</div>`;
+  if (soloAlertas) return caja;
+  return `<div class="pm-res">
+    <p class="pm-per">Del ${esc(pmPeriodo(d))}${a.desde ? ` · comparado con el ${esc(fmtDia(a.desde))} al ${esc(fmtDia(a.hasta))}` : ""}</p>
+    <div class="pre-kpis">${kpi("Solicitudes", g.solicitudes, a.solicitudes)}${kpi("Técnicos que pidieron", g.tecnicos, a.tecnicos)}${kpi("Instalaciones cerradas", g.cerradas || 0, a.cerradas)}${kpi("Herramientas reemplazadas", g.herramientas, a.herramientas)}</div>
+    ${caja}</div>`;
+}
+function pmTecsHtml(d) {
+  const ts = d.tecnicos;
+  const sumN = ts.filter((t) => t.cerrados > 0).reduce((s, t) => s + t.n, 0), sumC = ts.reduce((s, t) => s + (t.cerrados || 0), 0);
+  const prom = sumN ? sumC / sumN : 0; // instalaciones por pedido del equipo
+  const peso = (t) => (t.cerrados > 0 ? t.n / t.cerrados : 0);
+  const maxV = Math.max(...ts.map(peso), 0.0001);
+  const orden = ts.slice().sort((a, b) => (b.cerrados > 0) - (a.cerrados > 0) || peso(b) - peso(a) || b.n - a.n || (a.nombre < b.nombre ? -1 : 1));
+  const filas = orden.map((t) => {
     const herr = t.herr ? `${t.herr >= 3 ? '<span class="w">' : ""}${t.herr} herramienta${t.herr > 1 ? "s" : ""}${t.herr >= 3 ? "</span>" : ""}` : "sin herramientas";
     const ult = t.diasSin >= 10 ? `<span class="w">hace ${t.diasSin} días que no pide</span>` : "última: " + esc(pmCuando(t));
-    return `<button type="button" class="pm-tec" data-pmtec="${esc(t.legajo)}"><b>${esc(t.nombre)}</b><span class="n">${t.n}</span><small>solicitud${t.n > 1 ? "es" : ""} · ${t.devueltos ? t.devueltos + " devuelto" + (t.devueltos > 1 ? "s" : "") : "nada devuelto"} · ${herr} · ${ult}</small></button>`;
+    let rt;
+    if (t.cerrados > 0) {
+      const r = t.cerrados / t.n;
+      const flag = prom && t.n >= 3 && r < prom / 2 ? "pide seguido" : prom && t.cerrados >= 15 && r > prom * 2.5 ? "casi no pide" : "";
+      rt = `<span class="pm-rt"><span class="tr"><i class="${flag ? "w" : ""}" style="width:${Math.max(3, Math.round((peso(t) * 100) / maxV))}%"></i></span><em>${t.cerrados} cerradas · 1 pedido cada ${r >= 10 ? Math.round(r) : String(Math.round(r * 10) / 10).replace(".", ",")} instalaciones${flag ? ` · <span class="w">${flag}</span>` : ""}</em></span>`;
+    } else rt = `<span class="pm-rt"><em>Sin instalaciones cerradas en Gantt en este período</em></span>`;
+    return `<button type="button" class="pm-tec" data-pmtec="${esc(t.legajo)}"><b>${esc(t.nombre)}</b><span class="n">${t.n}</span>${rt}<small>solicitud${t.n > 1 ? "es" : ""} · ${t.devueltos ? t.devueltos + " devuelto" + (t.devueltos > 1 ? "s" : "") : "nada devuelto"} · ${herr} · ${ult}</small></button>`;
   }).join("");
-  return `<div class="pre-kpis">${kpi("Solicitudes", g.solicitudes)}${kpi("Técnicos que pidieron", g.tecnicos)}${kpi("Materiales devueltos", g.devueltos)}${kpi("Herramientas reemplazadas", g.herramientas)}</div>
-    <div class="pst-box"><h3>Por técnico <small>del ${esc(pmPeriodo(d))} · tocá uno para ver el detalle</small></h3>${filas}</div>
-    <div class="pst-box"><h3>Lo que más devuelven</h3>${pmBarras(d.devuelven.slice(0, 6))}</div>`;
+  return `<div class="pst-box"><h3>Pedidos contra trabajo <small>tocá uno para ver el detalle</small></h3>${filas}
+    ${prom ? `<p class="pst-nota">Promedio del equipo: 1 pedido cada ${Math.round(prom)} instalaciones. En naranja, los que se alejan mucho del promedio.</p>` : ""}</div>`;
+}
+let pmDiasVista = [];
+function pmDiasHtml(d) {
+  const ds = d.dias || [];
+  if (ds.length < 3) return "";
+  // Más de 45 días: por semana (de lunes a domingo)
+  let barras;
+  if (ds.length > 45) {
+    barras = [];
+    ds.forEach((x) => { if (!barras.length || x.s === 1) barras.push({ d: x.d, n: 0, sem: true }); barras[barras.length - 1].n += x.n; });
+  } else barras = ds.map((x) => ({ d: x.d, n: x.n, lu: x.s === 1 && !x.cerrado, cerrado: x.cerrado }));
+  pmDiasVista = barras;
+  const max = Math.max(...barras.map((x) => x.n), 1);
+  const dn = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
+  const lbl = (x) => x.sem ? `Semana del ${fmtDia(x.d)}` : `${dn[new Date(x.d + "T12:00:00").getDay()]} ${fmtDia(x.d)}`;
+  const bars = barras.map((x, i) => `<i data-pmdia="${i}" class="${x.cerrado ? "c" : x.lu ? "lu" : ""}" style="height:${Math.max(2, Math.round((x.n * 100) / max))}%" title="${esc(lbl(x))}: ${x.n}"></i>`).join("");
+  const k = barras.length, ej = [0, Math.round(k / 4), Math.round(k / 2), Math.round((3 * k) / 4), k - 1].filter((v, i, a) => a.indexOf(v) === i);
+  let nota = "";
+  if (!barras[0].sem) {
+    const hab = ds.filter((x) => !x.cerrado), lu = hab.filter((x) => x.s === 1), ot = hab.filter((x) => x.s !== 1);
+    const p = (a) => a.reduce((s, x) => s + x.n, 0) / a.length;
+    if (lu.length >= 2 && ot.length) nota = `Los lunes se pidieron ${String(Math.round(p(lu) * 10) / 10).replace(".", ",")} por día; el resto de los días hábiles, ${String(Math.round(p(ot) * 10) / 10).replace(".", ",")}.`;
+  }
+  return `<div class="pst-box"><h3>Pedidos por ${barras[0].sem ? "semana" : "día"} <small>${barras[0].sem ? "" : "lunes en claro · fines de semana y feriados en gris"}</small></h3>
+    <div class="pm-dias" role="img" aria-label="Pedidos por ${barras[0].sem ? "semana" : "día"}">${bars}</div>
+    <div class="pm-ejes">${ej.map((i) => `<span>${fmtDia(barras[i].d)}</span>`).join("")}</div>
+    <p class="pst-nota" id="pmDiaInfo">${nota || "Tocá una barra para ver el día y la cantidad."}</p></div>`;
+}
+function pmInsumosHtml(d) {
+  const ins = (d.insumos || []).filter((x) => x.n > 0 || x.antes > 0);
+  if (!ins.length) return `<div class="pst-box"><h3>Insumos más pedidos</h3><p class="hint">Nadie marcó insumos en este período.</p></div>`;
+  const max = Math.max(...ins.map((x) => x.n), 1);
+  return `<div class="pst-box"><h3>Insumos más pedidos <small>veces pedido · contra el período anterior</small></h3>${ins.map((x) => {
+    const c = pmCmp(x.n, x.antes, true);
+    return `<div class="pm-in"><span>${esc(x.k)}</span><i style="width:${x.n ? Math.max(2, Math.round((x.n * 100) / max)) : 0}%"></i><em>${x.n}</em><small>${esc(c)}</small></div>`;
+  }).join("")}</div>`;
+}
+function pmGeneralHtml(d) {
+  return `${pmInsumosHtml(d)}${pmDiasHtml(d)}<div class="pst-box"><h3>Lo que más devuelven</h3>${pmBarras(d.devuelven.slice(0, 6))}</div>`;
+}
+function pmListaHtml(d) {
+  if (!d.total.solicitudes) return `<p class="hint">No hay solicitudes del ${esc(pmPeriodo(d))}${$("fZona").value ? " en " + esc($("fZona").value) : ""}. Probá con un período más largo.</p>${(d.alertas || []).length ? pmResumenHtml(d, true) : ""}`;
+  return `${pmResumenHtml(d)}${pmTecsHtml(d)}${pmGeneralHtml(d)}`;
 }
 function pmDetalleHtml(d, t) {
   const kpi = (l, v) => `<div class="pre-kpi"><span>${l}</span><b>${v}</b></div>`;
   const tiene = t.tiene ? d.mats.filter((k) => t.tiene[k] !== undefined).map((k) => ({ k, n: t.tiene[k] })).sort((a, b) => b.n - a.n) : [];
   const her = t.herramientas.length ? t.herramientas.map((h) => `<div class="pst-li"><b>${esc(h.h)}</b><span>${esc(fmtDia(h.dia))}${h.motivo ? " · “" + esc(h.motivo) + "”" : ""}</span></div>`).join("") : `<p class="hint">No reemplazó herramientas en este período.</p>`;
   const nec = t.necesita.length ? `<div class="pm-chips">${t.necesita.map((x) => `<span>${esc(x.k)}<b>${x.n}</b></span>`).join("")}</div>` : `<p class="hint">No pidió insumos en este período.</p>`;
-  return `<button type="button" class="btn secondary small pm-volver" data-pmvolver>‹ Todos los técnicos</button>
+  return `<button type="button" class="btn secondary small pm-volver" data-pmvolver>‹ ${esPC() ? "Resumen general" : "Todos los técnicos"}</button>
     <h3 class="pm-tit">${esc(t.nombre)} <small>· ${esc(t.legajo)} · ${esc(t.zona)}</small></h3>
     <div class="pre-kpis">${kpi("Solicitudes", t.n)}${kpi("Instalaciones cerradas", t.cerrados)}</div>
     <div class="pst-box"><h3>Lo que tiene ahora <small>${t.tiene ? "según su pedido del " + esc(fmtDia(t.tieneDia)) : ""}</small></h3>${!t.tiene ? `<p class="hint">No cargó cantidades en este período.</p>` : tiene.some((x) => x.n > 0) ? pmBarras(tiene.filter((x) => x.n > 0), "t") : `<p class="hint">Cargó todo en 0.</p>`}</div>
@@ -4061,7 +4169,10 @@ function pmPintar() {
   if (pmSel && !t) pmSel = "";
   if (pmDatos && esPC()) {
     // PC: la lista a la izquierda y el detalle del técnico elegido al costado
-    $("pmTec").innerHTML = `<div class="pm-split"><div>${pmListaHtml(pmDatos)}</div><div class="pm-det">${t ? pmDetalleHtml(pmDatos, t) : `<p class="pc-vacio">Elegí un técnico de la lista para ver su detalle.</p>`}</div></div>`;
+    const d = pmDatos;
+    if (!d.total.solicitudes) { $("pmTec").innerHTML = pmListaHtml(d); return; }
+    $("pmTec").innerHTML = `${pmResumenHtml(d)}<div class="pm-split"><div>${pmTecsHtml(d)}</div><div class="pm-det">${t ? pmDetalleHtml(d, t) : pmGeneralHtml(d)}</div></div>`;
+    document.querySelectorAll("#pmTec .pm-tec").forEach((b) => b.classList.toggle("on", b.dataset.pmtec === pmSel));
     return;
   }
   $("pmTec").innerHTML = !pmDatos ? `<p class="hint">Cargando…</p>` : t ? pmDetalleHtml(pmDatos, t) : pmListaHtml(pmDatos);
@@ -4100,8 +4211,18 @@ $("pmTec").addEventListener("click", (e) => {
   const tb = e.target.closest("[data-pmtec]");
   if (tb) { pmSel = tb.dataset.pmtec; pmPintar(); $("pmTec").scrollIntoView({ block: "start" }); return; }
   if (e.target.closest("[data-pmvolver]")) { pmSel = ""; pmPintar(); return; }
+  const bd = e.target.closest("[data-pmdia]");
+  if (bd) { pmDiaMostrar(bd); return; }
   if (e.target.closest("[data-pmwa]")) { const t = pmDatos.tecnicos.find((x) => x.legajo === pmSel); if (t) waAbrir(pmWaTexto(pmDatos, t)); }
 });
+function pmDiaMostrar(el) {
+  const x = pmDiasVista[Number(el.dataset.pmdia)], info = $("pmDiaInfo");
+  if (!x || !info) return;
+  document.querySelectorAll("#pmTec [data-pmdia].sel").forEach((b) => b.classList.remove("sel"));
+  el.classList.add("sel");
+  info.textContent = `${el.title.split(":")[0]}: ${x.n} solicitud${x.n === 1 ? "" : "es"}${x.cerrado ? " (fin de semana o feriado)" : ""}`;
+}
+$("pmTec").addEventListener("pointerover", (e) => { const b = e.target.closest("[data-pmdia]"); if (b && e.pointerType === "mouse") pmDiaMostrar(b); });
 async function cargarLegajos() {
   if (!me || !me.super) return;
   cargarAvisosCierre();
@@ -4922,7 +5043,7 @@ show("vLogin");
 })();
 
 // ---------- App instalable (solo en la versión de GitHub): instalar y avisar versiones nuevas ----------
-const VERSION = "20261217-83e12898"; // lo completa armar-app.ps1 al publicar
+const VERSION = "20261218-d8688929"; // lo completa armar-app.ps1 al publicar
 const aviso = { el: $("appAviso"), txt: $("appAvisoTxt"), btn: $("appAvisoBtn"), accion: null, tipo: "" };
 function mostrarAviso(tipo, texto, boton, accion) {
   if (aviso.tipo === "version" && !aviso.el.hidden && tipo !== "version") return; // la versión nueva tiene prioridad

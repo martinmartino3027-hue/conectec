@@ -830,14 +830,8 @@ body.inicio .app-card.croq .ic { box-shadow: 0 0 14px rgba(167, 139, 250, .25); 
 /* ---------- Pronóstico en el menú (opción C: mini días en la esquina) ---------- */
 .menu-top { position: relative; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
 .menu-top .menu-hi { min-width: 0; }
-/* Encabezado en tarjeta y zona de mañana encimada (diseño con barra abajo) */
+/* Encabezado en tarjeta */
 body.inicio .menu-top { padding: 16px 16px 18px; border-radius: 22px; border: 1px solid #1f3442; background: radial-gradient(circle at 90% 0, rgba(34, 211, 238, .2), transparent 60%), linear-gradient(160deg, #13222c, #0f1820); }
-#vMenu.con-zona .menu-top { padding-bottom: 50px; }
-.m-zona { display: flex; gap: 11px; align-items: center; margin: -48px 12px 0; position: relative; z-index: 2; background: #111c24; border: 1px solid rgba(34, 211, 238, .35); border-radius: 16px; padding: 11px 13px; box-shadow: 0 8px 20px rgba(0, 0, 0, .45); color: var(--ink); line-height: 1.25; }
-.m-zona .pin { flex: 0 0 38px; height: 38px; border-radius: 12px; background: rgba(34, 211, 238, .12); color: #22d3ee; display: grid; place-items: center; }
-.m-zona .pin svg { width: 21px; height: 21px; }
-.m-zona small { display: block; color: var(--muted); font-size: .74rem; }
-.m-zona b { display: block; font-size: 1rem; font-weight: 700; color: var(--ink); }
 /* Pestañas del menú: cada bloque dice en cuál va (data-en) */
 #vMenu[data-tab="inicio"] > [data-en]:not([data-en~="inicio"]),
 #vMenu[data-tab="agenda"] > [data-en]:not([data-en~="agenda"]),
@@ -1251,8 +1245,6 @@ body.con-nav .wrap { padding-bottom: calc(112px + env(safe-area-inset-bottom)); 
       <button type="button" class="clima-mini" id="mClimaMini" hidden aria-expanded="false" aria-controls="mClima"></button>
       <div class="clima clima-pop" id="mClima" hidden></div>
     </div>
-    <!-- Zona de planificación de mañana (la trae la tarea de las 15 hs desde DataFlow) -->
-    <div class="m-zona" id="mZona" data-en="inicio" hidden></div>
     <div class="tino-rep-card" id="tinoRepCard" data-en="inicio" hidden>
       <div><b>🧠 Repaso de Tino</b><small id="tinoRepTxt"></small></div>
       <button type="button" class="tino-rep-ir" id="tinoRepIr">Empezar</button>
@@ -2479,24 +2471,6 @@ function datoMenu(id, texto, clase) {
   el.textContent = texto;
   el.className = "dato" + (clase ? " " + clase : "");
 }
-// Zona de planificación (la carga la tarea de las 15 hs): "Mañana: Acceso Norte"
-function zonaLinda(z) {
-  const t = String(z || "").replace(/^(BK|BA)_/i, "").replace(/[_]+/g, " ").replace(/\b(FTTH|CTTA|CT|ARGEN)\b/gi, "").replace(/\s+/g, " ").trim();
-  return t.toLowerCase().replace(/(^|\s)\S/g, (c) => c.toUpperCase()) || String(z || "");
-}
-function pintarZona(z) {
-  const el = $("mZona");
-  if (!z || !z.fecha || z.fecha < hoyIso()) { el.hidden = true; return; }
-  const man = fechaUTC(hoyIso()); man.setUTCDate(man.getUTCDate() + 1);
-  const dia = z.fecha === hoyIso() ? "Hoy" : z.fecha === ymdUTC(man) ? "Mañana" : `${DIAS[fechaUTC(z.fecha).getUTCDay()][0].toUpperCase()}${DIAS[fechaUTC(z.fecha).getUTCDay()].slice(1)} ${z.fecha.slice(8, 10)}/${z.fecha.slice(5, 7)}`;
-  const dn = DIAS[fechaUTC(z.fecha).getUTCDay()], fechaTxt = `${dn[0].toUpperCase()}${dn.slice(1)} ${z.fecha.slice(8, 10)}/${z.fecha.slice(5, 7)}`;
-  const cuando = dia === "Hoy" || dia === "Mañana" ? `${dia.toLowerCase()} · ${fechaTxt}` : `del ${fechaTxt}`;
-  const pin = `<span class="pin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span>`;
-  if (z.zona) { el.innerHTML = `${pin}<span><small>Tu zona ${esc(cuando)}</small><b>${esc(zonaLinda(z.zona))}</b></span>`; el.title = z.zona; }
-  else if (z.tecnicos) { el.innerHTML = `${pin}<span><small>Planificación ${esc(cuando)}</small><b>${z.tecnicos} técnicos en ${z.zonas} zonas</b></span>`; el.title = ""; }
-  else { el.hidden = true; return; }
-  el.hidden = false;
-}
 // ---------- Tino: ayuda con Salesforce ----------
 // Las fichas las carga Martín en la hoja TINO. La app busca por palabras clave; si no encuentra,
 // el servidor le pregunta a Gemini cuál ficha corresponde. El globito sale como mucho 2 veces por día.
@@ -2812,8 +2786,6 @@ function pintarResumen() {
   if (ferPend) { $("dFerHoy").textContent = $("dFer").textContent; $("navAgPunto").textContent = fe.pendientes > 9 ? "9+" : fe.pendientes; }
   pintarHoy();
   pintarLider(r.lider);
-  pintarZona(r.zona);
-  $("vMenu").classList.toggle("con-zona", !$("mZona").hidden);
   pintarTino(r.tino);
   pintarRepaso(r.repaso);
   pintarSupMenu(r);
@@ -5088,7 +5060,7 @@ show("vLogin");
 })();
 
 // ---------- App instalable (solo en la versión de GitHub): instalar y avisar versiones nuevas ----------
-const VERSION = "20261218-63f3e29c"; // lo completa armar-app.ps1 al publicar
+const VERSION = "20261218-e4351114"; // lo completa armar-app.ps1 al publicar
 const aviso = { el: $("appAviso"), txt: $("appAvisoTxt"), btn: $("appAvisoBtn"), accion: null, tipo: "" };
 function mostrarAviso(tipo, texto, boton, accion) {
   if (aviso.tipo === "version" && !aviso.el.hidden && tipo !== "version") return; // la versión nueva tiene prioridad

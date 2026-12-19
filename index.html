@@ -2419,7 +2419,7 @@ function goMenu() {
 // que más se abrieron en esta PC ("pc_uso_<legajo>"), y si todavía no hay uso, en el orden de siempre.
 const PC_MODS = [
   ["combustible", "Combustible", "appComb"], ["pedidos", "Materiales", "appPedidos"], ["croquis", "Croquis TRD", "appCroquis"],
-  ["certificacion", "Certificar instalación", "appCert"], ["presentismo", "Presentismo y producción", "appPre"], ["controles", "Mis controles", "appCtl"],
+  ["certificacion", "Certificar instalación", "appCert"], ["ausente", "Cliente ausente", "appAus"], ["presentismo", "Presentismo y producción", "appPre"], ["controles", "Mis controles", "appCtl"],
   ["supervision", "Supervisión de calle", "appSup"], ["vacaciones", "Vacaciones", "appVac"], ["feriados", "Feriados y domingos", "appFer"],
   ["pizarra", "Pizarra", ""], ["presentes", "Presentes hoy", "appPresentes"], ["legajos", "Legajos y permisos", "appLegajos"],
 ];
@@ -5387,7 +5387,7 @@ show("vLogin");
 })();
 
 // ---------- App instalable (solo en la versión de GitHub): instalar y avisar versiones nuevas ----------
-const VERSION = "20261219-847afb9d"; // lo completa armar-app.ps1 al publicar
+const VERSION = "20261219-13c3b42b"; // lo completa armar-app.ps1 al publicar
 const aviso = { el: $("appAviso"), txt: $("appAvisoTxt"), btn: $("appAvisoBtn"), accion: null, tipo: "" };
 function mostrarAviso(tipo, texto, boton, accion) {
   if (aviso.tipo === "version" && !aviso.el.hidden && tipo !== "version") return; // la versión nueva tiene prioridad

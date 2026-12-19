@@ -283,6 +283,69 @@ body.inicio .app-card.pre .ic { box-shadow: 0 0 14px rgba(52, 211, 153, .22); }
 .pre-kpi.verde { background: rgba(74, 222, 128, .14); }
 .pre-kpi.verde b { color: #4ade80; }
 .app-card.cert .ic { background: rgba(34, 211, 238, .14); color: #22d3ee; }
+/* Cliente ausente */
+.app-card.ausc .ic { background: rgba(232, 181, 90, .15); color: #e8b55a; }
+.aus-form { display: grid; gap: 14px; }
+.aus-form h2 { margin: 0; }
+.aus-foto-btn { width: 100%; border: 1.5px dashed var(--line); background: var(--bg); color: var(--muted); border-radius: 10px; padding: 16px; font: inherit; cursor: pointer; }
+#ausFotoBox { display: grid; gap: 8px; justify-items: start; }
+#ausFotoBox img { max-width: 100%; max-height: 220px; border-radius: 10px; border: 1px solid var(--line); }
+.aus-h { margin: 18px 0 8px; font-size: 1rem; }
+.aus-card { border: 1px solid var(--line); border-radius: 14px; background: var(--surface); padding: 14px; display: grid; gap: 8px; margin-bottom: 10px; }
+.aus-card.adm { border-left: 3px solid var(--line); }
+.aus-card.adm.pend { border-left-color: #e8b55a; } .aus-card.adm.sin { border-left-color: #94a5a9; }
+.aus-card.adm.esta { border-left-color: #fbbf24; } .aus-card.adm.aus { border-left-color: #4ade80; }
+.aus-card h4 { margin: 0; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; font-size: 1.02rem; }
+.aus-quedan { color: #e8b55a; font-weight: 700; font-size: .8rem; white-space: nowrap; }
+.aus-est { font-weight: 700; font-size: .8rem; white-space: nowrap; color: var(--muted); }
+.aus-est.esta { color: #fbbf24; } .aus-est.aus { color: #4ade80; }
+.aus-reloj-box { display: grid; place-items: center; }
+.aus-reloj { width: 160px; height: 160px; }
+.aus-reloj .t { font-family: var(--font-display); font-size: 40px; font-weight: 800; fill: var(--ink); }
+.aus-reloj .s { font-size: 12px; fill: var(--muted); }
+.aus-linea { display: flex; gap: 9px; align-items: center; font-size: .9rem; }
+.aus-linea i { flex: 0 0 9px; height: 9px; border-radius: 50%; background: var(--line); }
+.aus-linea i.ok { background: #4ade80; }
+.aus-dato { margin: 2px 0 0; font-size: .9rem; }
+.aus-res { border-radius: 14px; padding: 14px; display: grid; gap: 4px; margin-bottom: 10px; border: 1px solid var(--line); background: var(--surface); }
+.aus-res b { font-family: var(--font-display); font-size: 1.15rem; }
+.aus-res p { margin: 0; font-size: .9rem; }
+.aus-res small { color: var(--muted); font-size: .78rem; }
+.aus-res .aus-det { font-weight: 600; }
+.aus-res.esta { background: rgba(251, 191, 36, .1); border-color: rgba(251, 191, 36, .4); } .aus-res.esta b { color: #fbbf24; }
+.aus-res.aus, .aus-res.sin { background: rgba(74, 222, 128, .09); border-color: rgba(74, 222, 128, .35); } .aus-res.aus b, .aus-res.sin b { color: #4ade80; }
+.aus-dl { display: grid; grid-template-columns: 72px 1fr; gap: 3px 8px; margin: 0; font-size: .88rem; }
+.aus-dl dt { color: var(--muted); } .aus-dl dd { margin: 0; overflow-wrap: anywhere; }
+.aus-link { background: none; border: 0; padding: 0; color: var(--accent); font: inherit; cursor: pointer; text-decoration: underline; }
+.aus-wa { display: block; text-align: center; text-decoration: none; background: #25d366; color: #05351a; font-weight: 700; }
+.aus-dos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.aus-b { font-size: .9rem; padding: 11px 8px; line-height: 1.2; }
+.aus-b.esta { background: rgba(251, 191, 36, .14); color: #fbbf24; border: 1px solid rgba(251, 191, 36, .45); }
+.aus-b.aus { background: rgba(74, 222, 128, .12); color: #4ade80; border: 1px solid rgba(74, 222, 128, .4); }
+.aus-b.on { outline: 2px solid currentColor; outline-offset: 1px; }
+.aus-resp { display: grid; gap: 8px; }
+.aus-vacio { margin: 10px 0 14px; }
+.aus-tabla { margin-top: 6px; }
+.aus-fila { display: grid; grid-template-columns: minmax(0, 1fr) 44px 52px 44px; gap: 6px; align-items: center; width: 100%; padding: 6px 0; border: 0; border-top: 1px solid var(--line); background: none; color: var(--ink); font: inherit; font-size: .86rem; text-align: left; }
+button.aus-fila { cursor: pointer; }
+.aus-fila.h { font-size: .74rem; color: var(--muted); border-top: 0; padding-top: 0; }
+.aus-fila .nm { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.aus-fila b, .aus-fila em { text-align: right; font-style: normal; font-variant-numeric: tabular-nums; }
+.aus-fila em.mal { color: var(--danger); font-weight: 700; }
+.aus-fila .aus-br { grid-column: 1 / -1; margin-top: 2px; }
+.aus-fila.h > span:last-child { display: none; }
+.aus-br { display: flex; gap: 2px; height: 10px; border-radius: 3px; overflow: hidden; }
+.aus-br i, .aus-tabla .pre-ley i { display: block; height: 100%; background: #5d6d71; }
+.aus-br i.aus, .aus-tabla .pre-ley i.aus { background: #4ade80; } .aus-br i.esta, .aus-tabla .pre-ley i.esta { background: #fbbf24; }
+.aus-tabla .pre-ley i { display: inline-block; flex: none; width: 9px; height: 9px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
+.aus-otro-h { margin: 16px 0 4px; font-size: .95rem; } .aus-otro-h small { color: var(--muted); font-weight: 400; }
+.aus-otro { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; padding: 8px 0; border-top: 1px solid var(--line); font-size: .86rem; }
+.aus-otro > b { font-variant-numeric: tabular-nums; } .aus-otro span { color: var(--muted); } .aus-otro strong { color: var(--ink); font-weight: 600; }
+.aus-otro .ce { grid-column: 2; } .aus-otro small { grid-column: 2; color: var(--muted); }
+.aus-visor { position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, .88); display: grid; place-items: center; padding: 16px; }
+.aus-visor[hidden] { display: none; }
+.aus-visor img { max-width: 100%; max-height: 88vh; border-radius: 10px; }
+.aus-visor .btn-x { position: absolute; top: 14px; right: 14px; background: var(--surface); }
 /* Certificación de instalaciones */
 .ct-form { display: grid; gap: 14px; }
 .ct-form h2 { margin: 0; }
@@ -1310,6 +1373,10 @@ body.con-nav .wrap { padding-bottom: calc(112px + env(safe-area-inset-bottom)); 
           <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
           <span class="txt"><b>Certificar instalación</b><small class="dato" id="dCert">Cita SA y seriados</small></span><span class="go" aria-hidden="true">›</span>
         </button>
+        <button class="app-card ausc" type="button" data-app="ausente" id="appAus">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V4a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v17"/><path d="M2 21h20"/><path d="M11.5 12h.01"/><path d="M18 8v5"/><path d="M18 16.5h.01"/></svg></span>
+          <span class="txt"><b>Cliente ausente</b><small class="dato" id="dAus">Avisá antes de informarlo</small></span><span class="go" aria-hidden="true">›</span>
+        </button>
       </div>
     </div>
     <div class="apps-sec" id="secSup" data-en="inicio">
@@ -1843,7 +1910,7 @@ body.con-nav .wrap { padding-bottom: calc(112px + env(safe-area-inset-bottom)); 
   <section id="vLegajos" class="panel" hidden>
     <div>
       <h2>Legajos y permisos</h2>
-      <p class="hint">Tildá qué apps ve cada legajo. <b>Admin</b> = administrador de pedidos y combustible (ve las solicitudes, exporta a Excel y puede cargar a cualquier hora). <b>Superv.</b> = supervisor de calle (hace los controles). <b>Ve sup.</b> = ve los controles y seguimientos sin hacerlos. Los cambios se guardan solos.</p>
+      <p class="hint">Tildá qué apps ve cada legajo. <b>Admin</b> = administrador de pedidos y combustible (ve las solicitudes, exporta a Excel y puede cargar a cualquier hora). <b>Superv.</b> = supervisor de calle (hace los controles). <b>Ve sup.</b> = ve los controles y seguimientos sin hacerlos. <b>Ausente</b> = avisa un cliente ausente antes de informarlo. <b>Adm. aus.</b> = le llegan esos avisos y los contesta. Los cambios se guardan solos.</p>
     </div>
     <div class="pin-box">
       <div><b>PIN obligatorio</b><p class="hint" id="pinEstado">Cargando…</p></div>
@@ -1873,6 +1940,8 @@ body.con-nav .wrap { padding-bottom: calc(112px + env(safe-area-inset-bottom)); 
           <label><input type="checkbox" id="aTin"> TINO</label>
           <label><input type="checkbox" id="aSup"> Supervisor de calle</label>
           <label><input type="checkbox" id="aVsu"> Ve supervisión</label>
+          <label><input type="checkbox" id="aAus"> Cliente ausente</label>
+          <label><input type="checkbox" id="aAusA"> Admin cliente ausente</label>
           <label><input type="checkbox" id="aAdm"> Admin</label>
         </div>
         <button class="btn small" type="submit" id="addBtn">Agregar legajo</button>
@@ -1881,7 +1950,7 @@ body.con-nav .wrap { padding-bottom: calc(112px + env(safe-area-inset-bottom)); 
     <div id="addMsg" class="msg" hidden></div>
     <input class="input" id="legBuscar" type="search" placeholder="Buscar por nombre o legajo" aria-label="Buscar legajo">
     <div class="leg-table-wrap">
-      <table class="leg"><thead><tr><th>Técnico</th><th class="c">Comb.</th><th class="c">Pedidos</th><th class="c">Croquis</th><th class="c">Vac.</th><th class="c">Fer.</th><th class="c">Pres.</th><th class="c">TINO</th><th class="c" title="Supervisor de calle: hace los controles">Superv.</th><th class="c" title="Ve los controles y seguimientos de supervisión">Ve sup.</th><th class="c">Admin</th><th></th></tr></thead><tbody id="legBody"></tbody></table>
+      <table class="leg"><thead><tr><th>Técnico</th><th class="c">Comb.</th><th class="c">Pedidos</th><th class="c">Croquis</th><th class="c">Vac.</th><th class="c">Fer.</th><th class="c">Pres.</th><th class="c">TINO</th><th class="c" title="Supervisor de calle: hace los controles">Superv.</th><th class="c" title="Ve los controles y seguimientos de supervisión">Ve sup.</th><th class="c" title="Cliente ausente: avisa antes de informar">Ausente</th><th class="c" title="Cliente ausente: le llegan los avisos y los contesta">Adm. aus.</th><th class="c">Admin</th><th></th></tr></thead><tbody id="legBody"></tbody></table>
     </div>
   </section>
 
@@ -1930,6 +1999,31 @@ body.con-nav .wrap { padding-bottom: calc(112px + env(safe-area-inset-bottom)); 
       <div id="ctDia"><p class="hint">Cargando…</p></div>
     </div>
   </section>
+
+  <!-- CLIENTE AUSENTE -->
+  <section id="vAus" class="panel" hidden>
+    <form id="ausForm" class="aus-form" autocomplete="off" novalidate>
+      <h2>Avisar cliente ausente</h2>
+      <p class="hint">Todavía no informes el ausente. Le escribimos al cliente por WhatsApp y te avisamos. Si en 10 minutos no hay respuesta, podés informarlo igual. Todos los datos son obligatorios.</p>
+      <div class="field"><label class="label" for="ausSa">SA de la orden</label>
+        <div class="ct-sa"><span aria-hidden="true">SA-</span><input class="input mono" id="ausSa" inputmode="numeric" maxlength="14" placeholder="4418392" required></div></div>
+      <label class="field"><span class="label">Nombre del cliente</span><input class="input" id="ausCli" maxlength="80" placeholder="Como figura en la orden" required></label>
+      <label class="field"><span class="label">Teléfono del cliente</span><input class="input mono" id="ausTel" inputmode="tel" maxlength="20" placeholder="11 5823 4471" required>
+        <span class="hint">Con código de área, sin 0 ni 15.</span></label>
+      <label class="field"><span class="label">Qué hiciste</span><textarea class="input motivo" id="ausHizo" maxlength="300" placeholder="Toqué timbre y llamé 2 veces" required></textarea></label>
+      <div class="field"><span class="label">Foto del frente</span><div id="ausFotoBox"></div>
+        <input type="file" id="ausFotoIn" accept="image/*" capture="environment" hidden></div>
+      <div id="ausErr" class="msg err" hidden></div>
+      <button class="btn" type="submit" id="ausSend">Avisar</button>
+    </form>
+    <div id="ausLista"></div>
+  </section>
+
+  <section id="vAusAdmin" class="panel" hidden>
+    <div class="vac-nav" id="ausAdmNav"><button type="button" data-ausdia="-1" aria-label="Día anterior">‹</button><b id="ausAdmTit">Hoy</b><button type="button" data-ausdia="1" aria-label="Día siguiente">›</button></div>
+    <div id="ausAdm"><p class="hint">Cargando…</p></div>
+  </section>
+  <div class="aus-visor" id="ausVisor" hidden role="dialog" aria-modal="true" aria-label="Foto del frente"><img id="ausVisorImg" alt="Foto del frente"><button type="button" class="btn-x" id="ausVisorX" aria-label="Cerrar">✕</button></div>
 
   <section id="vCertAdmin" class="panel" hidden>
     <div class="vac-nav"><button type="button" data-ctmes="-1" aria-label="Mes anterior">‹</button><b id="ctMesTit">…</b><button type="button" data-ctmes="1" aria-label="Mes siguiente">›</button></div>
@@ -2089,7 +2183,7 @@ const SIN_RESPUESTA = "El servidor no respondió. Revisá la señal y probá de 
 const LLAMADAS_LENTAS = ["exportarExcel", "exportarCombustible", "exportarVacaciones", "exportarJornadas", "leerSaldo", "enviarCombustible",
   "subirSeguro", "descargarSeguro", "publicarAviso", "publicarJornada", "mantenimiento"];
 const LLAMADAS_REPETIBLES = ["pronostico", "misAvisos", "misPedidos", "listarPedidos", "datosCombustible", "listarCombustible", "listarPatentes",
-  "listarLegajos", "listarAvisos", "datosVacaciones", "listarVacaciones", "configPush", "configAvisosCierre", "datosJornadas", "resumenMenu", "tinoDatos", "tinoCaptura", "tinoPanel", "presentesHoy", "supDatos", "misControles", "supFoto"];
+  "listarLegajos", "listarAvisos", "datosVacaciones", "listarVacaciones", "configPush", "configAvisosCierre", "datosJornadas", "resumenMenu", "tinoDatos", "tinoCaptura", "tinoPanel", "presentesHoy", "supDatos", "misControles", "supFoto", "ausMios", "ausAdmin", "ausFoto"];
 function llamarUnaVez(fn, args) {
   let reloj = 0;
   const ctl = typeof AbortController === "function" ? new AbortController() : null;
@@ -2218,7 +2312,7 @@ function combView() {
 }
 
 // ---------- Vistas ----------
-const VIEWS = ["vLogin", "vMenu", "vPedido", "vCerrado", "vEnviado", "vMios", "vAdmin", "vLegajos", "vCroquis", "vComb", "vCombEnviado", "vCombMios", "vCombAdmin", "vCombPat", "vPizarra", "vVac", "vVacAdmin", "vFer", "vFerAdmin", "vPre", "vPreAdmin", "vPresentes", "vSup", "vCtl", "vCert", "vCertAdmin"];
+const VIEWS = ["vLogin", "vMenu", "vPedido", "vCerrado", "vEnviado", "vMios", "vAdmin", "vLegajos", "vCroquis", "vComb", "vCombEnviado", "vCombMios", "vCombAdmin", "vCombPat", "vPizarra", "vVac", "vVacAdmin", "vFer", "vFerAdmin", "vPre", "vPreAdmin", "vPresentes", "vSup", "vCtl", "vCert", "vCertAdmin", "vAus", "vAusAdmin"];
 const AVISOS = {
   pedidos: "<b>Los pedidos de materiales se realizan antes de las 10 AM, de lunes a viernes.</b> Los feriados no se realizan pedidos.",
   combustible: "<b>Las solicitudes de combustible se realizan antes de las 8:30 AM, de lunes a viernes.</b> Los feriados no se realizan solicitudes.",
@@ -2271,18 +2365,21 @@ const APPS = {
   supervision: "Supervisión de calle",
   controles: "Mis controles",
   certificacion: "Certificación de instalaciones",
+  ausente: "Cliente ausente",
 };
 function puede(app) {
   if (!me) return false;
   if (app === "legajos" || app === "presentes") return !!me.super;
   if (app === "pizarra") return !!me.pizarra;
   if (app === "supervision") return !!(me.apps && (me.apps.supervision || me.apps.verSup));
+  if (app === "ausente") return !!(me.apps && (me.apps.ausente || me.apps.ausAdm));
   if (app === "controles") return !me.pizarra && !(me.apps && me.apps.supervision);
   if (app === "vacAdmin") return !!(me.pizarra && me.apps && me.apps.vacaciones);
   if (app === "ferAdmin") return !!(me.pizarra && me.apps && me.apps.feriados);
   return !!(me.apps && me.apps[app]);
 }
 function goMenu() {
+  ausParar();
   $("brand").textContent = "CONECTEC APP";
   $("menuBtn").hidden = true; $("tabs").hidden = true;
   app = "";
@@ -2290,6 +2387,7 @@ function goMenu() {
   $("appPedidos").hidden = !puede("pedidos");
   $("appCroquis").hidden = !puede("croquis");
   $("appCert").hidden = !puede("certificacion");
+  $("appAus").hidden = !puede("ausente");
   $("appLegajos").hidden = !puede("legajos");
   $("appPresentes").hidden = !puede("presentes");
   $("appVac").hidden = !puede("vacaciones");
@@ -2297,7 +2395,7 @@ function goMenu() {
   $("appPre").hidden = !puede("presentismo");
   $("appSup").hidden = !puede("supervision");
   pintarSupMenu((leerResumenGuardado() || {}).datos || {});
-  $("sinApps").hidden = ["combustible", "pedidos", "croquis", "vacaciones", "feriados", "presentismo", "legajos", "supervision", "certificacion"].some(puede);
+  $("sinApps").hidden = ["combustible", "pedidos", "croquis", "vacaciones", "feriados", "presentismo", "legajos", "supervision", "certificacion", "ausente"].some(puede);
   // Secciones sin tarjetas visibles no aparecen; si queda una sola en la última fila, va a lo ancho
   document.querySelectorAll("#vMenu .apps-sec:not(#secHoy)").forEach((sec) => {
     const vis = [...sec.querySelectorAll(".app-card")].filter((c) => !c.hidden);
@@ -2458,7 +2556,7 @@ function pintarHoy() { $("secHoy").hidden = $("appFerHoy").hidden && $("appAvHoy
 // Se muestra al instante lo último guardado en el celular y se actualiza de fondo (como mucho cada 2 minutos).
 // Después de pedir materiales, combustible, vacaciones o responder un feriado se vuelve a pedir enseguida.
 const RESUMEN_CADA = 120000;
-const RESUMEN_CAMBIA = ["enviarPedido", "enviarCombustible", "reservarVacaciones", "quitarVacaciones", "responderJornada", "guardarCert", "borrarCert"];
+const RESUMEN_CAMBIA = ["enviarPedido", "enviarCombustible", "reservarVacaciones", "quitarVacaciones", "responderJornada", "guardarCert", "borrarCert", "ausAvisar", "ausCancelar", "ausResponder"];
 let resumen = null, resumenT = 0, resumenPidiendo = false;
 function resumenKey() { return "pm_resumen_" + (me ? me.legajo : ""); }
 function leerResumenGuardado() {
@@ -2471,6 +2569,227 @@ function datoMenu(id, texto, clase) {
   el.textContent = texto;
   el.className = "dato" + (clase ? " " + clase : "");
 }
+// ---------- Cliente ausente: confirmar antes de informar ----------
+// El técnico avisa (todo obligatorio, con foto del frente); a los admin del módulo les llega y le escriben al
+// cliente por WhatsApp. Contestan "El cliente está" o "Ya podés informar", con un detalle. A los 10 minutos
+// sin respuesta el técnico queda habilitado igual. Mientras la vista está abierta se actualiza sola.
+let ausFotoData = "", ausDatos = null, ausAdmDatos = null, ausAdmDia = "", ausReloj = 0, ausBusca = 0, ausAbierto = "", ausBase = 0;
+const AUS_TXT = { PENDIENTE: "Esperando respuesta", "SIN RESPUESTA": "Sin respuesta: podés informar", "EL CLIENTE ESTÁ": "El cliente está", AUSENTE: "Confirmado ausente", CANCELADO: "Cancelado" };
+const AUS_CLASE = { PENDIENTE: "pend", "SIN RESPUESTA": "sin", "EL CLIENTE ESTÁ": "esta", AUSENTE: "aus", CANCELADO: "can" };
+function ausEsAdmin() { return !!(me && me.apps && me.apps.ausAdm); }
+function ausParar() { clearInterval(ausReloj); clearInterval(ausBusca); ausReloj = 0; ausBusca = 0; }
+function ausMinSeg(s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0"); }
+// Lo que falta, contando desde que llegaron los datos (no depende de la hora del celular)
+function ausRestan(a) { return Math.max(0, (a.restan || 0) - (Date.now() - ausBase) / 1000); }
+// "LUCAS FERREYRA" o "lucas ferreyra" -> "Lucas Ferreyra"
+function ausNombreLindo(s) {
+  return String(s || "").trim().replace(/\s+/g, " ").toLowerCase().replace(/(^|[\s'-])(\p{L})/gu, (m, a, b) => a + b.toUpperCase());
+}
+function ausWaUrl(a) {
+  let d = String(a.tel || "").replace(/\D/g, "");
+  if (d.startsWith("549")) { /* ya está */ } else if (d.startsWith("54")) d = "549" + d.slice(2); else d = "549" + d.replace(/^0/, "");
+  const cli = ausNombreLindo(a.cliente), tec = ausNombreLindo(a.nombre);
+  const txt = `Hola${cli ? " " + cli : ""}, por la instalación del servicio ${a.sa}. El técnico${tec ? " " + tec : ""} está en tu domicilio y no pudo ubicarte. ¿Estás en tu casa?`;
+  return "https:\/\/wa.me/" + d + "?text=" + encodeURIComponent(txt);
+}
+// ----- Técnico -----
+function ausNuevo() {
+  $("ausForm").reset(); ausFotoData = ""; $("ausErr").hidden = true; ausFotoPintar();
+}
+function ausFotoPintar() {
+  $("ausFotoBox").innerHTML = ausFotoData ? `<img src="${ausFotoData}" alt="Foto del frente"><button type="button" class="btn small secondary" id="ausFotoOtra">Sacar otra</button>` : `<button type="button" class="aus-foto-btn" id="ausFotoOtra">📷 Sacar foto del frente</button>`;
+}
+$("ausFotoBox").addEventListener("click", (e) => { if (e.target.closest("#ausFotoOtra")) $("ausFotoIn").click(); });
+$("ausFotoIn").addEventListener("change", async () => {
+  const f = $("ausFotoIn").files[0]; $("ausFotoIn").value = "";
+  if (!f) return;
+  try { ausFotoData = await achicarFoto(f, 1280); } catch { ausFotoData = ""; }
+  ausFotoPintar();
+});
+$("ausSa").addEventListener("input", () => { $("ausSa").value = $("ausSa").value.replace(/\D/g, ""); });
+$("ausTel").addEventListener("input", () => { $("ausTel").value = $("ausTel").value.replace(/[^\d\s-]/g, ""); });
+$("ausForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const err = (t) => { $("ausErr").textContent = t; $("ausErr").hidden = false; };
+  const sa = $("ausSa").value.trim(), cli = $("ausCli").value.trim(), tel = $("ausTel").value.replace(/\D/g, ""), hizo = $("ausHizo").value.trim();
+  if (sa.length < 7) return err("Revisá la SA: tiene que tener 7 números o más.");
+  if (cli.length < 3) return err("Escribí el nombre del cliente.");
+  if (tel.length < 8 || tel.length > 13) return err("Revisá el teléfono: con código de área, sin 0 ni 15 (por ejemplo 11 5823 4471).");
+  if (hizo.length < 5) return err("Contá qué hiciste (por ejemplo: toqué timbre y llamé 2 veces).");
+  if (!ausFotoData) return err("Falta la foto del frente.");
+  $("ausErr").hidden = true;
+  const b = $("ausSend"); b.disabled = true; b.textContent = "Avisando…";
+  try { ausPintar(await call("ausAvisar", me.legajo, sa, cli, tel, hizo, ausFotoData)); ausNuevo(); }
+  catch (ex) { err(errText(ex)); }
+  finally { b.disabled = false; b.textContent = "Avisar"; }
+});
+async function cargarAus() {
+  try { ausPintar(await call("ausMios", me.legajo)); }
+  catch (ex) { $("ausLista").innerHTML = `<p class="msg err">${esc(errText(ex))}</p>`; }
+}
+function ausPintar(d) {
+  ausDatos = d; ausBase = Date.now();
+  const l = d.lista || [], abierto = l.find((a) => a.estado === "PENDIENTE");
+  // Con un aviso esperando no se carga otro: se ve la cuenta regresiva
+  $("ausForm").hidden = !!abierto;
+  $("ausLista").innerHTML = l.length ? `<h3 class="aus-h">Hoy</h3>` + l.map((a) => ausTarjetaTec(a)).join("") : "";
+  clearInterval(ausReloj);
+  if (abierto) ausReloj = setInterval(ausTic, 1000);
+  clearInterval(ausBusca);
+  if (abierto) ausBusca = setInterval(() => { if (!$("vAus").hidden && !document.hidden) cargarAus(); else if ($("vAus").hidden) ausParar(); }, 20000);
+}
+function ausRelojSvg(a) {
+  const tot = (ausDatos && ausDatos.minutos || 10) * 60, r = ausRestan(a), largo = 452;
+  return `<svg viewBox="0 0 170 170" class="aus-reloj" aria-hidden="true"><circle cx="85" cy="85" r="72" fill="none" stroke="var(--line)" stroke-width="10"/>
+    <circle cx="85" cy="85" r="72" fill="none" stroke="#22d3ee" stroke-width="10" stroke-linecap="round" stroke-dasharray="${largo}" stroke-dashoffset="${Math.round(largo * (1 - r / tot))}" transform="rotate(-90 85 85)"/>
+    <text x="85" y="92" text-anchor="middle" class="t">${ausMinSeg(r)}</text><text x="85" y="114" text-anchor="middle" class="s">para informar igual</text></svg>`;
+}
+function ausTarjetaTec(a) {
+  const E = a.estado;
+  if (E === "PENDIENTE") {
+    return `<div class="aus-card pend" data-ausid="${esc(a.id)}">
+      <div class="aus-reloj-box" data-ausreloj>${ausRelojSvg(a)}</div>
+      <div class="aus-linea"><i class="ok"></i>${esc(a.hora)} · Aviso enviado</div>
+      <div class="aus-linea"><i class="${a.escribio ? "ok" : ""}"></i>${a.escribio ? esc(a.escribio) + " · Le escribieron al cliente" : "Todavía no le escribieron al cliente"}</div>
+      <div class="aus-linea"><i></i><span class="hint">Esperando respuesta del cliente…</span></div>
+      <p class="aus-dato"><b>${esc(a.sa)}</b> · ${esc(a.cliente)}</p>
+      <p class="hint">Todavía no informes el ausente. Podés cerrar la app: la respuesta te llega como notificación.</p>
+      <button type="button" class="btn secondary" data-auscan="${esc(a.id)}">El cliente apareció: cancelar aviso</button></div>`;
+  }
+  const titulo = E === "EL CLIENTE ESTÁ" ? "El cliente está, esperalo" : E === "AUSENTE" ? "Ya podés informar el ausente" : E === "SIN RESPUESTA" ? `Pasaron ${ausDatos.minutos || 10} minutos sin respuesta` : "Aviso cancelado";
+  const texto = E === "EL CLIENTE ESTÁ" ? "No informes el ausente." : E === "AUSENTE" ? "Se confirmó que el cliente no está." : E === "SIN RESPUESTA" ? "Ya podés informar el ausente. Queda registrado que no hubo respuesta." : "El cliente apareció.";
+  return `<div class="aus-res ${AUS_CLASE[E] || ""}"><b>${titulo}</b>${a.detalle && E !== "CANCELADO" ? `<p class="aus-det">“${esc(a.detalle)}”</p>` : ""}<p>${texto}</p><small>${esc(a.horaResp || a.hora)} · ${esc(a.sa)} · ${esc(a.cliente)}</small></div>`;
+}
+function ausTic() {
+  if ($("vAus").hidden) { ausParar(); return; }
+  const l = (ausDatos && ausDatos.lista) || [];
+  let vencio = false;
+  l.filter((a) => a.estado === "PENDIENTE").forEach((a) => {
+    const box = document.querySelector(`#ausLista [data-ausid="${a.id}"] [data-ausreloj]`);
+    if (box) box.innerHTML = ausRelojSvg(a);
+    if (ausRestan(a) <= 0) vencio = true;
+  });
+  if (vencio) { clearInterval(ausReloj); cargarAus(); }
+}
+$("ausLista").addEventListener("click", async (e) => {
+  const b = e.target.closest("[data-auscan]");
+  if (!b) return;
+  if (!b.classList.contains("armed")) { b.classList.add("armed"); b.textContent = "Tocá de nuevo para cancelar"; return; }
+  b.disabled = true;
+  try { ausPintar(await call("ausCancelar", me.legajo, b.dataset.auscan)); }
+  catch (ex) { b.disabled = false; b.textContent = errText(ex); }
+});
+// ----- Admin -----
+async function cargarAusAdmin(silencioso) {
+  if (!silencioso) $("ausAdm").innerHTML = `<p class="hint">Cargando…</p>`;
+  try { ausAdmPintar(await call("ausAdmin", me.legajo, ausAdmDia)); }
+  catch (ex) { if (!silencioso) $("ausAdm").innerHTML = `<p class="msg err">${esc(errText(ex))}</p>`; }
+}
+function ausAdmPintar(d) {
+  ausAdmDatos = d; ausBase = Date.now(); ausAdmDia = d.dia;
+  const f = fechaUTC(d.dia), dn = DIAS[f.getUTCDay()];
+  $("ausAdmTit").textContent = d.dia === d.hoy ? "Hoy" : `${dn[0].toUpperCase()}${dn.slice(1)} ${d.dia.slice(8, 10)}/${d.dia.slice(5, 7)}`;
+  $("ausAdmNav").querySelector('[data-ausdia="1"]').disabled = d.dia >= d.hoy;
+  // Si está escribiendo un detalle, no se le pisa la tarjeta
+  const escribiendo = ausAbierto && document.activeElement && document.activeElement.closest && document.activeElement.closest(".aus-resp");
+  if (!escribiendo) {
+    const l = d.lista || [];
+    $("ausAdm").innerHTML = (l.length ? l.map(ausTarjetaAdm).join("") : `<p class="hint aus-vacio">${d.dia === d.hoy ? "No hay avisos de clientes ausentes hoy." : "Ese día no hubo avisos."}</p>`) + ausTablaHtml(d.mes, false);
+  }
+  clearInterval(ausReloj); ausReloj = setInterval(ausAdmTic, 1000);
+  clearInterval(ausBusca);
+  ausBusca = setInterval(() => { if (!$("vAusAdmin").hidden && !document.hidden) cargarAusAdmin(true); else if ($("vAusAdmin").hidden) ausParar(); }, 30000);
+}
+function ausTarjetaAdm(a) {
+  const E = a.estado, abierta = E === "PENDIENTE" || E === "SIN RESPUESTA";
+  const cuando = E === "PENDIENTE" ? `<small class="aus-quedan" data-ausq="${esc(a.id)}">quedan ${ausMinSeg(ausRestan(a))}</small>` : `<small class="aus-est ${AUS_CLASE[E] || ""}">${E === "SIN RESPUESTA" ? "Pasaron los 10 min" : AUS_TXT[E] || esc(E)}</small>`;
+  const resp = ausAbierto && ausAbierto.split("|")[0] === a.id ? ausAbierto.split("|")[1] : "";
+  return `<div class="aus-card adm ${AUS_CLASE[E] || ""}" data-ausid="${esc(a.id)}">
+    <h4><span>${esc(a.nombre)}</span>${cuando}</h4>
+    <dl class="aus-dl"><dt>SA</dt><dd><b>${esc(a.sa)}</b></dd><dt>Cliente</dt><dd>${esc(a.cliente)}</dd>
+      ${a.tel ? `<dt>Teléfono</dt><dd class="mono">${esc(a.tel)}</dd>` : ""}<dt>Hizo</dt><dd>${esc(a.hizo)}</dd><dt>Avisó</dt><dd>${esc(a.hora)}${a.escribio ? ` · le escribieron ${esc(a.escribio)}` : ""}</dd>
+      ${a.foto ? `<dt>Foto</dt><dd><button type="button" class="aus-link" data-ausfoto="${esc(a.id)}">Ver frente</button></dd>` : ""}
+      ${!abierta && a.respondio ? `<dt>Contestó</dt><dd>${esc(a.respondio)} · ${esc(a.horaResp)}</dd>` : ""}
+      ${!abierta && a.detalle ? `<dt>Detalle</dt><dd>“${esc(a.detalle)}”</dd>` : ""}</dl>
+    ${abierta ? `${a.tel ? `<a class="btn wa aus-wa" href="${ausWaUrl(a)}" target="_blank" rel="noopener" data-auswa="${esc(a.id)}">Escribirle por WhatsApp</a>` : ""}
+      <div class="aus-dos"><button type="button" class="btn aus-b esta${resp === "ESTA" ? " on" : ""}" data-ausr="ESTA" data-id="${esc(a.id)}">El cliente está</button><button type="button" class="btn aus-b aus${resp === "AUSENTE" ? " on" : ""}" data-ausr="AUSENTE" data-id="${esc(a.id)}">Ya podés informar el ausente</button></div>
+      ${resp ? `<div class="aus-resp"><label class="label" for="ausDet">${resp === "ESTA" ? "Detalle para el técnico (por ejemplo: baja en 5 minutos, viene a las 15 h)" : "Detalle para el técnico (por ejemplo: lo quiere el lunes a la mañana)"}</label>
+        <textarea class="input motivo" id="ausDet" maxlength="300" placeholder="${resp === "ESTA" ? "Baja en 5 minutos" : "No está, lo reprograma para el lunes"}"></textarea>
+        <div id="ausRespErr" class="msg err" hidden></div>
+        <button type="button" class="btn" data-ausenviar="${esc(a.id)}">${resp === "ESTA" ? "Avisarle que espere" : "Avisarle que informe el ausente"}</button></div>` : ""}` : ""}
+  </div>`;
+}
+function ausAdmTic() {
+  if ($("vAusAdmin").hidden) { ausParar(); return; }
+  ((ausAdmDatos && ausAdmDatos.lista) || []).filter((a) => a.estado === "PENDIENTE").forEach((a) => {
+    const q = document.querySelector(`#ausAdm [data-ausq="${a.id}"]`);
+    if (q) q.textContent = ausRestan(a) > 0 ? "quedan " + ausMinSeg(ausRestan(a)) : "sin respuesta";
+  });
+}
+$("ausAdm").addEventListener("click", async (e) => {
+  const wa = e.target.closest("[data-auswa]");
+  if (wa) { call("ausEscribio", me.legajo, wa.dataset.auswa).catch(() => {}); return; }
+  const fb = e.target.closest("[data-ausfoto]");
+  if (fb) {
+    fb.textContent = "Cargando…";
+    try { $("ausVisorImg").src = await call("ausFoto", me.legajo, fb.dataset.ausfoto); $("ausVisor").hidden = false; fb.textContent = "Ver frente"; }
+    catch (ex) { fb.textContent = errText(ex); }
+    return;
+  }
+  const rb = e.target.closest("[data-ausr]");
+  if (rb) {
+    const k = rb.dataset.id + "|" + rb.dataset.ausr;
+    ausAbierto = ausAbierto === k ? "" : k;
+    const a = ausAdmDatos.lista.find((x) => x.id === rb.dataset.id), card = rb.closest(".aus-card");
+    card.outerHTML = ausTarjetaAdm(a);
+    const t = document.getElementById("ausDet"); if (t) t.focus();
+    return;
+  }
+  const env = e.target.closest("[data-ausenviar]");
+  if (env) {
+    const [id, estado] = ausAbierto.split("|"), det = ($("ausDet") || {}).value || "";
+    env.disabled = true; env.textContent = "Enviando…";
+    try { ausAbierto = ""; ausAdmPintar(await call("ausResponder", me.legajo, id, estado, det.trim())); }
+    catch (ex) { ausAbierto = id + "|" + estado; env.disabled = false; env.textContent = "Probar de nuevo"; $("ausRespErr").textContent = errText(ex); $("ausRespErr").hidden = false; }
+  }
+});
+$("ausAdmNav").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-ausdia]");
+  if (!b || !ausAdmDatos) return;
+  const f = fechaUTC(ausAdmDatos.dia); f.setUTCDate(f.getUTCDate() + Number(b.dataset.ausdia));
+  ausAdmDia = ymdUTC(f); ausAbierto = ""; cargarAusAdmin();
+});
+$("ausVisorX").addEventListener("click", () => { $("ausVisor").hidden = true; $("ausVisorImg").removeAttribute("src"); });
+// Por técnico en el mes (en el módulo y en Presentismo y producción). conBoton: abre el detalle del técnico en presentismo
+function ausTablaHtml(m, conBoton) {
+  if (!m || !m.total) return "";
+  const mx = Math.max(...m.tecnicos.map((t) => t.n), 1), w = (n, t) => Math.round((n / t) * 100);
+  const filas = m.tecnicos.slice(0, conBoton ? 8 : 30).map((t) => {
+    const nom = `<span class="nm">${esc(typeof preCorto === "function" ? preCorto(t.nombre) : t.nombre)}</span>`;
+    const barra = `<span class="aus-br" style="width:${Math.max(8, w(t.n, mx))}%">${t.ausente ? `<i class="aus" style="flex:${t.ausente}"></i>` : ""}${t.esta ? `<i class="esta" style="flex:${t.esta}"></i>` : ""}${t.sin ? `<i class="sin" style="flex:${t.sin}"></i>` : ""}</span>`;
+    const cel = `${nom}<b>${t.n}</b><em class="${t.pct >= 15 ? "mal" : ""}">${t.pct == null ? "–" : t.pct + "%"}</em><em class="${t.otro ? "mal" : ""}">${t.otro || 0}</em>${barra}`;
+    return conBoton ? `<button type="button" class="aus-fila" data-pretec="${esc(t.legajo)}">${cel}</button>` : `<div class="aus-fila">${cel}</div>`;
+  }).join("");
+  const est = m.tecnicos.reduce((s, t) => s + t.esta, 0);
+  return `<div class="pst-box aus-tabla"><h3>Clientes ausentes por técnico<small>${esc(preTitMesSeguro(m.mes))}</small></h3>
+    <div class="aus-fila h"><span>Técnico</span><span>Avisos</span><span title="Avisos sobre avisos más instalaciones cerradas">% órdenes</span><span title="SA que informó ausente y terminó cerrando otro técnico">Lo hizo otro</span><span></span></div>${filas}
+    <div class="pre-ley"><span><i class="aus"></i>confirmado ausente</span><span><i class="esta"></i>el cliente estaba</span><span><i class="sin"></i>sin respuesta</span></div>
+    <p class="pst-nota">${m.total} aviso${m.total === 1 ? "" : "s"} en el mes${est ? `, en ${est} el cliente estaba` : ""}. Muchos "el cliente estaba" en la misma persona es la señal de que informa ausentes de más.</p>${ausOtrosHtml(m.otros)}</div>`;
+}
+// Los SA que un técnico informó ausente (o sin respuesta) y terminó cerrando otro
+function ausOtrosHtml(otros) {
+  if (!otros || !otros.length) return "";
+  const corto = (n) => esc(typeof preCorto === "function" ? preCorto(n) : n);
+  const est = { AUSENTE: "Ausente", "SIN RESPUESTA": "Sin respuesta" };
+  const filas = otros.slice(0, 20).map((o) => `<div class="aus-otro"><b>${esc(o.sa)}</b>
+    <span>Avisó <strong>${corto(o.nombre)}</strong> el ${esc(fmtDiaCorto(o.fecha))} · ${esc(est[o.estado] || o.estado)}</span>
+    <span class="ce">→ <strong>${corto(o.porNombre)}</strong> ${esc(fmtDiaCorto(o.cierre))}</span>
+    ${o.detalle ? `<small>Detalle: ${esc(o.detalle)}</small>` : ""}</div>`).join("");
+  return `<h4 class="aus-otro-h">Lo informó ausente y lo completó otro${otros.length > 20 ? ` <small>(los 20 más nuevos de ${otros.length})</small>` : ""}</h4>${filas}
+    <p class="pst-nota">Se cruza el SA con los cerrados de Gantt y las certificaciones. Los cierres de Gantt llegan a la noche.</p>`;
+}
+function fmtDiaCorto(f) { const m = /^\d{4}-(\d{2})-(\d{2})$/.exec(String(f || "")); return m ? m[2] + "/" + m[1] : String(f || ""); }
+function preTitMesSeguro(mes) { try { return preTitMes(mes); } catch { return mes; } }
 // ---------- Tino: ayuda con Salesforce ----------
 // Las fichas las carga Martín en la hoja TINO. La app busca por palabras clave; si no encuentra,
 // el servidor le pregunta a Gemini cuál ficha corresponde. El globito sale como mucho 2 veces por día.
@@ -2767,6 +3086,11 @@ function pintarResumen() {
   else if (ce && ce.faltan) datoMenu("dCert", ce.faltan === 1 ? "Te falta certificar 1 pedido" : "Te faltan certificar " + ce.faltan + " pedidos", "alerta");
   else if (ce && ce.hoy) datoMenu("dCert", "Hoy: " + ce.hoy + (ce.hoy === 1 ? " certificada" : " certificadas"), "ok");
   else datoMenu("dCert", "Cita SA y seriados");
+  if (ausEsAdmin()) datoMenu("dAus", r.ausPend ? (r.ausPend === 1 ? "1 aviso esperando respuesta" : r.ausPend + " avisos esperando respuesta") : "Avisos de los técnicos", r.ausPend ? "alerta" : "");
+  else if (r.ausMio && r.ausMio.estado === "PENDIENTE") datoMenu("dAus", r.ausMio.sa + ": esperando respuesta", "alerta");
+  else if (r.ausMio && (r.ausMio.estado === "AUSENTE" || r.ausMio.estado === "SIN RESPUESTA")) datoMenu("dAus", r.ausMio.sa + ": ya podés informar", "ok");
+  else if (r.ausMio && r.ausMio.estado === "EL CLIENTE ESTÁ") datoMenu("dAus", r.ausMio.sa + ": el cliente está", "alerta");
+  else datoMenu("dAus", "Avisá antes de informarlo");
   // Presentismo
   if (admin) datoMenu("dPre", "Estadísticas del equipo");
   else if (r.presentismo != null) datoMenu("dPre", r.presentismo + "% este mes" + (r.cerrados ? " · " + r.cerrados + " cerrados" : ""), r.presentismo >= 90 ? "ok" : r.presentismo >= 75 ? "warn" : "alerta");
@@ -2954,6 +3278,7 @@ function armarTabs(a) {
 }
 function openApp(a) {
   if (!puede(a)) return goMenu();
+  ausParar();
   app = a;
   $("brand").textContent = APPS[a];
   $("menuBtn").hidden = false;
@@ -2971,6 +3296,7 @@ function openApp(a) {
   if (a === "presentismo") { preMes = ""; preSel = ""; show(me.pizarra ? "vPreAdmin" : "vPre"); cargarPre(); }
   pcContar(a);
   if (a === "certificacion") { if (me.pizarra) { ctMes = ""; ctTec = ""; show("vCertAdmin"); cargarCertAdmin(); } else { ctDia = ""; ctNuevo(); $("ctOk").hidden = true; show("vCert"); cargarCert(); } }
+  if (a === "ausente") { ausAbierto = ""; if (ausEsAdmin()) { ausAdmDia = ""; show("vAusAdmin"); cargarAusAdmin(); } else { ausNuevo(); $("ausLista").innerHTML = ""; show("vAus"); cargarAus(); } }
   pintarSide();
   window.scrollTo(0, 0);
 }
@@ -3580,6 +3906,7 @@ function irA(ir) {
   else if (ir === "supervision" && puede("supervision")) openApp("supervision");
   else if (ir === "controles" && puede("controles")) openApp("controles");
   else if (ir === "certificacion" && puede("certificacion")) openApp("certificacion");
+  else if (ir === "ausente" && puede("ausente")) openApp("ausente");
   else if (ir === "ubicacion") { goMenu(); cargarResumen(true); }
   else goMenu();
 }
@@ -4243,19 +4570,19 @@ $("pmTec").addEventListener("pointerover", (e) => { const b = e.target.closest("
 async function cargarLegajos() {
   if (!me || !me.super) return;
   cargarAvisosCierre();
-  $("legBody").innerHTML = `<tr><td colspan="12" class="hint">Cargando…</td></tr>`;
+  $("legBody").innerHTML = `<tr><td colspan="14" class="hint">Cargando…</td></tr>`;
   try {
     const rows = await call("listarLegajos", me.legajo);
     const ck = (l, campo) => `<td class="c"><input type="checkbox" data-perm="${campo}" data-leg="${esc(l.legajo)}" aria-label="${campo} ${esc(l.nombre)}"${l[campo] ? " checked" : ""}${l.super ? " disabled" : ""}></td>`;
     const pinLinea = (l) => `<div class="pin-linea">${l.pin ? '<span class="pin-ok">✓ PIN</span>' : '<span class="hint">Sin PIN</span>'}${l.cel ? '<span title="Tiene las notificaciones activadas" aria-label="Notificaciones activadas">🔔</span>' : ""}<button class="btn-pin${l.pin ? "" : " sin"}" type="button" data-pin="${esc(l.legajo)}" aria-label="${l.pin ? "PIN nuevo" : "Generar PIN"} para ${esc(l.nombre)}">${l.pin ? "Nuevo PIN" : "Generar PIN"}</button></div>`;
     $("legBody").innerHTML = rows.map((l) => `<tr data-q="${esc((l.nombre + " " + l.legajo).toLowerCase())}">
       <td><div class="nm">${esc(l.nombre)}${l.super ? ' <span class="badge">SUPER ADMIN</span>' : ""}</div><div class="lg">${esc(l.legajo)}</div>${pinLinea(l)}</td>
-      ${ck(l, "combustible")}${ck(l, "pedidos")}${ck(l, "croquis")}${ck(l, "vacaciones")}${ck(l, "feriados")}${ck(l, "presentismo")}${ck(l, "tino")}${ck(l, "supervision")}${ck(l, "verSup")}${ck(l, "admin")}
+      ${ck(l, "combustible")}${ck(l, "pedidos")}${ck(l, "croquis")}${ck(l, "vacaciones")}${ck(l, "feriados")}${ck(l, "presentismo")}${ck(l, "tino")}${ck(l, "supervision")}${ck(l, "verSup")}${ck(l, "ausente")}${ck(l, "ausAdm")}${ck(l, "admin")}
       <td class="r">${l.super ? "" : `<button class="btn-x" type="button" data-dleg="${esc(l.legajo)}" aria-label="Quitar ${esc(l.nombre)}">✕</button>`}</td></tr>`).join("");
     legRows = rows;
     pintarPinEstado();
     filtrarLegajos();
-  } catch (ex) { $("legBody").innerHTML = `<tr><td colspan="12">${esc(errText(ex))}</td></tr>`; }
+  } catch (ex) { $("legBody").innerHTML = `<tr><td colspan="14">${esc(errText(ex))}</td></tr>`; }
 }
 // ---------- PIN (solo super admin) ----------
 let legRows = [];
@@ -4778,7 +5105,7 @@ $("addForm").addEventListener("submit", async (e) => {
   msg.hidden = true;
   $("addBtn").disabled = true;
   try {
-    const l = await call("agregarLegajo", me.legajo, $("aLeg").value.trim(), $("aNom").value.trim(), { combustible: $("aCmb").checked, pedidos: $("aPed").checked, croquis: $("aCro").checked, vacaciones: $("aVac").checked, feriados: $("aFer").checked, presentismo: $("aPre").checked, tino: $("aTin").checked, supervision: $("aSup").checked, verSup: $("aVsu").checked, admin: $("aAdm").checked });
+    const l = await call("agregarLegajo", me.legajo, $("aLeg").value.trim(), $("aNom").value.trim(), { combustible: $("aCmb").checked, pedidos: $("aPed").checked, croquis: $("aCro").checked, vacaciones: $("aVac").checked, feriados: $("aFer").checked, presentismo: $("aPre").checked, tino: $("aTin").checked, supervision: $("aSup").checked, verSup: $("aVsu").checked, ausente: $("aAus").checked, ausAdm: $("aAusA").checked, admin: $("aAdm").checked });
     msg.className = "msg ok"; msg.textContent = `Agregado: ${l.legajo} · ${l.nombre}`;
     $("addForm").reset();
     cargarLegajos();
@@ -5060,7 +5387,7 @@ show("vLogin");
 })();
 
 // ---------- App instalable (solo en la versión de GitHub): instalar y avisar versiones nuevas ----------
-const VERSION = "20261218-e4351114"; // lo completa armar-app.ps1 al publicar
+const VERSION = "20261219-847afb9d"; // lo completa armar-app.ps1 al publicar
 const aviso = { el: $("appAviso"), txt: $("appAvisoTxt"), btn: $("appAvisoBtn"), accion: null, tipo: "" };
 function mostrarAviso(tipo, texto, boton, accion) {
   if (aviso.tipo === "version" && !aviso.el.hidden && tipo !== "version") return; // la versión nueva tiene prioridad
@@ -5610,6 +5937,7 @@ function preTiposStatsHtml(d) {
       <div class="pst-track"><i style="width:${p}%"></i></div>${desde ? `<p class="pst-nota">${desde.trim()}</p>` : ""}</div>`);
   }
   h.push(preDemoraHtml(d));
+  h.push(ausTablaHtml(d.ausentesCli, true));
   const mesActual = d.mes === d.hoy.slice(0, 7);
   const dias = (c.porDia || []).filter((x) => !mesActual || x.f <= d.hoy);
   const mx = Math.max(...dias.map((x) => x.t[0] + x.t[1] + x.t[2]), 0);

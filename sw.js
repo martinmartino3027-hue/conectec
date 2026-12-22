@@ -1,7 +1,7 @@
 // Service worker de CONECTEC APP: guarda la pantalla para que abra rápido.
 // La pantalla siempre se pide primero a internet (así las versiones nuevas llegan solas);
 // si no hay señal, se usa la última guardada. Los datos (servidor de Google) nunca se guardan acá.
-const CACHE = "conectec-20261219-16142109";
+const CACHE = "conectec-20261222-7d26114c";
 const ARCHIVOS = ["./", "index.html", "manifest.webmanifest", "icon-192-v2.png", "icon-512-v2.png", "icon-maskable-512-v2.png", "apple-touch-icon-v2.png", "favicon-32-v2.png",
   "avisos/urgente.jpg", "avisos/felicitaciones.jpg", "avisos/capacitacion.jpg", "avisos/clima.jpg"];
 
@@ -36,10 +36,16 @@ self.addEventListener("push", (e) => {
   try { p = e.data ? e.data.json() : {}; } catch { p = {}; }
   const d = p.data || {}, n = p.notification || {};
   const titulo = d.titulo || n.title || "CONECTEC";
-  e.waitUntil(self.registration.showNotification(titulo, {
+  // fijo = urgentes, cliente ausente y pedido de ubicación: quedan en la barra hasta que se tocan y vibran más.
+  // tag = el mismo caso: la nueva reemplaza a la anterior y vuelve a sonar.
+  const fijo = d.fijo === "1";
+  const op = {
     body: d.texto || n.body || "", icon: "icon-192-v2.png", lang: "es-AR",
-    data: { ir: d.ir || "" },
-  }));
+    data: { ir: d.ir || "" }, requireInteraction: fijo,
+    vibrate: fijo ? [400, 150, 400, 150, 400] : [200, 100, 200],
+  };
+  if (d.tag) { op.tag = d.tag; op.renotify = true; }
+  e.waitUntil(self.registration.showNotification(titulo, op));
 });
 self.addEventListener("notificationclick", (e) => {
   e.notification.close();

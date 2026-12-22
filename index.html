@@ -291,6 +291,8 @@ body.inicio .app-card.pre .ic { box-shadow: 0 0 14px rgba(52, 211, 153, .22); }
 #ausFotoBox { display: grid; gap: 8px; justify-items: start; }
 #ausFotoBox img { max-width: 100%; max-height: 220px; border-radius: 10px; border: 1px solid var(--line); }
 .aus-h { margin: 18px 0 8px; font-size: 1rem; }
+.aus-mail { border: 1px solid var(--return); border-radius: 14px; background: var(--return-soft); padding: 12px 14px; display: grid; gap: 8px; margin-bottom: 12px; }
+.aus-mail p { margin: 0; font-size: .88rem; color: var(--muted); line-height: 1.4; }
 .aus-card { border: 1px solid var(--line); border-radius: 14px; background: var(--surface); padding: 14px; display: grid; gap: 8px; margin-bottom: 10px; }
 .aus-card.adm { border-left: 3px solid var(--line); }
 .aus-card.adm.pend { border-left-color: #e8b55a; } .aus-card.adm.sin { border-left-color: #94a5a9; }
@@ -2191,7 +2193,7 @@ const SIN_RESPUESTA = "El servidor no respondió. Revisá la señal y probá de 
 const LLAMADAS_LENTAS = ["exportarExcel", "exportarCombustible", "exportarVacaciones", "exportarJornadas", "leerSaldo", "enviarCombustible",
   "subirSeguro", "descargarSeguro", "publicarAviso", "publicarJornada", "mantenimiento"];
 const LLAMADAS_REPETIBLES = ["pronostico", "misAvisos", "misPedidos", "listarPedidos", "datosCombustible", "listarCombustible", "listarPatentes",
-  "listarLegajos", "listarAvisos", "datosVacaciones", "listarVacaciones", "configPush", "configAvisosCierre", "datosJornadas", "resumenMenu", "tinoDatos", "tinoCaptura", "tinoPanel", "presentesHoy", "supDatos", "misControles", "supFoto", "ausMios", "ausAdmin", "ausFoto"];
+  "listarLegajos", "listarAvisos", "datosVacaciones", "listarVacaciones", "configPush", "configAvisosCierre", "datosJornadas", "resumenMenu", "tinoDatos", "tinoCaptura", "tinoPanel", "presentesHoy", "supDatos", "misControles", "supFoto", "ausMios", "ausAdmin", "ausFoto", "ausEnviarCorreo"];
 function llamarUnaVez(fn, args) {
   let reloj = 0;
   const ctl = typeof AbortController === "function" ? new AbortController() : null;
@@ -2702,12 +2704,32 @@ function ausAdmPintar(d) {
   const escribiendo = ausAbierto && document.activeElement && document.activeElement.closest && document.activeElement.closest(".aus-resp");
   if (!escribiendo) {
     const l = d.lista || [];
-    $("ausAdm").innerHTML = (l.length ? l.map(ausTarjetaAdm).join("") : `<p class="hint aus-vacio">${d.dia === d.hoy ? "No hay avisos de clientes ausentes hoy." : "Ese día no hubo avisos."}</p>`) + ausTablaHtml(d.mes, false);
+    $("ausAdm").innerHTML = ausCorreoHtml(d.correo) + (l.length ? l.map(ausTarjetaAdm).join("") : `<p class="hint aus-vacio">${d.dia === d.hoy ? "No hay avisos de clientes ausentes hoy." : "Ese día no hubo avisos."}</p>`) + ausTablaHtml(d.mes, false);
   }
   clearInterval(ausReloj); ausReloj = setInterval(ausAdmTic, 1000);
   clearInterval(ausBusca);
   ausBusca = setInterval(() => { if (!$("vAusAdmin").hidden && !document.hidden) cargarAusAdmin(true); else if ($("vAusAdmin").hidden) ausParar(); }, 30000);
 }
+// Super admin: el correo diario de los casos no salió (los días siguen con teléfono y foto)
+function ausCorreoHtml(c) {
+  if (!c || !c.pendientes || !c.pendientes.length) return "";
+  const dias = c.pendientes.map((x) => { const dn = DIAS[fechaUTC(x.fecha).getUTCDay()]; return `${dn} ${x.fecha.slice(8, 10)}/${x.fecha.slice(5, 7)} (${x.n} aviso${x.n === 1 ? "" : "s"})`; });
+  return `<div class="aus-mail"><b>${dias.length === 1 ? "El correo del " + dias[0] + " todavía no salió." : "Faltan los correos de: " + dias.join(", ") + "."}</b>
+    <p>${c.error ? "Motivo: " + esc(c.error.replace(/[.\s]+$/, "")) + "." : "Se manda solo cuando alguien abre la app; todavía no se intentó."} Hasta que salga, el teléfono y la foto no se borran.</p>
+    <div id="ausMailMsg" class="msg" hidden></div><button type="button" class="btn secondary" id="ausMailBtn">Enviar ahora</button></div>`;
+}
+document.addEventListener("click", async (e) => {
+  const b = e.target.closest && e.target.closest("#ausMailBtn");
+  if (!b) return;
+  const m = $("ausMailMsg");
+  b.disabled = true; b.textContent = "Enviando…"; m.hidden = true;
+  try {
+    await call("ausEnviarCorreo", me.legajo);
+    m.className = "msg ok"; m.textContent = "Listo: te llegó el correo y se borraron el teléfono y la foto de esos días."; m.hidden = false;
+    setTimeout(() => cargarAusAdmin(true), 2500);
+  } catch (ex) { m.className = "msg err"; m.textContent = errText(ex); m.hidden = false; }
+  finally { b.disabled = false; b.textContent = "Enviar ahora"; }
+});
 function ausTarjetaAdm(a) {
   const E = a.estado, abierta = E === "PENDIENTE" || E === "SIN RESPUESTA";
   const cuando = E === "PENDIENTE" ? `<small class="aus-quedan" data-ausq="${esc(a.id)}">quedan ${ausMinSeg(ausRestan(a))}</small>` : `<small class="aus-est ${AUS_CLASE[E] || ""}">${E === "SIN RESPUESTA" ? "Pasaron los 10 min" : AUS_TXT[E] || esc(E)}</small>`;
@@ -5395,7 +5417,7 @@ show("vLogin");
 })();
 
 // ---------- App instalable (solo en la versión de GitHub): instalar y avisar versiones nuevas ----------
-const VERSION = "20261219-16142109"; // lo completa armar-app.ps1 al publicar
+const VERSION = "20261222-7d26114c"; // lo completa armar-app.ps1 al publicar
 const aviso = { el: $("appAviso"), txt: $("appAvisoTxt"), btn: $("appAvisoBtn"), accion: null, tipo: "" };
 function mostrarAviso(tipo, texto, boton, accion) {
   if (aviso.tipo === "version" && !aviso.el.hidden && tipo !== "version") return; // la versión nueva tiene prioridad
@@ -5473,18 +5495,26 @@ async function pintarNotif() {
   await Promise.resolve(); // se llama desde goMenu, que puede correr antes de que se lea esta parte
   const card = $("notifCard");
   card.hidden = true;
-  if (!me || !pushSoportado()) return;
+  if (!me) return;
+  // Entró por el link de Google desde el celular: ahí no hay notificaciones
+  if (EN_GOOGLE && nombreAparato() !== "Computadora") {
+    if (Date.now() - Number(store.get("pm_push_no") || 0) >= PUSH_NO_DIAS * 864e5)
+      notifTexto("Así no te llegan las notificaciones", "Estás usando la app desde el link. Para recibirlas, abrí CONECTEC desde el ícono instalado en tu pantalla de inicio y tocá Activar.", false);
+    return;
+  }
+  if (!pushSoportado()) return;
   let cfg;
   try { cfg = await pushCfg(); } catch { return; }
   if (!cfg || !me || $("vMenu").hidden) return;
   const perm = Notification.permission;
   const activo = store.get("pm_push_leg") === me.legajo && !!store.get("pm_push");
   if (perm === "granted") {
-    // Ya dio permiso: se registra (o se refresca el código una vez por día) sin preguntar nada
-    if ((!activo || store.get("pm_push_dia") !== hoyTxt()) && Date.now() - (pushEstado.intento || 0) > 10 * 60 * 1000) {
+    // Ya dio permiso: cada vez que abre la app (como mucho una vez por hora) confirma que este aparato
+    // sigue anotado; si el servidor lo había sacado, se vuelve a anotar en el momento.
+    if ((!activo || Date.now() - Number(store.get("pm_push_ms") || 0) > 3600e3) && Date.now() - (pushEstado.intento || 0) > 10 * 60 * 1000) {
       pushEstado.intento = Date.now();
       activarPush(true);
-    }
+    } else pintarSinCel();
     return;
   }
   const no = Number(store.get("pm_push_no") || 0);
@@ -5507,19 +5537,29 @@ async function activarPush(silencioso) {
     }
     const token = await pushCodigo(cfg);
     if (!token) throw new Error("SIN_CODIGO");
-    await call("registrarCelular", me.legajo, token, nombreAparato());
-    store.set("pm_push", token); store.set("pm_push_leg", me.legajo); store.set("pm_push_dia", hoyTxt());
+    const reg = await call("registrarCelular", me.legajo, token, nombreAparato());
+    store.set("pm_push", token); store.set("pm_push_leg", me.legajo); store.set("pm_push_dia", hoyTxt()); store.set("pm_push_ms", String(Date.now()));
+    store.set("pm_push_mov", reg && reg.moviles != null ? me.legajo + ":" + reg.moviles : "");
+    if (silencioso) pintarSinCel();
     if (!silencioso) {
       notifTexto("¡Listo!", "Te van a llegar las notificaciones en este celular.", false);
       setTimeout(() => { $("notifCard").hidden = true; }, 4000);
     }
   } catch (ex) {
-    if (silencioso) return;
     const t = String((ex && ex.message) || ex);
+    // De fondo: si no hay señal se reintenta en la próxima apertura; si es otra cosa, se avisa
+    if (silencioso) { if (t !== SIN_SENAL && !$("vMenu").hidden) notifTexto("Las notificaciones dejaron de funcionar en este aparato", "Tocá Activar para volver a anotarlo.", true); return; }
     notifTexto("No se pudieron activar", /NO_SOPORTA/.test(t)
       ? "Este navegador no permite notificaciones. Abrí la app desde Chrome o, en iPhone, instalala en la pantalla de inicio (Compartir → Agregar a inicio)."
       : t === SIN_SENAL ? SIN_SENAL : "Probá de nuevo en un rato. Si sigue igual, avisale al administrador.", true);
   } finally { btn.disabled = false; btn.textContent = "Activar"; }
+}
+// En la computadora: avisa si el legajo no tiene ningún celular anotado (entonces solo le llegan acá)
+function pintarSinCel() {
+  if (!me || nombreAparato() !== "Computadora" || $("vMenu").hidden) return;
+  if (store.get("pm_push_mov") !== me.legajo + ":0") return;
+  if (Date.now() - Number(store.get("pm_push_no") || 0) < PUSH_NO_DIAS * 864e5) return;
+  notifTexto("Tu celular no recibe notificaciones", "Solo esta computadora está anotada, así que los avisos te llegan acá y solo con Chrome abierto. En el celular abrí CONECTEC desde el ícono instalado y tocá Activar en el menú.", false);
 }
 $("notifBtn").addEventListener("click", () => activarPush(false));
 $("notifX").addEventListener("click", () => { store.set("pm_push_no", String(Date.now())); $("notifCard").hidden = true; });

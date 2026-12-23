@@ -899,6 +899,21 @@ body.inicio .app-card.croq .ic { box-shadow: 0 0 14px rgba(167, 139, 250, .25); 
 .cb-sol .m { font-family: var(--font-mono); font-weight: 500; white-space: nowrap; }
 .tag { font-size: .75rem; font-weight: 600; padding: 2px 7px; border-radius: 4px; background: var(--danger); color: var(--surface); }
 .tag.info { background: var(--return); }
+.cb-acc { display: grid; gap: 6px; align-content: center; }
+.cb-ed { grid-column: 1 / -1; display: grid; gap: 10px; border-top: 1px solid var(--line); padding: 10px 2px 2px; }
+.cb-ed .dos, .cb-av .dos { display: flex; flex-wrap: wrap; gap: 8px; }
+.cb-ed .dos .btn { flex: 1 1 120px; }
+.cb-antes { white-space: pre-line; text-decoration: line-through; opacity: .85; }
+.cb-ck { display: flex; align-items: center; gap: 10px; font-weight: 600; cursor: pointer; }
+.cb-ck input { width: 20px; height: 20px; accent-color: var(--accent); flex: none; }
+.cb-tq { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; border: 0; margin: 0; padding: 0; }
+.cb-tq label { position: relative; border: 1px solid var(--line); border-radius: 8px; padding: 11px 2px; text-align: center; font-weight: 600; cursor: pointer; }
+.cb-tq input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.cb-tq label:has(:checked) { border-color: var(--accent); background: var(--accent-soft); color: var(--accent); }
+.cb-tq label:focus-within { outline: 2px solid var(--accent); outline-offset: 2px; }
+.cb-av { border: 1px solid var(--return); border-radius: 10px; background: var(--return-soft); padding: 12px 14px; display: grid; gap: 10px; }
+.cb-av p { margin: 0; line-height: 1.45; }
+.cb-av[hidden], .cb-sinver[hidden] { display: none; }
 
 /* ---------- Pronóstico en el menú (opción C: mini días en la esquina) ---------- */
 .menu-top { position: relative; display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
@@ -1536,6 +1551,10 @@ body.con-nav .wrap { padding-bottom: calc(112px + env(safe-area-inset-bottom)); 
 
   <!-- SOLICITUD DE COMBUSTIBLE -->
   <form id="vComb" class="panel" hidden autocomplete="off">
+    <div class="cb-av" id="cbYaHoy" hidden>
+      <p><b>Ya pediste hoy.</b> Si te equivocaste, corregí la solicitud que mandaste en vez de hacer otra.</p>
+      <div class="dos"><button class="btn secondary small" type="button" id="cbYaHoyBtn">Corregir la que mandé</button></div>
+    </div>
     <div class="vtv-aviso" role="alert" hidden></div>
     <div class="cb-plate">
       <div class="cb-np"><span class="label">Técnico</span><strong id="cbNombre"></strong></div>
@@ -1552,11 +1571,19 @@ body.con-nav .wrap { padding-bottom: calc(112px + env(safe-area-inset-bottom)); 
       <input type="file" accept="image/png,image/jpeg,image/webp,image/heic,image/heif" id="cbFoto" aria-label="Adjuntar la captura del saldo">
       <span id="cbFotoVacia">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5l-8.6 8.6a5 5 0 0 1-7.1-7.1l8.6-8.6a3.3 3.3 0 0 1 4.7 4.7l-8.6 8.6a1.7 1.7 0 0 1-2.4-2.4l7.9-7.9"/></svg><br>
-        <b>Adjuntá la captura del saldo</b><br><span class="hint">Tocá acá y elegí la captura de pantalla de tu galería</span>
+        <b id="cbFotoTit">Adjuntá la captura del saldo</b><br><span class="hint">Tocá acá y elegí la captura de pantalla de tu galería</span>
       </span>
       <img id="cbFotoImg" class="cb-preview" alt="Captura del saldo" hidden>
     </label>
-    <div class="field">
+    <label class="cb-ck"><input type="checkbox" id="cbSinVer"> No puedo ver el saldo</label>
+    <div class="field cb-sinver" id="cbTanqueWrap" hidden>
+      <span class="label" id="cbTanqueLab">¿Cuánto tiene el tanque?</span>
+      <div class="cb-tq" role="radiogroup" aria-labelledby="cbTanqueLab">
+        <label><input type="radio" name="cbTanque" value="Reserva">Reserva</label><label><input type="radio" name="cbTanque" value="1/4">1/4</label><label><input type="radio" name="cbTanque" value="1/2">1/2</label><label><input type="radio" name="cbTanque" value="3/4">3/4</label>
+      </div>
+      <p class="hint">Adjuntá la captura del error que te muestra la app de la tarjeta.</p>
+    </div>
+    <div class="field cb-sinver" id="cbSaldoWrap">
       <label class="label" for="cbSaldo">Saldo de la tarjeta</label>
       <div class="cb-saldo"><span aria-hidden="true">$</span><input class="input" id="cbSaldo" inputmode="decimal" autocomplete="off" placeholder="0,00"></div>
       <p class="hint" id="cbSaldoHint">Se completa solo al adjuntar la captura. Revisalo antes de enviar.</p>
@@ -1566,6 +1593,7 @@ body.con-nav .wrap { padding-bottom: calc(112px + env(safe-area-inset-bottom)); 
       <input class="input" id="cbObs" maxlength="200" placeholder="Ej.: tanque en reserva">
       <p class="hint" id="cbObsHint" hidden>Ayer ya pediste combustible. Contá por qué volvés a pedir (ej.: ayer no me cargaron).</p>
     </div>
+    <div class="cb-av" id="cbRaro" role="alert" hidden></div>
     <div id="cbErr" class="msg err" hidden></div>
     <button class="btn" type="submit" id="cbSend">Enviar solicitud</button>
   </form>
@@ -1574,6 +1602,10 @@ body.con-nav .wrap { padding-bottom: calc(112px + env(safe-area-inset-bottom)); 
     <h2>Solicitud enviada</h2>
     <p class="hint" id="cbMeta"></p>
     <pre class="ticket" id="cbTicket"></pre>
+    <div class="cb-av" id="cbRevisa">
+      <p id="cbRevisaTxt"></p>
+      <div class="dos"><button class="btn secondary small" type="button" id="cbCorregir">Corregir</button><button class="btn small" type="button" id="cbEstaBien">Está bien</button></div>
+    </div>
     <a class="btn wa" id="cbWa" href="https://wa.me/" target="_blank" rel="noopener">Avisar por WhatsApp</a>
     <p class="hint">Si te piden la captura por WhatsApp, adjuntala en el mismo mensaje.</p>
     <button class="btn secondary" type="button" id="cbNuevo">Hacer otra solicitud</button>
@@ -1608,6 +1640,8 @@ body.con-nav .wrap { padding-bottom: calc(112px + env(safe-area-inset-bottom)); 
       <a class="btn" id="cbXlsx" href="#" target="_blank" rel="noopener">Descargar Excel</a>
       <a class="btn secondary" id="cbSheet" href="#" target="_blank" rel="noopener">Abrir en Google Sheets</a>
     </div>
+    <div class="msg warn" id="cbLector" hidden></div>
+    <datalist id="cbPatList"></datalist>
     <div class="list" id="cbList"></div>
     <details><summary class="label" style="cursor:pointer">Patentes sin solicitud en el período</summary><p class="hint" id="cbFaltan" style="margin-top:8px"></p></details>
   </section>
@@ -2190,7 +2224,7 @@ const SIN_SENAL = "No se pudo conectar con el servidor. Revisá la señal y prob
 // Si la señal se corta a mitad de camino, la llamada no termina nunca: se corta a los 25 segundos
 // (las que suben fotos o arman Excel tienen 2 minutos). Las que solo leen se reintentan una vez.
 const SIN_RESPUESTA = "El servidor no respondió. Revisá la señal y probá de nuevo.";
-const LLAMADAS_LENTAS = ["exportarExcel", "exportarCombustible", "exportarVacaciones", "exportarJornadas", "leerSaldo", "enviarCombustible",
+const LLAMADAS_LENTAS = ["exportarExcel", "exportarCombustible", "exportarVacaciones", "exportarJornadas", "leerSaldo", "enviarCombustible", "editarCombustible",
   "subirSeguro", "descargarSeguro", "publicarAviso", "publicarJornada", "mantenimiento"];
 const LLAMADAS_REPETIBLES = ["pronostico", "misAvisos", "misPedidos", "listarPedidos", "datosCombustible", "listarCombustible", "listarPatentes",
   "listarLegajos", "listarAvisos", "datosVacaciones", "listarVacaciones", "configPush", "configAvisosCierre", "datosJornadas", "resumenMenu", "tinoDatos", "tinoCaptura", "tinoPanel", "presentesHoy", "supDatos", "misControles", "supFoto", "ausMios", "ausAdmin", "ausFoto", "ausEnviarCorreo"];
@@ -3949,7 +3983,7 @@ function logout() {
     (tk ? llamarServidor("quitarCelular", [cred, tk]).catch(() => {}) : Promise.resolve())
       .then(() => (conSesion ? llamarServidor("salir", [cred]) : null)).catch(() => {});
   }
-  me = null; lastSent = null; cbLast = null; pzAvisos = []; pzAvisosT = 0; pzEspera = false;
+  me = null; lastSent = null; cbLast = null; cbEdit = ""; pzAvisos = []; pzAvisosT = 0; pzEspera = false;
   cbDatos = { misPatentes: [], todas: [], pidioAyer: false, mias: [] };
   resetComb();
   store.set("pm_legajo", null);
@@ -4083,6 +4117,11 @@ function parseMonto(v) {
   const n = Number(s);
   return Number.isFinite(n) && n >= 0 ? Math.round(n * 100) / 100 : null;
 }
+// Las mismas cuentas están en el servidor (saldoRaro_ y pareceTarjeta_)
+const cbSaldoRaro = (n) => n != null && (n >= 100000 || (n >= 20000 && Math.abs(n - Math.round(n)) < 0.001));
+const cbTarjeta = (t) => /(?:\d[ .-]?){15,19}/.test(String(t || ""));
+const CB_MSJ_TARJETA = "En Observaciones hay un número que parece de tarjeta. Por seguridad, borralo.";
+const cbSaldoTxt = (s) => s.tanque ? `Sin ver el saldo, tanque ${s.tanque}` : fmtMonto(s.saldo);
 const normPat = (p) => String(p || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
 const vtvToIso = (v) => { const m = /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/.exec(v || ""); return m ? `${m[3]}-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}` : ""; };
 function vtvDias(vtv) {
@@ -4138,6 +4177,7 @@ function renderPlate() {
       : "Todavía no hay patentes cargadas. Escribí la patente del vehículo que usás.";
   }
   renderVtv();
+  $("cbYaHoy").hidden = !cbDeHoy();
   const req = cbDatos.pidioAyer;
   $("cbObsLabel").innerHTML = req ? 'Observaciones <span class="req">(obligatoria)</span>' : "Observaciones (opcional)";
   $("cbObsHint").hidden = !req;
@@ -4145,12 +4185,27 @@ function renderPlate() {
 }
 $("cbPatSel").addEventListener("change", () => { $("cbPatenteTxt").textContent = $("cbPatSel").value || "Elegí"; });
 $("cbPatLibre").addEventListener("input", () => { $("cbPatenteTxt").textContent = normPat($("cbPatLibre").value) || "Sin patente"; });
+// La última solicitud propia de hoy (para ofrecer corregirla en vez de cargar otra)
+function cbDeHoy() { return (cbDatos.mias || []).find((s) => s.dia === hoyAR()); }
+// "No puedo ver el saldo": en lugar del monto pide cuánto tiene el tanque
+function pintarSinVer() {
+  const x = $("cbSinVer").checked;
+  $("cbSaldoWrap").hidden = x; $("cbTanqueWrap").hidden = !x;
+  $("cbFotoTit").textContent = x ? "Adjuntá la captura del error" : "Adjuntá la captura del saldo";
+  $("cbRaro").hidden = true; $("cbErr").hidden = true;
+}
+$("cbSinVer").addEventListener("change", () => {
+  pintarSinVer();
+  if (!$("cbSinVer").checked && cbFotoData && !$("cbSaldo").value) leerSaldoFoto();
+});
+$("cbSaldo").addEventListener("input", () => { $("cbRaro").hidden = true; });
 function resetComb() {
   $("vComb").reset();
   $("cbErr").hidden = true;
   cbFotoData = ""; cbSaldoLeido = null; cbLectura++;
   $("cbFotoImg").hidden = true; $("cbFotoImg").removeAttribute("src");
   $("cbFotoVacia").hidden = false;
+  pintarSinVer();
   $("cbSaldoHint").textContent = "Se completa solo al adjuntar la captura. Revisalo antes de enviar.";
   if (me) renderPlate();
 }
@@ -4179,7 +4234,7 @@ async function cargarCbDatos() {
   try {
     cbDatos = await call("datosCombustible", me.legajo);
     renderPlate();
-    pintarCbMios();
+    if (!(cbEdit && !cbEditAdmin)) pintarCbMios(); // si está corrigiendo una, no se le borra lo escrito
   } catch (ex) { $("cbMiosList").innerHTML = `<p class="hint">${esc(errText(ex))}</p>`; }
 }
 // La foto se achica en el celular (máx. 1600 px) para que suba rápido y ocupe poco en el Drive
@@ -4198,7 +4253,7 @@ $("cbFoto").addEventListener("change", async () => {
     cbFotoData = c.toDataURL("image/jpeg", 0.8);
     $("cbFotoImg").src = cbFotoData; $("cbFotoImg").hidden = false; $("cbFotoVacia").hidden = true;
     $("cbErr").hidden = true;
-    leerSaldoFoto();
+    if (!$("cbSinVer").checked) leerSaldoFoto();
   } catch {
     cbFotoData = "";
     $("cbErr").textContent = "No se pudo leer la foto. Probá con otra."; $("cbErr").hidden = false;
@@ -4206,29 +4261,59 @@ $("cbFoto").addEventListener("change", async () => {
 });
 function cbWaText(s) {
   return ["*SOLICITUD DE COMBUSTIBLE*", `Técnico: ${s.nombre}`, `Patente: *${s.patente}*`, `Fecha: ${fmtFecha(s.fecha)}`,
-    `Saldo: *${fmtMonto(s.saldo)}*`, s.obs ? `Obs.: ${String(s.obs).replace(/[*\r\n]+/g, " ")}` : ""].filter(Boolean).join("\n");
+    `Saldo: *${cbSaldoTxt(s)}*`, s.obs ? `Obs.: ${String(s.obs).replace(/[*\r\n]+/g, " ")}` : ""].filter(Boolean).join("\n");
 }
-$("vComb").addEventListener("submit", async (e) => {
-  e.preventDefault();
+// Lo que se ve después de enviar (o de corregir la que se acaba de enviar)
+function pintarCbEnviada(s) {
+  $("cbTicket").textContent = cbWaText(s).replace(/\*/g, "");
+  $("cbWa").href = "https:\/\/wa.me/?text=" + encodeURIComponent(cbWaText(s));
+  $("cbMeta").textContent = `Enviada el ${fmtFecha(s.fecha)}${s.editado ? " (corregida)" : ""}`;
+  $("cbRevisaTxt").innerHTML = `<b>¿Coincide con tu captura?</b> ${me.adminComb ? "Si no, corregila." : "Podés corregirla hasta las 8:29."}`;
+}
+$("cbEstaBien").addEventListener("click", () => { $("cbRevisa").hidden = true; });
+$("cbCorregir").addEventListener("click", () => { if (cbLast) abrirCbEdit(cbLast.id); });
+$("cbYaHoyBtn").addEventListener("click", () => { const s = cbDeHoy(); if (s) abrirCbEdit(s.id); });
+$("vComb").addEventListener("submit", (e) => { e.preventDefault(); enviarComb(false); });
+$("cbRaro").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-cbraro]"); if (!b) return;
+  $("cbRaro").hidden = true;
+  if (b.dataset.cbraro === "igual") { enviarComb(true); return; }
+  if (b.dataset.cbraro === "coma") { $("cbSaldo").value = montoInput(parseMonto($("cbSaldo").value) / 100); enviarComb(true); return; }
+  $("cbSaldo").value = ""; $("cbSaldo").focus();
+});
+async function enviarComb(confirmado) {
+  if ($("cbSend").disabled) return;
   const err = $("cbErr");
   err.hidden = true;
   const fallo = (t, el) => { err.textContent = t; err.hidden = false; if (el) el.focus(); };
   if (motivoCierre("combustible")) { show(combView(), "vCombMios"); window.scrollTo(0, 0); return; }
   const mias = cbDatos.misPatentes;
   const patente = mias.length === 1 ? mias[0].patente : cbDatos.todas.length ? $("cbPatSel").value : normPat($("cbPatLibre").value);
-  const saldo = parseMonto($("cbSaldo").value);
+  const sinVer = $("cbSinVer").checked;
+  const tanque = sinVer ? (document.querySelector('input[name="cbTanque"]:checked') || {}).value || "" : "";
+  const saldo = sinVer ? null : parseMonto($("cbSaldo").value);
   const obs = $("cbObs").value.trim();
   if (!/^[A-Z0-9]{6,9}$/.test(patente || "")) return fallo("Elegí la patente del vehículo.", cbDatos.todas.length ? $("cbPatSel") : $("cbPatLibre"));
-  if (!cbFotoData) return fallo("Falta la captura del saldo.");
-  if (saldo == null) return fallo("Escribí el saldo de la tarjeta (ej.: 730,34).", $("cbSaldo"));
+  if (!cbFotoData) return fallo(sinVer ? "Falta la captura del error." : "Falta la captura del saldo.");
+  if (sinVer && !tanque) return fallo("Elegí cuánto tiene el tanque.");
+  if (!sinVer && saldo == null) return fallo("Escribí el saldo de la tarjeta (ej.: 730,34).", $("cbSaldo"));
   if (cbDatos.pidioAyer && obs.length < 5) return fallo("Ayer ya pediste combustible: contá en Observaciones por qué volvés a pedir (ej.: ayer no me cargaron).", $("cbObs"));
+  if (cbTarjeta(obs)) return fallo(CB_MSJ_TARJETA, $("cbObs"));
+  if (!confirmado && cbSaldoRaro(saldo)) {
+    const entero = Math.abs(saldo - Math.round(saldo)) < 0.001;
+    $("cbRaro").innerHTML = `<p><b>Revisá el saldo.</b> Escribiste <b>${esc(fmtMonto(saldo))}</b>${entero ? ". ¿Te faltó la coma de los centavos?" : ", es un monto muy alto."}</p>
+      <div class="dos">${entero ? `<button class="btn small" type="button" data-cbraro="coma">Es ${esc(fmtMonto(saldo / 100))}, enviar</button>` : ""}<button class="btn secondary small" type="button" data-cbraro="otra">Lo escribo de nuevo</button><button class="btn secondary small" type="button" data-cbraro="igual">Está bien así, enviar</button></div>`;
+    $("cbRaro").hidden = false; $("cbRaro").scrollIntoView({ block: "center" });
+    return;
+  }
   $("cbSend").disabled = true; $("cbSend").textContent = "Enviando…";
   try {
-    const s = await call("enviarCombustible", me.legajo, { patente, saldo, saldoLeido: cbSaldoLeido, obs, foto: cbFotoData });
-    cbLast = s;
-    $("cbTicket").textContent = cbWaText(s).replace(/\*/g, "");
-    $("cbWa").href = "https:\/\/wa.me/?text=" + encodeURIComponent(cbWaText(s));
-    $("cbMeta").textContent = `Enviada el ${fmtFecha(s.fecha)}.`;
+    const s = await call("enviarCombustible", me.legajo, { patente, saldo, tanque, saldoLeido: sinVer ? null : cbSaldoLeido, obs, foto: cbFotoData });
+    cbLast = s; cbEdit = "";
+    $("cbRevisa").hidden = false;
+    pintarCbEnviada(s);
+    cbDatos.mias = [s].concat(cbDatos.mias || []).slice(0, 5);
+    pintarCbMios();
     resetComb();
     show("vCombEnviado", "vCombMios");
     window.scrollTo(0, 0);
@@ -4238,7 +4323,7 @@ $("vComb").addEventListener("submit", async (e) => {
     if (cierre) { pintarCerrado(cierre === "FUERA_DE_HORARIO" ? "HORARIO" : cierre, "combustible"); show("vCerrado", "vCombMios"); window.scrollTo(0, 0); }
     else fallo(errText(ex));
   } finally { $("cbSend").disabled = false; $("cbSend").textContent = "Enviar solicitud"; }
-});
+}
 $("cbNuevo").addEventListener("click", () => { cbLast = null; resetComb(); show(combView(), "vCombMios"); window.scrollTo(0, 0); });
 
 // Las fotos se borran del Drive todos los días a las 23 h: las de días anteriores ya no existen
@@ -4247,24 +4332,88 @@ function fotoBorrada(s) {
   return s.dia < hoyAR() || h >= 23;
 }
 // Fila de una solicitud: miniatura de la foto (abre la foto completa), patente, saldo y avisos
+// Corregir: el super admin, cualquiera; el técnico, la suya de hoy y hasta el cierre
+let cbEdit = "", cbEditAdmin = false; // id de la solicitud abierta para corregir, y en qué lista
+function puedeCorregir(s) { return !!me && s.legajo === me.legajo && s.dia === hoyAR() && !motivoCierre("combustible"); }
+function abrirCbEdit(id, admin) {
+  cbEdit = id; cbEditAdmin = !!admin;
+  if (admin) pintarComb(); else pintarCbMios();
+  const f = document.querySelector(`#${admin ? "cbList" : "cbMiosList"} .cb-ed`);
+  if (f) { f.scrollIntoView({ block: "center" }); f.querySelector("[name=saldo]").focus({ preventScroll: true }); }
+}
+function cbEditHtml(s) {
+  return `<form class="cb-ed" data-cbform="${esc(s.id)}" autocomplete="off">
+    <label class="field"><span class="label">Patente</span><input class="input mono" name="patente" maxlength="10" autocapitalize="characters" list="cbPatList" value="${esc(s.patente)}"></label>
+    <label class="field"><span class="label">Saldo de la tarjeta</span><input class="input mono" name="saldo" inputmode="decimal" value="${s.saldo == null ? "" : esc(montoInput(s.saldo))}">${s.tanque ? `<span class="hint">Se envió sin ver el saldo. Dejalo vacío si sigue sin verse.</span>` : ""}</label>
+    <label class="field"><span class="label">Observaciones</span><input class="input" name="obs" maxlength="200" value="${esc(s.obs)}"></label>
+    <div class="msg err" hidden></div>
+    <div class="dos"><button class="btn secondary small" type="button" data-cbcancel>Cancelar</button><button class="btn small" type="submit">Guardar</button></div>
+  </form>`;
+}
+async function guardarCbEdit(e, admin) {
+  const f = e.target.closest("[data-cbform]"); if (!f) return;
+  e.preventDefault();
+  const err = f.querySelector(".msg"), btn = f.querySelector("[type=submit]"), id = f.dataset.cbform;
+  const s = (admin ? cbAdmin.sols : cbDatos.mias).find((x) => x.id === id) || {};
+  const el = (n) => f.querySelector(`[name=${n}]`);
+  const fallo = (t, c) => { err.textContent = t; err.hidden = false; btn.textContent = "Guardar"; delete btn.dataset.ok; if (c) c.focus(); };
+  err.hidden = true;
+  const patente = normPat(el("patente").value), txt = el("saldo").value.trim(), saldo = parseMonto(txt), obs = el("obs").value.trim();
+  if (!/^[A-Z0-9]{6,9}$/.test(patente)) return fallo("Revisá la patente (solo letras y números).", el("patente"));
+  if (saldo == null && !(s.tanque && !txt)) return fallo("Escribí el saldo de la tarjeta (ej.: 730,34).", el("saldo"));
+  if (cbTarjeta(obs)) return fallo(CB_MSJ_TARJETA, el("obs"));
+  // Si el saldo nuevo es raro, pide un segundo toque
+  if (cbSaldoRaro(saldo) && saldo !== s.saldo && btn.dataset.ok !== String(saldo)) {
+    fallo(`Revisá el saldo: escribiste ${fmtMonto(saldo)}. Si está bien, tocá Guardar igual.`);
+    btn.dataset.ok = String(saldo); btn.textContent = "Guardar igual"; return;
+  }
+  btn.disabled = true; btn.textContent = "Guardando…";
+  try {
+    const n = await call("editarCombustible", me.legajo, id, { patente, saldo, obs });
+    cbEdit = "";
+    // El nombre del asignado solo viene en la lista; si cambió la patente, se busca entre las cargadas
+    const p = cbAdmin.patentes.find((x) => x.patente === n.patente);
+    n.nombreAsignado = n.asignado === s.asignado ? s.nombreAsignado : p ? p.nombre : n.asignado ? "legajo " + n.asignado : "nadie";
+    const cambia = (l) => (l || []).map((x) => (x.id === id ? n : x));
+    cbAdmin.sols = cambia(cbAdmin.sols); cbDatos.mias = cambia(cbDatos.mias);
+    if (cbLast && cbLast.id === id) { cbLast = n; pintarCbEnviada(n); }
+    if (admin) pintarComb(); else pintarCbMios();
+  } catch (ex) { btn.disabled = false; fallo(errText(ex)); }
+}
+[["cbList", true], ["cbMiosList", false]].forEach(([l, admin]) => {
+  $(l).addEventListener("submit", (e) => guardarCbEdit(e, admin));
+  $(l).addEventListener("click", (e) => {
+    const b = e.target.closest("[data-cbedit]");
+    if (b) { abrirCbEdit(b.dataset.cbedit, admin); return; }
+    if (e.target.closest("[data-cbcancel]")) { cbEdit = ""; if (admin) pintarComb(); else pintarCbMios(); }
+  });
+});
 function combRow(s, admin) {
   const thumb = s.fotoId ? `https:\/\/drive.google.com/thumbnail?id=${encodeURIComponent(s.fotoId)}&sz=w200` : "";
   const tags = [];
   if (s.alerta) tags.push(`<div class="d"><span class="tag">Alerta</span> Patente asignada a ${esc(s.nombreAsignado || (s.asignado ? "legajo " + s.asignado : "nadie"))}</div>`);
   if (s.consecutivo) tags.push(`<div class="d"><span class="tag info">2 días seguidos</span></div>`);
   if (s.corregido) tags.push(`<div class="d"><span class="tag info">Saldo corregido</span> En la foto se leyó ${esc(fmtMonto(s.saldoLeido))}</div>`);
+  if (s.revisar) tags.push(`<div class="d"><span class="tag info">Saldo a revisar</span></div>`);
+  if (s.tanque) tags.push(`<div class="d"><span class="tag info">Sin ver el saldo</span> Tanque: ${esc(s.tanque)}</div>`);
+  if (s.editado) tags.push(`<div class="d"><span class="tag info">Corregido</span> por ${esc(s.editadoPor)}, ${fmtFecha(s.editado)}${s.antes ? `<div class="cb-antes">${esc(s.antes)}</div>` : ""}</div>`);
+  const abierta = cbEdit === s.id && cbEditAdmin === !!admin;
+  const edita = !abierta && (admin ? me.super : puedeCorregir(s)) ? `<button class="btn secondary small" type="button" data-cbedit="${esc(s.id)}">${admin ? "Editar" : "Corregir"}</button>` : "";
   return `<div class="cb-sol ${s.alerta ? "alerta" : ""}">
     ${fotoBorrada(s) ? `<span class="cb-thumb borrada">Foto borrada</span>` : s.foto ? `<a class="cb-thumb" href="${esc(s.foto)}" target="_blank" rel="noopener" aria-label="Ver foto del saldo">${thumb ? `<img src="${esc(thumb)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ""}</a>` : `<span class="cb-thumb"></span>`}
     <div><div class="t"><span class="mono">${esc(s.patente)}</span> · ${esc(s.nombre)}</div>
-      <div class="d">${fmtFecha(s.fecha)} · Saldo <span class="m">${esc(fmtMonto(s.saldo))}</span>${s.obs ? " · " + esc(s.obs) : ""}</div>${tags.join("")}</div>
-    ${admin ? `<button class="btn danger small" type="button" data-cbdel="${esc(s.id)}">Eliminar</button>` : "<span></span>"}
+      <div class="d">${fmtFecha(s.fecha)}${s.tanque ? "" : ` · Saldo <span class="m">${esc(fmtMonto(s.saldo))}</span>`}${s.obs ? " · " + esc(s.obs) : ""}</div>${tags.join("")}</div>
+    <div class="cb-acc">${edita}${admin ? `<button class="btn danger small" type="button" data-cbdel="${esc(s.id)}">Eliminar</button>` : ""}</div>
+    ${abierta ? cbEditHtml(s) : ""}
   </div>`;
 }
 function pintarCbMios() {
   const mias = cbDatos.mias || [];
+  if (me) $("cbYaHoy").hidden = !cbDeHoy();
+  $("cbPatList").innerHTML = (cbDatos.todas || []).map((p) => `<option value="${esc(p)}"></option>`).join("");
   $("cbMiosList").innerHTML = mias.length ? mias.map((s) => combRow(s, false)).join("") : `<p class="hint">Todavía no enviaste solicitudes.</p>`;
 }
-const conAviso = (s) => s.alerta || s.consecutivo || s.corregido;
+const conAviso = (s) => s.alerta || s.consecutivo || s.corregido || s.revisar || !!s.tanque;
 function pintarComb() {
   const { sols, patentes } = cbAdmin;
   const lista = $("cbTipo").value ? sols.filter(conAviso) : sols;
@@ -4276,6 +4425,9 @@ function pintarComb() {
   $("cbFaltan").textContent = !patentes.length ? "Todavía no hay patentes cargadas." : faltan.length ? faltan.map((p) => `${p.patente} (${p.nombre})`).join(" · ") : "Todas las patentes tienen solicitud.";
   $("cbCount").textContent = `${lista.length} solicitud${lista.length === 1 ? "" : "es"}`;
   $("cbExport").disabled = !sols.length;
+  $("cbLector").hidden = !cbAdmin.lector;
+  $("cbLector").textContent = cbAdmin.lector ? `La lectura automática del saldo no está funcionando y los técnicos lo escriben a mano. Motivo: ${cbAdmin.lector}` : "";
+  $("cbPatList").innerHTML = patentes.map((p) => `<option value="${esc(p.patente)}"></option>`).join("");
   $("cbList").innerHTML = lista.length ? lista.map((s) => combRow(s, true)).join("") : `<p class="hint">No hay solicitudes en este período. Cuando un técnico pida combustible aparece acá.</p>`;
 }
 async function cargarComb() {
@@ -4283,6 +4435,7 @@ async function cargarComb() {
   $("cbCount").textContent = "Cargando…";
   $("cbExportLinks").hidden = true; $("cbExportMsg").hidden = true;
   try {
+    cbEdit = "";
     cbAdmin = await call("listarCombustible", me.legajo, $("cbDesde").value, $("cbHasta").value);
     pintarComb();
   } catch (ex) { $("cbCount").textContent = errText(ex); }
@@ -5417,7 +5570,7 @@ show("vLogin");
 })();
 
 // ---------- App instalable (solo en la versión de GitHub): instalar y avisar versiones nuevas ----------
-const VERSION = "20261222-7d26114c"; // lo completa armar-app.ps1 al publicar
+const VERSION = "20261223-663a6432"; // lo completa armar-app.ps1 al publicar
 const aviso = { el: $("appAviso"), txt: $("appAvisoTxt"), btn: $("appAvisoBtn"), accion: null, tipo: "" };
 function mostrarAviso(tipo, texto, boton, accion) {
   if (aviso.tipo === "version" && !aviso.el.hidden && tipo !== "version") return; // la versión nueva tiene prioridad

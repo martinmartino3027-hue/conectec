@@ -7,7 +7,7 @@
 <title>CONECTEC APP</title>
 <!-- App instalable (solo tiene efecto en la versión de GitHub) -->
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#0a131d">
+<meta name="theme-color" content="#081528">
 <link rel="icon" type="image/png" href="favicon-32-v2.png">
 <link rel="apple-touch-icon" href="apple-touch-icon-v2.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -15,7 +15,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="CONECTEC">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Red+Hat+Display:wght@500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap">
 <style>
 /* Layout: una columna angosta tipo planilla de campo; barra superior fija con el técnico logueado */
 :root {
@@ -797,15 +797,6 @@ body.inicio {
   --return: #f59e0b; --return-soft: rgba(245, 158, 11, .14); --pulse: #22d3ee; --pulse-track: #3d5566;
   background: radial-gradient(120% 70% at 50% 0%, #0f3946 0%, #071017 60%) fixed #071017; color-scheme: dark;
 }
-.fibras { display: none; position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; opacity: .55; }
-body.inicio .fibras { display: block; }
-.fibras path { fill: none; stroke: #22d3ee; stroke-width: 2; stroke-linecap: round; stroke-dasharray: 70 400; filter: drop-shadow(0 0 4px #22d3ee); }
-.fibras path:nth-child(2) { stroke: #3b82f6; filter: drop-shadow(0 0 4px #3b82f6); }
-@media (prefers-reduced-motion: no-preference) {
-  .fibras path { animation: corre 3.4s linear infinite; }
-  .fibras path:nth-child(2) { animation-delay: -1.1s; } .fibras path:nth-child(3) { animation-delay: -2.2s; }
-}
-@keyframes corre { to { stroke-dashoffset: -470; } }
 body.inicio .bar { background: rgba(7, 13, 20, .7); color: var(--ink); border-bottom: 1px solid var(--line); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
 body.inicio .bar .brand::before { content: ""; display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #22d3ee; box-shadow: 0 0 10px #22d3ee; margin-right: 8px; vertical-align: middle; }
 body.inicio .wrap { position: relative; z-index: 1; }
@@ -1255,9 +1246,160 @@ body.con-nav .wrap { padding-bottom: calc(112px + env(safe-area-inset-bottom)); 
 .tp-tag.vi { background: var(--line); color: var(--muted); }
 .tino-visor { position: fixed; inset: 0; z-index: 70; background: rgba(0,0,0,.92); display: flex; align-items: center; justify-content: center; padding: 12px; cursor: zoom-out; }
 .tino-visor img { max-width: 100%; max-height: 100%; border-radius: 8px; }
+/* ---------- Diseño "Fibra" (toda la app) ---------- */
+body.fb {
+  --bg: #081528; --surface: #10233f; --ink: #edf4fd; --muted: #93abc9; --line: #213a5e;
+  --accent: #2bd4f0; --accent-ink: #04182b; --accent-soft: #154263; --return: #ffc46b; --return-soft: rgba(255, 196, 107, .13);
+  --danger: #ff9d92; --ok: #4fe0a4; --pulse: #22c3e3; --pulse-track: #4d586b;
+  --font-display: "Red Hat Display", "Segoe UI", Roboto, Arial, sans-serif; --font-body: "Red Hat Display", "Segoe UI", Roboto, Arial, sans-serif;
+  background: #081528; color-scheme: dark;
+}
+body.fb .bar { background: #081528; color: var(--ink); border-bottom: 0; backdrop-filter: none; -webkit-backdrop-filter: none; }
+body.fb.inicio #whoName { display: none; }
+body.fb .btn-ghost { border-color: #2f4f7c; border-radius: 10px; }
+body.fb .panel { border: 0; border-radius: 20px; backdrop-filter: none; -webkit-backdrop-filter: none; }
+body.fb .input { border-radius: 14px; background: #0b1b33; }
+body.fb .btn { border-radius: 14px; min-height: 50px; font-weight: 700; box-shadow: none; }
+body.fb .btn:not(.wa):not(.secondary):not(.danger) { background: var(--accent); color: var(--accent-ink); }
+body.fb .btn.small { min-height: 38px; border-radius: 11px; }
+body.fb .btn.secondary { background: #17355e; border-color: transparent; }
+body.fb .tab[aria-selected="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+body.fb .pc-side { background: #0c1c34; border-right: 0; }
+/* Haz de fibra */
+.fb-haz { pointer-events: none; }
+.fb-haz svg { display: block; width: 100%; height: 100%; }
+.fb-haz path { fill: none; }
+.fb-haz .hilo { stroke-dasharray: 100; }
+.fb-haz .luz { stroke-linecap: round; stroke-dasharray: var(--a) 300px; stroke-dashoffset: var(--a); }
+.login .fb-haz { height: 210px; margin: -7vh -16px -40px; }
+body.fb .login { gap: 24px; padding-top: 7vh; }
+/* Menú */
+body.fb .m-tab-tit { font-family: var(--font-display); font-weight: 800; }
+body.fb.inicio .menu-top { padding: 0; border: 0; border-radius: 0; background: none; z-index: 6; }
+body.fb .menu-izq { min-width: 0; display: grid; gap: 5px; }
+body.fb .menu-hi { font-size: .95rem; }
+body.fb.inicio .menu-hi b { font-family: var(--font-display); font-size: 1.25rem; line-height: 1.15; font-weight: 700; overflow-wrap: anywhere; }
+body.fb .pres-chip { background: none; border: 0; padding: 0; color: var(--muted); }
+body.fb .clima-pop { background: #10233f; border-color: #2a4468; }
+.fb-prox { position: relative; margin: -14px -16px 0; padding: 128px 16px 6px; overflow: hidden; }
+.fb-prox .fb-haz { position: absolute; inset: -6px 0 auto; height: 230px; }
+.fb-prox:not(.nada) .fb-haz { top: -22px; }
+.fb-prox.nada { padding: 0; height: 92px; }
+.fb-prox.nada .fb-haz { transform: scaleY(.42); transform-origin: top; }
+.fb-prox-in { position: relative; display: grid; gap: 6px; }
+.fb-prox-in h2 { font-size: 1.85rem; line-height: 1.1; font-weight: 800; letter-spacing: -.02em; }
+.fb-prox-in p { margin: 0 0 8px; color: #c3d5ec; }
+.fb-prox-in p b { color: var(--return); white-space: nowrap; }
+body.fb .apps-tit { font-size: .95rem; letter-spacing: 0; text-transform: none; color: var(--ink); }
+body.fb .app-card, body.fb .pc-pick { border: 0; border-radius: 18px; backdrop-filter: none; -webkit-backdrop-filter: none; box-shadow: inset 0 1px 0 #24446f; }
+body.fb .app-card:hover { background: #142b4c; }
+body.fb .app-card .ic, body.fb.inicio .app-card .ic { box-shadow: none; }
+body.fb .apps-sec .app-card:not(.ancha) .ic, body.fb .pc-grid .app-card .ic { background: none; width: 28px; height: 28px; }
+body.fb .apps-sec .app-card .ic svg { width: 27px; height: 27px; }
+body.fb .apps-sec .app-card { min-height: 116px; }
+body.fb .apps-sec .app-card.ancha { min-height: 0; }
+body.fb .notif-card { border: 0; background: #17355e; }
+/* Barra de abajo: suelta, con TINO asomado */
+body.fb .m-nav { bottom: calc(12px + env(safe-area-inset-bottom)); width: calc(100% - 24px); max-width: 560px; height: 68px; padding: 0; border: 0; border-radius: 24px; background: #142b4c; box-shadow: inset 0 1px 0 #2b4d7c, 0 14px 30px #030a16; backdrop-filter: none; -webkit-backdrop-filter: none; }
+body.fb .m-nav button { color: var(--muted); }
+body.fb .m-nav button.on { color: #fff; }
+body.fb .m-nav button.on::before { display: none; }
+body.fb .m-punto { border-color: #142b4c; }
+body.fb #vMenu .tino-fab i { border-color: #142b4c; }
+body.fb.con-nav:not(.pc-on) #vMenu .tino-fab-w { bottom: calc(30px + env(safe-area-inset-bottom)); }
+@media (max-width: 1023px) { body.fb.con-nav #vMenu .tino-fab-w { bottom: calc(30px + env(safe-area-inset-bottom)); } }
+/* Combustible: patente, captura y saldo en una tarjeta */
+body.fb .cb-patente { background: #fff; color: #101828; border: 2px solid #1b2433; border-top: 8px solid #2157c4; border-radius: 7px; padding: 2px 11px 3px; font-family: var(--font-display); font-weight: 700; font-size: 1.2rem; letter-spacing: .06em; }
+body.fb #vComb { background: none; padding: 0; }
+.fb-cap { display: grid; gap: 14px; }
+.fb-ver, .fb-cap .fb-haz, .fb-lee { display: none; }
+body.fb .cb-drop { min-height: 190px; border-color: #3b5f91; border-radius: 20px; background: #0c1c34; }
+body.fb .fb-cap:has(#cbFotoImg:not([hidden])) { position: relative; overflow: hidden; background: var(--surface); border-radius: 22px; padding: 16px 16px 62px; }
+body.fb .fb-cap:has(#cbFotoImg:not([hidden])) .cb-drop { padding: 0; min-height: 0; border: 0; border-radius: 12px; }
+body.fb .fb-cap:has(#cbFotoImg:not([hidden])):not(.grande) { grid-template-columns: 116px minmax(0, 1fr); align-items: center; }
+body.fb .fb-cap:not(.grande) .cb-preview { max-height: 190px; }
+body.fb .fb-cap:has(#cbFotoImg:not([hidden])) .fb-ver { display: block; position: relative; z-index: 1; grid-column: 1 / -1; justify-self: start; border: 0; background: none; padding: 6px 0; color: var(--accent); font: inherit; font-size: .9rem; font-weight: 700; cursor: pointer; }
+body.fb .fb-cap:has(#cbFotoImg:not([hidden])) .fb-haz { display: block; position: absolute; left: 0; right: 0; bottom: 0; height: 120px; opacity: .8; -webkit-mask: linear-gradient(90deg, transparent 20%, #000 75%); mask: linear-gradient(90deg, transparent 20%, #000 75%); }
+body.fb .fb-cap > .cb-drop, body.fb .fb-cap > .field { position: relative; z-index: 1; }
+body.fb .cb-saldo input { font-family: var(--font-display); font-weight: 800; font-size: 1.5rem; padding-inline: 10px; }
+body.fb .fb-cap.leyendo .fb-lee { display: block; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--accent); box-shadow: 0 0 12px 3px rgba(43, 212, 240, .7); }
+body.fb .ticket { background: #0b1b33; border-radius: 14px; }
+/* Mi mes */
+.fb-mes { display: grid; gap: 12px; }
+.fb-tot { display: flex; align-items: flex-end; gap: 12px; }
+.fb-tot > b { font-size: 4.6rem; line-height: .82; font-weight: 800; letter-spacing: -.05em; }
+.fb-tot strong, .fb-tot small { display: block; } .fb-tot small { color: var(--muted); }
+.fb-mes .hint { margin: 4px 0 0; }
+.fb-cal { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; text-align: center; }
+.fb-cal i { font-style: normal; font-size: .78rem; color: var(--muted); }
+.fb-cal div { min-height: 46px; border-radius: 10px; background: #0d1d35; color: #7d95b5; font-size: .72rem; padding-top: 4px; }
+.fb-cal b { display: block; font-size: 1.05rem; line-height: 1.15; }
+.fb-cal .w2 { background: #14304f; color: #cfe6f7; } .fb-cal .w3 { background: #154263; color: #d5f5fc; } .fb-cal .w4 { background: #176484; color: #eafcff; } .fb-cal .w5 { background: #2bd4f0; color: #04182b; }
+.fb-cal .ot { background: #1a2b47; color: #b5c7e0; }
+.fb-cal .au { box-shadow: inset 0 0 0 2px #ff8f86; color: #ffb5af; }
+.fb-cal .hy { box-shadow: inset 0 0 0 2px #edf4fd; }
+.fb-pie { display: flex; gap: 20px; margin: 0; color: var(--muted); } .fb-pie b { color: var(--ink); } .fb-pie .au b { color: #ffb5af; }
+@media (min-width: 1024px) { body.fb.pc-on .fb-prox { margin: 0; padding: 22px 0; } body.fb.pc-on .fb-prox .fb-haz { left: auto; top: -30px; width: 440px; height: 250px; -webkit-mask: linear-gradient(90deg, transparent, #000 45%); mask: linear-gradient(90deg, transparent, #000 45%); } body.fb.pc-on .fb-prox.nada { padding: 0; height: 70px; } body.fb.pc-on .fb-prox-in .btn { justify-self: start; min-width: 240px; } .fb-mes { max-width: 520px; } }
+/* Fibra en el resto de las pantallas */
+body.fb { --yellow: #0b1b33; }
+body.fb .label, body.fb .mat th, body.fb .pres-sub, body.fb .sup-tit, body.fb .sup-grupo, body.fb th { text-transform: none; letter-spacing: 0; font-size: .85rem; }
+body.fb .sup-tit, body.fb .sup-grupo { color: var(--ink); font-size: .95rem; font-weight: 700; }
+body.fb .mono, body.fb .cd, body.fb .ct-ped b, body.fb .num { font-family: var(--font-body); font-variant-numeric: tabular-nums; }
+body.fb textarea.input { font-family: var(--font-body); }
+body.fb:not(.inicio) .bar-in { flex-wrap: nowrap; }
+body.fb:not(.inicio) .brand { flex: 1; min-width: 0; line-height: 1.15; }
+@media (max-width: 1023px) { body.fb:not(.inicio) #whoName, body.fb:not(.inicio) #whoLeg { display: none; } body.fb:not(.inicio) .brand { font-size: 1.02rem; letter-spacing: .02em; } }
+/* Recuadros internos: un tono, sin borde */
+body.fb :is(.ped, .fer-card, .sup-card, .pres-fila, .pst-box, .pre-kpi, .vac-per, .ct-cnt div, .ct-ped, .ct-eq, .aus-card, .sup-dia) { border-color: transparent; background: #0b1b33; border-radius: 14px; }
+body.fb .aus-card.adm { border-left-width: 4px; }
+body.fb .aus-card.adm.pend { border-left-color: #ffc46b; } body.fb .aus-card.adm.sin { border-left-color: #93abc9; } body.fb .aus-card.adm.esta { border-left-color: #ffc46b; } body.fb .aus-card.adm.aus { border-left-color: #4fe0a4; }
+body.fb :is(.zona span, .vac-bloques button, .ct-tipos button, .vac-nav button, .num) { background: #0b1b33; border-color: #2a4a77; border-radius: 12px; }
+body.fb .zona input:checked + span { background: var(--accent); border-color: var(--accent); }
+body.fb :is(.ct-tipos button[aria-checked="true"], .vac-bloques button[aria-pressed="true"]) { background: var(--accent-soft); border-color: var(--accent); }
+body.fb .num.ret { border-color: #8d7146; background: var(--return-soft); }
+body.fb .ct-sa { background: #0b1b33; border-radius: 14px; } body.fb .ct-sa .input { background: transparent; }
+body.fb .pres-modo { border: 0; background: #0b1b33; border-radius: 14px; } body.fb .pres-modo button { border-radius: 11px; }
+body.fb .tecnico { background: none; }
+/* Croquis: los campos que van en amarillo en la planilla llevan una marca, no un fondo */
+body.fb #vCroquis .input.y { box-shadow: inset 4px 0 0 #ffd84d; }
+/* Cliente ausente: cada respuesta con su color */
+body.fb #vAusAdmin .btn.aus-b.esta { background: rgba(255, 196, 107, .16); color: #ffc46b; border: 1px solid rgba(255, 196, 107, .5); }
+body.fb #vAusAdmin .btn.aus-b.aus { background: rgba(79, 224, 164, .14); color: #4fe0a4; border: 1px solid rgba(79, 224, 164, .45); }
+body.fb .btn.aus-wa { background: #25d366; color: #05351a; }
+body.fb .aus-reloj { width: 190px; height: 190px; }
+/* Feriados: "Quitar fecha" no entra en un botón cuadrado */
+body.fb .fer-card .btn-x { width: auto; padding-inline: 12px; white-space: nowrap; }
+/* Supervisión */
+body.fb #supInicio { display: grid; gap: 12px; }
+body.fb #supWaDia { justify-self: start; }
+body.fb .sup-tiles button { background: #0b1b33; border-color: transparent; border-radius: 16px; align-items: flex-start; text-align: left; padding: 14px; font-weight: 700; }
+body.fb .sup-tiles small { margin-top: auto; }
+body.fb .sup-tiles button > span { font-size: 0; width: 28px; height: 28px; margin-bottom: 6px; }
+body.fb .sup-tiles [data-supir="prod"] > span { background: #ff9d92; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 5l6 6 4-4 8 9'%2F%3E%3Cpath d='M21 10v6h-6'%2F%3E%3C%2Fsvg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 5l6 6 4-4 8 9'%2F%3E%3Cpath d='M21 10v6h-6'%2F%3E%3C%2Fsvg%3E") center / contain no-repeat; }
+body.fb .sup-tiles [data-supir="CALIDAD"] > span { background: #2bd4f0; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l8 3v6c0 5-3.5 8-8 9-4.500-1-8-4-8-9V6z'%2F%3E%3Cpath d='M8.500 12l2.500 2.500 4.500-5'%2F%3E%3C%2Fsvg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l8 3v6c0 5-3.5 8-8 9-4.500-1-8-4-8-9V6z'%2F%3E%3Cpath d='M8.500 12l2.500 2.500 4.500-5'%2F%3E%3C%2Fsvg%3E") center / contain no-repeat; }
+body.fb .sup-tiles [data-supir="HERRAMIENTAS"] > span { background: #ffc46b; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.700 6.300a1 1 0 0 0 0 1.400l1.600 1.600a1 1 0 0 0 1.400 0l3.770-3.770a6 6 0 0 1-7.940 7.940l-6.910 6.910a2.120 2.120 0 0 1-3-3l6.910-6.910a6 6 0 0 1 7.940-7.940l-3.760 3.760z'%2F%3E%3C%2Fsvg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.700 6.300a1 1 0 0 0 0 1.400l1.600 1.600a1 1 0 0 0 1.400 0l3.770-3.770a6 6 0 0 1-7.940 7.940l-6.910 6.910a2.120 2.120 0 0 1-3-3l6.910-6.910a6 6 0 0 1 7.940-7.940l-3.760 3.760z'%2F%3E%3C%2Fsvg%3E") center / contain no-repeat; }
+body.fb .sup-tiles [data-supir="ubi"] > span { background: #4fe0a4; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21s7-6 7-11.500a7 7 0 0 0-14 0C5 15 12 21 12 21z'%2F%3E%3Ccircle cx='12' cy='9.500' r='2.500'%2F%3E%3C%2Fsvg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21s7-6 7-11.500a7 7 0 0 0-14 0C5 15 12 21 12 21z'%2F%3E%3Ccircle cx='12' cy='9.500' r='2.500'%2F%3E%3C%2Fsvg%3E") center / contain no-repeat; }
+body.fb #vCroquis .field > span { text-transform: none; letter-spacing: 0; font-size: .85rem; }
+body.fb #ctAdm { display: grid; gap: 12px; }
+body.fb .pre-fila { border-color: transparent; background: #0b1b33; border-radius: 14px; }
+body.fb .pre-fila.on { border-color: var(--accent); }
+body.fb .filters > .field { min-width: 0; }
+body.fb .filters .input { width: 100%; min-width: 0; padding-inline: 10px; }
+.tino-cab .tino-cab-txt[hidden] + button { margin-left: auto; }
+@media (prefers-reduced-motion: no-preference) {
+  .fb-haz .hilo { animation: fbTiende 1.5s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(var(--k) * 45ms); }
+  .fb-ya .fb-haz .hilo { animation: none; }
+  .fb-haz .luz { animation: fbViaja 5.2s cubic-bezier(.45, .05, .55, .95) infinite both; animation-delay: calc(1.3s + var(--k) * .42s); }
+  .fb-cal div { animation: fbPrende .45s both; animation-delay: calc(var(--d) * 30ms); }
+  .fb-cap.leyendo .fb-lee { animation: fbLee 1.1s ease-in-out infinite alternate; }
+}
+@keyframes fbTiende { from { stroke-dashoffset: 100; } }
+@keyframes fbViaja { 0% { stroke-dashoffset: var(--a); } 55%, 100% { stroke-dashoffset: calc(var(--a) - 122px); } }
+@keyframes fbPrende { from { opacity: 0; transform: scale(.75); } }
+@keyframes fbLee { to { top: calc(100% - 3px); } }
 </style>
 </head>
-<body>
+<body class="fb">
 <div id="splash" class="splash" aria-hidden="true">
   <div class="splash-c">
     <svg class="splash-logo" viewBox="0 0 64 64">
@@ -1293,16 +1435,12 @@ body.con-nav .wrap { padding-bottom: calc(112px + env(safe-area-inset-bottom)); 
     </div>
   </div>
 </header>
-<!-- Hilos de luz del fondo (solo en el ingreso y el menú) -->
-<svg class="fibras" viewBox="0 0 340 620" preserveAspectRatio="none" aria-hidden="true">
-  <path d="M-10 120 C 90 60, 200 200, 350 110"/><path d="M-10 300 C 120 240, 220 370, 350 280"/><path d="M-10 500 C 100 450, 240 570, 350 480"/>
-</svg>
-
 <main class="wrap">
   <p class="aviso" id="aviso" hidden><b>Los pedidos de materiales se realizan antes de las 10 AM, de lunes a viernes.</b> Los feriados no se realizan pedidos.</p>
 
   <!-- LOGIN -->
   <section id="vLogin" class="login">
+    <div class="fb-haz" data-haz="9,110" aria-hidden="true"></div>
     <div class="hero">
       <div class="hero-t">CONECTEC</div>
       <div class="hero-app">APP</div>
@@ -1328,10 +1466,15 @@ body.con-nav .wrap { padding-bottom: calc(112px + env(safe-area-inset-bottom)); 
     <h2 class="m-tab-tit" data-en="avisos">Avisos</h2>
     <h2 class="m-tab-tit" data-en="mes" id="mMesTit">Mi mes</h2>
     <div class="menu-top" data-en="inicio">
-      <p class="menu-hi">Hola,<b id="mNombre"></b></p>
+      <div class="menu-izq"><p class="menu-hi">Hola,<b id="mNombre"></b></p><p class="pres-chip" id="presChip" hidden></p></div>
       <!-- Pronóstico de la zona del último pedido: mini días en la esquina, el detalle se abre al tocar -->
       <button type="button" class="clima-mini" id="mClimaMini" hidden aria-expanded="false" aria-controls="mClima"></button>
       <div class="clima clima-pop" id="mClima" hidden></div>
+    </div>
+    <!-- LO PRÓXIMO: lo que cierra hoy y todavía no se pidió; si no falta nada, queda solo la fibra -->
+    <div class="fb-prox" id="fbProx" data-en="inicio">
+      <div class="fb-haz" data-haz="10,110" aria-hidden="true"></div>
+      <div class="fb-prox-in" id="fbProxIn" hidden><h2 id="fbProxTit"></h2><p>Cierra a las <span id="fbProxHora"></span>. <b id="fbProxFalta"></b></p><button class="btn" type="button" id="fbProxIr">Hacer la solicitud</button></div>
     </div>
     <div class="tino-rep-card" id="tinoRepCard" data-en="inicio" hidden>
       <div><b>🧠 Repaso de Tino</b><small id="tinoRepTxt"></small></div>
@@ -1348,7 +1491,6 @@ body.con-nav .wrap { padding-bottom: calc(112px + env(safe-area-inset-bottom)); 
       <div><b>Presente al abrir la app</b><p class="hint">La primera vez que abrís la app en el día queda registrada tu hora y tu ubicación, y si estás en tu casa. Mientras estés en tu casa, cada vez que la abras se revisa de nuevo. Cuando salís, no se te sigue más.</p></div>
       <div class="notif-btns"><button class="btn small" id="presOk" type="button">Entendido</button></div>
     </div>
-    <p class="pres-chip" id="presChip" data-en="inicio" hidden></p>
     <!-- SUPERVISIÓN: el supervisor de calle le pidió la ubicación al técnico -->
     <div class="notif-card ubi-card" id="ubiCard" role="alert" data-en="inicio avisos" hidden>
       <span class="notif-ico" aria-hidden="true">📍</span>
@@ -1446,6 +1588,8 @@ body.con-nav .wrap { padding-bottom: calc(112px + env(safe-area-inset-bottom)); 
         </button>
       </div>
     </div>
+    <!-- MI MES: el resumen del técnico, a la vista; el detalle de cada día sigue en Presentismo y producción -->
+    <div class="fb-mes" id="fbMes" data-en="mes" hidden></div>
     <div class="apps-sec" id="secMes" data-en="mes">
       <div class="apps-tit">Este mes</div>
       <div class="apps">
@@ -1567,6 +1711,7 @@ body.con-nav .wrap { padding-bottom: calc(112px + env(safe-area-inset-bottom)); 
       <input class="input mono" id="cbPatLibre" maxlength="10" placeholder="AE123KD" autocapitalize="characters" aria-label="Patente del vehículo" hidden>
       <p class="hint" id="cbPatHint"></p>
     </div>
+    <div class="fb-cap" id="fbCap">
     <label class="cb-drop">
       <input type="file" accept="image/png,image/jpeg,image/webp,image/heic,image/heif" id="cbFoto" aria-label="Adjuntar la captura del saldo">
       <span id="cbFotoVacia">
@@ -1574,7 +1719,16 @@ body.con-nav .wrap { padding-bottom: calc(112px + env(safe-area-inset-bottom)); 
         <b id="cbFotoTit">Adjuntá la captura del saldo</b><br><span class="hint">Tocá acá y elegí la captura de pantalla de tu galería</span>
       </span>
       <img id="cbFotoImg" class="cb-preview" alt="Captura del saldo" hidden>
+      <i class="fb-lee" aria-hidden="true"></i>
     </label>
+    <div class="field cb-sinver" id="cbSaldoWrap">
+      <label class="label" for="cbSaldo">Saldo de la tarjeta</label>
+      <div class="cb-saldo"><span aria-hidden="true">$</span><input class="input" id="cbSaldo" inputmode="decimal" autocomplete="off" placeholder="0,00"></div>
+      <p class="hint" id="cbSaldoHint">Se completa solo al adjuntar la captura. Revisalo antes de enviar.</p>
+    </div>
+    <button type="button" class="fb-ver" id="fbVer" aria-pressed="false">Ver la captura en grande</button>
+    <div class="fb-haz" data-haz="6,150" aria-hidden="true"></div>
+    </div>
     <label class="cb-ck"><input type="checkbox" id="cbSinVer"> No puedo ver el saldo</label>
     <div class="field cb-sinver" id="cbTanqueWrap" hidden>
       <span class="label" id="cbTanqueLab">¿Cuánto tiene el tanque?</span>
@@ -1582,11 +1736,6 @@ body.con-nav .wrap { padding-bottom: calc(112px + env(safe-area-inset-bottom)); 
         <label><input type="radio" name="cbTanque" value="Reserva">Reserva</label><label><input type="radio" name="cbTanque" value="1/4">1/4</label><label><input type="radio" name="cbTanque" value="1/2">1/2</label><label><input type="radio" name="cbTanque" value="3/4">3/4</label>
       </div>
       <p class="hint">Adjuntá la captura del error que te muestra la app de la tarjeta.</p>
-    </div>
-    <div class="field cb-sinver" id="cbSaldoWrap">
-      <label class="label" for="cbSaldo">Saldo de la tarjeta</label>
-      <div class="cb-saldo"><span aria-hidden="true">$</span><input class="input" id="cbSaldo" inputmode="decimal" autocomplete="off" placeholder="0,00"></div>
-      <p class="hint" id="cbSaldoHint">Se completa solo al adjuntar la captura. Revisalo antes de enviar.</p>
     </div>
     <div class="field">
       <label class="label" for="cbObs" id="cbObsLabel">Observaciones (opcional)</label>
@@ -2589,6 +2738,7 @@ function verTab(t, quieto) {
     b.classList.toggle("on", b.dataset.mtab === t);
     if (b.dataset.mtab === t) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current");
   });
+  if (t === "mes") cargarFbMes();
   if (t !== "inicio") { $("tinoGlobo").hidden = true; verClima(false); }
   pintarSide();
   if (!quieto) window.scrollTo(0, 0);
@@ -3131,14 +3281,22 @@ function pintarTinoPanel(r) {
 }
 function pintarResumen() {
   if (!me) return;
-  const r = (leerResumenGuardado() || {}).datos || {};
+  const guardado = leerResumenGuardado() || {}, r = { ...(guardado.datos || {}) };
+  // Lo guardado de otro día no dice nada de hoy
+  if (guardado.dia !== hoyAR()) { r.combHoy = false; r.pedidoHoy = false; }
   const admin = !!me.pizarra, ahora = new Date();
   const hoy = hoyIso();
   const feriadoHoy = (me.feriados || []).some((f) => f.fecha === hoy);
   const habil = ahora.getDay() >= 1 && ahora.getDay() <= 5 && !feriadoHoy;
   // Combustible
   if (r.combHoy) datoMenu("dComb", "Enviada hoy ✓", "ok");
-  else datoMenu("dComb", "Carga para el móvil");
+  else {
+    const m = motivoCierre("combustible");
+    if (me.adminComb) datoMenu("dComb", "Carga para el móvil"); // los administradores cargan a cualquier hora
+    else if (!m) datoMenu("dComb", "Cierra a las 8:30", "warn");
+    else datoMenu("dComb", m === "FERIADO" ? "Hoy es feriado: sin solicitudes" : m === "HORARIO" ? "Cerró a las 8:30" : "Antes de las 8:30, de lunes a viernes");
+  }
+  pintarProx(r, guardado.dia === hoyAR());
   // Materiales: se piden antes de las 10, de lunes a viernes
   if (r.pedidoHoy) datoMenu("dPedidos", "Pedido hoy ✓", "ok");
   else if (feriadoHoy) datoMenu("dPedidos", "Hoy es feriado: sin pedidos");
@@ -3178,6 +3336,70 @@ function pintarResumen() {
   pintarRepaso(r.repaso);
   pintarSupMenu(r);
 }
+// ---------- Diseño "Fibra" ----------
+// Haz de hilos: se tienden una vez al abrir la app y después los recorre un destello
+function fbHaz(n, base) {
+  let hilos = "", luces = "";
+  for (let k = 0; k < n; k++) {
+    const y = base + k * 9, d = `M-20 ${y + 70 - k * 4} C 90 ${y + 80 - k * 14}, 170 ${y - 60 + k * 15}, 390 ${y - 40 + k * 3}`, c = k % 3 ? "#3f86ff" : "#2bd4f0";
+    hilos += `<path class="hilo" pathLength="100" style="--k:${k}" d="${d}" stroke="${c}" stroke-width="${k % 3 ? 1.2 : 2.2}" opacity="${(.62 - k * .045).toFixed(2)}"/>`;
+    if (k % 3 === 0 || k === 4) luces += `<g style="--k:${k}">` + [["#2bd4f0", 2.6, .55, 20], ["#2bd4f0", 7, .16, 9], ["#e6fcff", 2.6, 1, 5]].map(([col, w, o, a]) => `<path class="luz" pathLength="100" d="${d}" stroke="${col}" stroke-width="${w}" opacity="${o}" style="--a:${a}px"/>`).join("") + "</g>";
+  }
+  return `<svg viewBox="0 0 360 330" preserveAspectRatio="xMidYMid slice">${hilos}${luces}</svg>`;
+}
+document.querySelectorAll("[data-haz]").forEach((el) => { el.innerHTML = fbHaz(...el.dataset.haz.split(",").map(Number)); });
+setTimeout(() => document.body.classList.add("fb-ya"), 3000);
+// Lo próximo que cierra y todavía no pidió. Solo con datos de hoy, para no reclamar algo ya enviado
+let proxApp = "";
+function pintarProx(r, alDia) {
+  const falta = (a, hecho) => alDia && !me.pizarra && puede(a) && !hecho && !motivoCierre(a) && !fueraDeHorario(a);
+  proxApp = falta("combustible", r.combHoy) ? "combustible" : falta("pedidos", r.pedidoHoy) ? "pedidos" : "";
+  $("fbProxIn").hidden = !proxApp;
+  $("fbProx").classList.toggle("nada", !proxApp);
+  if (!proxApp) return;
+  const c = CIERRE[proxApp];
+  const [h, m] = new Date().toLocaleTimeString("en-GB", { timeZone: TZ, hour: "2-digit", minute: "2-digit" }).split(":").map(Number);
+  const min = c.corte - h * 60 - m, hs = Math.floor(min / 60), mm = min % 60;
+  $("fbProxTit").textContent = proxApp === "combustible" ? "Pedí el combustible" : "Pedí los materiales";
+  $("fbProxHora").textContent = c.hora;
+  $("fbProxFalta").textContent = min === 1 ? "Queda 1 minuto." : min < 60 ? `Quedan ${min} minutos.` : `${hs === 1 && !mm ? "Queda" : "Quedan"} ${hs} h${mm ? " " + mm + " min" : ""}.`;
+  $("fbProxIr").textContent = proxApp === "combustible" ? "Hacer la solicitud" : "Hacer el pedido";
+}
+$("fbProxIr").addEventListener("click", () => { if (proxApp) openApp(proxApp); });
+setInterval(() => { if (me && app === "" && !document.hidden) pintarResumen(); }, 30000);
+// La captura queda chica al lado del saldo; se agranda para comparar
+$("fbVer").addEventListener("click", () => {
+  const g = $("fbCap").classList.toggle("grande");
+  $("fbVer").setAttribute("aria-pressed", String(g)); $("fbVer").textContent = g ? "Achicar la captura" : "Ver la captura en grande";
+});
+// Mi mes: total, promedio y calendario del mes en curso
+let fbMesD = null, fbMesT = 0, fbMesLeg = "";
+function pintarFbMes() {
+  const el = $("fbMes"), t = fbMesD && fbMesD.yo;
+  if (!t || !t.dias || !t.dias.length) return;
+  const vacios = (new Date(t.dias[0].f + "T12:00:00Z").getUTCDay() + 6) % 7;
+  const mes = MESES_LARGOS[Number(fbMesD.mes.slice(5, 7)) - 1];
+  el.innerHTML = `<div class="fb-tot"><b>${Number(t.cerrados) || 0}</b><div><strong>pedidos cerrados</strong><small>${t.presentes ? preDec(t.cerrados / t.presentes) + " por día trabajado" : "Todavía sin días trabajados"}</small></div></div>
+    <p class="hint">${mes.charAt(0).toUpperCase() + mes.slice(1)}. Más claro, más pedidos cerrados.</p>
+    <div class="fb-cal">${"LMMJVSD".split("").map((x) => `<i>${x}</i>`).join("")}${"<span></span>".repeat(vacios)}${t.dias.map((d, i) => {
+      const txt = d.e === "P" ? d.n || "✓" : d.e && d.e !== "?" ? d.e : "";
+      const cls = d.e === "P" ? "w" + Math.min(5, Math.max(2, d.n || 0)) : d.e === "A" ? "au" : d.e && d.e !== "?" ? "ot" : "";
+      return `<div class="${cls}${d.f === fbMesD.hoy ? " hy" : ""}" style="--d:${i}" title="${esc(preEtiqueta(d.f) + (d.e ? ": " + (PRE_NOMBRES[d.e] || "") : ""))}">${Number(d.f.slice(8))}${txt ? `<b>${esc(txt)}</b>` : ""}</div>`; }).join("")}</div>
+    <p class="fb-pie"><span><b>${t.presentes}</b> ${t.presentes === 1 ? "día trabajado" : "días trabajados"}</span><span class="${t.ausentes ? "au" : ""}"><b>${t.ausentes}</b> ${t.ausentes === 1 ? "ausente" : "ausentes"}</span></p>`;
+}
+async function cargarFbMes() {
+  const va = !!me && !me.pizarra && puede("presentismo");
+  $("fbMes").hidden = !va;
+  if (!va) return;
+  const leg = me.legajo;
+  if (fbMesLeg !== leg) { fbMesD = null; fbMesT = 0; fbMesLeg = leg; $("fbMes").innerHTML = '<p class="hint">Cargando tu mes…</p>'; }
+  if (fbMesD && Date.now() - fbMesT < 300000) return;
+  try {
+    const d = await call("datosPresentismo", leg, "", "");
+    if (!me || me.legajo !== leg || !d || !d.yo) return;
+    fbMesD = d; fbMesT = Date.now(); pintarFbMes();
+  } catch (ex) { if (!fbMesD && me && me.legajo === leg) $("fbMes").innerHTML = `<p class="hint">${esc(errText(ex))}</p>`; }
+}
 // Cartel de aliento para el que más instaló (se puede cerrar; vuelve al día siguiente)
 const MESES_LARGOS = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"];
 function pintarLider(l) {
@@ -3206,7 +3428,7 @@ function cargarResumen(forzar) {
   const leg = me.legajo;
   call("resumenMenu", leg).then((datos) => {
     if (!me || me.legajo !== leg || !datos) return;
-    resumen = { legajo: leg, datos }; resumenT = Date.now();
+    resumen = { legajo: leg, datos, dia: hoyAR() }; resumenT = Date.now();
     store.set(resumenKey(), JSON.stringify(resumen));
     if (app === "") pintarResumen();
   }, () => {}).finally(() => { resumenPidiendo = false; });
@@ -3409,7 +3631,7 @@ async function presenteHoy() {
 function pintarPresChip() {
   const v = me && !me.pizarra && !me.admin && !me.super ? (store.get("pres_hora_" + me.legajo) || "").split("|") : [];
   $("presChip").hidden = v[0] !== hoyAR();
-  if (v[0] === hoyAR()) $("presChip").textContent = "✓ Presente registrado a las " + v[1];
+  if (v[0] === hoyAR()) $("presChip").textContent = "✓ Presente a las " + v[1];
 }
 $("presOk").addEventListener("click", () => { store.set("pres_aviso2", "1"); $("presCard").hidden = true; presenteHoy(); });
 // Si la app quedó abierta de un día para el otro, al volver a mirarla cuenta como apertura
@@ -4205,6 +4427,8 @@ function resetComb() {
   cbFotoData = ""; cbSaldoLeido = null; cbLectura++;
   $("cbFotoImg").hidden = true; $("cbFotoImg").removeAttribute("src");
   $("cbFotoVacia").hidden = false;
+  $("fbCap").classList.remove("leyendo");
+  if ($("fbCap").classList.contains("grande")) $("fbVer").click();
   pintarSinVer();
   $("cbSaldoHint").textContent = "Se completa solo al adjuntar la captura. Revisalo antes de enviar.";
   if (me) renderPlate();
@@ -4216,6 +4440,7 @@ async function leerSaldoFoto() {
   cbSaldoLeido = null;
   $("cbSaldo").value = "";
   $("cbSaldoHint").textContent = "Leyendo el saldo de la captura…";
+  $("fbCap").classList.add("leyendo");
   try {
     const r = await call("leerSaldo", me.legajo, cbFotoData);
     if (mio !== cbLectura) return;
@@ -4228,7 +4453,7 @@ async function leerSaldoFoto() {
     $("cbSaldoHint").textContent = r.seguro ? "Leído de la captura. Si no coincide, corregilo." : "Lo leí de la captura pero no estoy seguro: revisalo bien antes de enviar.";
   } catch {
     if (mio === cbLectura) $("cbSaldoHint").textContent = "No pude leer la captura automáticamente. Escribí el saldo que figura.";
-  }
+  } finally { if (mio === cbLectura) $("fbCap").classList.remove("leyendo"); }
 }
 async function cargarCbDatos() {
   try {
@@ -5570,7 +5795,7 @@ show("vLogin");
 })();
 
 // ---------- App instalable (solo en la versión de GitHub): instalar y avisar versiones nuevas ----------
-const VERSION = "20261223-663a6432"; // lo completa armar-app.ps1 al publicar
+const VERSION = "20261224-d0b4edbe"; // lo completa armar-app.ps1 al publicar
 const aviso = { el: $("appAviso"), txt: $("appAvisoTxt"), btn: $("appAvisoBtn"), accion: null, tipo: "" };
 function mostrarAviso(tipo, texto, boton, accion) {
   if (aviso.tipo === "version" && !aviso.el.hidden && tipo !== "version") return; // la versión nueva tiene prioridad

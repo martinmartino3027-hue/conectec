@@ -287,6 +287,8 @@ body.inicio .app-card.pre .ic { box-shadow: 0 0 14px rgba(52, 211, 153, .22); }
 .app-card.ausc .ic { background: rgba(232, 181, 90, .15); color: #e8b55a; }
 .aus-form { display: grid; gap: 14px; }
 .aus-form h2 { margin: 0; }
+.aus-serv { display: grid; grid-template-columns: 1fr 1.25fr 1fr; gap: 8px; }
+.aus-serv .zona span { font-family: inherit; font-size: .92rem; font-weight: 600; letter-spacing: 0; padding: 13px 4px; white-space: nowrap; }
 .aus-foto-btn { width: 100%; border: 1.5px dashed var(--line); background: var(--bg); color: var(--muted); border-radius: 10px; padding: 16px; font: inherit; cursor: pointer; }
 #ausFotoBox { display: grid; gap: 8px; justify-items: start; }
 #ausFotoBox img { max-width: 100%; max-height: 220px; border-radius: 10px; border: 1px solid var(--line); }
@@ -2213,6 +2215,8 @@ body.fb .filters .input { width: 100%; min-width: 0; padding-inline: 10px; }
       <p class="hint">Todavía no informes el ausente. Le escribimos al cliente por WhatsApp y te avisamos. Si en 10 minutos no hay respuesta, podés informarlo igual. Todos los datos son obligatorios.</p>
       <div class="field"><label class="label" for="ausSa">SA de la orden</label>
         <div class="ct-sa"><span aria-hidden="true">SA-</span><input class="input mono" id="ausSa" inputmode="numeric" maxlength="14" placeholder="4418392" required></div></div>
+      <div class="field"><span class="label" id="ausServLab">Tipo de instalación</span>
+        <div class="aus-serv" role="radiogroup" aria-labelledby="ausServLab"><label class="zona"><input type="radio" name="ausServ" value="Internet"><span>Internet</span></label><label class="zona"><input type="radio" name="ausServ" value="Internet + TV"><span>Internet + TV</span></label><label class="zona"><input type="radio" name="ausServ" value="TV"><span>TV Solo</span></label></div></div>
       <label class="field"><span class="label">Nombre del cliente</span><input class="input" id="ausCli" maxlength="80" placeholder="Como figura en la orden" required></label>
       <label class="field"><span class="label">Teléfono del cliente</span><input class="input mono" id="ausTel" inputmode="tel" maxlength="20" placeholder="11 5823 4471" required>
         <span class="hint">Con código de área, sin 0 ni 15.</span></label>
@@ -2802,7 +2806,8 @@ function ausWaUrl(a) {
   let d = String(a.tel || "").replace(/\D/g, "");
   if (d.startsWith("549")) { /* ya está */ } else if (d.startsWith("54")) d = "549" + d.slice(2); else d = "549" + d.replace(/^0/, "");
   const cli = ausNombreLindo(a.cliente), tec = ausNombreLindo(a.nombre);
-  const txt = `Hola${cli ? " " + cli : ""}, por la instalación del servicio ${a.sa}. El técnico${tec ? " " + tec : ""} está en tu domicilio y no pudo ubicarte. ¿Estás en tu casa?`;
+  const emp = (ausAdmDatos && ausAdmDatos.empresa) || "Conectec";
+  const txt = `Hola${cli ? " " + cli : ""}, te escribimos de ${emp} por la instalación ${a.sa}${a.servicio ? " del servicio de " + a.servicio : ""}. El técnico${tec ? " " + tec : ""} está en tu domicilio y no pudo ubicarte. ¿Estás en tu casa?`;
   return "https:\/\/wa.me/" + d + "?text=" + encodeURIComponent(txt);
 }
 // ----- Técnico -----
@@ -2825,14 +2830,16 @@ $("ausForm").addEventListener("submit", async (e) => {
   e.preventDefault();
   const err = (t) => { $("ausErr").textContent = t; $("ausErr").hidden = false; };
   const sa = $("ausSa").value.trim(), cli = $("ausCli").value.trim(), tel = $("ausTel").value.replace(/\D/g, ""), hizo = $("ausHizo").value.trim();
+  const serv = ($("ausForm").querySelector("[name=ausServ]:checked") || {}).value || "";
   if (sa.length < 7) return err("Revisá la SA: tiene que tener 7 números o más.");
+  if (!serv) return err("Elegí el tipo de instalación.");
   if (cli.length < 3) return err("Escribí el nombre del cliente.");
   if (tel.length < 8 || tel.length > 13) return err("Revisá el teléfono: con código de área, sin 0 ni 15 (por ejemplo 11 5823 4471).");
   if (hizo.length < 5) return err("Contá qué hiciste (por ejemplo: toqué timbre y llamé 2 veces).");
   if (!ausFotoData) return err("Falta la foto del frente.");
   $("ausErr").hidden = true;
   const b = $("ausSend"); b.disabled = true; b.textContent = "Avisando…";
-  try { ausPintar(await call("ausAvisar", me.legajo, sa, cli, tel, hizo, ausFotoData)); ausNuevo(); }
+  try { ausPintar(await call("ausAvisar", me.legajo, sa, cli, tel, hizo, ausFotoData, serv)); ausNuevo(); }
   catch (ex) { err(errText(ex)); }
   finally { b.disabled = false; b.textContent = "Avisar"; }
 });
@@ -2866,7 +2873,7 @@ function ausTarjetaTec(a) {
       <div class="aus-linea"><i class="${a.escribio ? "ok" : ""}"></i>${a.escribio ? esc(a.escribio) + " · Le escribieron al cliente" : "Todavía no le escribieron al cliente"}</div>
       ${a.wa && a.wa.leido ? `<div class="aus-linea"><i class="ok"></i>${esc(a.wa.leido)} · El cliente leyó el mensaje</div>` : ""}
       <div class="aus-linea"><i></i><span class="hint">Esperando respuesta del cliente…</span></div>
-      <p class="aus-dato"><b>${esc(a.sa)}</b> · ${esc(a.cliente)}</p>
+      <p class="aus-dato"><b>${esc(a.sa)}</b> · ${a.servicio ? esc(a.servicio) + " · " : ""}${esc(a.cliente)}</p>
       <p class="hint">Todavía no informes el ausente. Podés cerrar la app: la respuesta te llega como notificación.</p>
       <button type="button" class="btn secondary" data-auscan="${esc(a.id)}">El cliente apareció: cancelar aviso</button></div>`;
   }
@@ -2942,7 +2949,7 @@ function ausTarjetaAdm(a) {
   const resp = ausAbierto && ausAbierto.split("|")[0] === a.id ? ausAbierto.split("|")[1] : "";
   return `<div class="aus-card adm ${AUS_CLASE[E] || ""}" data-ausid="${esc(a.id)}">
     <h4><span>${esc(a.nombre)}</span>${cuando}</h4>
-    <dl class="aus-dl"><dt>SA</dt><dd><b>${esc(a.sa)}</b></dd><dt>Cliente</dt><dd>${esc(a.cliente)}</dd>
+    <dl class="aus-dl"><dt>SA</dt><dd><b>${esc(a.sa)}</b>${a.servicio ? ` · ${esc(a.servicio)}` : ""}</dd><dt>Cliente</dt><dd>${esc(a.cliente)}</dd>
       ${a.tel ? `<dt>Teléfono</dt><dd class="mono">${esc(a.tel)}</dd>` : ""}<dt>Hizo</dt><dd>${esc(a.hizo)}</dd><dt>Avisó</dt><dd>${esc(a.hora)}${a.escribio ? ` · le escribieron ${esc(a.escribio)}` : ""}</dd>
       ${a.foto ? `<dt>Foto</dt><dd><button type="button" class="aus-link" data-ausfoto="${esc(a.id)}">Ver frente</button></dd>` : ""}
       ${!abierta && a.respondio ? `<dt>Contestó</dt><dd>${esc(a.respondio)} · ${esc(a.horaResp)}</dd>` : ""}
@@ -3053,7 +3060,7 @@ function waPintar() {
         <label class="field"><span class="label">Hasta</span><input class="input mono" id="waHasta" inputmode="numeric" maxlength="2" value="${c.hasta}"></label>
         <label class="field"><span class="label">Tope diario</span><input class="input mono" id="waMax" inputmode="numeric" maxlength="2" value="${c.max}"></label></div>
       <div id="waMsg" class="msg" hidden></div><button type="submit" class="btn">Guardar</button></form>
-    <div class="wa-caja"><h3>Así le llega al cliente</h3><div class="wa-hilo"><div class="wa-g">Hola Juan Perez, te escribimos de ${esc(c.empresa || "…")} por la instalación del servicio SA-0000000. El técnico Pablo Diaz está en tu domicilio y no pudo ubicarte. ¿Estás en tu casa?<br><br>Respondé <b>1</b> si estás o <b>2</b> si no estás.</div></div></div>`);
+    <div class="wa-caja"><h3>Así le llega al cliente</h3><div class="wa-hilo"><div class="wa-g">Hola Juan Perez, te escribimos de ${esc(c.empresa || "…")} por la instalación SA-0000000 del servicio de Internet + TV. El técnico Pablo Diaz está en tu domicilio y no pudo ubicarte. ¿Estás en tu casa?<br><br>Respondé <b>1</b> si estás o <b>2</b> si no estás.</div></div></div>`);
   h.push(`<div id="waErr" class="msg err" hidden></div>`);
   $("waCuerpo").innerHTML = h.join("");
 }
@@ -5904,7 +5911,7 @@ show("vLogin");
 })();
 
 // ---------- App instalable (solo en la versión de GitHub): instalar y avisar versiones nuevas ----------
-const VERSION = "20261224-98aa07fa"; // lo completa armar-app.ps1 al publicar
+const VERSION = "20261224-c9745fd0"; // lo completa armar-app.ps1 al publicar
 const aviso = { el: $("appAviso"), txt: $("appAvisoTxt"), btn: $("appAvisoBtn"), accion: null, tipo: "" };
 function mostrarAviso(tipo, texto, boton, accion) {
   if (aviso.tipo === "version" && !aviso.el.hidden && tipo !== "version") return; // la versión nueva tiene prioridad

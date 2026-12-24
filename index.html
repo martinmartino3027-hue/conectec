@@ -1366,6 +1366,19 @@ body.fb #vCroquis .input.y { box-shadow: inset 4px 0 0 #ffd84d; }
 body.fb #vAusAdmin .btn.aus-b.esta { background: rgba(255, 196, 107, .16); color: #ffc46b; border: 1px solid rgba(255, 196, 107, .5); }
 body.fb #vAusAdmin .btn.aus-b.aus { background: rgba(79, 224, 164, .14); color: #4fe0a4; border: 1px solid rgba(79, 224, 164, .45); }
 body.fb .btn.aus-wa { background: #25d366; color: #05351a; }
+/* WhatsApp automático */
+.wa-barra { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 14px 16px; margin: 10px 0 12px; border: 0; border-radius: 16px; background: #17355e; color: var(--ink); font: inherit; font-weight: 700; cursor: pointer; text-align: left; }
+.wa-barra b, .wa-est { font-size: .9rem; color: #93abc9; font-weight: 700; } .wa-barra b.ok, .wa-est.ok { color: #4fe0a4; } .wa-barra b.am, .wa-est.am { color: #ffc46b; }
+#waCuerpo { display: grid; gap: 12px; margin-top: 12px; }
+.wa-caja { background: #10233f; border-radius: 20px; padding: 18px; display: grid; gap: 12px; }
+.wa-caja h2, .wa-caja h3, .wa-caja p { margin: 0; } .wa-caja h3 { font-size: 1.05rem; }
+.wa-caja p { line-height: 1.45; } .wa-fila { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.wa-qr { width: 100%; max-width: 280px; background: #fff; border-radius: 16px; padding: 10px; justify-self: center; image-rendering: pixelated; }
+.wa-cod { font-family: var(--font-mono, monospace); font-size: 1.9rem; font-weight: 700; letter-spacing: .08em; text-align: center; background: #0b1b33; border-radius: 14px; padding: 14px; }
+.wa-check { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-weight: 700; } .wa-check input { width: 26px; height: 26px; accent-color: var(--accent); flex: none; }
+.wa-tres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.wa-hilo { display: grid; gap: 6px; } .wa-g { background: #154263; border-radius: 14px; padding: 9px 12px; font-size: .92rem; max-width: 88%; justify-self: end; overflow-wrap: anywhere; }
+.wa-g.cli { background: #17355e; justify-self: start; } .wa-g small { display: block; color: #b9cbe0; font-size: .78rem; text-align: right; } .wa-am { color: #ffc46b; font-weight: 700; margin: 0; font-size: .92rem; }
 body.fb .aus-reloj { width: 190px; height: 190px; }
 /* Feriados: "Quitar fecha" no entra en un botón cuadrado */
 body.fb .fer-card .btn-x { width: auto; padding-inline: 12px; white-space: nowrap; }
@@ -2214,7 +2227,13 @@ body.fb .filters .input { width: 100%; min-width: 0; padding-inline: 10px; }
 
   <section id="vAusAdmin" class="panel" hidden>
     <div class="vac-nav" id="ausAdmNav"><button type="button" data-ausdia="-1" aria-label="Día anterior">‹</button><b id="ausAdmTit">Hoy</b><button type="button" data-ausdia="1" aria-label="Día siguiente">›</button></div>
+    <button type="button" class="wa-barra" id="ausWaBtn" hidden><span>WhatsApp automático</span><b id="ausWaEst"></b></button>
     <div id="ausAdm"><p class="hint">Cargando…</p></div>
+  </section>
+
+  <section id="vAusWa" class="panel" hidden>
+    <button type="button" class="btn secondary small" id="waVolver">‹ Volver a los avisos</button>
+    <div id="waCuerpo"><p class="hint">Cargando…</p></div>
   </section>
   <div class="aus-visor" id="ausVisor" hidden role="dialog" aria-modal="true" aria-label="Foto del frente"><img id="ausVisorImg" alt="Foto del frente"><button type="button" class="btn-x" id="ausVisorX" aria-label="Cerrar">✕</button></div>
 
@@ -2376,7 +2395,7 @@ const SIN_RESPUESTA = "El servidor no respondió. Revisá la señal y probá de 
 const LLAMADAS_LENTAS = ["exportarExcel", "exportarCombustible", "exportarVacaciones", "exportarJornadas", "leerSaldo", "enviarCombustible", "editarCombustible",
   "subirSeguro", "descargarSeguro", "publicarAviso", "publicarJornada", "mantenimiento"];
 const LLAMADAS_REPETIBLES = ["pronostico", "misAvisos", "misPedidos", "listarPedidos", "datosCombustible", "listarCombustible", "listarPatentes",
-  "listarLegajos", "listarAvisos", "datosVacaciones", "listarVacaciones", "configPush", "configAvisosCierre", "datosJornadas", "resumenMenu", "tinoDatos", "tinoCaptura", "tinoPanel", "presentesHoy", "supDatos", "misControles", "supFoto", "ausMios", "ausAdmin", "ausFoto", "ausEnviarCorreo"];
+  "listarLegajos", "listarAvisos", "datosVacaciones", "listarVacaciones", "configPush", "configAvisosCierre", "datosJornadas", "resumenMenu", "tinoDatos", "tinoCaptura", "tinoPanel", "presentesHoy", "supDatos", "misControles", "supFoto", "ausMios", "ausAdmin", "ausFoto", "ausEnviarCorreo", "waPanel", "waGuardar"];
 function llamarUnaVez(fn, args) {
   let reloj = 0;
   const ctl = typeof AbortController === "function" ? new AbortController() : null;
@@ -2505,7 +2524,7 @@ function combView() {
 }
 
 // ---------- Vistas ----------
-const VIEWS = ["vLogin", "vMenu", "vPedido", "vCerrado", "vEnviado", "vMios", "vAdmin", "vLegajos", "vCroquis", "vComb", "vCombEnviado", "vCombMios", "vCombAdmin", "vCombPat", "vPizarra", "vVac", "vVacAdmin", "vFer", "vFerAdmin", "vPre", "vPreAdmin", "vPresentes", "vSup", "vCtl", "vCert", "vCertAdmin", "vAus", "vAusAdmin"];
+const VIEWS = ["vLogin", "vMenu", "vPedido", "vCerrado", "vEnviado", "vMios", "vAdmin", "vLegajos", "vCroquis", "vComb", "vCombEnviado", "vCombMios", "vCombAdmin", "vCombPat", "vPizarra", "vVac", "vVacAdmin", "vFer", "vFerAdmin", "vPre", "vPreAdmin", "vPresentes", "vSup", "vCtl", "vCert", "vCertAdmin", "vAus", "vAusAdmin", "vAusWa"];
 const AVISOS = {
   pedidos: "<b>Los pedidos de materiales se realizan antes de las 10 AM, de lunes a viernes.</b> Los feriados no se realizan pedidos.",
   combustible: "<b>Las solicitudes de combustible se realizan antes de las 8:30 AM, de lunes a viernes.</b> Los feriados no se realizan solicitudes.",
@@ -2845,6 +2864,7 @@ function ausTarjetaTec(a) {
       <div class="aus-reloj-box" data-ausreloj>${ausRelojSvg(a)}</div>
       <div class="aus-linea"><i class="ok"></i>${esc(a.hora)} · Aviso enviado</div>
       <div class="aus-linea"><i class="${a.escribio ? "ok" : ""}"></i>${a.escribio ? esc(a.escribio) + " · Le escribieron al cliente" : "Todavía no le escribieron al cliente"}</div>
+      ${a.wa && a.wa.leido ? `<div class="aus-linea"><i class="ok"></i>${esc(a.wa.leido)} · El cliente leyó el mensaje</div>` : ""}
       <div class="aus-linea"><i></i><span class="hint">Esperando respuesta del cliente…</span></div>
       <p class="aus-dato"><b>${esc(a.sa)}</b> · ${esc(a.cliente)}</p>
       <p class="hint">Todavía no informes el ausente. Podés cerrar la app: la respuesta te llega como notificación.</p>
@@ -2890,6 +2910,8 @@ function ausAdmPintar(d) {
     const l = d.lista || [];
     $("ausAdm").innerHTML = ausCorreoHtml(d.correo) + (l.length ? l.map(ausTarjetaAdm).join("") : `<p class="hint aus-vacio">${d.dia === d.hoy ? "No hay avisos de clientes ausentes hoy." : "Ese día no hubo avisos."}</p>`) + ausTablaHtml(d.mes, false);
   }
+  $("ausWaBtn").hidden = !d.wa;
+  if (d.wa) { const e = waTxtEstado(d.wa.estado, d.wa.auto); $("ausWaEst").textContent = e[0]; $("ausWaEst").className = e[1]; }
   clearInterval(ausReloj); ausReloj = setInterval(ausAdmTic, 1000);
   clearInterval(ausBusca);
   ausBusca = setInterval(() => { if (!$("vAusAdmin").hidden && !document.hidden) cargarAusAdmin(true); else if ($("vAusAdmin").hidden) ausParar(); }, 30000);
@@ -2925,6 +2947,7 @@ function ausTarjetaAdm(a) {
       ${a.foto ? `<dt>Foto</dt><dd><button type="button" class="aus-link" data-ausfoto="${esc(a.id)}">Ver frente</button></dd>` : ""}
       ${!abierta && a.respondio ? `<dt>Contestó</dt><dd>${esc(a.respondio)} · ${esc(a.horaResp)}</dd>` : ""}
       ${!abierta && a.detalle ? `<dt>Detalle</dt><dd>“${esc(a.detalle)}”</dd>` : ""}</dl>
+    ${waHilo(a, abierta)}
     ${abierta ? `${a.tel ? `<a class="btn wa aus-wa" href="${ausWaUrl(a)}" target="_blank" rel="noopener" data-auswa="${esc(a.id)}">Escribirle por WhatsApp</a>` : ""}
       <div class="aus-dos"><button type="button" class="btn aus-b esta${resp === "ESTA" ? " on" : ""}" data-ausr="ESTA" data-id="${esc(a.id)}">El cliente está</button><button type="button" class="btn aus-b aus${resp === "AUSENTE" ? " on" : ""}" data-ausr="AUSENTE" data-id="${esc(a.id)}">Ya podés informar el ausente</button></div>
       ${resp ? `<div class="aus-resp"><label class="label" for="ausDet">${resp === "ESTA" ? "Detalle para el técnico (por ejemplo: baja en 5 minutos, viene a las 15 h)" : "Detalle para el técnico (por ejemplo: lo quiere el lunes a la mañana)"}</label>
@@ -2972,6 +2995,92 @@ $("ausAdmNav").addEventListener("click", (e) => {
   if (!b || !ausAdmDatos) return;
   const f = fechaUTC(ausAdmDatos.dia); f.setUTCDate(f.getUTCDate() + Number(b.dataset.ausdia));
   ausAdmDia = ymdUTC(f); ausAbierto = ""; cargarAusAdmin();
+});
+// ----- WhatsApp automático (la conexión la maneja solo el super admin) -----
+let waDatos = null, waBusca = 0, waCodigo = "", waCodVence = 0;
+function waTxtEstado(e, auto) {
+  if (e === "conectado") return auto ? ["● Activo", "ok"] : ["Conectado, envío apagado", "am"];
+  return { sinpc: ["Sin configurar", ""], apagado: ["PC sin conexión", "am"], qr: ["Falta escanear", "am"], conectando: ["Conectando…", "am"], bloqueado: ["Número bloqueado", "am"] }[e] || ["Falta escanear", "am"];
+}
+// Lo que se le mandó al cliente y lo que contestó
+function waHilo(a, abierta) {
+  const w = a.wa;
+  if (!w) return "";
+  if (w.estado === "ENVIANDO") return `<p class="hint">Mandando el WhatsApp al cliente…</p>`;
+  if (w.estado === "SIN WHATSAPP") return `<p class="wa-am">Ese teléfono no tiene WhatsApp: hay que llamarlo.</p>`;
+  if (w.estado === "ERROR") return `<p class="wa-am">El WhatsApp automático no salió.${abierta ? " Escribile vos." : ""}</p>`;
+  if (w.estado === "SIN CONFIRMAR") return `<p class="wa-am">No se pudo confirmar si el WhatsApp salió. Fijate en el chat antes de escribirle.</p>`;
+  const tilde = w.leido ? `Leído ${esc(w.leido)}` : w.entregado ? `Entregado ${esc(w.entregado)}` : "Enviado";
+  return `<div class="wa-hilo"><div class="wa-g">Mensaje automático<small>${esc(w.enviado)} · ${tilde}</small></div>
+    ${w.respuesta ? `<div class="wa-g cli">${esc(w.respuesta)}<small>${esc(w.horaResp)}</small></div>` : ""}</div>${w.respuesta && abierta ? `<p class="wa-am">No contestó 1 ni 2: decidí vos.</p>` : ""}`;
+}
+function waParar() { clearTimeout(waBusca); waBusca = 0; }
+async function cargarWa(silencioso) {
+  waParar();
+  if (!silencioso) $("waCuerpo").innerHTML = `<p class="hint">Cargando…</p>`;
+  try {
+    const d = await call("waPanel", me.legajo), igual = silencioso && waDatos && waDatos.estado === "conectado" && d.estado === "conectado";
+    waDatos = d;
+    const act = document.activeElement, escribe = silencioso && act && act.closest && act.closest("#waForm");
+    if (!igual && !escribe) waPintar(); // no se pisa lo que está escribiendo
+  } catch (ex) { if (!silencioso) $("waCuerpo").innerHTML = `<p class="msg err">${esc(errText(ex))}</p>`; }
+  waSeguir();
+}
+function waSeguir() {
+  waParar();
+  if ($("vAusWa").hidden) return;
+  waBusca = setTimeout(() => { if ($("vAusWa").hidden) return; if (document.hidden) waSeguir(); else cargarWa(true); }, waDatos && waDatos.estado === "conectado" ? 30000 : 6000);
+}
+function waVincularHtml(otra) {
+  if (waCodigo && Date.now() < waCodVence) return `<p>Escribí este código en la ventana del conector, en la PC. Sirve una sola vez y vence en 10 minutos.</p><div class="wa-cod">${esc(waCodigo)}</div>`;
+  return `<button type="button" class="btn${otra ? " secondary" : ""}" data-wa="vincular">${otra ? "Vincular otra PC" : "Generar código"}</button>`;
+}
+function waPintar() {
+  const d = waDatos, c = d.cfg, e = waTxtEstado(d.estado, c.auto), h = [];
+  if (d.estado !== "sinpc") waCodigo = d.estado === "apagado" ? waCodigo : "";
+  if (d.estado === "sinpc") h.push(`<div class="wa-caja"><h2>Vinculá la PC</h2><p class="hint">La conexión de WhatsApp queda en una PC prendida, con el programa conector.</p>${waVincularHtml(false)}</div>`);
+  else if (d.estado === "apagado") h.push(`<div class="wa-caja"><div class="wa-fila"><h2>La PC no responde</h2></div><p class="hint">Fijate que esté prendida, con internet y con la ventana del conector abierta. Mientras tanto, los avisos se escriben a mano.</p>${waVincularHtml(true)}</div>`);
+  else if (d.estado === "bloqueado") h.push(`<div class="wa-caja"><h2>WhatsApp bloqueó el número</h2><p>El envío automático quedó frenado. Abrí WhatsApp en el celular para ver el motivo.</p><button type="button" class="btn secondary" data-wa="salir">Desconectar</button></div>`);
+  else if (d.estado !== "conectado") h.push(`<div class="wa-caja"><h2>Conectá un WhatsApp</h2><p class="hint">En el celular: WhatsApp, Dispositivos vinculados, Vincular un dispositivo. Escaneá este código.</p>
+      ${d.qr ? `<img class="wa-qr" src="${esc(d.qr)}" alt="Código para vincular WhatsApp">` : `<p class="hint">Preparando el código…</p>`}</div>
+    <div class="wa-caja"><h3 class="wa-am">Antes de escanear</h3><p class="hint">Esta conexión no es oficial y WhatsApp puede bloquear el número. La PC queda vinculada a todos los chats de ese WhatsApp, aunque el programa solo usa los de los avisos.</p></div>`);
+  else h.push(`<div class="wa-caja"><div class="wa-fila"><h2>Conexión</h2><span class="wa-est ${e[1]}">${e[0]}</span></div>
+      <p class="hint">${d.numero ? "+" + esc(d.numero) + ". " : ""}Hoy: ${d.enviados} de ${c.max} enviados, ${d.contestados} contestados.</p><button type="button" class="btn secondary" data-wa="salir">Desconectar</button></div>`);
+  if (d.estado !== "sinpc") h.push(`<form class="wa-caja" id="waForm" novalidate><label class="wa-check"><span>Envío automático</span><input type="checkbox" id="waAuto"${c.auto ? " checked" : ""}></label>
+      <p class="hint">El mensaje sale apenas el técnico carga el aviso, uno solo por aviso.</p>
+      <label class="field"><span class="label">Empresa que firma el mensaje</span><input class="input" id="waEmp" maxlength="40" value="${esc(c.empresa)}"></label>
+      <div class="wa-tres"><label class="field"><span class="label">Desde</span><input class="input mono" id="waDesde" inputmode="numeric" maxlength="2" value="${c.desde}"></label>
+        <label class="field"><span class="label">Hasta</span><input class="input mono" id="waHasta" inputmode="numeric" maxlength="2" value="${c.hasta}"></label>
+        <label class="field"><span class="label">Tope diario</span><input class="input mono" id="waMax" inputmode="numeric" maxlength="2" value="${c.max}"></label></div>
+      <div id="waMsg" class="msg" hidden></div><button type="submit" class="btn">Guardar</button></form>
+    <div class="wa-caja"><h3>Así le llega al cliente</h3><div class="wa-hilo"><div class="wa-g">Hola Juan Perez, te escribimos de ${esc(c.empresa || "…")} por la instalación del servicio SA-0000000. El técnico Pablo Diaz está en tu domicilio y no pudo ubicarte. ¿Estás en tu casa?<br><br>Respondé <b>1</b> si estás o <b>2</b> si no estás.</div></div></div>`);
+  h.push(`<div id="waErr" class="msg err" hidden></div>`);
+  $("waCuerpo").innerHTML = h.join("");
+}
+$("ausWaBtn").addEventListener("click", () => { ausParar(); show("vAusWa"); cargarWa(); });
+$("waVolver").addEventListener("click", () => { waParar(); show("vAusAdmin"); cargarAusAdmin(); });
+$("waCuerpo").addEventListener("click", async (e) => {
+  const b = e.target.closest("[data-wa]");
+  if (!b) return;
+  // Desconectar pide un segundo toque
+  if (b.dataset.wa === "salir" && !b.dataset.seguro) { b.dataset.seguro = "1"; b.textContent = "Tocá otra vez para desconectar"; return; }
+  b.disabled = true;
+  try {
+    if (b.dataset.wa === "vincular") { const r = await call("waVincular", me.legajo); waCodigo = r.codigo; waCodVence = Date.now() + r.minutos * 60000; }
+    else waDatos = await call("waSalir", me.legajo);
+    waPintar(); waSeguir();
+  } catch (ex) { b.disabled = false; $("waErr").textContent = errText(ex); $("waErr").hidden = false; }
+});
+$("waCuerpo").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const b = e.target.querySelector("[type=submit]");
+  b.disabled = true; b.textContent = "Guardando…";
+  let m = ["ok", "Guardado."];
+  try {
+    waDatos = await call("waGuardar", me.legajo, { auto: $("waAuto").checked, empresa: $("waEmp").value, desde: $("waDesde").value, hasta: $("waHasta").value, max: $("waMax").value });
+    waPintar();
+  } catch (ex) { m = ["err", errText(ex)]; b.disabled = false; b.textContent = "Guardar"; }
+  $("waMsg").className = "msg " + m[0]; $("waMsg").textContent = m[1]; $("waMsg").hidden = false;
 });
 $("ausVisorX").addEventListener("click", () => { $("ausVisor").hidden = true; $("ausVisorImg").removeAttribute("src"); });
 // Por técnico en el mes (en el módulo y en Presentismo y producción). conBoton: abre el detalle del técnico en presentismo
@@ -5795,7 +5904,7 @@ show("vLogin");
 })();
 
 // ---------- App instalable (solo en la versión de GitHub): instalar y avisar versiones nuevas ----------
-const VERSION = "20261224-d0b4edbe"; // lo completa armar-app.ps1 al publicar
+const VERSION = "20261224-98aa07fa"; // lo completa armar-app.ps1 al publicar
 const aviso = { el: $("appAviso"), txt: $("appAvisoTxt"), btn: $("appAvisoBtn"), accion: null, tipo: "" };
 function mostrarAviso(tipo, texto, boton, accion) {
   if (aviso.tipo === "version" && !aviso.el.hidden && tipo !== "version") return; // la versión nueva tiene prioridad

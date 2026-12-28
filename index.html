@@ -1417,6 +1417,8 @@ body.fb .btn.aus-wa { background: #25d366; color: #05351a; }
 .wa-check { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-weight: 700; } .wa-check input { width: 26px; height: 26px; accent-color: var(--accent); flex: none; }
 .wa-tres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .wa-hilo { display: grid; gap: 6px; } .wa-g { background: #154263; border-radius: 14px; padding: 9px 12px; font-size: .92rem; max-width: 88%; justify-self: end; overflow-wrap: anywhere; }
+.ref-l { display: grid; } .ref-f { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: center; border-top: 1px solid var(--line); padding: 8px 0; } .ref-f small { display: block; color: var(--muted); font-size: .8rem; } .ref-f em { font-style: normal; font-size: .86rem; color: var(--muted); text-align: right; } .ref-f em.ok { color: #4ade80; font-weight: 600; } .ref-f .wa-g { grid-column: 1 / -1; }
+.ref-b { display: block; text-align: center; text-decoration: none; } .ref-t { min-height: 56px; }
 .wa-g.cli { background: #17355e; justify-self: start; } .wa-g small { display: block; color: #b9cbe0; font-size: .78rem; text-align: right; } .wa-am { color: #ffc46b; font-weight: 700; margin: 0; font-size: .92rem; }
 body.fb .aus-reloj { width: 190px; height: 190px; }
 /* Feriados: "Quitar fecha" no entra en un botón cuadrado */
@@ -2256,6 +2258,8 @@ body.fb .filters .input { width: 100%; min-width: 0; padding-inline: 10px; }
         <div class="ct-sa"><span aria-hidden="true">SA-</span><input class="input mono" id="ausSa" inputmode="numeric" maxlength="14" placeholder="4418392" required></div></div>
       <div class="field"><span class="label" id="ausServLab">Tipo de instalación</span>
         <div class="aus-serv" role="radiogroup" aria-labelledby="ausServLab"><label class="zona"><input type="radio" name="ausServ" value="Internet"><span>Internet</span></label><label class="zona"><input type="radio" name="ausServ" value="Internet + TV"><span>Internet + TV</span></label><label class="zona"><input type="radio" name="ausServ" value="TV"><span>TV Solo</span></label></div></div>
+      <label class="field"><span class="label">ID cliente</span><input class="input mono" id="ausIdc" inputmode="numeric" maxlength="15" placeholder="1055000000" required>
+        <span class="hint">Figura en la orden. Sirve para buscar otro teléfono si este no tiene WhatsApp.</span></label>
       <label class="field"><span class="label">Nombre del cliente</span><input class="input" id="ausCli" maxlength="80" placeholder="Como figura en la orden" required></label>
       <label class="field"><span class="label">Teléfono del cliente</span><input class="input mono" id="ausTel" inputmode="tel" maxlength="20" placeholder="11 5823 4471" required>
         <span class="hint">Con código de área, sin 0 ni 15.</span></label>
@@ -2812,7 +2816,7 @@ function pintarHoy() { $("secHoy").hidden = $("appFerHoy").hidden && $("appAvHoy
 // Se muestra al instante lo último guardado en el celular y se actualiza de fondo (como mucho cada 2 minutos).
 // Después de pedir materiales, combustible, vacaciones o responder un feriado se vuelve a pedir enseguida.
 const RESUMEN_CADA = 120000;
-const RESUMEN_CAMBIA = ["enviarPedido", "enviarCombustible", "reservarVacaciones", "quitarVacaciones", "responderJornada", "guardarCert", "borrarCert", "ausAvisar", "ausCancelar", "ausResponder"];
+const RESUMEN_CAMBIA = ["enviarPedido", "enviarCombustible", "reservarVacaciones", "quitarVacaciones", "responderJornada", "guardarCert", "borrarCert", "ausAvisar", "ausCancelar", "ausResponder", "ausReferencias"];
 let resumen = null, resumenT = 0, resumenPidiendo = false;
 function resumenKey() { return "pm_resumen_" + (me ? me.legajo : ""); }
 function leerResumenGuardado() {
@@ -2850,7 +2854,9 @@ function ausWaUrl(a) {
   return "https:\/\/wa.me/" + d + "?text=" + encodeURIComponent(txt);
 }
 // ----- Técnico -----
+let ausIdcVisto = "";
 function ausNuevo() {
+  ausIdcVisto = "";
   $("ausForm").reset(); ausFotoData = ""; $("ausErr").hidden = true; ausFotoPintar();
 }
 function ausFotoPintar() {
@@ -2864,6 +2870,7 @@ $("ausFotoIn").addEventListener("change", async () => {
   ausFotoPintar();
 });
 $("ausSa").addEventListener("input", () => { $("ausSa").value = $("ausSa").value.replace(/\D/g, ""); });
+$("ausIdc").addEventListener("input", () => { $("ausIdc").value = $("ausIdc").value.replace(/\D/g, ""); });
 $("ausTel").addEventListener("input", () => { $("ausTel").value = $("ausTel").value.replace(/[^\d\s-]/g, ""); });
 $("ausForm").addEventListener("submit", async (e) => {
   e.preventDefault();
@@ -2872,13 +2879,17 @@ $("ausForm").addEventListener("submit", async (e) => {
   const serv = ($("ausForm").querySelector("[name=ausServ]:checked") || {}).value || "";
   if (sa.length < 7) return err("Revisá la SA: tiene que tener 7 números o más.");
   if (!serv) return err("Elegí el tipo de instalación.");
+  const idc = $("ausIdc").value.trim();
+  if (idc.length < 6) return err("Escribí el ID cliente que figura en la orden.");
+  // Casi siempre son 10 números y empieza con 10: si no, se pide revisarlo una vez y después se acepta
+  if (!/^10\d{8}$/.test(idc) && ausIdcVisto !== idc) { ausIdcVisto = idc; return err("Revisá el ID cliente: casi siempre tiene 10 números y empieza con 10. Si está bien, tocá Avisar de nuevo."); }
   if (cli.length < 3) return err("Escribí el nombre del cliente.");
   if (tel.length < 8 || tel.length > 13) return err("Revisá el teléfono: con código de área, sin 0 ni 15 (por ejemplo 11 5823 4471).");
   if (hizo.length < 5) return err("Contá qué hiciste (por ejemplo: toqué timbre y llamé 2 veces).");
   if (!ausFotoData) return err("Falta la foto del frente.");
   $("ausErr").hidden = true;
   const b = $("ausSend"); b.disabled = true; b.textContent = "Avisando…";
-  try { ausPintar(await call("ausAvisar", me.legajo, sa, cli, tel, hizo, ausFotoData, serv)); ausNuevo(); }
+  try { ausPintar(await call("ausAvisar", me.legajo, sa, cli, tel, hizo, ausFotoData, serv, idc)); ausNuevo(); }
   catch (ex) { err(errText(ex)); }
   finally { b.disabled = false; b.textContent = "Avisar"; }
 });
@@ -2952,7 +2963,8 @@ function ausAdmPintar(d) {
   $("ausAdmNav").querySelector('[data-ausdia="1"]').disabled = d.dia >= d.hoy;
   // Si está escribiendo un detalle, no se le pisa la tarjeta
   const escribiendo = ausAbierto && document.activeElement && document.activeElement.closest && document.activeElement.closest(".aus-resp");
-  if (!escribiendo) {
+  const pegando = document.activeElement && document.activeElement.matches && document.activeElement.matches("[data-refpegar]") && document.activeElement.value;
+  if (!escribiendo && !pegando) {
     const l = d.lista || [];
     $("ausAdm").innerHTML = ausCorreoHtml(d.correo) + (l.length ? l.map(ausTarjetaAdm).join("") : `<p class="hint aus-vacio">${d.dia === d.hoy ? "No hay avisos de clientes ausentes hoy." : "Ese día no hubo avisos."}</p>`) + ausTablaHtml(d.mes, false);
   }
@@ -2988,13 +3000,13 @@ function ausTarjetaAdm(a) {
   const resp = ausAbierto && ausAbierto.split("|")[0] === a.id ? ausAbierto.split("|")[1] : "";
   return `<div class="aus-card adm ${AUS_CLASE[E] || ""}" data-ausid="${esc(a.id)}">
     <h4><span>${esc(a.nombre)}</span>${cuando}</h4>
-    <dl class="aus-dl"><dt>SA</dt><dd><b>${esc(a.sa)}</b>${a.servicio ? ` · ${esc(a.servicio)}` : ""}</dd><dt>Cliente</dt><dd>${esc(a.cliente)}</dd>
+    <dl class="aus-dl"><dt>SA</dt><dd><b>${esc(a.sa)}</b>${a.servicio ? ` · ${esc(a.servicio)}` : ""}</dd>${a.idCliente ? `<dt>ID cliente</dt><dd class="mono">${esc(a.idCliente)}</dd>` : ""}<dt>Cliente</dt><dd>${esc(a.cliente)}</dd>
       ${a.tel ? `<dt>Teléfono</dt><dd class="mono">${esc(a.tel)}</dd>` : ""}<dt>Hizo</dt><dd>${esc(a.hizo)}</dd><dt>Avisó</dt><dd>${esc(a.hora)}${a.escribio ? ` · le escribieron ${esc(a.escribio)}` : ""}</dd>
       ${a.foto ? `<dt>Foto</dt><dd><button type="button" class="aus-link" data-ausfoto="${esc(a.id)}">Ver frente</button></dd>` : ""}
       ${!abierta && a.respondio ? `<dt>Contestó</dt><dd>${esc(a.respondio)} · ${esc(a.horaResp)}</dd>` : ""}
       ${!abierta && a.detalle ? `<dt>Detalle</dt><dd>“${esc(a.detalle)}”</dd>` : ""}</dl>
     ${waHilo(a, abierta)}
-    ${abierta ? `${a.tel ? `<a class="btn wa aus-wa" href="${ausWaUrl(a)}" target="_blank" rel="noopener" data-auswa="${esc(a.id)}">Escribirle por WhatsApp</a>` : ""}
+    ${abierta ? `${a.tel && !(a.wa && a.wa.estado === "SIN WHATSAPP") ? `<a class="btn wa aus-wa" href="${ausWaUrl(a)}" target="_blank" rel="noopener" data-auswa="${esc(a.id)}">Escribirle por WhatsApp</a>` : ""}
       <div class="aus-dos"><button type="button" class="btn aus-b esta${resp === "ESTA" ? " on" : ""}" data-ausr="ESTA" data-id="${esc(a.id)}">El cliente está</button><button type="button" class="btn aus-b aus${resp === "AUSENTE" ? " on" : ""}" data-ausr="AUSENTE" data-id="${esc(a.id)}">Ya podés informar el ausente</button></div>
       ${resp ? `<div class="aus-resp"><label class="label" for="ausDet">${resp === "ESTA" ? "Detalle para el técnico (por ejemplo: baja en 5 minutos, viene a las 15 h)" : "Detalle para el técnico (por ejemplo: lo quiere el lunes a la mañana)"}</label>
         <textarea class="input motivo" id="ausDet" maxlength="300" placeholder="${resp === "ESTA" ? "Baja en 5 minutos" : "No está, lo reprograma para el lunes"}"></textarea>
@@ -3010,6 +3022,8 @@ function ausAdmTic() {
   });
 }
 $("ausAdm").addEventListener("click", async (e) => {
+  const rf = e.target.closest("[data-refid]");
+  if (rf) { try { navigator.clipboard.writeText(rf.dataset.refid).catch(() => {}); } catch { /* el ID queda a la vista */ } return; }
   const wa = e.target.closest("[data-auswa]");
   if (wa) { call("ausEscribio", me.legajo, wa.dataset.auswa).catch(() => {}); return; }
   const fb = e.target.closest("[data-ausfoto]");
@@ -3048,12 +3062,81 @@ function waTxtEstado(e, auto) {
   if (e === "conectado") return auto ? ["● Activo", "ok"] : ["Conectado, envío apagado", "am"];
   return { sinpc: ["Sin configurar", ""], apagado: ["PC sin conexión", "am"], qr: ["Falta escanear", "am"], conectando: ["Conectando…", "am"], bloqueado: ["Número bloqueado", "am"] }[e] || ["Falta escanear", "am"];
 }
+// El teléfono no tiene WhatsApp: se buscan otras referencias en DataFlow (el captcha lo hace la persona) y se les escribe de a una
+const REF_TXT = { "EN COLA": "Es la próxima", ENVIANDO: "Escribiéndole…", "SIN WHATSAPP": "No tiene WhatsApp", ERROR: "No salió", "SIN CONFIRMAR": "No se pudo confirmar" };
+function waRefsHtml(a, abierta) {
+  const refs = a.wa.refs || [], espera = a.estado === "PENDIENTE", contesto = refs.some((r) => r.respuesta);
+  let cola = 0;
+  const filas = refs.map((r) => {
+    const t = r.estado === "EN COLA" ? (!espera || contesto ? "No se le escribió" : cola++ ? "En espera" : REF_TXT[r.estado]) : r.estado === "ENVIADO" ? (r.leido ? `Leído ${esc(r.leido)}` : r.entregado ? `Entregado ${esc(r.entregado)}` : `Enviado ${esc(r.enviado)}`) : REF_TXT[r.estado] || esc(r.estado);
+    return `<div class="ref-f"><span><b class="mono">${esc(r.tel) || "Teléfono borrado"}</b><small>${esc(r.ref)}</small></span><em class="${r.estado === "ENVIADO" ? "ok" : ""}">${t}</em>${r.respuesta ? `<div class="wa-g cli">${esc(r.respuesta)}<small>${esc(r.horaResp)}</small></div>` : ""}</div>`;
+  }).join("");
+  const sigue = refs.some((r) => r.estado === "EN COLA" || r.estado === "ENVIANDO" || r.estado === "ENVIADO");
+  const lista = filas ? `<div class="ref-l">${filas}</div>${espera && cola && !contesto ? `<p class="hint">Le escribe a uno por vez. Si en 2 minutos no contesta, sigue con el próximo.</p>` : ""}${contesto && abierta ? `<p class="wa-am">No contestó 1 ni 2: decidí vos.</p>` : ""}` : "";
+  const buscar = espera && !sigue && a.idCliente ? `<a class="btn ref-b" href="${esc((ausAdmDatos && ausAdmDatos.dataflow) || "")}" target="_blank" rel="noopener noreferrer" data-refid="${esc(a.idCliente)}">Copiar ID y abrir DataFlow</a>
+    <p class="hint">Pegá el ID en ACCESS ID, tocá Ejecutar y completá el captcha. En la ventana que se abre: Ctrl+A, Ctrl+C. Volvé y pegá acá: los mensajes salen solos.</p>` : "";
+  const pegar = espera && !sigue ? `<textarea class="input motivo ref-t" data-refpegar="${esc(a.id)}" aria-label="Pegar el resultado de DataFlow o un teléfono" placeholder="${a.idCliente ? "Pegá acá el resultado (Ctrl+V)" : "Pegá acá otro teléfono del cliente"}"></textarea><div class="msg err" data-referr hidden></div>` : "";
+  return `<p class="wa-am">${refs.length ? "El teléfono que cargó el técnico no tiene WhatsApp." : "Ese teléfono no tiene WhatsApp."}${!refs.length && !espera ? " Hay que llamarlo." : ""}</p>${lista}${buscar}${pegar}`;
+}
+// Teléfono argentino de 10 números: sin 0, 54, 9 ni 15
+function refTel(t) {
+  let d = String(t || "").replace(/\D/g, "");
+  if (d.length > 11 && d.startsWith("54")) d = d.slice(2);
+  if (d.startsWith("0")) d = d.replace(/^0+/, "");
+  if (d.length === 11 && d.startsWith("9")) d = d.slice(1);
+  if (d.length === 12) d = d.replace(/^(11|[23]\d{2,3}?)15(?=\d{6,8}$)/, "$1");
+  return /^(11|[23]\d)\d{8}$/.test(d) ? d : "";
+}
+// Del texto copiado de DataFlow saca solo Número telefónico y Teléfono de contacto 1 y 2. Lo demás se descarta acá: no sale de esta pantalla.
+function refLeer(texto) {
+  const limpio = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/_/g, " ");
+  const T = String(texto || "").replace(/\r/g, "").replace(/\u00a0/g, " ").normalize("NFC"), t = [...T].map((c) => limpio(c)[0] || " ").join("");
+  const CAMPOS = [["Número telefónico", "(?:numero|nro\\.?|num\\.?) (?:telefonico|de telefono)"], ["Teléfono de contacto 1", "(?:telefono|tel\\.?) (?:de )?contacto ?1"], ["Teléfono de contacto 2", "(?:telefono|tel\\.?) (?:de )?contacto ?2"]];
+  const out = [], malos = [];
+  const sumar = (ref, v) => { const d = refTel(v); if (d) { if (!out.some((x) => x.tel === d)) out.push({ ref, tel: d }); } else if (/\d{6}/.test(String(v).replace(/\D/g, ""))) malos.push(String(v).trim()); };
+  let campos = 0;
+  const lineas = t.split("\n");
+  // Tabla: los títulos en un renglón y los datos abajo
+  lineas.forEach((l, i) => {
+    const c = l.split("\t"), ks = CAMPOS.map(([, re]) => c.length > 1 ? c.findIndex((x) => new RegExp("^ *" + re + " *$").test(x)) : -1);
+    if (ks.filter((k) => k >= 0).length < 2) return;
+    for (let j = i + 1; j < lineas.length; j++) { const f = lineas[j].split("\t"); if (f.length !== c.length) break; ks.forEach((k, n) => { if (k >= 0) sumar(CAMPOS[n][0], f[k]); }); }
+    campos++;
+  });
+  // "Etiqueta: valor", en el mismo renglón o en el siguiente
+  if (!campos) CAMPOS.forEach(([ref, re]) => {
+    for (const m of t.matchAll(new RegExp(re + "(?!\\d)[ \\t:|]*\\n?[ \\t:|]*(\\+?\\(?\\d[\\d ().-]{4,20}\\d)?", "g"))) { campos++; if (m[1]) sumar(ref, m[1]); }
+  });
+  // Teléfonos sueltos, sin otro texto
+  if (!campos && !/[a-z]/.test(t)) t.split(/[\n\t,;/]+/).forEach((x) => { if (x.trim()) sumar("Otra referencia", x); });
+  return { refs: out.slice(0, 5), malos: [...new Set(malos)], campos, ids: t.match(/\b10\d{8}\b/g) || [] };
+}
+async function refPegar(ta, texto) {
+  const id = ta.dataset.refpegar, a = ((ausAdmDatos && ausAdmDatos.lista) || []).find((x) => x.id === id), er = ta.parentNode.querySelector("[data-referr]");
+  const err = (x) => { er.textContent = x; er.hidden = false; ta.value = ""; ta.disabled = false; };
+  if (!a || ta.disabled) return;
+  er.hidden = true;
+  const r = refLeer(texto);
+  if (a.idCliente && r.ids.length && !r.ids.includes(a.idCliente)) return err("Ese resultado es de otro cliente: el ID no coincide con " + a.idCliente + ".");
+  if (!r.refs.length) return err(r.malos.length ? "Encontré " + r.malos.join(" y ") + ", pero no está completo. Pegalo con código de área." : r.campos ? "Los campos de teléfono están vacíos." : "No encontré los teléfonos. Copiá la ventana entera o pegá un teléfono solo.");
+  ta.value = ""; ta.disabled = true; ta.placeholder = "Enviando…";
+  try { ausAdmPintar(await call("ausReferencias", me.legajo, id, r.refs)); }
+  catch (ex) { ta.placeholder = "Pegá acá el resultado (Ctrl+V)"; err(errText(ex)); }
+}
+$("ausAdm").addEventListener("paste", (e) => {
+  const ta = e.target.closest("[data-refpegar]"); if (!ta) return;
+  e.preventDefault(); refPegar(ta, (e.clipboardData && e.clipboardData.getData("text/plain")) || "");
+});
+$("ausAdm").addEventListener("keydown", (e) => {
+  const ta = e.target.closest("[data-refpegar]");
+  if (ta && e.key === "Enter") { e.preventDefault(); if (ta.value.trim()) refPegar(ta, ta.value); }
+});
 // Lo que se le mandó al cliente y lo que contestó
 function waHilo(a, abierta) {
   const w = a.wa;
   if (!w) return "";
   if (w.estado === "ENVIANDO") return `<p class="hint">Mandando el WhatsApp al cliente…</p>`;
-  if (w.estado === "SIN WHATSAPP") return `<p class="wa-am">Ese teléfono no tiene WhatsApp: hay que llamarlo.</p>`;
+  if (w.estado === "SIN WHATSAPP") return waRefsHtml(a, abierta);
   if (w.estado === "ERROR") return `<p class="wa-am">El WhatsApp automático no salió.${abierta ? " Escribile vos." : ""}</p>`;
   if (w.estado === "SIN CONFIRMAR") return `<p class="wa-am">No se pudo confirmar si el WhatsApp salió. Fijate en el chat antes de escribirle.</p>`;
   const tilde = w.leido ? `Leído ${esc(w.leido)}` : w.entregado ? `Entregado ${esc(w.entregado)}` : "Enviado";
@@ -6089,7 +6172,7 @@ show("vLogin");
 })();
 
 // ---------- App instalable (solo en la versión de GitHub): instalar y avisar versiones nuevas ----------
-const VERSION = "20261228-d6295f26"; // lo completa armar-app.ps1 al publicar
+const VERSION = "20261228-e6b27634"; // lo completa armar-app.ps1 al publicar
 const aviso = { el: $("appAviso"), txt: $("appAvisoTxt"), btn: $("appAvisoBtn"), accion: null, tipo: "" };
 function mostrarAviso(tipo, texto, boton, accion) {
   if (aviso.tipo === "version" && !aviso.el.hidden && tipo !== "version") return; // la versión nueva tiene prioridad

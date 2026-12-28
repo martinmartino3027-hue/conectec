@@ -2387,17 +2387,17 @@ body.fb .filters .input { width: 100%; min-width: 0; padding-inline: 10px; }
 const MATS = [
   { k: "Conector", label: "Conector", code: 20710003 },
   { k: "DECO A TV", label: "Deco Android", code: 110120011 },
-  { k: "Drops", label: "Drops", code: 20310013 },
+  { k: "Drops", label: "Drops", code: 20310031 },
   { k: "HGU", label: "HGU", code: 140120111 },
   { k: "HGU2X2", label: "HGU 2x2", code: 140120115 },
   { k: "Pilas", label: "Pilas", code: 320500065 },
   { k: "Repe 2x2", label: "Repe 2x2", code: 140120094 },
   { k: "Repetidor", label: "Repetidor", code: 10206100695 },
   { k: "RepetidorBPIII", label: "Repetidor BPIII", code: 10206100831 },
-  { k: "Roseta", label: "Roseta", code: 10202520150 },
+  { k: "Roseta", label: "Roseta", code: 20500127 },
 ];
 const ZONAS = ["SUR", "OESTE", "CABA", "ATC"];
-const NECESITA = ["Mordazas", "Precintos largos", "Precintos cortos", "Anillas chicas", "Tarugos", "Pasa muros", "Cadenas"];
+const NECESITA = ["Precintos Cortos", "Mordazas", "Pasa Muro", "Tarugos", "Anillas Chicas", "Anillas Grandes", "Precintos Largos", "Piton", "Cadenas"];
 const HERRAMIENTAS = ["Silicona", "Mecha de 8 mm", "Mecha pasante", "Destornillador pala", "Destornillador Philips", "Taladro", "Cleaver", "Pinza de 3 puntas", "Power meter", "Peladora de fibra", "Lápiz óptico", "Martillo", "Cinta pasacables", "Lápiz limpiador", "Alicate"];
 // Consumibles: no hace falta explicar por qué se reemplazan
 const CONSUMIBLES = ["Silicona", "Mecha de 8 mm", "Mecha pasante", "Lápiz limpiador"];
@@ -6088,7 +6088,7 @@ show("vLogin");
 })();
 
 // ---------- App instalable (solo en la versión de GitHub): instalar y avisar versiones nuevas ----------
-const VERSION = "20261228-14f6a025"; // lo completa armar-app.ps1 al publicar
+const VERSION = "20261228-5710e44e"; // lo completa armar-app.ps1 al publicar
 const aviso = { el: $("appAviso"), txt: $("appAvisoTxt"), btn: $("appAvisoBtn"), accion: null, tipo: "" };
 function mostrarAviso(tipo, texto, boton, accion) {
   if (aviso.tipo === "version" && !aviso.el.hidden && tipo !== "version") return; // la versión nueva tiene prioridad

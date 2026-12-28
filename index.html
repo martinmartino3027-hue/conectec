@@ -552,6 +552,30 @@ button.pm-al:hover b, button.pm-al:focus-visible b { text-decoration: underline;
 .pm-chips span { font-size: .8rem; border: 1px solid var(--line); border-radius: 999px; padding: 3px 9px; }
 .pm-chips b { color: var(--accent); margin-left: 3px; }
 .pm-volver { justify-self: start; }
+#pmCons:not([hidden]) { display: grid; gap: 10px; }
+.cs-k { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.cs-cov { height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; margin: 0 0 6px; }
+.cs-cov i { display: block; height: 100%; background: var(--accent); }
+.cs-w { color: var(--return); font-weight: 700; }
+.cs-mu { display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 8px; align-items: end; padding: 6px 0; border-top: 1px solid var(--line); }
+.cs-mu:first-of-type { border-top: 0; }
+.cs-mu > b { align-self: center; font-size: .82rem; }
+.cs-bs { display: flex; gap: 5px; align-items: flex-end; height: 58px; }
+.cs-bs span { flex: 1; min-width: 0; text-align: center; font-size: .74rem; font-weight: 700; }
+.cs-bs i { display: block; background: var(--accent); border-radius: 4px 4px 0 0; margin-top: 2px; }
+.cs-ej { border: 0; padding: 0; } .cs-ej .cs-bs { height: auto; } .cs-ej .cs-bs span { font-weight: 500; color: var(--muted); font-size: .7rem; white-space: nowrap; }
+.cs-h, .cs-t { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1px 4px; width: 100%; text-align: center; font-variant-numeric: tabular-nums; }
+.cs-h { color: var(--muted); font-size: .72rem; font-weight: 600; padding-bottom: 5px; }
+.cs-t { border: 0; border-top: 1px solid var(--line); background: none; color: inherit; font: inherit; padding: 8px 0; cursor: pointer; }
+.cs-t > b { grid-column: 1 / -1; text-align: left; font-size: .9rem; } .cs-t > b small { font-weight: 500; color: var(--muted); font-size: .78rem; margin-left: 4px; }
+.cs-t > span { font-weight: 700; } .cs-t .e, .cs-h .e { color: var(--muted); }
+.cs-t:hover > b, .cs-t:focus-visible > b { text-decoration: underline; }
+.cs-t.on { box-shadow: inset 3px 0 0 var(--accent); padding-left: 8px; }
+.cs-t.tot { cursor: default; color: var(--accent); } .cs-t.tot .e { color: inherit; } .cs-t.tot:hover > b { text-decoration: none; }
+.cs-tb { width: 100%; border-collapse: collapse; font-size: .85rem; font-variant-numeric: tabular-nums; }
+.cs-tb th { color: var(--muted); font-size: .76rem; font-weight: 600; text-align: right; padding: 2px 0 5px; background: none; }
+.cs-tb td { text-align: right; font-weight: 700; border-top: 1px solid var(--line); padding: 7px 0; }
+.cs-tb th:first-child, .cs-tb td:first-child { text-align: left; }
 .pm-tit { margin: 0; font-family: var(--font-display); font-size: 1.2rem; }
 .pm-tit small { font-family: var(--font-body, inherit); font-size: .8rem; color: var(--muted); font-weight: 500; }
 .pst-box { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; background: var(--bg); }
@@ -674,6 +698,7 @@ button.pm-al:hover b, button.pm-al:focus-visible b { text-decoration: underline;
 .notif-card[hidden] { display: none; }
 .pres-modo { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 3px; }
 .pres-modo button { border: 0; background: none; color: var(--muted); font: inherit; font-weight: 600; padding: 7px; border-radius: 8px; cursor: pointer; }
+.pres-modo.tres { grid-template-columns: repeat(3, 1fr); }
 .pres-modo button.on { background: var(--accent-soft); color: var(--ink); }
 .pres-fila { display: flex; align-items: center; gap: 10px; padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); }
 .pres-fila > span:first-child { flex: 1; min-width: 0; }
@@ -1847,7 +1872,7 @@ body.fb .filters .input { width: 100%; min-width: 0; padding-inline: 10px; }
   <!-- ADMIN: SOLICITUDES -->
   <section id="vAdmin" class="panel" hidden>
     <h2>Solicitudes</h2>
-    <div class="pres-modo" role="tablist" aria-label="Vista de solicitudes"><button type="button" role="tab" data-pedvista="lista" class="on" aria-selected="true">Solicitudes</button><button type="button" role="tab" data-pedvista="tec" aria-selected="false">Por técnico</button></div>
+    <div class="pres-modo tres" role="tablist" aria-label="Vista de solicitudes"><button type="button" role="tab" data-pedvista="lista" class="on" aria-selected="true">Solicitudes</button><button type="button" role="tab" data-pedvista="tec" aria-selected="false">Por técnico</button><button type="button" role="tab" data-pedvista="cons" aria-selected="false">Consumo</button></div>
     <div class="pm-rap" id="pmRap" hidden><button type="button" data-pmrap="0">Hoy</button><button type="button" data-pmrap="6">7 días</button><button type="button" data-pmrap="29">30 días</button><button type="button" data-pmrap="mes">Este mes</button></div>
     <div class="filters">
       <label class="field"><span class="label">Desde</span><input class="input" type="date" id="fDesde"></label>
@@ -1855,6 +1880,7 @@ body.fb .filters .input { width: 100%; min-width: 0; padding-inline: 10px; }
       <label class="field"><span class="label">Zona</span><select class="input" id="fZona"><option value="">Todas</option></select></label>
     </div>
     <div id="pmTec" class="pm" hidden></div>
+    <div id="pmCons" class="pm" hidden></div>
     <div id="pedLista">
     <div class="row-actions">
       <span class="count" id="fCount"></span>
@@ -2396,9 +2422,9 @@ const SIN_SENAL = "No se pudo conectar con el servidor. Revisá la señal y prob
 // Si la señal se corta a mitad de camino, la llamada no termina nunca: se corta a los 25 segundos
 // (las que suben fotos o arman Excel tienen 2 minutos). Las que solo leen se reintentan una vez.
 const SIN_RESPUESTA = "El servidor no respondió. Revisá la señal y probá de nuevo.";
-const LLAMADAS_LENTAS = ["exportarExcel", "exportarCombustible", "exportarVacaciones", "exportarJornadas", "leerSaldo", "enviarCombustible", "editarCombustible",
+const LLAMADAS_LENTAS = ["exportarExcel", "exportarConsumo", "exportarCombustible", "exportarVacaciones", "exportarJornadas", "leerSaldo", "enviarCombustible", "editarCombustible",
   "subirSeguro", "descargarSeguro", "publicarAviso", "publicarJornada", "mantenimiento"];
-const LLAMADAS_REPETIBLES = ["pronostico", "misAvisos", "misPedidos", "listarPedidos", "datosCombustible", "listarCombustible", "listarPatentes",
+const LLAMADAS_REPETIBLES = ["pronostico", "misAvisos", "misPedidos", "listarPedidos", "consumoMateriales", "datosCombustible", "listarCombustible", "listarPatentes",
   "listarLegajos", "listarAvisos", "datosVacaciones", "listarVacaciones", "configPush", "configAvisosCierre", "datosJornadas", "resumenMenu", "tinoDatos", "tinoCaptura", "tinoPanel", "presentesHoy", "supDatos", "misControles", "supFoto", "ausMios", "ausAdmin", "ausFoto", "ausEnviarCorreo", "waPanel", "waGuardar"];
 function llamarUnaVez(fn, args) {
   let reloj = 0;
@@ -2558,7 +2584,7 @@ function goTab(v) {
   if (v === "vPedido") show(pedidoView(), "vMios");
   else if (v === "vComb") show(combView(), "vCombMios");
   else show(v);
-  if (v === "vAdmin") { if (pmVista === "tec") cargarPmTec(); else cargarPedidos(); }
+  if (v === "vAdmin") pmRecargar();
   if (v === "vCombAdmin") cargarComb();
   if (v === "vCombPat") cargarPatentes();
   if (v === "vVac") cargarVac();
@@ -5051,6 +5077,89 @@ async function cargarPmTec() {
   try { pmDatos = await call("estadisticasPedidos", me.legajo, $("fDesde").value, $("fHasta").value, $("fZona").value); pmPintar(); }
   catch (ex) { $("pmTec").innerHTML = `<p class="hint">${esc(errText(ex))}</p>`; }
 }
+function pmRecargar() { if (pmVista === "tec") cargarPmTec(); else if (pmVista === "cons") cargarCons(); else cargarPedidos(); }
+// ---------- Consumo (pestaña de Solicitudes): sale de Certificación ----------
+const CS_MATS = [["MODEM", "Módems", "Módem"], ["DECO", "Decos", "Deco"], ["REPE", "Repetidores", "Repe"], ["DROP", "Drops", "Drop"], ["ROSETA", "Rosetas", "Roseta"], ["CONECTOR", "Conectores", "Conec."]];
+const CS_EST = ["DROP", "ROSETA", "CONECTOR"];
+let csDatos = null, csSel = "", csPedido = 0;
+const csDec = (n) => (Math.round(n * 10) / 10).toLocaleString("es-AR");
+function csKpis(m, antes) {
+  return `<div class="cs-k">${CS_MATS.map(([k, pl]) => `<div class="pre-kpi"><span>${pl}</span><b>${m[k].toLocaleString("es-AR")}</b>${antes ? `<span class="cmp">${esc(pmCmp(m[k], antes[k], true))}</span>` : ""}</div>`).join("")}</div>
+    <p class="hint">Drops, rosetas y conectores son estimados: 1 de cada uno por instalación de fibra.</p>`;
+}
+function csGraficoHtml(d) {
+  if (d.tramos.length < 2) return "";
+  const ks = CS_MATS.slice(0, 3), max = Math.max(1, ...d.tramos.map((t) => Math.max(...ks.map(([k]) => t.m[k])))), n = d.tramos.length;
+  const mes = (f) => ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"][Number(f.slice(5, 7)) - 1];
+  const et = (t) => d.paso === "mes" ? mes(t.d) : fmtDia(t.d), cada = Math.ceil(n / 6);
+  return `<div class="pst-box"><h3>Consumo por ${d.paso === "dia" ? "día" : d.paso} <small>${d.paso === "semana" ? "desde el día que figura abajo" : ""}</small></h3>
+    ${ks.map(([k, pl]) => `<div class="cs-mu"><b>${pl}</b><div class="cs-bs">${d.tramos.map((t) => `<span title="${esc(et(t))}: ${t.m[k]}">${t.m[k]}<i style="height:${Math.round((t.m[k] * 38) / max)}px"></i></span>`).join("")}</div></div>`).join("")}
+    <div class="cs-mu cs-ej"><b></b><div class="cs-bs">${d.tramos.map((t, i) => `<span>${i % cada ? "" : esc(et(t))}</span>`).join("")}</div></div></div>`;
+}
+function csResumenHtml(d) {
+  const tot = d.cert + d.faltan, a = d.antes;
+  return `<p class="pm-per">Del ${esc(pmPeriodo(d))}${a ? ` · comparado con el ${esc(fmtDia(a.desde))} al ${esc(fmtDia(a.hasta))}` : ". Sin comparación: el período anterior no está completo en Certificación."}</p>
+    ${csKpis(d.total, a && a.m)}
+    <div class="pst-box"><h3>${d.cert} de ${tot} instalaciones certificadas</h3><div class="cs-cov"><i style="width:${tot ? Math.floor((d.cert * 100) / tot) : 0}%"></i></div>
+      <p class="hint">${d.faltan ? `<span class="cs-w">Falta${d.faltan === 1 ? "" : "n"} certificar ${d.faltan}.</span> Sus materiales no están sumados.` : "Está todo certificado."}</p></div>`;
+}
+function csGeneralHtml(d) {
+  const l = [];
+  if (d.total.REPE && d.fibra) l.push(`1 repetidor cada <b>${csDec(d.fibra / d.total.REPE)}</b> instalaciones de fibra`);
+  if (d.tv) l.push(`<b>${csDec(d.total.DECO / d.tv)}</b> decos por instalación con TV`);
+  return `${csGraficoHtml(d)}${l.length ? `<div class="pst-box"><h3>Rendimiento</h3>${l.map((x) => `<p class="hint">${x}</p>`).join("")}</div>` : ""}`;
+}
+function csTecsHtml(d) {
+  const al = d.alertas.map((x) => `<button type="button" class="pm-al" data-cstec="${esc(x.legajo)}"><b>${esc(x.nombre)}</b> ${x.tipo === "repe" ? `puso 1 repetidor cada ${csDec(x.cada)} instalaciones de fibra. <span>El equipo, 1 cada ${csDec(x.equipo)}.</span>` : `tiene ${x.n} instalaciones sin certificar. <span>Su consumo está incompleto.</span>`}</button>`).join("");
+  const nums = (m) => CS_MATS.map(([k]) => `<span class="${CS_EST.includes(k) ? "e" : ""}">${m[k]}</span>`).join("");
+  return `${al ? `<div class="pst-box"><h3>Para revisar <small>${d.alertas.length} caso${d.alertas.length > 1 ? "s" : ""}</small></h3><div class="pm-als">${al}</div></div>` : ""}
+    <div class="pst-box"><h3>Por técnico <small>tocá uno para ver el detalle</small></h3>
+      <div class="cs-h">${CS_MATS.map(([k, , c]) => `<span class="${CS_EST.includes(k) ? "e" : ""}">${c}</span>`).join("")}</div>
+      ${d.tecnicos.map((t) => `<button type="button" class="cs-t${t.legajo === csSel ? " on" : ""}" data-cstec="${esc(t.legajo)}"><b>${esc(t.nombre)}<small>${t.cert} certificada${t.cert === 1 ? "" : "s"}${t.faltan ? ` · <span class="cs-w">falta${t.faltan === 1 ? "" : "n"} ${t.faltan}</span>` : ""}</small></b>${nums(t.m)}</button>`).join("")}
+      <div class="cs-t tot"><b>Total</b>${nums(d.total)}</div></div>
+    <button type="button" class="btn secondary" data-csexp>Exportar consumo a Excel</button><div id="csExpMsg" class="msg" hidden></div><div id="csExpLinks" class="links" hidden></div>`;
+}
+function csDetalleHtml(d, t) {
+  const p = t.pedido;
+  const tb = p ? CS_MATS.filter(([k]) => p.tiene[k] !== undefined).map(([k, pl]) => `<tr><td>${pl}</td><td>${p.tiene[k]}</td><td>${p.uso[k]}</td></tr>`).join("") : "";
+  const que = (m) => CS_MATS.slice(0, 3).filter(([k]) => m[k]).map(([k, pl, sg]) => m[k] > 1 ? `${m[k]} ${pl.toLowerCase()}` : k === "REPE" ? "repetidor" : sg.toLowerCase()).join(", ");
+  return `<button type="button" class="btn secondary small pm-volver" data-csvolver>‹ ${esPC() ? "Resumen general" : "Todos los técnicos"}</button>
+    <h3 class="pm-tit">${esc(t.nombre)} <small>· ${esc(t.legajo)}${t.zona ? " · " + esc(t.zona) : ""}</small></h3>
+    <p class="pm-per">Del ${esc(pmPeriodo(d))} · ${t.cert} de ${t.cert + t.faltan} certificadas</p>${csKpis(t.m)}
+    <div class="pst-box"><h3>Lo que dijo tener y lo que usó</h3>${p ? `<table class="cs-tb"><thead><tr><th>Material</th><th>Tenía el ${esc(fmtDia(p.dia))}</th><th>Usó desde ahí</th></tr></thead><tbody>${tb}</tbody></table><p class="hint">"Tenía" sale de su último pedido. No incluye lo que se le entregó después: la app no lo registra.</p>` : `<p class="hint">No cargó cantidades en sus pedidos de los últimos 90 días.</p>`}</div>
+    <div class="pst-box"><h3>Últimas instalaciones</h3>${t.ultimas.length ? t.ultimas.map((c) => `<div class="pst-li"><b>${esc(fmtDia(c.fecha))} · ${esc(c.sa)}</b><span>${esc(que(c.m) || "sin equipos")}</span></div>`).join("") : `<p class="hint">No certificó instalaciones en este período.</p>`}</div>
+    ${t.faltan ? `<div class="pst-box"><h3>Sin certificar</h3><p class="hint"><span class="cs-w">${t.faltan} instalaci${t.faltan === 1 ? "ón cerrada" : "ones cerradas"}</span> que todavía no cargó.</p></div>` : ""}`;
+}
+function csPintar() {
+  const d = csDatos;
+  if (!d.tecnicos.length) { $("pmCons").innerHTML = `<p class="hint">No hay instalaciones certificadas del ${esc(pmPeriodo(d))}${$("fZona").value ? " en " + esc($("fZona").value) : ""}. Probá con un período más largo.</p>`; return; }
+  const t = csSel ? d.tecnicos.find((x) => x.legajo === csSel) : null;
+  if (!t) csSel = "";
+  $("pmCons").innerHTML = esPC() ? `${csResumenHtml(d)}<div class="pm-split"><div class="pm-det">${csTecsHtml(d)}</div><div class="pm-det">${t ? csDetalleHtml(d, t) : csGeneralHtml(d)}</div></div>`
+    : t ? csDetalleHtml(d, t) : csResumenHtml(d) + csGeneralHtml(d) + csTecsHtml(d);
+}
+async function cargarCons() {
+  if (!me || !me.admin) return;
+  const n = ++csPedido;
+  $("pmCons").innerHTML = `<p class="hint">Cargando…</p>`;
+  try { const r = await call("consumoMateriales", me.legajo, $("fDesde").value, $("fHasta").value, $("fZona").value); if (n === csPedido) { csDatos = r; csPintar(); } }
+  catch (ex) { if (n === csPedido) $("pmCons").innerHTML = `<p class="msg err">${esc(errText(ex))}</p>`; }
+}
+$("pmCons").addEventListener("click", async (e) => {
+  const tb = e.target.closest("[data-cstec]");
+  if (tb) { csSel = tb.dataset.cstec; csPintar(); $("pmCons").scrollIntoView({ block: "start" }); return; }
+  if (e.target.closest("[data-csvolver]")) { csSel = ""; csPintar(); return; }
+  const b = e.target.closest("[data-csexp]");
+  if (!b) return;
+  const msg = $("csExpMsg"), ln = $("csExpLinks");
+  msg.hidden = ln.hidden = true; b.disabled = true; b.textContent = "Armando el Excel…";
+  try {
+    const r = await call("exportarConsumo", me.legajo, csDatos.desde, csDatos.hasta, $("fZona").value);
+    msg.className = "msg ok"; msg.textContent = `Excel listo: ${r.filas} ${r.filas === 1 ? "instalación" : "instalaciones"}.`;
+    ln.innerHTML = `<a class="btn" href="${esc(r.xlsx)}" target="_blank" rel="noopener">Descargar Excel</a><a class="btn secondary" href="${esc(r.hoja)}" target="_blank" rel="noopener">Abrir en Google Sheets</a>`; ln.hidden = false;
+  } catch (ex) { msg.className = "msg err"; msg.textContent = errText(ex); }
+  msg.hidden = false; b.disabled = false; b.textContent = "Exportar consumo a Excel";
+});
 function pmRapMarcar() {
   const h = hoyAR(), d = $("fDesde").value;
   document.querySelectorAll("[data-pmrap]").forEach((b) => {
@@ -5061,11 +5170,11 @@ function pmRapMarcar() {
 function pmCambiarVista(v) {
   pmVista = v;
   document.querySelectorAll("[data-pedvista]").forEach((b) => { const on = b.dataset.pedvista === v; b.classList.toggle("on", on); b.setAttribute("aria-selected", String(on)); });
-  $("pedLista").hidden = v !== "lista"; $("pmTec").hidden = $("pmRap").hidden = v !== "tec";
-  if (v === "tec") {
+  $("pedLista").hidden = v !== "lista"; $("pmTec").hidden = v !== "tec"; $("pmCons").hidden = v !== "cons"; $("pmRap").hidden = v === "lista";
+  if (v !== "lista") {
     // La primera vez: los últimos 30 días (si estaba en "hoy")
     if ($("fDesde").value === hoyAR() && $("fHasta").value === hoyAR()) { $("fDesde").value = hoyIso(-29); }
-    pmSel = ""; pmRapMarcar(); cargarPmTec();
+    pmSel = csSel = ""; pmRapMarcar(); pmRecargar();
   } else cargarPedidos();
 }
 document.querySelectorAll("[data-pedvista]").forEach((b) => b.addEventListener("click", () => pmCambiarVista(b.dataset.pedvista)));
@@ -5073,7 +5182,7 @@ $("pmRap").addEventListener("click", (e) => {
   const b = e.target.closest("[data-pmrap]"); if (!b) return;
   const r = b.dataset.pmrap, h = hoyAR();
   $("fHasta").value = h; $("fDesde").value = r === "mes" ? h.slice(0, 8) + "01" : hoyIso(-Number(r));
-  pmRapMarcar(); cargarPmTec();
+  pmRapMarcar(); pmRecargar();
 });
 $("pmTec").addEventListener("click", (e) => {
   const tb = e.target.closest("[data-pmtec]");
@@ -5592,7 +5701,7 @@ $("legBody").addEventListener("change", async (e) => {
   catch (ex) { c.checked = !c.checked; $("addMsg").className = "msg err"; $("addMsg").textContent = errText(ex); $("addMsg").hidden = false; }
   finally { tr.classList.remove("saving"); c.disabled = false; }
 });
-["fDesde", "fHasta", "fZona"].forEach((id) => $(id).addEventListener("change", () => { if (pmVista === "tec") { pmRapMarcar(); cargarPmTec(); } else cargarPedidos(); }));
+["fDesde", "fHasta", "fZona"].forEach((id) => $(id).addEventListener("change", () => { if (pmVista !== "lista") pmRapMarcar(); pmRecargar(); }));
 $("refreshBtn").addEventListener("click", cargarPedidos);
 
 // Botones de borrado con confirmación en dos toques
@@ -5911,7 +6020,7 @@ show("vLogin");
 })();
 
 // ---------- App instalable (solo en la versión de GitHub): instalar y avisar versiones nuevas ----------
-const VERSION = "20261224-c9745fd0"; // lo completa armar-app.ps1 al publicar
+const VERSION = "20261228-72c9b6ba"; // lo completa armar-app.ps1 al publicar
 const aviso = { el: $("appAviso"), txt: $("appAvisoTxt"), btn: $("appAvisoBtn"), accion: null, tipo: "" };
 function mostrarAviso(tipo, texto, boton, accion) {
   if (aviso.tipo === "version" && !aviso.el.hidden && tipo !== "version") return; // la versión nueva tiene prioridad

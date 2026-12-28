@@ -2156,7 +2156,7 @@ body.fb .filters .input { width: 100%; min-width: 0; padding-inline: 10px; }
   <section id="vLegajos" class="panel" hidden>
     <div>
       <h2>Legajos y permisos</h2>
-      <p class="hint">Tildá qué apps ve cada legajo. <b>Admin</b> = administrador de pedidos y combustible (ve las solicitudes, exporta a Excel y puede cargar a cualquier hora). <b>Superv.</b> = supervisor de calle (hace los controles). <b>Ve sup.</b> = ve los controles y seguimientos sin hacerlos. <b>Ausente</b> = avisa un cliente ausente antes de informarlo. <b>Adm. aus.</b> = le llegan esos avisos y los contesta. Los cambios se guardan solos.</p>
+      <p class="hint">Tildá qué apps ve cada legajo. <b>Admin</b> = administrador de pedidos y combustible (ve las solicitudes, exporta a Excel y puede cargar a cualquier hora). <b>Cert.</b> = certifica sus instalaciones (si es Admin, ve el control de todos). <b>Superv.</b> = supervisor de calle (hace los controles). <b>Ve sup.</b> = ve los controles y seguimientos sin hacerlos. <b>Ausente</b> = avisa un cliente ausente antes de informarlo. <b>Adm. aus.</b> = le llegan esos avisos y los contesta. Los cambios se guardan solos.</p>
     </div>
     <div class="pin-box">
       <div><b>PIN obligatorio</b><p class="hint" id="pinEstado">Cargando…</p></div>
@@ -2183,6 +2183,7 @@ body.fb .filters .input { width: 100%; min-width: 0; padding-inline: 10px; }
           <label><input type="checkbox" id="aVac"> Vacaciones</label>
           <label><input type="checkbox" id="aFer"> Feriados</label>
           <label><input type="checkbox" id="aPre"> Presentismo</label>
+          <label><input type="checkbox" id="aCert"> Certificación</label>
           <label><input type="checkbox" id="aTin"> TINO</label>
           <label><input type="checkbox" id="aSup"> Supervisor de calle</label>
           <label><input type="checkbox" id="aVsu"> Ve supervisión</label>
@@ -2196,7 +2197,7 @@ body.fb .filters .input { width: 100%; min-width: 0; padding-inline: 10px; }
     <div id="addMsg" class="msg" hidden></div>
     <input class="input" id="legBuscar" type="search" placeholder="Buscar por nombre o legajo" aria-label="Buscar legajo">
     <div class="leg-table-wrap">
-      <table class="leg"><thead><tr><th>Técnico</th><th class="c">Comb.</th><th class="c">Pedidos</th><th class="c">Croquis</th><th class="c">Vac.</th><th class="c">Fer.</th><th class="c">Pres.</th><th class="c">TINO</th><th class="c" title="Supervisor de calle: hace los controles">Superv.</th><th class="c" title="Ve los controles y seguimientos de supervisión">Ve sup.</th><th class="c" title="Cliente ausente: avisa antes de informar">Ausente</th><th class="c" title="Cliente ausente: le llegan los avisos y los contesta">Adm. aus.</th><th class="c">Admin</th><th></th></tr></thead><tbody id="legBody"></tbody></table>
+      <table class="leg"><thead><tr><th>Técnico</th><th class="c">Comb.</th><th class="c">Pedidos</th><th class="c">Croquis</th><th class="c">Vac.</th><th class="c">Fer.</th><th class="c">Pres.</th><th class="c" title="Certificación de instalaciones">Cert.</th><th class="c">TINO</th><th class="c" title="Supervisor de calle: hace los controles">Superv.</th><th class="c" title="Ve los controles y seguimientos de supervisión">Ve sup.</th><th class="c" title="Cliente ausente: avisa antes de informar">Ausente</th><th class="c" title="Cliente ausente: le llegan los avisos y los contesta">Adm. aus.</th><th class="c">Admin</th><th></th></tr></thead><tbody id="legBody"></tbody></table>
     </div>
   </section>
 
@@ -5270,19 +5271,19 @@ $("pmTec").addEventListener("pointerover", (e) => { const b = e.target.closest("
 async function cargarLegajos() {
   if (!me || !me.super) return;
   cargarAvisosCierre();
-  $("legBody").innerHTML = `<tr><td colspan="14" class="hint">Cargando…</td></tr>`;
+  $("legBody").innerHTML = `<tr><td colspan="15" class="hint">Cargando…</td></tr>`;
   try {
     const rows = await call("listarLegajos", me.legajo);
     const ck = (l, campo) => `<td class="c"><input type="checkbox" data-perm="${campo}" data-leg="${esc(l.legajo)}" aria-label="${campo} ${esc(l.nombre)}"${l[campo] ? " checked" : ""}${l.super ? " disabled" : ""}></td>`;
     const pinLinea = (l) => `<div class="pin-linea">${l.pin ? '<span class="pin-ok">✓ PIN</span>' : '<span class="hint">Sin PIN</span>'}${l.cel ? '<span title="Tiene las notificaciones activadas" aria-label="Notificaciones activadas">🔔</span>' : ""}<button class="btn-pin${l.pin ? "" : " sin"}" type="button" data-pin="${esc(l.legajo)}" aria-label="${l.pin ? "PIN nuevo" : "Generar PIN"} para ${esc(l.nombre)}">${l.pin ? "Nuevo PIN" : "Generar PIN"}</button></div>`;
     $("legBody").innerHTML = rows.map((l) => `<tr data-q="${esc((l.nombre + " " + l.legajo).toLowerCase())}">
       <td><div class="nm">${esc(l.nombre)}${l.super ? ' <span class="badge">SUPER ADMIN</span>' : ""}</div><div class="lg">${esc(l.legajo)}</div>${pinLinea(l)}</td>
-      ${ck(l, "combustible")}${ck(l, "pedidos")}${ck(l, "croquis")}${ck(l, "vacaciones")}${ck(l, "feriados")}${ck(l, "presentismo")}${ck(l, "tino")}${ck(l, "supervision")}${ck(l, "verSup")}${ck(l, "ausente")}${ck(l, "ausAdm")}${ck(l, "admin")}
+      ${ck(l, "combustible")}${ck(l, "pedidos")}${ck(l, "croquis")}${ck(l, "vacaciones")}${ck(l, "feriados")}${ck(l, "presentismo")}${ck(l, "certificacion")}${ck(l, "tino")}${ck(l, "supervision")}${ck(l, "verSup")}${ck(l, "ausente")}${ck(l, "ausAdm")}${ck(l, "admin")}
       <td class="r">${l.super ? "" : `<button class="btn-x" type="button" data-dleg="${esc(l.legajo)}" aria-label="Quitar ${esc(l.nombre)}">✕</button>`}</td></tr>`).join("");
     legRows = rows;
     pintarPinEstado();
     filtrarLegajos();
-  } catch (ex) { $("legBody").innerHTML = `<tr><td colspan="14">${esc(errText(ex))}</td></tr>`; }
+  } catch (ex) { $("legBody").innerHTML = `<tr><td colspan="15">${esc(errText(ex))}</td></tr>`; }
 }
 // ---------- PIN (solo super admin) ----------
 let legRows = [];
@@ -5806,7 +5807,7 @@ $("addForm").addEventListener("submit", async (e) => {
   msg.hidden = true;
   $("addBtn").disabled = true;
   try {
-    const l = await call("agregarLegajo", me.legajo, $("aLeg").value.trim(), $("aNom").value.trim(), { combustible: $("aCmb").checked, pedidos: $("aPed").checked, croquis: $("aCro").checked, vacaciones: $("aVac").checked, feriados: $("aFer").checked, presentismo: $("aPre").checked, tino: $("aTin").checked, supervision: $("aSup").checked, verSup: $("aVsu").checked, ausente: $("aAus").checked, ausAdm: $("aAusA").checked, admin: $("aAdm").checked });
+    const l = await call("agregarLegajo", me.legajo, $("aLeg").value.trim(), $("aNom").value.trim(), { combustible: $("aCmb").checked, pedidos: $("aPed").checked, croquis: $("aCro").checked, vacaciones: $("aVac").checked, feriados: $("aFer").checked, presentismo: $("aPre").checked, certificacion: $("aCert").checked, tino: $("aTin").checked, supervision: $("aSup").checked, verSup: $("aVsu").checked, ausente: $("aAus").checked, ausAdm: $("aAusA").checked, admin: $("aAdm").checked });
     msg.className = "msg ok"; msg.textContent = `Agregado: ${l.legajo} · ${l.nombre}`;
     $("addForm").reset();
     cargarLegajos();
@@ -6088,7 +6089,7 @@ show("vLogin");
 })();
 
 // ---------- App instalable (solo en la versión de GitHub): instalar y avisar versiones nuevas ----------
-const VERSION = "20261228-5710e44e"; // lo completa armar-app.ps1 al publicar
+const VERSION = "20261228-d6295f26"; // lo completa armar-app.ps1 al publicar
 const aviso = { el: $("appAviso"), txt: $("appAvisoTxt"), btn: $("appAvisoBtn"), accion: null, tipo: "" };
 function mostrarAviso(tipo, texto, boton, accion) {
   if (aviso.tipo === "version" && !aviso.el.hidden && tipo !== "version") return; // la versión nueva tiene prioridad
@@ -6620,15 +6621,15 @@ function preEqTxt(eq) {
 // Lo que hizo un técnico un día: cada SA certificado con su tipo y los cerrados en Gantt sin certificar
 function preSaHtml(t, f, propio) {
   const d = t.dias.find((x) => x.f === f) || {}, c = (t.cert && t.cert.dias[f]) || { c: [], f: [] };
-  const nc = c.c.length, nf = c.f.length;
-  let sub = nc ? nc + " certificad" + (nc === 1 ? "o" : "os") : "Sin certificaciones cargadas";
+  const nc = c.c.length, nf = c.f.length, sin = c.g || []; // sin: cerrados de alguien que no tiene Certificación
+  let sub = nc ? nc + " certificad" + (nc === 1 ? "o" : "os") : sin.length ? "" : "Sin certificaciones cargadas";
   if (nf) sub += propio ? " · te falta" + (nf === 1 ? " 1" : "n " + nf) : " · " + nf + " sin certificar";
   const filas = c.c.map((x) => {
     const i = PRE_TIPOS_K.indexOf(x.tipo), eq = preEqTxt(x.eq || [0, 0, 0]);
     return `<div class="fila"><b>${esc(x.sa)}</b><span class="tg pre-tp" style="--k:${preTpVar(Math.max(i, 0))}">${esc(i >= 0 ? PRE_TIPOS_N[i] : x.tipo)}</span>${propio ? `<small>Cliente ${esc(x.cliente)}${eq ? " · " + esc(eq) : ""}</small>` : ""}</div>`;
   }).concat(c.f.map((sa) => `<div class="fila falta"><b>${esc(sa)}</b>${propio
     ? `<button type="button" class="btn small cert" data-precert="${esc(sa)}" data-prefec="${f}">Certificar</button><small>Cerrado en Gantt, todavía sin certificar</small>`
-    : `<span class="tg">Sin certificar</span>`}</div>`)).join("");
+    : `<span class="tg">Sin certificar</span>`}</div>`)).concat(sin.map((sa) => `<div class="fila"><b>${esc(sa)}</b><small>Cerrado en Gantt</small></div>`)).join("");
   return `<h4>${esc(preEtiqueta(f))}<small>${d.n ? d.n + " cerrado" + (d.n === 1 ? "" : "s") + " en Gantt" : ""}</small></h4><p class="sub">${sub}</p>${filas}`;
 }
 function prePintarSa(id, t, propio) {

@@ -136,6 +136,18 @@ a.btn { display: block; text-align: center; text-decoration: none; }
 .ped .t { font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ped .d { font-size: .82rem; color: var(--muted); grid-column: 2 / 4; }
 .pill { font-family: var(--font-display); font-weight: 700; font-size: .8rem; letter-spacing: .06em; padding: 2px 8px; border-radius: 4px; background: var(--ink); color: var(--bg); }
+.ped-listo { padding: 0 12px 12px; display: grid; gap: 8px; font-size: .9rem; }
+.ped-listo p { margin: 0; }
+.ped-listo .btn { width: 100%; margin: 0; }
+.ped-listo .si { border-top: 1px solid var(--line); padding-top: 8px; }
+.ped-listo .si b { color: var(--ok); }
+.ped-listo .av { color: var(--return); }
+.ped-listo .er { color: var(--danger); }
+.ped-conf { display: grid; grid-template-columns: 1.5fr 1fr; gap: 8px; }
+.ped-pie { display: flex; flex-wrap: wrap; gap: 8px; }
+.ped-pie .btn { width: auto; margin: 0; }
+#fCount b { color: var(--return); }
+@media (min-width: 1024px) { .ped-listo > .btn { width: auto; min-width: 240px; justify-self: start; } .ped-conf { max-width: 420px; } }
 .chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .chip { font-size: .8rem; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); }
 .ped-body { padding: 0 12px 12px; display: grid; gap: 10px; }
@@ -2423,7 +2435,7 @@ const SIN_SENAL = "No se pudo conectar con el servidor. Revisá la señal y prob
 // (las que suben fotos o arman Excel tienen 2 minutos). Las que solo leen se reintentan una vez.
 const SIN_RESPUESTA = "El servidor no respondió. Revisá la señal y probá de nuevo.";
 const LLAMADAS_LENTAS = ["exportarExcel", "exportarConsumo", "exportarCombustible", "exportarVacaciones", "exportarJornadas", "leerSaldo", "enviarCombustible", "editarCombustible",
-  "subirSeguro", "descargarSeguro", "publicarAviso", "publicarJornada", "mantenimiento"];
+  "subirSeguro", "descargarSeguro", "publicarAviso", "publicarJornada", "mantenimiento", "avisarListo"];
 const LLAMADAS_REPETIBLES = ["pronostico", "misAvisos", "misPedidos", "listarPedidos", "consumoMateriales", "datosCombustible", "listarCombustible", "listarPatentes",
   "listarLegajos", "listarAvisos", "datosVacaciones", "listarVacaciones", "configPush", "configAvisosCierre", "datosJornadas", "resumenMenu", "tinoDatos", "tinoCaptura", "tinoPanel", "presentesHoy", "supDatos", "misControles", "supFoto", "ausMios", "ausAdmin", "ausFoto", "ausEnviarCorreo", "waPanel", "waGuardar"];
 function llamarUnaVez(fn, args) {
@@ -4329,6 +4341,7 @@ function irA(ir) {
   if (!me) return;
   if (ir === "combustible" && puede("combustible")) { openApp("combustible"); if (me.adminComb) goTab("vCombAdmin"); }
   else if (ir === "pedidos" && puede("pedidos")) { openApp("pedidos"); if (me.admin) goTab("vAdmin"); }
+  else if (ir === "mispedidos" && puede("pedidos")) { openApp("pedidos"); goTab("vPedido"); cargarMios().then(() => $("vMios").scrollIntoView({ block: "start" })); }
   else if (ir === "feriados" && puede("feriados")) { openApp("feriados"); goTab("vFer"); }
   else if (ir === "presentes" && puede("presentes")) openApp("presentes");
   else if (ir === "supervision" && puede("supervision")) openApp("supervision");
@@ -4904,15 +4917,69 @@ function pedidoCard(p, admin) {
   const nec = p.necesita.map((n) => `<span class="chip">${esc(n)}</span>`).join("");
   const her = herr.map((n) => `<span class="chip">${esc(n)}</span>`).join("");
   const resumen = [p.necesita.length ? `necesita ${p.necesita.length} ítem${p.necesita.length > 1 ? "s" : ""}` : "", herr.length ? `${herr.length} herramienta${herr.length > 1 ? "s" : ""}` : ""].filter(Boolean).join(" · ");
-  return `<details class="ped">
+  return `<div class="ped"${admin ? ` data-ped="${esc(p.id)}"` : ""}><details>
     <summary><span class="pill">${esc(p.zona)}</span><span class="t">${esc(p.nombre)}</span><span class="mono count">${esc(p.legajo)}</span>
       <span class="d">${fmtFecha(p.fecha)}${resumen ? " · " + resumen : ""}</span></summary>
     <div class="ped-body">
       ${filas ? `<table class="mini"><thead><tr><th>Material</th><th>Tiene</th><th>Devuelve</th></tr></thead><tbody>${filas}</tbody></table>` : `<p class="hint">Sin cantidades cargadas.</p>`}
       ${nec ? `<div class="field"><span class="label">Necesito</span><div class="chips">${nec}</div></div>` : ""}
       ${her ? `<div class="field"><span class="label">Herramientas a reemplazar</span><div class="chips">${her}</div>${p.motivo ? `<p class="hint">Motivo: ${esc(p.motivo)}</p>` : ""}</div>` : ""}
-      ${admin ? `<div><button class="btn danger small" type="button" data-del="${esc(p.id)}">Eliminar</button></div>` : ""}
-    </div></details>`;
+      ${admin ? `<div class="ped-pie">${p.listo ? `<button class="btn secondary small" type="button" data-listo="pedir">Avisar de nuevo</button>` : ""}<button class="btn danger small" type="button" data-del="${esc(p.id)}">Eliminar</button></div>` : ""}
+    </div></details>${pedListoHtml(p, admin)}</div>`;
+}
+// Aviso "listo para retirar": siempre de a un pedido, con confirmación
+const pedCuando = (iso) => {
+  const x = {}, d = new Date(iso); // siempre en 24 horas, sin depender del celular
+  new Intl.DateTimeFormat("en-GB", { timeZone: TZ, day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(d).forEach((q) => { x[q.type] = q.value; });
+  const dia = new Intl.DateTimeFormat("en-CA", { timeZone: TZ, year: "numeric", month: "2-digit", day: "2-digit" }).format(d);
+  return `${dia === hoyAR() ? "hoy" : `el ${x.day}/${x.month}`} a las ${x.hour}:${x.minute}`;
+};
+let pedConf = "", pedEnviando = "", pedError = null;
+function pedListoHtml(p, admin) {
+  if (!admin) return p.listo ? `<div class="ped-listo"><p class="si"><b>✓ Listo para retirar</b> desde ${esc(pedCuando(p.listo))}</p></div>` : "";
+  const er = pedError && pedError.id === p.id ? `<p class="er" role="alert">${esc(pedError.txt)}</p>` : "";
+  const ya = p.listo ? `<p class="si"><b>✓ Avisado</b> ${esc(pedCuando(p.listo))}, por ${esc(p.listoPor)}</p>` +
+    (p.listoCel === "Sin notificaciones" ? `<p><b class="av">No tiene las notificaciones activadas.</b> Lo va a ver cuando abra la app.</p>`
+      : p.listoCel === "No llegó" ? `<p><b class="av">No le llegó la notificación al celular.</b> Lo va a ver cuando abra la app.</p>` : "") : "";
+  const env = pedEnviando === p.id;
+  const pie = pedConf === p.id
+    ? `<p>¿Avisarle${p.listo ? " de nuevo" : ""} a <b>${esc(p.nombre)}</b> que ya puede retirar?</p><div class="ped-conf"><button class="btn" type="button" data-listo="si"${env ? " disabled" : ""}>${env ? "Avisando…" : "Sí, avisarle"}</button><button class="btn secondary" type="button" data-listo="no"${env ? " disabled" : ""}>Cancelar</button></div>`
+    : p.listo ? "" : `<button class="btn" type="button" data-listo="pedir">Avisar que está listo</button>`;
+  return `<div class="ped-listo">${ya}${er}${pie}</div>`;
+}
+function pedContar() {
+  const n = pedidosAdmin.length, f = pedidosAdmin.filter((p) => !p.listo).length;
+  $("fCount").innerHTML = `${n} solicitud${n === 1 ? "" : "es"}${n ? (f ? `, <b>${f} sin avisar</b>` : ", todas avisadas") : ""}`;
+}
+// Vuelve a dibujar una sola tarjeta, sin cerrar las que estén abiertas
+function pedPintar(id) {
+  const p = pedidosAdmin.find((x) => x.id === id), el = [...$("pedList").children].find((x) => x.dataset.ped === id);
+  if (!p || !el) return;
+  const abierta = el.querySelector("details").open, caja = document.createElement("div");
+  caja.innerHTML = pedidoCard(p, true);
+  caja.firstElementChild.querySelector("details").open = abierta;
+  el.replaceWith(caja.firstElementChild);
+}
+async function pedListoClick(b) {
+  if (pedEnviando) return; // de a uno: hasta que no termina no se puede avisar a otro
+  const id = b.closest("[data-ped]").dataset.ped, ac = b.dataset.listo, antes = pedConf;
+  pedError = null;
+  if (ac !== "si") {
+    pedConf = ac === "pedir" ? id : "";
+    if (antes && antes !== id) pedPintar(antes);
+    pedPintar(id);
+    return;
+  }
+  const p = pedidosAdmin.find((x) => x.id === id); if (!p) return;
+  pedEnviando = id; pedPintar(id);
+  let fallo = "";
+  try { Object.assign(p, await call("avisarListo", me.legajo, id, !!p.listo)); }
+  catch (ex) { fallo = errText(ex); }
+  pedEnviando = ""; pedConf = "";
+  if (!fallo) { pedPintar(id); pedContar(); return; }
+  // Pudo haber avisado otro administrador, o cortarse la señal cuando ya había salido: se vuelve a leer la lista
+  pedError = { id, txt: fallo };
+  await cargarPedidos();
 }
 async function cargarMios() {
   try {
@@ -4927,7 +4994,7 @@ async function cargarPedidos() {
   try {
     pedidosAdmin = await call("listarPedidos", me.legajo, $("fDesde").value, $("fHasta").value, $("fZona").value);
     const n = pedidosAdmin.length;
-    $("fCount").textContent = `${n} solicitud${n === 1 ? "" : "es"}`;
+    pedContar();
     $("exportBtn").disabled = !n;
     $("pedList").innerHTML = n ? pedidosAdmin.map((p) => pedidoCard(p, true)).join("") : `<p class="hint">No hay solicitudes en este período. Cuando un técnico envíe un pedido aparece acá.</p>`;
   } catch (ex) { $("fCount").textContent = errText(ex); }
@@ -5711,6 +5778,7 @@ function armOrRun(btn, label, fn) {
   setTimeout(() => { btn.classList.remove("armed"); btn.textContent = old; }, 4000);
 }
 $("pedList").addEventListener("click", (e) => {
+  const li = e.target.closest("[data-listo]"); if (li) { pedListoClick(li); return; }
   const b = e.target.closest("[data-del]"); if (!b) return;
   armOrRun(b, "Confirmar", () => call("eliminarPedido", me.legajo, b.dataset.del).then(cargarPedidos, (ex) => { $("fCount").textContent = errText(ex); }));
 });
@@ -6020,7 +6088,7 @@ show("vLogin");
 })();
 
 // ---------- App instalable (solo en la versión de GitHub): instalar y avisar versiones nuevas ----------
-const VERSION = "20261228-72c9b6ba"; // lo completa armar-app.ps1 al publicar
+const VERSION = "20261228-14f6a025"; // lo completa armar-app.ps1 al publicar
 const aviso = { el: $("appAviso"), txt: $("appAvisoTxt"), btn: $("appAvisoBtn"), accion: null, tipo: "" };
 function mostrarAviso(tipo, texto, boton, accion) {
   if (aviso.tipo === "version" && !aviso.el.hidden && tipo !== "version") return; // la versión nueva tiene prioridad

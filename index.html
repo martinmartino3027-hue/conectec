@@ -479,6 +479,20 @@ button.aus-fila { cursor: pointer; }
 .pre-dm .tr { height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; }
 .pre-dm .tr i { display: block; height: 100%; background: var(--accent); border-radius: 0 4px 4px 0; }
 .pre-dm .tr i.w { background: var(--return); }
+/* Potencia de la fibra */
+.ct-pot { display: grid; gap: 10px; }
+.ct-pot p { margin: 0; }
+.ct-pot .pre-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+.ct-pot .pre-kpi { padding: 8px 6px; text-align: center; }
+.ct-pot .pre-kpi b.rev { color: #fbbf24; } .ct-pot .pre-kpi b.sin { color: var(--accent); }
+.ct-pls { max-height: 460px; overflow-y: auto; }
+.ct-pit { border-top: 1px solid var(--line); padding: 10px 2px; display: grid; gap: 7px; }
+.ct-pit > div:first-child { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.ct-pit small { display: block; color: var(--muted); font-size: .8rem; }
+.ct-pit strong { white-space: nowrap; font-size: 1.1rem; }
+.ct-pes { position: relative; height: 8px; border-radius: 5px; background: var(--line); }
+.ct-pes i { position: absolute; top: 0; bottom: 0; left: 30%; width: 40%; background: #2f9e63; border-radius: 3px; }
+.ct-pes u { position: absolute; top: -4px; width: 4px; height: 16px; margin-left: -2px; border-radius: 2px; background: var(--ink); }
 /* Tipos de instalación (mismos colores que Certificación) */
 :root { --tp0: var(--accent); --tp1: #7c5ce0; --tp2: var(--return); }
 @media (prefers-color-scheme: dark) { :root { --tp1: #a78bfa; } }
@@ -6172,7 +6186,7 @@ show("vLogin");
 })();
 
 // ---------- App instalable (solo en la versión de GitHub): instalar y avisar versiones nuevas ----------
-const VERSION = "20261228-e6b27634"; // lo completa armar-app.ps1 al publicar
+const VERSION = "20261229-dbf2908c"; // lo completa armar-app.ps1 al publicar
 const aviso = { el: $("appAviso"), txt: $("appAvisoTxt"), btn: $("appAvisoBtn"), accion: null, tipo: "" };
 function mostrarAviso(tipo, texto, boton, accion) {
   if (aviso.tipo === "version" && !aviso.el.hidden && tipo !== "version") return; // la versión nueva tiene prioridad
@@ -7139,6 +7153,43 @@ $("ctUsar").addEventListener("click", () => {
   ctCerrarScan();
   if (ctEqs[ctScanI]) { ctEqs[ctScanI].s = v; ctEqs[ctScanI].sn = $("ctLeido").dataset.sn === "1"; ctEqs[ctScanI].tocado = true; ctPintarEqs(); }
 });
+// Potencia de la fibra: la lee el lector de la PC en el PDR y acá se ve el resultado
+let ctPotF = "rev", ctPotD = null, ctPotCod = "", ctPotVence = 0;
+const CT_POT = { rev: ["A revisar", "A revisar"], sd: ["Sin datos", "Sin datos"], ok: ["OK", "OK"] };
+function ctPotVinc() {
+  if (ctPotCod && Date.now() < ctPotVence) return `<p class="hint">Escribí este código en la ventana de Leer potencias, en la PC. Sirve una sola vez y vence en 10 minutos.</p><div class="wa-cod">${esc(ctPotCod)}</div>`;
+  return `<button class="btn small secondary" type="button" data-ctpotv>${ctPotD.vinculado ? "Vincular otra PC" : "Vincular la PC"}</button>`;
+}
+function ctPotIt(x) {
+  const v = x.valor, izq = v == null ? 0 : Math.max(1, Math.min(99, (v + 30) / 20 * 100));
+  const nota = v == null ? x.nota : v < -24 ? "Señal baja: pasa de -24." : v > -16 ? "Señal muy alta: pasa de -16." : "";
+  return `<div class="ct-pit"><div><span><b class="mono">${esc(x.sa)}</b><small>${esc(preCorto(x.nombre))} · ${esc(x.tipo)} · ${esc(ddmm(x.fecha).slice(0, 5))}</small></span><strong>${v == null ? "—" : esc(v.toFixed(2).replace(".", ",")) + " dBm"}</strong></div>${v == null ? "" : `<div class="ct-pes" aria-hidden="true"><i></i><u style="left:${izq}%"></u></div>`}${nota ? `<small>${esc(nota)}</small>` : ""}</div>`;
+}
+function ctPotHtml(d) {
+  const p = ctPotD = d.potencia;
+  if (!p) return "";
+  if (!p[ctPotF]) ctPotF = ["rev", "sd", "ok"].find((k) => p[k]) || "rev";
+  const k = (n, t, c) => `<div class="pre-kpi"><span>${t}</span><b class="${n ? c : ""}">${n}</b></div>`;
+  const L = p.lista.filter((x) => x.estado === CT_POT[ctPotF][1]);
+  let h = `<div class="pst-box ct-pot" id="ctPot"><h3>Potencia de la fibra<small>fibra sola y fibra + IPTV</small></h3><div class="pre-kpis">${k(p.ok, "OK", "ok")}${k(p.rev, "A revisar", "rev")}${k(p.sd, "Sin datos", "")}${k(p.sin, "Sin leer", "sin")}</div>`;
+  if (p.sin && p.vinculado) h += `<p>Hay <b>${p.sin}</b> sin leer. En la PC, abrí <b>Leer potencias</b> desde el escritorio.</p>`;
+  if (!p.vinculado) h += `<p class="hint">Las lee en el PDR un programa de la PC. ${me.super ? "Vinculalo una sola vez." : "Todavía no está vinculado."}</p>`;
+  if (p.lista.length) h += `<div class="tabs" role="tablist">${["rev", "sd", "ok"].map((x) => `<button class="tab" type="button" role="tab" data-ctpot="${x}" aria-selected="${x === ctPotF}">${CT_POT[x][0]} ${p[x]}</button>`).join("")}</div><div class="ct-pls">${L.length ? L.map(ctPotIt).join("") : `<p class="hint">Ninguna.</p>`}</div>`;
+  if (p.ultima) h += `<p class="hint">Última lectura: ${esc(ddmm(p.ultima.slice(0, 10)).slice(0, 5))} ${esc(p.ultima.slice(11, 16))}.</p>`;
+  if (me.super) h += `<div id="ctPotV">${ctPotVinc()}</div>`;
+  return h + `</div>`;
+}
+$("ctAdm").addEventListener("click", async (e) => {
+  const f = e.target.closest("[data-ctpot]"), v = e.target.closest("[data-ctpotv]");
+  if (f && ctDatosAdm) { ctPotF = f.dataset.ctpot; $("ctPot").outerHTML = ctPotHtml(ctDatosAdm); }
+  if (!v) return;
+  v.disabled = true;
+  try {
+    const r = await call("potVincular", me.legajo);
+    ctPotCod = r.codigo; ctPotVence = Date.now() + r.minutos * 60000;
+    if ($("ctPotV")) $("ctPotV").innerHTML = ctPotVinc();
+  } catch (ex) { alert(errText(ex)); v.disabled = false; }
+});
 // Admin: control contra Gantt y consumo de equipos
 async function cargarCertAdmin() {
   $("ctExportLinks").hidden = true; $("ctExportMsg").hidden = true;
@@ -7148,7 +7199,9 @@ async function cargarCertAdmin() {
     pintarCertAdmin(d);
   } catch (ex) { $("ctAdm").innerHTML = `<p class="msg err">${esc(errText(ex))}</p>`; }
 }
+let ctDatosAdm = null;
 function pintarCertAdmin(d) {
+  ctDatosAdm = d;
   $("ctMesTit").textContent = preTitMes(d.mes);
   document.querySelector('[data-ctmes="1"]').disabled = d.mes >= d.hoy.slice(0, 7);
   const T = d.total, corto = (n) => preCorto(n);
@@ -7157,6 +7210,7 @@ function pintarCertAdmin(d) {
   const conFalta = d.tecnicos.filter((t) => t.faltan.length);
   if (conFalta.length) h += `<div class="ct-falta"><b>${conFalta.length === 1 ? "1 técnico tiene" : conFalta.length + " técnicos tienen"} pedidos sin certificar</b><span class="hint">${esc(preY(conFalta.map((t) => corto(t.nombre) + " (" + t.faltan.length + ")")))}. Ya les llegó el aviso.</span></div>`;
   if (!d.tecnicos.length) { $("ctAdm").innerHTML = h + `<p class="hint">Todavía no hay certificaciones este mes.</p>`; return; }
+  h += ctPotHtml(d);
   h += `<div class="pst-box"><h3>Cerradas en Gantt contra certificadas${d.desde > d.mes + "-01" ? `<small>desde el ${esc(ddmm(d.desde).slice(0, 5))}</small>` : ""}</h3><table class="ct-tbl"><thead><tr><th>Técnico</th><th>Gantt</th><th>Cert.</th><th>Falta</th></tr></thead><tbody>${d.tecnicos.map((t) =>
     `<tr class="ct-click${ctTec === t.legajo ? " sel" : ""}" data-cttec="${esc(t.legajo)}" tabindex="0"><td>${esc(corto(t.nombre))} <span class="ct-ver">›</span></td><td>${t.gantt}</td><td>${t.cert}</td><td class="${t.faltan.length ? "x" : ""}">${t.faltan.length || "—"}</td></tr>`).join("")}</tbody></table>
     <p class="hint" style="margin-top:6px">Tocá un técnico para ver lo que cargó y corregir fechas.</p><div id="ctTecDet"></div></div>`;

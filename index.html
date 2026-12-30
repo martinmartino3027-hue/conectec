@@ -480,16 +480,49 @@ button.aus-fila { cursor: pointer; }
 .pre-dm .tr i { display: block; height: 100%; background: var(--accent); border-radius: 0 4px 4px 0; }
 .pre-dm .tr i.w { background: var(--return); }
 /* Potencia de la fibra */
-.ct-pot { display: grid; gap: 10px; }
-.ct-pot p { margin: 0; }
-.ct-pot .pre-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
-.ct-pot .pre-kpi { padding: 8px 6px; text-align: center; }
-.ct-pot .pre-kpi b.rev { color: #fbbf24; } .ct-pot .pre-kpi b.sin { color: var(--accent); }
-.ct-pls { max-height: 460px; overflow-y: auto; }
-.ct-pit { border-top: 1px solid var(--line); padding: 10px 2px; display: grid; gap: 7px; }
-.ct-pit > div:first-child { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-.ct-pit small { display: block; color: var(--muted); font-size: .8rem; }
-.ct-pit strong { white-space: nowrap; font-size: 1.1rem; }
+.ct-pot { display: grid; gap: 12px; align-items: start; }
+.ct-pot > .pst-box { display: grid; gap: 12px; min-width: 0; }
+.ct-pot p, .ct-pot h3, .sup-pot p, .ct-ord p { margin: 0; }
+#ctDetP .ct-det { margin: 0; padding: 0; border: 0; }
+.ct-pot h4 { margin: 0; font-size: .92rem; }
+.ct-phero { display: flex; align-items: center; gap: 12px; }
+.ct-phero > b { font-size: 3.1rem; line-height: 1; font-weight: 800; letter-spacing: -.04em; }
+.ct-phero small { display: block; color: var(--muted); font-weight: 500; }
+.ct-pbs { display: flex; gap: 2px; height: 12px; }
+.ct-pbs i { border-radius: 3px; min-width: 4px; }
+i.po { background: #35b987; } i.pb { background: #ffc46b; } i.pa { background: #ff8f86; }
+.ct-ply, .ct-ppi { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 14px; font-size: .88rem; }
+.ct-ply i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; }
+.ct-ppi { color: var(--muted); border-top: 1px solid var(--line); padding-top: 10px; } .ct-ppi b { color: var(--ink); }
+.ct-phi { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 2px; align-items: end; height: 104px; border-bottom: 1px solid #3a5278; }
+.ct-phi div { text-align: center; } .ct-phi i { display: block; border-radius: 4px 4px 0 0; } .ct-phi em { font-style: normal; font-size: .78rem; }
+.ct-phx, .ct-pej { position: relative; height: 18px; font-size: .78rem; color: var(--muted); }
+.ct-phx span, .ct-pej span { position: absolute; transform: translateX(-50%); }
+.ct-pot .ct-tbl th, .ct-pot .ct-tbl td { padding-inline: 4px; } .ct-pot td.x { color: #ffc46b; }
+#ctDetP, #ctDetG { scroll-margin-top: 76px; }
+.ct-or { border-top: 1px solid var(--line); padding: 10px 0; display: grid; gap: 10px; }
+.ct-orb { display: flex; justify-content: space-between; align-items: center; gap: 10px; width: 100%; min-height: 44px; background: none; border: 0; padding: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.ct-orb small { display: block; color: var(--muted); font-size: .8rem; }
+.ct-orr { display: flex; align-items: center; gap: 10px; }
+.ct-fl2 { width: 9px; height: 9px; border: solid var(--accent); border-width: 0 2px 2px 0; transform: translateY(-2px) rotate(45deg); }
+[aria-expanded="true"] .ct-fl2 { transform: translateY(2px) rotate(225deg); }
+.ct-pc { border-radius: 99px; padding: 3px 10px; font-weight: 700; font-size: .86rem; white-space: nowrap; background: #1a2b47; color: #b5c7e0; }
+.ct-pc.ok { background: #123d30; color: #4fe0a4; } .ct-pc.pb { background: #43361f; color: #ffc46b; } .ct-pc.pa { background: #452a30; color: #ffaaa3; }
+.ct-ord { background: #122745; border-radius: 12px; padding: 14px 12px 12px; display: grid; gap: 10px; }
+.ct-ord dl { display: grid; grid-template-columns: auto 1fr; gap: 5px 12px; margin: 0; font-size: .88rem; }
+.ct-ord dt { color: var(--muted); } .ct-ord dd { margin: 0; text-align: right; font-weight: 600; overflow-wrap: anywhere; }
+.ct-ord .ct-fel { display: flex; justify-content: space-between; align-items: center; gap: 10px; color: var(--muted); font-size: .88rem; }
+.ct-pav { font-weight: 600; } .ct-pav.pb { color: #ffc46b; } .ct-pav.pa { color: #ffaaa3; } .ct-pav.ok { color: #4fe0a4; }
+.ct-nt { border-radius: 11px; background: #123f5c; padding: 9px 12px; font-size: .88rem; }
+.ct-nt.ok { background: #123d30; } .ct-nt.pb { background: #43361f; }
+.ct-nt b, .ct-nt span { display: block; }
+.ct-nt button { border: 0; background: none; padding: 6px 0 2px; font: inherit; font-weight: 700; color: var(--accent); cursor: pointer; }
+.ct-pbt { display: grid; gap: 8px; } body.fb .ct-pbt .btn { margin: 0; width: 100%; min-height: 44px; font-size: .92rem; }
+.ct-potl { grid-column: 1 / -1; display: grid; gap: 10px; }
+.sup-pot { display: grid; gap: 10px; }
+.sup-tiles button.ancha { grid-column: 1 / -1; }
+@media (min-width: 1024px) { body.pc-on .ct-pot { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } body.pc-on #ctPotD { grid-column: 1 / -1; } body.pc-on #supPotL { grid-template-columns: 1fr 1fr; align-items: start; } }
+@media (min-width: 1400px) { body.pc-on .ct-pot { grid-template-columns: minmax(0, .9fr) minmax(0, 1fr) minmax(0, 1.05fr); } body.pc-on #ctPotD { grid-column: auto; position: sticky; top: 70px; max-height: calc(100vh - 90px); overflow-y: auto; } }
 .ct-pes { position: relative; height: 8px; border-radius: 5px; background: var(--line); }
 .ct-pes i { position: absolute; top: 0; bottom: 0; left: 30%; width: 40%; background: #2f9e63; border-radius: 3px; }
 .ct-pes u { position: absolute; top: -4px; width: 4px; height: 16px; margin-left: -2px; border-radius: 2px; background: var(--ink); }
@@ -1447,6 +1480,7 @@ body.fb .sup-tiles [data-supir="prod"] > span { background: #ff9d92; -webkit-mas
 body.fb .sup-tiles [data-supir="CALIDAD"] > span { background: #2bd4f0; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l8 3v6c0 5-3.5 8-8 9-4.500-1-8-4-8-9V6z'%2F%3E%3Cpath d='M8.500 12l2.500 2.500 4.500-5'%2F%3E%3C%2Fsvg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l8 3v6c0 5-3.5 8-8 9-4.500-1-8-4-8-9V6z'%2F%3E%3Cpath d='M8.500 12l2.500 2.500 4.500-5'%2F%3E%3C%2Fsvg%3E") center / contain no-repeat; }
 body.fb .sup-tiles [data-supir="HERRAMIENTAS"] > span { background: #ffc46b; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.700 6.300a1 1 0 0 0 0 1.400l1.600 1.600a1 1 0 0 0 1.400 0l3.770-3.770a6 6 0 0 1-7.940 7.940l-6.910 6.910a2.120 2.120 0 0 1-3-3l6.910-6.910a6 6 0 0 1 7.940-7.940l-3.760 3.760z'%2F%3E%3C%2Fsvg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14.700 6.300a1 1 0 0 0 0 1.400l1.600 1.600a1 1 0 0 0 1.400 0l3.770-3.770a6 6 0 0 1-7.940 7.940l-6.910 6.910a2.120 2.120 0 0 1-3-3l6.910-6.910a6 6 0 0 1 7.940-7.940l-3.760 3.760z'%2F%3E%3C%2Fsvg%3E") center / contain no-repeat; }
 body.fb .sup-tiles [data-supir="ubi"] > span { background: #4fe0a4; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21s7-6 7-11.500a7 7 0 0 0-14 0C5 15 12 21 12 21z'%2F%3E%3Ccircle cx='12' cy='9.500' r='2.500'%2F%3E%3C%2Fsvg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21s7-6 7-11.500a7 7 0 0 0-14 0C5 15 12 21 12 21z'%2F%3E%3Ccircle cx='12' cy='9.500' r='2.500'%2F%3E%3C%2Fsvg%3E") center / contain no-repeat; }
+body.fb .sup-tiles [data-supir="pot"] > span { background: #a78bfa; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 20v-4M10 20v-8M15 20V8M20 20V4'%2F%3E%3C%2Fsvg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 20v-4M10 20v-8M15 20V8M20 20V4'%2F%3E%3C%2Fsvg%3E") center / contain no-repeat; }
 body.fb #vCroquis .field > span { text-transform: none; letter-spacing: 0; font-size: .85rem; }
 body.fb #ctAdm { display: grid; gap: 12px; }
 body.fb .pre-fila { border-color: transparent; background: #0b1b33; border-radius: 14px; }
@@ -2111,6 +2145,7 @@ body.fb .filters .input { width: 100%; min-width: 0; padding-inline: 10px; }
         <button type="button" data-supir="CALIDAD"><span aria-hidden="true">🔧</span>Calidad de instalación<small id="supTCal"></small></button>
         <button type="button" data-supir="HERRAMIENTAS"><span aria-hidden="true">🦺</span>Herramientas y seguridad<small id="supTHer"></small></button>
         <button type="button" data-supir="ubi"><span aria-hidden="true">📍</span>Ubicación de los técnicos<small id="supTUbi"></small></button>
+        <button type="button" class="ancha" data-supir="pot"><span aria-hidden="true">📶</span>Potencia baja<small id="supTPot"></small></button>
       </div>
       <button type="button" class="btn secondary small" id="supEditar" hidden>✏️ Editar los ítems de los controles</button>
     </div>
@@ -2139,6 +2174,12 @@ body.fb .filters .input { width: 100%; min-width: 0; padding-inline: 10px; }
       </form>
       <p class="sup-tit">Últimos controles</p>
       <div class="list" id="supCtlHist"></div>
+    </div>
+    <div id="supPot" class="sup-pot" hidden>
+      <h2>Potencia baja</h2>
+      <p class="hint" id="supPotTx"></p>
+      <div id="supPotMsg" class="ct-nt" role="status" hidden></div>
+      <div class="list" id="supPotL"></div>
     </div>
     <div id="supUbi" hidden>
       <h2>Ubicación de los técnicos</h2>
@@ -3909,7 +3950,7 @@ async function cargarSup() {
   catch (ex) { supMsg(errText(ex), "err"); $("supHoy").innerHTML = ""; }
 }
 function supIr(v) {
-  supVista = v; supMsg(""); supUltimo = null;
+  supVista = v; supMsg(""); supUltimo = null; supPotAb = null; $("supPotMsg").hidden = true;
   if (v === "CALIDAD" || v === "HERRAMIENTAS") supNuevoCtl();
   if (v === "items") { supEd = JSON.parse(JSON.stringify(supD.items)); supEdL = "CALIDAD"; }
   pintarSup();
@@ -3920,13 +3961,14 @@ function pintarSup() {
   const v = supVista, ctl = v === "CALIDAD" || v === "HERRAMIENTAS";
   $("supVolver").hidden = v === "inicio";
   $("supInicio").hidden = v !== "inicio"; $("supProd").hidden = v !== "prod"; $("supCtl").hidden = !ctl;
-  $("supUbi").hidden = v !== "ubi"; $("supItemsEd").hidden = v !== "items";
+  $("supUbi").hidden = v !== "ubi"; $("supPot").hidden = v !== "pot"; $("supItemsEd").hidden = v !== "items";
   $("supZonas").innerHTML = ["", ...d.zonas].map((z) => `<button type="button" data-supzona="${esc(z)}" class="${z === supZona ? "on" : ""}">${z ? esc(z) : "Todas"}</button>`).join("");
   $("supZonas").hidden = v === "items";
   if (v === "inicio") pintarSupInicio();
   if (v === "prod") pintarSupProd();
   if (ctl) pintarSupCtl();
   if (v === "ubi") pintarSupUbi();
+  if (v === "pot") pintarSupPot();
   if (v === "items") pintarSupItems();
 }
 function supTag(s) {
@@ -3937,6 +3979,9 @@ function pintarSupInicio() {
   const d = supD, h = [];
   const segs = d.seguimientos.filter((s) => s.estado === "ABIERTO" && supEnZona(s.legajo));
   segs.forEach((s) => h.push(`<button type="button" class="sup-card" data-supir="prod" style="text-align:left;font:inherit;color:inherit;cursor:pointer"><div class="sup-fila"><div><b>${esc(supNom(s.nombre))}</b><small>Seguimiento · ${s.hechos >= s.min ? "cumplió los " + s.min + " días" : "día " + s.hechos + " de " + s.min}</small></div>${supTag(s)}</div></button>`));
+  const pot = supPotL();
+  if (pot.length) h.unshift(`<button type="button" class="sup-card" data-supir="pot" style="text-align:left;font:inherit;color:inherit;cursor:pointer"><div class="sup-fila"><div><b>📶 ${pot.length === 1 ? "1 instalación" : pot.length + " instalaciones"} con potencia baja</b><small>Pasan de −24 dBm</small></div><span class="sup-tag eq">Controlar</span></div></button>`);
+  $("supTPot").textContent = pot.length ? pot.length + " para controlar" : "";
   const tecs = d.tecnicos.filter((t) => supEnZona(t.legajo));
   tecs.filter((t) => t.ubi).sort((a, b) => b.ubi.hora.localeCompare(a.ubi.hora)).slice(0, 5).forEach((t) =>
     h.push(`<div class="sup-card"><div class="sup-fila"><div><b>${esc(supNom(t.nombre))}</b><small>📍 Mandó su ubicación ${esc(t.ubi.hora)}${t.ubi.lugar ? " · " + esc(t.ubi.lugar) : ""}</small></div><a class="btn small" style="width:auto;margin:0" href="${presMapsUrl(t.ubi)}" target="_blank" rel="noopener">Ver</a></div></div>`));
@@ -4089,6 +4134,35 @@ $("supCtlForm").addEventListener("submit", async (e) => {
     supMsg("Control guardado. " + supNom((c || {}).nombre || "") + " lo ve en Mis controles y le llega un aviso.", "ok", "supCtlMsg");
   } catch (ex) { supMsg(errText(ex), "err", "supCtlMsg"); }
   finally { btn.disabled = false; btn.textContent = "Guardar control"; }
+});
+// ----- Potencia baja: viene de Certificación, las que pasan de -24 -----
+let supPotAb = null;
+const supPotL = () => (supD.potencia || []).filter((x) => supEnZona(x.legajo));
+function pintarSupPot() {
+  const L = supPotL(), sup = supD.supervisor;
+  if (supPotAb == null && L.length) supPotAb = L[0].sa;
+  $("supPotTx").textContent = L.length ? (L.length === 1 ? "1 para controlar." : L.length + " para controlar. Primero las más bajas.") : "";
+  $("supPotL").innerHTML = L.map((x) => {
+    const ab = supPotAb === x.sa;
+    return `<div class="sup-card"><button type="button" class="ct-orb" data-suppab="${esc(x.sa)}" aria-expanded="${ab}"><span><b>${esc(x.sa)}</b><small>${esc(preCorto(x.nombre))}, ${esc(potDM(x.fecha))}</small><small>Cliente ${esc(x.cliente)}</small></span><span class="ct-orr">${potChip(x)}<span class="ct-fl2" aria-hidden="true"></span></span></button>${!ab ? "" : potBarra(x.valor) + (x.antes != null ? `<div class="ct-nt pb"><b>Sigue baja</b><span>Antes ${potTxt(x.antes)}, ahora ${potTxt(x.valor)}.</span></div>` : "") + (x.obs ? `<div class="ct-nt"><b>Observación anterior</b><span>${esc(x.obs)}</span></div>` : "") +
+      (sup ? `<textarea class="input" id="supPotObs" rows="2" maxlength="200" placeholder="Qué encontraste (opcional)" aria-label="Qué encontraste"></textarea><div class="ct-pbt"><button type="button" class="btn small" data-suppac="RELEER" data-sa="${esc(x.sa)}">Lo arreglamos, volver a leer</button><button type="button" class="btn small secondary" data-suppac="BUENO" data-sa="${esc(x.sa)}">Está bien así</button></div>` : "")}</div>`;
+  }).join("") || `<p class="hint">No hay instalaciones con potencia baja para controlar${supZona ? " en " + esc(supZona) : ""}.</p>`;
+}
+$("supPot").addEventListener("click", async (e) => {
+  const a = e.target.closest("[data-suppab]"), b = e.target.closest("[data-suppac]");
+  if (a) { supPotAb = supPotAb === a.dataset.suppab ? "" : a.dataset.suppab; pintarSupPot(); return; }
+  if (!b) return;
+  const sa = b.dataset.sa, ac = b.dataset.suppac, tx = b.textContent, m = $("supPotMsg");
+  b.disabled = true; b.textContent = "Guardando…"; m.hidden = true;
+  try {
+    await call("potControl", me.legajo, sa, ac, ac && $("supPotObs") ? $("supPotObs").value : "");
+    if (ac) {
+      supD.potencia = supD.potencia.filter((x) => x.sa !== sa); supPotAb = null;
+      m.innerHTML = `<b>${esc(sa)}: ${ac === "BUENO" ? "quedó como está bien" : "se vuelve a leer"}</b><span>${ac === "BUENO" ? "No se controla más." : "Si sigue baja, te aparece de nuevo."}</span><button type="button" data-suppac="" data-sa="${esc(sa)}">Deshacer</button>`;
+      m.hidden = false;
+    } else { supD = await call("supDatos", me.legajo); supPotAb = sa; }
+    pintarSupPot();
+  } catch (ex) { m.textContent = errText(ex); m.hidden = false; b.disabled = false; b.textContent = tx; }
 });
 // ----- Ubicación -----
 function pintarSupUbi() {
@@ -6186,7 +6260,7 @@ show("vLogin");
 })();
 
 // ---------- App instalable (solo en la versión de GitHub): instalar y avisar versiones nuevas ----------
-const VERSION = "20261229-dbf2908c"; // lo completa armar-app.ps1 al publicar
+const VERSION = "20261230-027fde3b"; // lo completa armar-app.ps1 al publicar
 const aviso = { el: $("appAviso"), txt: $("appAvisoTxt"), btn: $("appAvisoBtn"), accion: null, tipo: "" };
 function mostrarAviso(tipo, texto, boton, accion) {
   if (aviso.tipo === "version" && !aviso.el.hidden && tipo !== "version") return; // la versión nueva tiene prioridad
@@ -6995,6 +7069,12 @@ async function cargarCert() {
     pintarCert();
   } catch (ex) { $("ctDia").innerHTML = `<p class="msg err">${esc(errText(ex))}</p>`; }
 }
+// La potencia de un pedido propio: el valor y, al tocarlo, el detalle
+let ctMiaAb = "";
+function ctPotMia(c) {
+  const p = c.pot, ab = ctMiaAb === c.sa;
+  return `<div class="ct-potl"><button type="button" class="ct-orb" data-ctmia="${esc(c.sa)}" aria-expanded="${ab}"><span>Potencia</span><span class="ct-orr">${potChip(p)}<span class="ct-fl2" aria-hidden="true"></span></span></button>${!ab ? "" : `<div class="ct-ord">${!p ? `<p class="hint">Todavía no se leyó. La lee la oficina, no tenés que hacer nada.</p>` : (p.valor != null ? potBarra(p.valor) + potDice(p.valor) : p.nota ? `<p class="hint">${esc(p.nota)}.</p>` : "") + potNota(p, false, c.sa)}</div>`}</div>`;
+}
 function pintarCert() {
   const d = ctDatos;
   if (!d) return;
@@ -7019,7 +7099,7 @@ function pintarCert() {
       const cls = c.tipo === "IPTV" ? " iptv" : c.tipo === "FIBRA+IPTV" ? " amb" : "";
       const eqs = c.equipos.map((e) => CT_EQ[e.t] + " " + e.s).join(" · ");
       return `<div class="ct-ped"><b>${esc(c.sa)}</b><span class="ct-tp${cls}">${esc(c.tipo === "FIBRA+IPTV" ? "F + IPTV" : c.tipo === "FIBRA SOLA" ? "FIBRA" : c.tipo)}</span>
-        <small>Cliente ${esc(c.cliente)} · ${esc(eqs)}</small>
+        <small>Cliente ${esc(c.cliente)} · ${esc(eqs)}</small>${c.tipo !== "IPTV" && c.pot !== undefined ? ctPotMia(c) : ""}
         <div class="ct-acc">${c.gantt ? `<span class="ct-gok">✓ Coincide con Gantt</span>` : ""}<button type="button" data-ctcorr="${i}">Corregir</button><button type="button" class="del" data-ctdel="${i}">Borrar</button></div></div>`;
     }).join("")}</div>`;
   }
@@ -7056,7 +7136,8 @@ $("ctFalta").addEventListener("click", (e) => {
   $("ctCli").focus();
 });
 $("ctDia").addEventListener("click", async (e) => {
-  const c = e.target.closest("[data-ctcorr]"), d = e.target.closest("[data-ctdel]");
+  const c = e.target.closest("[data-ctcorr]"), d = e.target.closest("[data-ctdel]"), m = e.target.closest("[data-ctmia]");
+  if (m) { ctMiaAb = ctMiaAb === m.dataset.ctmia ? "" : m.dataset.ctmia; pintarCert(); return; }
   if (c) ctCorregir(ctDatos.lista[Number(c.dataset.ctcorr)]);
   if (d) {
     const x = ctDatos.lista[Number(d.dataset.ctdel)];
@@ -7154,34 +7235,62 @@ $("ctUsar").addEventListener("click", () => {
   if (ctEqs[ctScanI]) { ctEqs[ctScanI].s = v; ctEqs[ctScanI].sn = $("ctLeido").dataset.sn === "1"; ctEqs[ctScanI].tocado = true; ctPintarEqs(); }
 });
 // Potencia de la fibra: la lee el lector de la PC en el PDR y acá se ve el resultado
-let ctPotF = "rev", ctPotD = null, ctPotCod = "", ctPotVence = 0;
-const CT_POT = { rev: ["A revisar", "A revisar"], sd: ["Sin datos", "Sin datos"], ok: ["OK", "OK"] };
+let ctPotD = null, ctPotCod = "", ctPotVence = 0;
+const CT_TIPO = { "FIBRA SOLA": "Fibra sola", "FIBRA+IPTV": "Fibra + IPTV", IPTV: "IPTV" };
+const potTxt = (v) => v.toFixed(2).replace(".", ",").replace("-", "−");
+const potCls = (v) => (v < -24 ? "pb" : v > -16 ? "pa" : "ok");
+const potDM = (s) => ddmm(String(s || "").slice(0, 10)).slice(0, 5);
+function potChip(p) {
+  if (!p) return `<span class="ct-pc">Sin leer</span>`;
+  if (p.valor == null) return `<span class="ct-pc">Sin datos</span>`;
+  return `<span class="ct-pc ${p.control === "BUENO" ? "" : potCls(p.valor)}">${potTxt(p.valor)}</span>`;
+}
+function potBarra(v) {
+  return `<div><div class="ct-pes" aria-hidden="true"><i></i><u style="left:${Math.max(1, Math.min(99, (v + 30) / 20 * 100))}%"></u></div><div class="ct-pej" aria-hidden="true"><span style="left:30%">−24</span><span style="left:70%">−16</span></div></div>`;
+}
+const potDice = (v) => `<p class="ct-pav ${potCls(v)}">${v < -24 ? "Señal baja: pasa de −24." : v > -16 ? "Señal muy alta: pasa de −16." : "Dentro de rango: entre −24 y −16."}</p>`;
+// Qué va a pasar con el pedido. adm: quién lo decidió y el botón para deshacer
+function potNota(p, adm, sa) {
+  const n = (c, a, b, x) => `<div class="ct-nt ${c}"><b>${a}</b><span>${b}</span>${x ? `<button type="button" data-potac="" data-sa="${esc(sa)}">${x}</button>` : ""}</div>`;
+  let h = "";
+  const quien = adm && p.por ? ` Lo marcó ${esc(preCorto(p.por))}, ${esc(potDM(p.cuando))}.` : "";
+  if (p.control === "BUENO") h += n("", "Dado por bueno", "No se controla más." + quien, adm && "Deshacer");
+  else if (p.control === "RELEER") h += n("", "Se vuelve a leer", "La próxima vez que abran Leer potencias en la PC." + quien + (p.nota ? " " + esc(p.nota) + "." : ""), adm && "Cancelar");
+  else if (p.valor == null) h += p.hasta ? n("pb", "Se vuelve a intentar", `Una vez por día hasta el ${esc(potDM(p.hasta))}, cuando abran Leer potencias en la PC.`) : n("", "No se intenta más", adm ? "Tocá Volver a leer si querés probar de nuevo." : "No apareció en una semana.");
+  if (p.antes != null && p.valor != null && p.control !== "BUENO") h += n(potCls(p.valor) === "ok" ? "ok" : "pb", potCls(p.valor) !== "ok" ? "Sigue fuera de rango" : potCls(p.antes) !== "ok" ? "Arreglado" : "Se volvió a leer", `Antes ${potTxt(p.antes)}, ahora ${potTxt(p.valor)}.`);
+  if (adm && p.obs) h += n("", "Observación", esc(p.obs));
+  return h;
+}
 function ctPotVinc() {
   if (ctPotCod && Date.now() < ctPotVence) return `<p class="hint">Escribí este código en la ventana de Leer potencias, en la PC. Sirve una sola vez y vence en 10 minutos.</p><div class="wa-cod">${esc(ctPotCod)}</div>`;
   return `<button class="btn small secondary" type="button" data-ctpotv>${ctPotD.vinculado ? "Vincular otra PC" : "Vincular la PC"}</button>`;
 }
-function ctPotIt(x) {
-  const v = x.valor, izq = v == null ? 0 : Math.max(1, Math.min(99, (v + 30) / 20 * 100));
-  const nota = v == null ? x.nota : v < -24 ? "Señal baja: pasa de -24." : v > -16 ? "Señal muy alta: pasa de -16." : "";
-  return `<div class="ct-pit"><div><span><b class="mono">${esc(x.sa)}</b><small>${esc(preCorto(x.nombre))} · ${esc(x.tipo)} · ${esc(ddmm(x.fecha).slice(0, 5))}</small></span><strong>${v == null ? "—" : esc(v.toFixed(2).replace(".", ",")) + " dBm"}</strong></div>${v == null ? "" : `<div class="ct-pes" aria-hidden="true"><i></i><u style="left:${izq}%"></u></div>`}${nota ? `<small>${esc(nota)}</small>` : ""}</div>`;
-}
-function ctPotHtml(d) {
-  const p = ctPotD = d.potencia;
-  if (!p) return "";
-  if (!p[ctPotF]) ctPotF = ["rev", "sd", "ok"].find((k) => p[k]) || "rev";
-  const k = (n, t, c) => `<div class="pre-kpi"><span>${t}</span><b class="${n ? c : ""}">${n}</b></div>`;
-  const L = p.lista.filter((x) => x.estado === CT_POT[ctPotF][1]);
-  let h = `<div class="pst-box ct-pot" id="ctPot"><h3>Potencia de la fibra<small>fibra sola y fibra + IPTV</small></h3><div class="pre-kpis">${k(p.ok, "OK", "ok")}${k(p.rev, "A revisar", "rev")}${k(p.sd, "Sin datos", "")}${k(p.sin, "Sin leer", "sin")}</div>`;
+// Estadísticas (solo administradores): resumen, cómo se reparten y por técnico
+function ctPotEst(p) {
+  const n = p.ok + p.baja + p.alta, mx = Math.max(1, ...p.hist), seg = (c, v) => (v ? `<i class="${c}" style="flex:${v}"></i>` : "");
+  let h = `<div class="pst-box" id="ctPotS"><h3>Potencia de la fibra<small>fibra sola y fibra + IPTV</small></h3>`;
+  if (n) h += `<div class="ct-phero"><b>${Math.round(p.ok / n * 100)}%</b><span><strong>dentro de rango</strong><small>${p.ok} de ${n} leída${n === 1 ? "" : "s"}</small></span></div>
+    <div class="ct-pbs" aria-hidden="true">${seg("pb", p.baja)}${seg("po", p.ok)}${seg("pa", p.alta)}</div>
+    <div class="ct-ply"><span><i class="pb"></i>Baja <b>${p.baja}</b></span><span><i class="po"></i>OK <b>${p.ok}</b></span><span><i class="pa"></i>Alta <b>${p.alta}</b></span></div>
+    <h4>Cuántas hay en cada potencia</h4><div><div class="ct-phi">${p.hist.map((v, i) => `<div><em>${v || ""}</em><i class="${i < 2 ? "pb" : i > 5 ? "pa" : "po"}" style="height:${v ? Math.max(3, Math.round(v / mx * 80)) : 0}px"></i></div>`).join("")}</div><div class="ct-phx" aria-hidden="true"><span style="left:25%">−24</span><span style="left:50%">−20</span><span style="left:75%">−16</span></div></div>
+    <p class="hint">En dBm. Verde: entre −24 y −16.</p>`;
+  h += `<div class="ct-ppi"><span>Sin datos <b>${p.sd}</b></span><span>Sin leer <b>${p.sin}</b></span>${p.bien ? `<span>Dadas por buenas <b>${p.bien}</b></span>` : ""}${p.ultima ? `<span>Leído <b>${esc(potDM(p.ultima))} ${esc(p.ultima.slice(11, 16))}</b></span>` : ""}</div>`;
   if (p.sin && p.vinculado) h += `<p>Hay <b>${p.sin}</b> sin leer. En la PC, abrí <b>Leer potencias</b> desde el escritorio.</p>`;
   if (!p.vinculado) h += `<p class="hint">Las lee en el PDR un programa de la PC. ${me.super ? "Vinculalo una sola vez." : "Todavía no está vinculado."}</p>`;
-  if (p.lista.length) h += `<div class="tabs" role="tablist">${["rev", "sd", "ok"].map((x) => `<button class="tab" type="button" role="tab" data-ctpot="${x}" aria-selected="${x === ctPotF}">${CT_POT[x][0]} ${p[x]}</button>`).join("")}</div><div class="ct-pls">${L.length ? L.map(ctPotIt).join("") : `<p class="hint">Ninguna.</p>`}</div>`;
-  if (p.ultima) h += `<p class="hint">Última lectura: ${esc(ddmm(p.ultima.slice(0, 10)).slice(0, 5))} ${esc(p.ultima.slice(11, 16))}.</p>`;
   if (me.super) h += `<div id="ctPotV">${ctPotVinc()}</div>`;
   return h + `</div>`;
 }
+function ctPotTab(p) {
+  return `<div class="pst-box" id="ctPotT"><h3>Por técnico</h3><table class="ct-tbl"><thead><tr><th>Técnico</th><th>A revisar</th><th>Leídas</th><th>Sin datos</th></tr></thead><tbody>${p.tecnicos.map((t) =>
+    `<tr class="ct-click${ctTec === t.legajo ? " sel" : ""}" data-cttec="${esc(t.legajo)}" data-ctsl="P" tabindex="0"><td>${esc(preCorto(t.nombre))} <span class="ct-ver">›</span></td><td class="${t.rev ? "x" : ""}">${t.rev || "—"}</td><td>${t.leidas || "—"}</td><td>${t.sd || "—"}</td></tr>`).join("")}</tbody></table></div>`;
+}
+function ctPotHtml(d) {
+  const p = ctPotD = d.potencia;
+  if (!p || !p.hist || !p.tecnicos.length) return "";
+  return `<div class="ct-pot" id="ctPot">${ctPotEst(p)}${ctPotTab(p)}<div class="pst-box" id="ctPotD"><div id="ctDetP"><p class="hint">Tocá un técnico para ver sus pedidos con la potencia.</p></div></div></div>`;
+}
 $("ctAdm").addEventListener("click", async (e) => {
-  const f = e.target.closest("[data-ctpot]"), v = e.target.closest("[data-ctpotv]");
-  if (f && ctDatosAdm) { ctPotF = f.dataset.ctpot; $("ctPot").outerHTML = ctPotHtml(ctDatosAdm); }
+  const v = e.target.closest("[data-ctpotv]");
   if (!v) return;
   v.disabled = true;
   try {
@@ -7205,15 +7314,14 @@ function pintarCertAdmin(d) {
   $("ctMesTit").textContent = preTitMes(d.mes);
   document.querySelector('[data-ctmes="1"]').disabled = d.mes >= d.hoy.slice(0, 7);
   const T = d.total, corto = (n) => preCorto(n);
-  let h = `<div class="pre-kpis" style="grid-template-columns:1fr 1fr">${preKpi("Certificadas", preNum(T.cert))}${preKpi("Cerradas en Gantt", preNum(T.gantt))}${preKpi("Falta certificar", String(T.faltan), T.faltan ? "mal" : "ok")}${preKpi("Equipos usados", preNum(T.modem + T.deco + T.repe), "", "", `<span class="cmp">${T.modem} módems · ${T.deco} decos · ${T.repe} repes</span>`)}</div>`;
+  let h = ctPotHtml(d) + `<div class="pre-kpis" style="grid-template-columns:1fr 1fr">${preKpi("Certificadas", preNum(T.cert))}${preKpi("Cerradas en Gantt", preNum(T.gantt))}${preKpi("Falta certificar", String(T.faltan), T.faltan ? "mal" : "ok")}${preKpi("Equipos usados", preNum(T.modem + T.deco + T.repe), "", "", `<span class="cmp">${T.modem} módems · ${T.deco} decos · ${T.repe} repes</span>`)}</div>`;
   if (!d.desde) h += `<p class="hint">El control contra Gantt arranca cuando la tarea de cerrados mande los SA. Desde ese día se le avisa a cada técnico lo que le falta.</p>`;
   const conFalta = d.tecnicos.filter((t) => t.faltan.length);
   if (conFalta.length) h += `<div class="ct-falta"><b>${conFalta.length === 1 ? "1 técnico tiene" : conFalta.length + " técnicos tienen"} pedidos sin certificar</b><span class="hint">${esc(preY(conFalta.map((t) => corto(t.nombre) + " (" + t.faltan.length + ")")))}. Ya les llegó el aviso.</span></div>`;
   if (!d.tecnicos.length) { $("ctAdm").innerHTML = h + `<p class="hint">Todavía no hay certificaciones este mes.</p>`; return; }
-  h += ctPotHtml(d);
   h += `<div class="pst-box"><h3>Cerradas en Gantt contra certificadas${d.desde > d.mes + "-01" ? `<small>desde el ${esc(ddmm(d.desde).slice(0, 5))}</small>` : ""}</h3><table class="ct-tbl"><thead><tr><th>Técnico</th><th>Gantt</th><th>Cert.</th><th>Falta</th></tr></thead><tbody>${d.tecnicos.map((t) =>
-    `<tr class="ct-click${ctTec === t.legajo ? " sel" : ""}" data-cttec="${esc(t.legajo)}" tabindex="0"><td>${esc(corto(t.nombre))} <span class="ct-ver">›</span></td><td>${t.gantt}</td><td>${t.cert}</td><td class="${t.faltan.length ? "x" : ""}">${t.faltan.length || "—"}</td></tr>`).join("")}</tbody></table>
-    <p class="hint" style="margin-top:6px">Tocá un técnico para ver lo que cargó y corregir fechas.</p><div id="ctTecDet"></div></div>`;
+    `<tr class="ct-click${ctTec === t.legajo ? " sel" : ""}" data-cttec="${esc(t.legajo)}" data-ctsl="G" tabindex="0"><td>${esc(corto(t.nombre))} <span class="ct-ver">›</span></td><td>${t.gantt}</td><td>${t.cert}</td><td class="${t.faltan.length ? "x" : ""}">${t.faltan.length || "—"}</td></tr>`).join("")}</tbody></table>
+    <p class="hint" style="margin-top:6px">Tocá un técnico para ver lo que cargó y corregir fechas.</p><div id="ctDetG"></div></div>`;
   const tot = (t) => t.equipos.MODEM + t.equipos.DECO + t.equipos.REPE;
   h += `<div class="pst-box"><h3>Consumo de equipos<small>en el mes</small></h3><table class="ct-tbl"><thead><tr><th>Técnico</th><th>Módems</th><th>Decos</th><th>Repes</th></tr></thead><tbody>${d.tecnicos.slice().sort((a, b) => tot(b) - tot(a)).map((t) =>
     `<tr><td>${esc(corto(t.nombre))}</td><td>${t.equipos.MODEM}</td><td>${t.equipos.DECO}</td><td>${t.equipos.REPE}</td></tr>`).join("")}</tbody></table></div>`;
@@ -7222,31 +7330,79 @@ function pintarCertAdmin(d) {
   if (conFalta.length) h += `<details class="pst-box"><summary style="cursor:pointer;font-weight:700">Ver qué SA faltan</summary>${conFalta.map((t) => `<p class="hint" style="margin-top:8px"><b>${esc(corto(t.nombre))}:</b> ${t.faltan.map((x) => esc(x.sa) + " (" + esc(ddmm(x.fecha).slice(0, 5)) + ")").join(", ")}</p>`).join("")}</details>`;
   if (d.ultima) h += `<p class="hint">Última lectura de Gantt: ${esc(ddmm(d.ultima.slice(0, 10)).slice(0, 5))} ${esc(d.ultima.slice(11))}.</p>`;
   $("ctAdm").innerHTML = h;
-  if (ctTec) cargarCertTec(ctTec);
+  if (ctTec) cargarCertTec(ctTec, true);
 }
 // Admin: lo que cargó un técnico en el mes, con la fecha editable
-async function cargarCertTec(leg) {
-  const box = $("ctTecDet");
+async function cargarCertTec(leg, sigue) {
+  const box = $("ctDet" + ctSl);
   if (!box) return;
-  box.innerHTML = `<p class="hint">Cargando…</p>`;
+  if (!sigue) { ctAb = ""; ctTecL = null; }
+  if (!ctTecL) box.innerHTML = `<p class="hint">Cargando…</p>`; else pintarCertTec();
   try {
     const L = await call("certDeTecnico", me.legajo, ctMes, leg);
     if (ctTec !== leg) return;
-    const mn = hoyIso(-30), mx = hoyIso();
-    box.innerHTML = `<div class="ct-det"><div class="fer-top"><b>${esc(ctTecNom)}: ${L.length} certificada${L.length === 1 ? "" : "s"}</b><button class="btn-x" type="button" data-cttecx aria-label="Cerrar">✕</button></div>` +
-      (L.length ? L.map((c) => `<div class="ct-ped"><b>${esc(c.sa)}</b><input class="input ct-fec" type="date" value="${esc(c.fecha)}" min="${mn}" max="${mx}" data-ctfec="${esc(c.sa)}" aria-label="Fecha de ${esc(c.sa)}"${c.fecha < mn ? " disabled" : ""}>
-        <small>${esc(c.tipo)} · cliente ${esc(c.cliente)} · ${esc(c.equipos.map((e) => CT_EQ[e.t] + " " + e.s).join(" · "))}</small></div>`).join("") : `<p class="hint">No cargó certificaciones este mes.</p>`) +
-      `<p class="hint">Cambiá la fecha y se guarda sola. Solo se pueden poner fechas de los últimos 30 días.</p></div>`;
+    ctTecL = L;
+    if (!sigue) ctFil = ctSl === "P" ? (L.some(ctRev) ? "rev" : L.some(ctSd) ? "sd" : "todas") : "todas";
+    pintarCertTec();
   } catch (ex) { box.innerHTML = `<p class="msg err">${esc(errText(ex))}</p>`; }
 }
-let ctTec = "", ctTecNom = "";
+const ctRev = (c) => !!c.pot && c.pot.estado === "A revisar" && c.pot.control !== "BUENO";
+const ctSd = (c) => !!c.pot && c.pot.valor == null && c.pot.control !== "BUENO";
+function ctPedAdm(c) {
+  const fibra = c.tipo !== "IPTV", p = c.pot, ab = ctAb === c.sa, mn = hoyIso(-30);
+  let h = `<div class="ct-or"><button type="button" class="ct-orb" data-ctab="${esc(c.sa)}" aria-expanded="${ab}"><span><b>${esc(c.sa)}</b><small>${esc(CT_TIPO[c.tipo] || c.tipo)}, ${esc(potDM(c.fecha))}</small></span><span class="ct-orr">${fibra ? potChip(p) : ""}<span class="ct-fl2" aria-hidden="true"></span></span></button>`;
+  if (!ab) return h + `</div>`;
+  h += `<div class="ct-ord">`;
+  if (p && p.valor != null) h += potBarra(p.valor) + potDice(p.valor);
+  else if (p && p.nota) h += `<p class="hint">${esc(p.nota)}.</p>`;
+  else if (fibra && !p) h += `<p class="hint">La potencia todavía no se leyó.</p>`;
+  h += `<dl><dt>ID cliente</dt><dd>${esc(c.cliente)}</dd>${c.equipos.map((e) => `<dt>${esc(CT_EQ[e.t])}</dt><dd>${esc(e.s)}</dd>`).join("")}${p && p.leido ? `<dt>Potencia leída</dt><dd>${esc(potDM(p.leido))} ${esc(p.leido.slice(11, 16))}</dd>` : ""}${p && p.valor != null && p.valor < -24 && !p.control ? `<dt>Supervisión</dt><dd>Para controlar</dd>` : ""}</dl>`;
+  h += `<label class="ct-fel">Fecha<input class="input ct-fec" type="date" value="${esc(c.fecha)}" min="${mn}" max="${hoyIso()}" data-ctfec="${esc(c.sa)}"${c.fecha < mn ? " disabled" : ""}></label>`;
+  if (p) h += potNota(p, true, c.sa);
+  if (p && !p.control) h += `<div class="ct-pbt"><button type="button" class="btn small" data-potac="RELEER" data-sa="${esc(c.sa)}">Volver a leer</button>${p.estado === "OK" ? "" : `<button type="button" class="btn small secondary" data-potac="BUENO" data-sa="${esc(c.sa)}">Está bien, no controlar más</button>`}</div>`;
+  return h + `</div></div>`;
+}
+function pintarCertTec() {
+  const box = $("ctDet" + ctSl), L = ctTecL;
+  if (!box || !L) return;
+  const nr = L.filter(ctRev).length, ns = L.filter(ctSd).length, F = { rev: ctRev, sd: ctSd, todas: () => true };
+  const V = L.filter((c) => F[ctFil](c) || c.sa === ctAb);
+  box.innerHTML = `<div class="ct-det"><div class="fer-top"><b>${esc(ctTecNom)}: ${L.length} certificada${L.length === 1 ? "" : "s"}</b><button class="btn-x" type="button" data-cttecx aria-label="Cerrar">✕</button></div>` +
+    (nr || ns ? `<div class="tabs" role="tablist">${[["rev", "A revisar " + nr], ["sd", "Sin datos " + ns], ["todas", "Todas " + L.length]].map((x) => `<button class="tab" type="button" role="tab" data-ctfil="${x[0]}" aria-selected="${x[0] === ctFil}">${x[1]}</button>`).join("")}</div>` : "") +
+    `<div>${V.map(ctPedAdm).join("") || `<p class="hint">${L.length ? "Ninguna." : "No cargó certificaciones este mes."}</p>`}</div>` +
+    `<p class="hint">Tocá un pedido para ver el detalle o cambiar la fecha: se guarda sola y solo admite los últimos 30 días.</p></div>`;
+}
+let ctTec = "", ctTecNom = "", ctSl = "P", ctFil = "todas", ctAb = "", ctTecL = null;
+// Volver a leer, dar por bueno o deshacer
+async function ctControl(b) {
+  const sa = b.dataset.sa, leg = ctTec;
+  b.disabled = true; b.textContent = "Guardando…";
+  try {
+    const r = await call("potControl", me.legajo, sa, b.dataset.potac, "");
+    if (ctTec !== leg || !ctTecL) return;
+    const c = ctTecL.find((x) => x.sa === sa);
+    if (c) c.pot = r.pot;
+    pintarCertTec();
+    const mes = ctMes, d = await call("certAdmin", me.legajo, mes); // los números de arriba, sin cerrar el detalle
+    if (ctMes !== mes || !d.potencia || !$("ctPotS")) return;
+    ctDatosAdm = d; ctPotD = d.potencia;
+    $("ctPotS").outerHTML = ctPotEst(ctPotD); $("ctPotT").outerHTML = ctPotTab(ctPotD);
+  } catch (ex) { alert(errText(ex)); pintarCertTec(); }
+}
 $("ctAdm").addEventListener("click", (e) => {
-  if (e.target.closest("[data-cttecx]")) { ctTec = ""; $("ctTecDet").innerHTML = ""; document.querySelectorAll(".ct-click.sel").forEach((r) => r.classList.remove("sel")); return; }
+  const ab = e.target.closest("[data-ctab]"), fi = e.target.closest("[data-ctfil]"), ac = e.target.closest("[data-potac]");
+  if (ab) { ctAb = ctAb === ab.dataset.ctab ? "" : ab.dataset.ctab; pintarCertTec(); const n = document.querySelector(`[data-ctab="${ab.dataset.ctab}"]`); if (n) n.focus({ preventScroll: true }); return; }
+  if (fi) { ctFil = fi.dataset.ctfil; ctAb = ""; pintarCertTec(); return; }
+  if (ac) { ctControl(ac); return; }
+  const cierra = () => { if ($("ctDetG")) $("ctDetG").innerHTML = ""; if ($("ctDetP")) $("ctDetP").innerHTML = `<p class="hint">Tocá un técnico para ver sus pedidos con la potencia.</p>`; };
+  if (e.target.closest("[data-cttecx]")) { ctTec = ""; ctTecL = null; cierra(); document.querySelectorAll(".ct-click.sel").forEach((r) => r.classList.remove("sel")); return; }
   const r = e.target.closest("[data-cttec]");
   if (!r) return;
-  ctTec = r.dataset.cttec; ctTecNom = r.cells[0].textContent.replace("›", "").trim();
-  document.querySelectorAll(".ct-click").forEach((x) => x.classList.toggle("sel", x === r));
+  cierra();
+  ctTec = r.dataset.cttec; ctSl = r.dataset.ctsl; ctTecNom = r.cells[0].textContent.replace("›", "").trim();
+  document.querySelectorAll(".ct-click").forEach((x) => x.classList.toggle("sel", x.dataset.cttec === ctTec));
   cargarCertTec(ctTec);
+  if (ctSl === "G" || window.innerWidth < 1400) $("ctDet" + ctSl).scrollIntoView({ behavior: "smooth", block: "start" });
 });
 $("ctAdm").addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.closest("[data-cttec]")) e.target.click(); });
 $("ctAdm").addEventListener("change", async (e) => {
@@ -7258,7 +7414,7 @@ $("ctAdm").addEventListener("change", async (e) => {
     i.classList.add("ok-flash");
     const d = await call("certAdmin", me.legajo, ctMes);
     pintarCertAdmin(d);
-  } catch (ex) { alert(errText(ex)); i.disabled = false; cargarCertTec(ctTec); }
+  } catch (ex) { alert(errText(ex)); i.disabled = false; cargarCertTec(ctTec, true); }
 });
 document.querySelectorAll("[data-ctmes]").forEach((b) => b.addEventListener("click", () => {
   ctMes = preMover(ctMes, Number(b.dataset.ctmes));

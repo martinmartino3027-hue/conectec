@@ -1,7 +1,7 @@
 // Service worker de CONECTEC APP: guarda la pantalla para que abra rápido.
 // La pantalla siempre se pide primero a internet (así las versiones nuevas llegan solas);
 // si no hay señal, se usa la última guardada. Los datos (servidor de Google) nunca se guardan acá.
-const CACHE = "conectec-20261230-10c2d807";
+const CACHE = "conectec-20261230-4bd1c567";
 const ARCHIVOS = ["./", "index.html", "manifest.webmanifest", "icon-192-v2.png", "icon-512-v2.png", "icon-maskable-512-v2.png", "apple-touch-icon-v2.png", "favicon-32-v2.png",
   "avisos/urgente.jpg", "avisos/felicitaciones.jpg", "avisos/capacitacion.jpg", "avisos/clima.jpg"];
 
@@ -19,7 +19,7 @@ self.addEventListener("fetch", (e) => {
   if (req.method !== "GET" || url.origin !== location.origin || url.pathname.endsWith("version.txt")) return;
   const esPantalla = req.mode === "navigate" || url.pathname.endsWith("/") || url.pathname.endsWith("index.html");
   if (esPantalla) {
-    e.respondWith(fetch(req).then((r) => {
+    e.respondWith(fetch(req.url, { cache: "no-cache", credentials: "same-origin" }).then((r) => {
       const copia = r.clone();
       caches.open(CACHE).then((c) => c.put("index.html", copia));
       return r;

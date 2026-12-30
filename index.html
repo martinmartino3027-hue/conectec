@@ -168,6 +168,12 @@ a.btn { display: block; text-align: center; text-decoration: none; }
 .badge { font-size: .72rem; font-weight: 600; padding: 2px 7px; border-radius: 4px; background: var(--return-soft); color: var(--return); letter-spacing: .04em; }
 .addrow { display: grid; grid-template-columns: 8rem 1fr; gap: 8px; }
 .addrow .full { grid-column: 1 / -1; display: flex; gap: 12px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.tar-f { border: 0; margin: 0; padding: 0; min-width: 0; } .tar-ch { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.tar-ch label { cursor: pointer; } .tar-ch input { position: absolute; opacity: 0; width: 1px; height: 1px; } .tar-ch span { display: inline-flex; align-items: center; justify-content: center; min-width: 88px; min-height: 40px; padding: 0 14px; border: 1px solid var(--line); border-radius: 99px; font-weight: 600; font-size: .9rem; }
+.tar-ch input:checked + span { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); } .tar-ch input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+.leg-tar { display: grid; justify-items: start; gap: 3px; margin-top: 5px; font-size: .78rem; } .leg-tar small { color: #e9b45f; font-size: .78rem; } .leg-tar .hint { font-size: .75rem; }
+.tar-ed { position: sticky; left: 0; display: grid; gap: 12px; max-width: min(420px, calc(100vw - 104px)); padding: 6px 0 12px; } .tar-ed .fe { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .tar-ed .fe .input { min-width: 0; } .tar-ed .ac { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 480px) { .tar-ed .fe { grid-template-columns: minmax(0, 1fr); } }
 .perm-new { display: flex; gap: 14px; flex-wrap: wrap; }
 .perm-new label { display: flex; align-items: center; gap: 6px; font-weight: 500; cursor: pointer; }
 .perm-new input, .leg input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--accent); margin: 0; }
@@ -1501,6 +1507,7 @@ body.fb .filters .input { width: 100%; min-width: 0; padding-inline: 10px; }
 @keyframes fbLee { to { top: calc(100% - 3px); } }
 /* Gerencia */
 .app-card.ger .ic { background: rgba(43, 212, 240, .14); color: #2bd4f0; }
+.ger-sec { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; max-width: 420px; padding: 4px; margin-bottom: 14px; border-radius: 12px; background: #0a1830; } .ger-sec button { border: 0; border-radius: 9px; min-height: 44px; background: none; color: var(--ink); font: inherit; font-weight: 700; font-size: 1.02rem; cursor: pointer; } .ger-sec button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
 .ger-top { display: grid; gap: 10px; margin-bottom: 12px; }
 .ger-z { display: flex; flex-wrap: wrap; gap: 6px; }
 .ger-z button, .ger-pdf { border: 1px solid #2a4a77; border-radius: 99px; background: none; color: var(--ink); font: inherit; font-size: .88rem; font-weight: 600; padding: 0 11px; min-height: 40px; cursor: pointer; }
@@ -2277,6 +2284,8 @@ body.fb .filters .input { width: 100%; min-width: 0; padding-inline: 10px; }
     <form id="addForm" class="addrow" autocomplete="off">
       <label class="field"><span class="label">Legajo</span><input class="input mono" id="aLeg" inputmode="numeric" pattern="[0-9]+" required></label>
       <label class="field"><span class="label">Nombre y apellido</span><input class="input" id="aNom" required></label>
+      <fieldset class="full tar-f"><legend class="label">Tarea que realiza</legend><div class="tar-ch" id="aTarea">
+        <label><input type="radio" name="aTar" value="ALTAS" checked><span>Altas</span></label><label><input type="radio" name="aTar" value="ACCESO"><span>Acceso</span></label><label><input type="radio" name="aTar" value="AMBAS"><span>Ambas</span></label></div></fieldset>
       <div class="full">
         <div class="perm-new">
           <label><input type="checkbox" id="aCmb" checked> Combustible</label>
@@ -2307,6 +2316,7 @@ body.fb .filters .input { width: 100%; min-width: 0; padding-inline: 10px; }
   <!-- CROQUIS TRD -->
   <!-- GERENCIA -->
   <section id="vGer" class="panel" hidden>
+    <div class="ger-sec" id="gerSecs" role="group" aria-label="Sección"><button type="button" data-gersec="ALTAS">Altas</button><button type="button" data-gersec="ACCESO">Acceso</button></div>
     <div class="ger-top">
       <div class="vac-nav"><button type="button" data-germes="-1" aria-label="Mes anterior">‹</button><b id="gerMesTit">…</b><button type="button" data-germes="1" aria-label="Mes siguiente">›</button></div>
       <div class="ger-z" id="gerZonas" role="group" aria-label="Empresa"></div>
@@ -2556,7 +2566,7 @@ const SIN_SENAL = "No se pudo conectar con el servidor. Revisá la señal y prob
 // (las que suben fotos o arman Excel tienen 2 minutos). Las que solo leen se reintentan una vez.
 const SIN_RESPUESTA = "El servidor no respondió. Revisá la señal y probá de nuevo.";
 const LLAMADAS_LENTAS = ["exportarExcel", "exportarConsumo", "exportarCombustible", "exportarVacaciones", "exportarJornadas", "leerSaldo", "enviarCombustible", "editarCombustible",
-  "subirSeguro", "descargarSeguro", "publicarAviso", "publicarJornada", "mantenimiento", "avisarListo", "gerDatos", "gerInformados", "gerExcel"];
+  "subirSeguro", "descargarSeguro", "publicarAviso", "publicarJornada", "mantenimiento", "avisarListo", "gerDatos", "gerInformados", "gerExcel", "guardarTarea"];
 const LLAMADAS_REPETIBLES = ["pronostico", "misAvisos", "misPedidos", "listarPedidos", "consumoMateriales", "datosCombustible", "listarCombustible", "listarPatentes",
   "listarLegajos", "listarAvisos", "datosVacaciones", "listarVacaciones", "configPush", "configAvisosCierre", "datosJornadas", "resumenMenu", "tinoDatos", "tinoCaptura", "tinoPanel", "presentesHoy", "supDatos", "misControles", "supFoto", "ausMios", "ausAdmin", "ausFoto", "ausEnviarCorreo", "waPanel", "waGuardar", "gerDatos", "gerInformados"];
 function llamarUnaVez(fn, args) {
@@ -3932,7 +3942,7 @@ function openApp(a) {
   if (a === "presentes") { presDia = ""; presSel = ""; show("vPresentes"); cargarPresentes(); }
   if (a === "supervision") { supVista = "inicio"; supNotaAbierta = ""; show("vSup"); pintarSup(); cargarSup(); }
   if (a === "controles") { show("vCtl"); cargarCtl(); }
-  if (a === "gerencia") { gerMes = ""; gerEmp = ""; gerPor = "Motivo"; gerCero(); show("vGer"); cargarGer(); }
+  if (a === "gerencia") { gerMes = ""; gerSec = "ALTAS"; gerEmp = ""; gerPor = "Motivo"; gerCero(); show("vGer"); cargarGer(); }
   if (a === "pizarra") { show("vPizarra"); prepararPizarra(); }
   if (a === "vacaciones") { vacPara = ""; $("vacPara").value = ""; goTab("vVac"); }
   if (a === "feriados") goTab(puede("ferAdmin") ? "vFerAdmin" : "vFer");
@@ -5511,8 +5521,9 @@ async function cargarLegajos() {
     const rows = await call("listarLegajos", me.legajo);
     const ck = (l, campo) => `<td class="c"><input type="checkbox" data-perm="${campo}" data-leg="${esc(l.legajo)}" aria-label="${campo} ${esc(l.nombre)}"${l[campo] ? " checked" : ""}${l.super ? " disabled" : ""}></td>`;
     const pinLinea = (l) => `<div class="pin-linea">${l.pin ? '<span class="pin-ok">✓ PIN</span>' : '<span class="hint">Sin PIN</span>'}${l.cel ? '<span title="Tiene las notificaciones activadas" aria-label="Notificaciones activadas">🔔</span>' : ""}<button class="btn-pin${l.pin ? "" : " sin"}" type="button" data-pin="${esc(l.legajo)}" aria-label="${l.pin ? "PIN nuevo" : "Generar PIN"} para ${esc(l.nombre)}">${l.pin ? "Nuevo PIN" : "Generar PIN"}</button></div>`;
+    legTodos = {}; rows.forEach((l) => { legTodos[l.legajo] = l; });
     $("legBody").innerHTML = rows.map((l) => `<tr data-q="${esc((l.nombre + " " + l.legajo).toLowerCase())}">
-      <td><div class="nm">${esc(l.nombre)}${l.super ? ' <span class="badge">SUPER ADMIN</span>' : ""}</div><div class="lg">${esc(l.legajo)}</div>${l.externo ? "" : pinLinea(l)}</td>
+      <td><div class="nm">${esc(l.nombre)}${l.super ? ' <span class="badge">SUPER ADMIN</span>' : ""}</div><div class="lg">${esc(l.legajo)}</div>${l.externo ? "" : pinLinea(l)}${l.super ? "" : `<div class="leg-tar">${legTareaHtml(l)}</div>`}${l.externo ? "" : legVerHtml(l)}</td>
       ${l.externo ? `<td colspan="14" class="hint">Sin acceso a la app: solo para las estadísticas de Gerencia</td>` : `${ck(l, "combustible")}${ck(l, "pedidos")}${ck(l, "croquis")}${ck(l, "vacaciones")}${ck(l, "feriados")}${ck(l, "presentismo")}${ck(l, "certificacion")}${ck(l, "tino")}${ck(l, "supervision")}${ck(l, "verSup")}${ck(l, "ausente")}${ck(l, "ausAdm")}${ck(l, "gerencia")}${ck(l, "admin")}`}
       <td class="r">${l.super ? "" : `<button class="btn-x" type="button" data-dleg="${esc(l.legajo)}" aria-label="Quitar ${esc(l.nombre)}">✕</button>`}</td></tr>`).join("");
     legRows = rows.filter((l) => !l.externo);
@@ -5520,6 +5531,45 @@ async function cargarLegajos() {
     filtrarLegajos();
   } catch (ex) { $("legBody").innerHTML = `<tr><td colspan="16">${esc(errText(ex))}</td></tr>`; }
 }
+// ---------- Tarea de cada uno (Altas, Acceso o Ambas) y versión de la app que usa ----------
+let legTodos = {};
+const TAREA_N = { ALTAS: "Altas", ACCESO: "Acceso", AMBAS: "Ambas" };
+const tareaOtra = (t) => (t === "ACCESO" ? "Altas" : "Acceso");
+const fechaDMA = (f) => f.split("-").reverse().join("/");
+function legTareaHtml(l) {
+  const t = l.tarea || "ALTAS";
+  return `<button class="btn-pin" type="button" data-tarea="${esc(l.legajo)}" aria-label="Cambiar la tarea de ${esc(l.nombre)}">Tarea: ${TAREA_N[t]}</button>${l.tareaDesde ? `<small>En ${tareaOtra(t)} del ${fechaDMA(l.tareaDesde)} al ${fechaDMA(l.tareaHasta)}</small>` : ""}`;
+}
+function legVerHtml(l) {
+  const [v, dia] = String(l.ver || "").split("|");
+  if (!v) return `<div class="hint" style="font-size:.75rem">Versión de la app: sin datos</div>`;
+  return `<div class="hint" style="font-size:.75rem">${v === VERSION ? "App al día" : `App del ${v.slice(6, 8)}/${v.slice(4, 6)}, sin actualizar`}. La abrió el ${ddmm(dia)}</div>`;
+}
+function legTareaAbrir(boton) {
+  const l = legTodos[boton.dataset.tarea], tr = boton.closest("tr"), sig = tr.nextElementSibling;
+  document.querySelectorAll("#legBody tr.tar-tr").forEach((x) => x.remove());
+  if (!l || (sig && sig.classList.contains("tar-tr"))) return; // segundo toque: se cierra
+  const t = l.tarea || "ALTAS", nueva = document.createElement("tr");
+  nueva.className = "tar-tr";
+  nueva.innerHTML = `<td colspan="16"><form class="tar-ed" data-leg="${esc(l.legajo)}"><fieldset class="tar-f"><legend class="label">Tarea de siempre</legend><div class="tar-ch">${Object.keys(TAREA_N).map((k) => `<label><input type="radio" name="tarEd" value="${k}"${k === t ? " checked" : ""}><span>${TAREA_N[k]}</span></label>`).join("")}</div></fieldset>
+    <div><span class="label" id="tarOtra">Pasa a ${tareaOtra(t)} por unas fechas (opcional)</span><div class="fe" style="margin-top:6px"><label class="field"><span class="label">Desde</span><input class="input" type="date" name="d" value="${esc(l.tareaDesde || "")}"></label><label class="field"><span class="label">Hasta</span><input class="input" type="date" name="h" value="${esc(l.tareaHasta || "")}"></label></div></div>
+    <div class="msg err" hidden></div><div class="ac"><button class="btn small" type="submit">Guardar</button>${l.tareaDesde ? `<button class="btn small secondary" type="button" data-tarsin>Quitar las fechas</button>` : ""}</div></form></td>`;
+  tr.after(nueva);
+}
+$("legBody").addEventListener("change", (e) => { if (e.target.name === "tarEd") $("tarOtra").textContent = `Pasa a ${tareaOtra(e.target.value)} por unas fechas (opcional)`; });
+$("legBody").addEventListener("submit", async (e) => {
+  const f = e.target.closest(".tar-ed"); if (!f) return;
+  e.preventDefault();
+  const leg = f.dataset.leg, tr = f.closest("tr"), boton = f.querySelector('[type="submit"]'), msg = f.querySelector(".msg");
+  msg.hidden = true; boton.disabled = true; boton.textContent = "Guardando…";
+  try {
+    const r = await call("guardarTarea", me.legajo, leg, f.elements.tarEd.value, f.elements.d.value, f.elements.h.value);
+    Object.assign(legTodos[leg], r);
+    const arriba = tr.previousElementSibling;
+    if (arriba) arriba.querySelector(".leg-tar").innerHTML = legTareaHtml(legTodos[leg]);
+    tr.remove();
+  } catch (ex) { msg.textContent = errText(ex); msg.hidden = false; boton.disabled = false; boton.textContent = "Guardar"; }
+});
 // ---------- PIN (solo super admin) ----------
 let legRows = [];
 function pintarPinEstado() {
@@ -5992,6 +6042,7 @@ function mostrarPinNuevo(r) {
 }
 function filtrarLegajos() {
   const q = $("legBuscar").value.trim().toLowerCase();
+  document.querySelectorAll("#legBody tr.tar-tr").forEach((x) => x.remove());
   document.querySelectorAll("#legBody tr[data-q]").forEach((tr) => (tr.hidden = !!q && !tr.dataset.q.includes(q)));
 }
 $("legBuscar").addEventListener("input", filtrarLegajos);
@@ -6019,6 +6070,8 @@ $("pedList").addEventListener("click", (e) => {
   armOrRun(b, "Confirmar", () => call("eliminarPedido", me.legajo, b.dataset.del).then(cargarPedidos, (ex) => { $("fCount").textContent = errText(ex); }));
 });
 $("legBody").addEventListener("click", (e) => {
+  const ta = e.target.closest("[data-tarea]"); if (ta) { legTareaAbrir(ta); return; }
+  const sf = e.target.closest("[data-tarsin]"); if (sf) { const f = sf.closest("form"); f.elements.d.value = f.elements.h.value = ""; f.requestSubmit(); return; }
   const p = e.target.closest("[data-pin]");
   if (p) {
     // Dos toques: genera el PIN (si ya tenía, el anterior deja de andar y se cierran sus sesiones)
@@ -6042,7 +6095,7 @@ $("addForm").addEventListener("submit", async (e) => {
   msg.hidden = true;
   $("addBtn").disabled = true;
   try {
-    const l = await call("agregarLegajo", me.legajo, $("aLeg").value.trim(), $("aNom").value.trim(), { combustible: $("aCmb").checked, pedidos: $("aPed").checked, croquis: $("aCro").checked, vacaciones: $("aVac").checked, feriados: $("aFer").checked, presentismo: $("aPre").checked, certificacion: $("aCert").checked, tino: $("aTin").checked, supervision: $("aSup").checked, verSup: $("aVsu").checked, ausente: $("aAus").checked, ausAdm: $("aAusA").checked, gerencia: $("aGer").checked, admin: $("aAdm").checked });
+    const l = await call("agregarLegajo", me.legajo, $("aLeg").value.trim(), $("aNom").value.trim(), { tarea: $("aTarea").querySelector("input:checked").value, combustible: $("aCmb").checked, pedidos: $("aPed").checked, croquis: $("aCro").checked, vacaciones: $("aVac").checked, feriados: $("aFer").checked, presentismo: $("aPre").checked, certificacion: $("aCert").checked, tino: $("aTin").checked, supervision: $("aSup").checked, verSup: $("aVsu").checked, ausente: $("aAus").checked, ausAdm: $("aAusA").checked, gerencia: $("aGer").checked, admin: $("aAdm").checked });
     msg.className = "msg ok"; msg.textContent = `Agregado: ${l.legajo} · ${l.nombre}`;
     $("addForm").reset();
     cargarLegajos();
@@ -6255,6 +6308,9 @@ const kRender = (() => {
 // Una vez por día en cada aparato alcanza (el servidor igual hace cada tarea como mucho una vez por día)
 function mantenimiento() {
   const hoy = new Date().toDateString();
+  // Avisa qué versión abrió (una vez por día y por versión), para que se vea en Legajos
+  const marca = me ? me.legajo + "|" + VERSION + "|" + hoy : "";
+  if (me && store.get("pm_ver") !== marca) call("miVersion", me.legajo, VERSION).then(() => store.set("pm_ver", marca), () => {});
   if (store.get("pm_mant") === hoy) return;
   call("mantenimiento").then(() => store.set("pm_mant", hoy), () => {});
 }
@@ -6324,7 +6380,7 @@ show("vLogin");
 })();
 
 // ---------- App instalable (solo en la versión de GitHub): instalar y avisar versiones nuevas ----------
-const VERSION = "20261230-10c2d807"; // lo completa armar-app.ps1 al publicar
+const VERSION = "20261230-4bd1c567"; // lo completa armar-app.ps1 al publicar
 const aviso = { el: $("appAviso"), txt: $("appAvisoTxt"), btn: $("appAvisoBtn"), accion: null, tipo: "" };
 function mostrarAviso(tipo, texto, boton, accion) {
   if (aviso.tipo === "version" && !aviso.el.hidden && tipo !== "version") return; // la versión nueva tiene prioridad
@@ -6353,16 +6409,23 @@ if (!EN_GOOGLE && (location.protocol === "https:" || location.hostname === "loca
   if (!instalada && /iphone|ipad|ipod/i.test(navigator.userAgent) && !store.get("pm_no_instalar")) {
     mostrarAviso("instalar", "Para instalarla: tocá Compartir y después “Agregar a inicio”.", "Entendido", () => { store.set("pm_no_instalar", "1"); aviso.el.hidden = true; });
   }
-  // Si se publicó una versión nueva mientras la app estaba abierta
+  // Trae la pantalla de internet salteando lo guardado y recién ahí recarga
+  const actualizarApp = async () => {
+    aviso.btn.disabled = true; aviso.btn.textContent = "Actualizando…";
+    try { await fetch("./", { cache: "reload" }); const s = await navigator.serviceWorker.getRegistration(); if (s) await s.update(); } catch { /* sin señal: recarga igual */ }
+    location.reload();
+  };
+  // Si se publicó una versión nueva: se mira apenas abre, al volver a la app y cada media hora
   const revisarVersion = async () => {
     if (VERSION.startsWith("__")) return;
     try {
       const v = (await (await fetch("version.txt?" + Date.now(), { cache: "no-store" })).text()).trim();
-      if (/^[\w.-]{4,40}$/.test(v) && v !== VERSION) mostrarAviso("version", "Hay una versión nueva de la app.", "Actualizar", () => location.reload());
+      if (/^[\w.-]{4,40}$/.test(v) && v !== VERSION) mostrarAviso("version", "Hay una versión nueva de la app.", "Actualizar", actualizarApp);
     } catch { /* sin señal: se revisa la próxima vez */ }
   };
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") revisarVersion(); });
   setInterval(revisarVersion, 30 * 60 * 1000);
+  revisarVersion();
 }
 
 // ---------- Notificaciones en el celular (solo en la app instalable, con Firebase configurado en el servidor) ----------
@@ -6643,7 +6706,7 @@ function preCalHtml(t, hoy, editable, tocable) {
     const falta = cd[d.f] && cd[d.f].f.length;
     const cls = ["pre-d", d.e === "?" ? "Q" : d.e, d.f === hoy ? "hoy" : "", d.aj ? "aj" : "", puedeEditar ? "edit" : "", puedeEditar && d.f === preDia ? "sel" : "", falta ? "falta" : ""].filter(Boolean).join(" ");
     const txt = d.e === "P" ? (d.n ? String(d.n) : "✓") : d.e && d.e !== "?" ? d.e : "";
-    const tit = preEtiqueta(d.f) + (d.e ? ": " + PRE_NOMBRES[d.e] : "") + (d.n ? ", " + d.n + " pedido" + (d.n === 1 ? "" : "s") + " cerrado" + (d.n === 1 ? "" : "s") : "") + (d.ab ? ", abrió la app " + d.ab : "") + (d.aj ? " (corregido)" : "") + (falta ? ", " + falta + " sin certificar" : "");
+    const tit = preEtiqueta(d.f) + (d.e ? ": " + PRE_NOMBRES[d.e] : "") + (d.n ? ", " + d.n + " pedido" + (d.n === 1 ? "" : "s") + " cerrado" + (d.n === 1 ? "" : "s") : "") + (d.na ? ", " + d.na + " reparaci" + (d.na === 1 ? "ón" : "ones") : "") + (d.ab ? ", abrió la app " + d.ab : "") + (d.aj ? " (corregido)" : "") + (falta ? ", " + falta + " sin certificar" : "");
     const tag = puedeEditar ? "button" : "div";
     return `<${tag} class="${cls}"${puedeEditar ? ` type="button" data-predia="${d.f}"` : ""} aria-label="${esc(tit)}" title="${esc(tit)}"><span>${Number(d.f.slice(8))}</span>${txt ? `<b>${txt}</b>` : ""}</${tag}>`;
   }).join("");
@@ -7038,17 +7101,19 @@ $("preExport").addEventListener("click", async () => {
 // ---------- Gerencia: el mes en una pantalla ----------
 // El servidor manda una fila por técnico y acá se suma por empresa. Los pedidos informados se piden recién al abrir alguno.
 let gerMes = "", gerD = null, gerEmp = "", gerTec = "", gerPedido = 0, gerPor = "Motivo", gerSel = "", gerHasta = 40, gerInfD = null, gerInfErr = "";
+let gerSec = "ALTAS"; // ALTAS = instalaciones, ACCESO = reparaciones
 const gerPct = (a, b) => (b ? Math.round((a * 100) / b) : null), gerP = (v) => (v == null ? "—" : v + "%"), gerDec = (v) => (v == null ? "—" : preDec(v));
 const gerQuien = (t) => (t.ext ? t.emp : `${t.emp}, ${t.zona ? t.zona + ", " : ""}legajo ${t.l}`), gerMesN = (m) => preTitMes(m).split(" ")[0];
 const gerNom = (n) => String(n || "").toLowerCase().replace(/(^|\s)\S/g, (c) => c.toUpperCase());
 const gerDe = (d) => d.tecnicos.filter((x) => !gerEmp || x.emp === gerEmp);
 function gerCero() { gerTec = ""; gerSel = ""; gerHasta = 40; }
+const gerPintarSec = () => document.querySelectorAll("[data-gersec]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.gersec === gerSec)));
 async function cargarGer() {
   const n = ++gerPedido;
   preAviso("gerMsg", ""); $("gerXlsLinks").hidden = true;
-  if (!gerD || gerD.mes !== gerMes) { $("gerCuerpo").innerHTML = `<p class="hint">Cargando…</p>`; $("gerPdf").disabled = $("gerXls").disabled = true; }
+  if (!gerD || gerD.mes !== gerMes || (gerD.tarea || "ALTAS") !== gerSec) { gerD = null; gerPintarSec(); $("gerZonas").innerHTML = ""; $("gerCuerpo").innerHTML = `<p class="hint">Cargando…</p>`; $("gerPdf").disabled = $("gerXls").disabled = true; }
   try {
-    const d = await call("gerDatos", me.legajo, gerMes);
+    const d = await call("gerDatos", me.legajo, gerMes, gerSec);
     if (n !== gerPedido) return;
     if (d.infDesde.slice(0, 7) > d.mes) d.infDesde = ""; // de ese mes no hay informados cargados: va raya, no cero
     gerD = d; gerMes = d.mes; gerInfD = null; gerInfErr = "";
@@ -7060,9 +7125,9 @@ async function cargarGer() {
 }
 async function gerPedirInf() {
   if (gerInfD || !gerD) return;
-  const mes = gerD.mes; gerInfErr = "";
-  try { const r = await call("gerInformados", me.legajo, mes); if (!gerD || gerD.mes !== mes) return; gerInfD = r; }
-  catch (ex) { if (!gerD || gerD.mes !== mes) return; gerInfErr = errText(ex); }
+  const mes = gerD.mes, sec = gerSec, otro = () => !gerD || gerD.mes !== mes || gerSec !== sec; gerInfErr = "";
+  try { const r = await call("gerInformados", me.legajo, mes, sec); if (otro()) return; gerInfD = r; }
+  catch (ex) { if (otro()) return; gerInfErr = errText(ex); }
   if (gerSel || gerTec) pintarGer();
 }
 // Suma de una lista de técnicos. El % contra el mes anterior se saca solo con los que ya tenían datos ese mes.
@@ -7078,23 +7143,25 @@ function gerSuma(T) {
   return r;
 }
 const GER_COLS = ["Cerradas", "Informadas", "Ausencias", "Productividad", "Efectividad", "Potencias", "Sin certificar", "Contra mes ant."];
+// Acceso no lleva Potencias ni Sin certificar (columnas 5 y 6): son datos de instalaciones
+const gerSin = (l) => (gerSec === "ACCESO" ? l.filter((x, i) => i !== 5 && i !== 6) : l);
 // Los ocho datos de una empresa: [texto, color]. tot = la suma de todas, para marcar la efectividad que queda 5 puntos o más por debajo.
 function gerVals(d, x, tot) {
   const hay = !!d.infDesde;
-  return [[preNum(x.c)], [hay ? preNum(x.inf) : "—"], [x.ext ? "—" : preNum(x.a)], [gerDec(x.prom)], [hay ? gerP(x.efec) : "—", hay && tot && x.efec != null && x.efec <= tot.efec - 5 ? "am" : ""],
+  return gerSin([[preNum(x.c)], [hay ? preNum(x.inf) : "—"], [x.ext ? "—" : preNum(x.a)], [gerDec(x.prom)], [hay ? gerP(x.efec) : "—", hay && tot && x.efec != null && x.efec <= tot.efec - 5 ? "am" : ""],
     [x.ext ? "—" : gerP(x.pot)], [x.ext ? "—" : preNum(x.falta), tot && !x.ext && x.falta >= 20 ? "am" : ""],
-    [x.dif == null ? "—" : (x.dif > 0 ? "+" : x.dif < 0 ? "−" : "") + Math.abs(x.dif) + "%", !tot || x.dif == null ? "" : x.dif <= -5 ? "am" : x.dif > 0 ? "sube" : ""]];
+    [x.dif == null ? "—" : (x.dif > 0 ? "+" : x.dif < 0 ? "−" : "") + Math.abs(x.dif) + "%", !tot || x.dif == null ? "" : x.dif <= -5 ? "am" : x.dif > 0 ? "sube" : ""]]);
 }
 const gerFilas = (d) => d.empresas.filter((e) => !gerEmp || e === gerEmp).map((e) => [e, gerSuma(d.tecnicos.filter((t) => t.emp === e))]);
-const gerNota = (d, s) => `Productividad: cerradas por técnico por día trabajado. Efectividad: cerradas sobre cerradas más informadas. Potencias: en rango sobre las leídas.${s.parcial && s.dif != null ? ` Contra ${gerMesN(d.ant)} se comparan solo los técnicos que ya tenían datos ese mes.` : ""}`;
+const gerNota = (d, s) => `${gerSec === "ACCESO" ? "Acceso: reparaciones." : "Altas: instalaciones y recambios de equipo."} Productividad: cerradas por técnico por día trabajado. Efectividad: cerradas sobre cerradas más informadas.${gerSec === "ACCESO" ? "" : " Potencias: en rango sobre las leídas."}${s.parcial && s.dif != null ? ` Contra ${gerMesN(d.ant)} se comparan solo los técnicos que ya tenían datos ese mes.` : ""}`;
 const gerBx = (tit, h, cls) => `<div class="pst-box ${cls || "ger-gn"}">${tit ? `<h3>${tit}</h3>` : ""}${h}</div>`;
 const gerKpi = (t, v, sub) => `<div><span>${t}</span><b>${v}</b><small>${sub || "&nbsp;"}</small></div>`;
 const gerDl = (l) => `<dl class="ger-dl">${l.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join("")}</dl>`;
 function gerHtmlEmp(d, s) {
   const F = gerFilas(d), td = (v) => v.map(([t, c]) => `<td class="${c || ""}">${t}</td>`).join("");
-  const tar = (n, v) => `<article><h4>${n}</h4><dl>${v.map(([t, c], i) => `<div><dt>${GER_COLS[i]}</dt><dd class="${c || ""}">${t}</dd></div>`).join("")}</dl></article>`;
+  const tar = (n, v) => `<article><h4>${n}</h4><dl>${v.map(([t, c], i) => `<div><dt>${gerSin(GER_COLS)[i]}</dt><dd class="${c || ""}">${t}</dd></div>`).join("")}</dl></article>`;
   const tot = gerVals(d, s);
-  return gerBx("Por empresa", `<table class="ger-t"><thead><tr><th>Empresa</th>${GER_COLS.map((c) => `<th>${c}</th>`).join("")}</tr></thead><tbody>${F.map(([n, x]) => `<tr><td>${gerEmp ? esc(n) : `<button type="button" data-geremp="${esc(n)}">${esc(n)}</button>`}</td>${td(gerVals(d, x, s))}</tr>`).join("")}${gerEmp ? "" : `<tr class="tot"><td>Total</td>${td(tot)}</tr>`}</tbody></table>
+  return gerBx("Por empresa", `<table class="ger-t"><thead><tr><th>Empresa</th>${gerSin(GER_COLS).map((c) => `<th>${c}</th>`).join("")}</tr></thead><tbody>${F.map(([n, x]) => `<tr><td>${gerEmp ? esc(n) : `<button type="button" data-geremp="${esc(n)}">${esc(n)}</button>`}</td>${td(gerVals(d, x, s))}</tr>`).join("")}${gerEmp ? "" : `<tr class="tot"><td>Total</td>${td(tot)}</tr>`}</tbody></table>
     <div class="ger-em">${gerEmp ? "" : tar("Total", tot)}${F.map(([n, x]) => tar(esc(n), gerVals(d, x, s))).join("")}</div><p class="ger-s" style="margin-top:12px">${gerNota(d, s)}</p>`);
 }
 // Un renglón por pedido informado. que = qué va en la segunda línea.
@@ -7123,32 +7190,34 @@ function gerHtmlInf(d, T, s) {
 function gerDatosTec(d, t) {
   const s = gerSuma([t]), z = gerSuma(d.tecnicos.filter((x) => x.emp === t.emp)), ma = gerMesN(d.ant), M = ma.charAt(0).toUpperCase() + ma.slice(1);
   return { s, k: [["Cerradas", t.sin ? "—" : t.c, t.ant ? `${M}${d.cerrado ? "" : " a esta altura"}: ${t.ant.c}` : ""], ["Informadas", d.infDesde ? t.inf : "—", d.infDesde && s.efec != null ? `Efectividad: ${s.efec}%` : ""], ["Por día trabajado", gerDec(s.prom), z.prom != null ? `Su empresa: ${preDec(z.prom)}` : ""], ["Ausencias", t.ext ? "—" : t.a, t.ext ? "No usa la app" : `En ${t.p + t.a} días contados`]],
-    q: [["Certificadas", t.gan ? `${t.gan - t.falta} de ${t.gan}` : t.cert || "—"], ["Potencia en rango", s.leidas ? `${s.ok} de ${s.leidas}` : "—"], ["Controles de calle", t.ctl ? `${t.ctl}, puntaje ${Math.round(t.pts / t.ctl)}%` : "—"], ["Avisos de cliente ausente", t.av], ["El cliente sí estaba", t.avEsta]] };
+    q: gerSec === "ACCESO" ? [] : [["Certificadas", t.gan ? `${t.gan - t.falta} de ${t.gan}` : t.cert || "—"], ["Potencia en rango", s.leidas ? `${s.ok} de ${s.leidas}` : "—"], ["Controles de calle", t.ctl ? `${t.ctl}, puntaje ${Math.round(t.pts / t.ctl)}%` : "—"], ["Avisos de cliente ausente", t.av], ["El cliente sí estaba", t.avEsta]] };
 }
 function gerHtmlTec(d, t) {
   const x = gerDatosTec(d, t), mx = Math.max(1, ...t.dias.map((v) => v[1] + v[2])), px = (n) => Math.round((n / mx) * 78);
   return `<div class="ger-gn"><div class="ger-tit"><button type="button" data-gervolver>‹ Volver</button><h2>${esc(t.nombre)}</h2></div><p class="ger-s">${esc(gerQuien(t))}.</p></div>` +
     gerBx("", `<div class="ger-k">${x.k.map((k) => gerKpi(...k)).join("")}</div>`) +
     gerBx("Día por día", t.dias.length ? `<div class="ger-dd">${t.dias.map(([n, c, i, e]) => `<div title="Día ${n}: ${c} cerradas, ${i} informadas"><div class="c">${e === "A" ? "<em>A</em>" : `${i ? `<u style="height:${px(i)}px"></u>` : ""}${c ? `<i style="height:${px(c)}px"></i>` : ""}`}</div>${n}</div>`).join("")}</div><div class="ger-lg"><span><i class="ger-sq" style="background:var(--accent)"></i>Cerradas</span><span><i class="ger-sq" style="background:#ffc46b"></i>Informadas</span>${t.ext ? "" : "<span>A: ausente</span>"}</div>` : `<p class="ger-s">Todavía no llegaron sus cerradas.</p>`, "ger-gd") +
-    gerBx("Calidad y visitas", gerDl(x.q), "ger-gq") +
+    (x.q.length ? gerBx("Calidad y visitas", gerDl(x.q), "ger-gq") : "") +
     (d.infDesde ? gerBx("Sus informados", t.inf ? `${x.s.mot.length > 1 ? `<p class="ger-s" style="margin-bottom:8px">${x.s.mot.map(([m, n]) => `${esc(m)}: ${n}`).join(". ")}.</p>` : ""}${gerListaInf((y) => y.l === t.l, ["mot", "terr"])}` : `<p class="ger-s">Sin pedidos informados este mes.</p>`) : "");
 }
 function pintarGer() {
   const d = gerD; if (!d) return;
-  $("gerMesTit").textContent = preTitMes(d.mes);
+  gerPintarSec(); $("gerMesTit").textContent = preTitMes(d.mes);
   document.querySelector('[data-germes="1"]').disabled = d.mes >= d.hoy.slice(0, 7);
   $("gerZonas").innerHTML = [""].concat(d.empresas).map((e) => `<button type="button" data-geremp="${esc(e)}" aria-pressed="${gerEmp === e}">${esc(e || "Todas")}</button>`).join("");
   $("gerZonas").hidden = !!gerTec;
   $("gerPdf").disabled = !d.tecnicos.length; $("gerXls").disabled = !d.tecnicos.length; $("gerXls").hidden = !!gerTec;
-  if (!d.tecnicos.length) { $("gerCuerpo").innerHTML = `<p class="hint">No hay datos de este mes.</p>`; return; }
+  if (!d.tecnicos.length) { $("gerCuerpo").innerHTML = `<p class="hint">${gerSec === "ACCESO" ? "No hay reparaciones cargadas de este mes." : "No hay datos de este mes."}</p>`; return; }
   const t = gerTec && d.tecnicos.find((x) => x.l === gerTec), T = gerDe(d), s = gerSuma(T);
   $("gerCuerpo").innerHTML = (t ? gerHtmlTec(d, t) : gerHtmlEmp(d, s) + gerHtmlInf(d, T, s)) + `<p class="ger-s ger-gn">${gerPie(d)}</p>`;
 }
 const gerPie = (d) => (d.ult ? `Datos al ${potDM(d.ult)}. Se actualizan cada noche.` : "Todavía no llegaron las cerradas de este mes.");
 let gerAltura = 0; // para volver al mismo lugar de la lista
 $("vGer").addEventListener("click", async (e) => {
-  const b = e.target.closest("button"); if (!b || !gerD) return;
+  const b = e.target.closest("button"); if (!b) return;
   const x = b.dataset;
+  if (x.gersec) { if (x.gersec === gerSec) return; gerSec = x.gersec; gerEmp = ""; gerPor = "Motivo"; gerCero(); cargarGer(); return; }
+  if (!gerD) return;
   if (x.germes) { gerMes = preMover(gerD.mes, Number(x.germes)); gerCero(); cargarGer(); return; }
   if (x.geremp !== undefined) { gerEmp = x.geremp; gerCero(); if (gerEmp && gerPor === "Empresa") gerPor = "Motivo"; $("gerXlsLinks").hidden = true; preAviso("gerMsg", ""); pintarGer(); return; }
   if (x.gerpor) { gerPor = x.gerpor; gerCero(); pintarGer(); return; }
@@ -7164,14 +7233,14 @@ $("vGer").addEventListener("click", async (e) => {
   if (x.gervolver !== undefined) { gerCero(); pintarGer(); window.scrollTo(0, gerAltura); return; }
   if (b.id === "gerPdf") { try { gerBajarPdf(); } catch (ex) { preAviso("gerMsg", "No se pudo armar el PDF. " + errText(ex), "err"); } return; }
   if (b.id === "gerXls") {
-    const mes = gerD.mes, emp = gerEmp;
+    const mes = gerD.mes, emp = gerEmp, sec = gerSec, otro = () => !gerD || gerD.mes !== mes || gerSec !== sec;
     preAviso("gerMsg", ""); $("gerXlsLinks").hidden = true; b.disabled = true; b.textContent = "Generando…";
     try {
-      const r = await call("gerExcel", me.legajo, mes, emp);
-      if (gerD.mes !== mes || gerEmp !== emp) return;
+      const r = await call("gerExcel", me.legajo, mes, emp, sec);
+      if (otro() || gerEmp !== emp) return;
       $("gerXlsx").href = r.xlsx; $("gerSheet").href = r.hoja; $("gerXlsLinks").hidden = false;
-      preAviso("gerMsg", `Excel listo: ${preNum(r.filas)} cerrada${r.filas === 1 ? "" : "s"}${emp ? " de " + emp : ""}.${r.sin ? ` Hay ${preNum(r.sin)} más contadas que todavía no tienen detalle.` : ""}${r.sinProd ? ` ${preNum(r.sinProd)} van sin producto.` : ""}`, "ok");
-    } catch (ex) { if (gerD.mes === mes) preAviso("gerMsg", errText(ex), "err"); }
+      preAviso("gerMsg", `Excel listo: ${preNum(r.filas)} ${(sec === "ACCESO" ? ["reparación cerrada", "reparaciones cerradas"] : ["cerrada", "cerradas"])[r.filas === 1 ? 0 : 1]}${emp ? " de " + emp : ""}.${r.sin ? ` Hay ${preNum(r.sin)} más contadas que todavía no tienen detalle.` : ""}${r.sinProd ? ` ${preNum(r.sinProd)} van sin producto.` : ""}`, "ok");
+    } catch (ex) { if (!otro()) preAviso("gerMsg", errText(ex), "err"); }
     finally { b.disabled = false; b.textContent = "Bajar Excel"; }
   }
 });
@@ -7213,7 +7282,7 @@ function gerPdf(d) {
   const pares = (l) => l.forEach(([a, b]) => { p.lugar(16); p.txt(limpio(a), 45, p.y + 10, 10, { c: "#33445c" }); p.txt(limpio(b), 300, p.y + 10, 10, { der: 1, n: 1 }); p.y += 15.5; });
   const motivos = (s) => { if (!d.infDesde) return; tit(t ? "Sus informados" : "Informados por motivo"); if (!s.inf) p.parrafo("Sin pedidos informados este mes.", 10); else pares(s.mot); };
   const mes = preTitMes(d.mes), M = mes.charAt(0).toUpperCase() + mes.slice(1);
-  p.parrafo(t ? t.nombre : "Informe de gerencia" + (gerEmp ? ": " + gerEmp : ""), 19, { n: 1 });
+  p.parrafo(t ? t.nombre : "Informe de gerencia, " + (gerSec === "ACCESO" ? "Acceso" : "Altas") + (gerEmp ? ": " + gerEmp : ""), 19, { n: 1 });
   p.parrafo(`Conectec. ${t ? gerQuien(t) + ". " : ""}${M}${d.ult ? `, datos al ${potDM(d.ult)}` : ""}.`, 9.5, { c: G });
   p.y += 14;
   if (t) {
@@ -7227,12 +7296,12 @@ function gerPdf(d) {
       p.rect(45, p.y - 6, 7, 7, "#1596b0"); p.txt("Cerradas", 55, p.y, 8.5, { c: G }); p.rect(105, p.y - 6, 7, 7, "#e39a2d"); p.txt("Informadas", 115, p.y, 8.5, { c: G }); if (!t.ext) p.txt("A: ausente", 175, p.y, 8.5, { c: G }); p.y += 6;
     }
     motivos(x.s);
-    tit("Calidad y visitas"); pares(x.q);
+    if (x.q.length) { tit("Calidad y visitas"); pares(x.q); }
     return p;
   }
-  const T = gerDe(d), s = gerSuma(T), xs = [45, 152, 207, 258, 317, 369, 417, 481, 550];
+  const T = gerDe(d), s = gerSuma(T), xs = gerSec === "ACCESO" ? [45, 200, 265, 328, 400, 465, 550] : [45, 152, 207, 258, 317, 369, 417, 481, 550];
   tit("Por empresa");
-  tabla(["Empresa"].concat(GER_COLS), gerFilas(d).map(([n, x]) => [n].concat(gerVals(d, x, s))).concat(gerEmp ? [] : [Object.assign(["Total"].concat(gerVals(d, s)), { tot: 1 })]), xs);
+  tabla(["Empresa"].concat(gerSin(GER_COLS)), gerFilas(d).map(([n, x]) => [n].concat(gerVals(d, x, s))).concat(gerEmp ? [] : [Object.assign(["Total"].concat(gerVals(d, s)), { tot: 1 })]), xs);
   p.y += 8; p.parrafo(gerNota(d, s), 8.5, { c: G });
   motivos(s);
   if (d.infDesde && s.inf) {
@@ -7243,7 +7312,7 @@ function gerPdf(d) {
 }
 function gerBajarPdf() {
   const t = gerTec && gerD.tecnicos.find((x) => x.l === gerTec), url = URL.createObjectURL(new Blob([gerPdf(gerD).bytes()], { type: "application/pdf" })), a = document.createElement("a");
-  a.href = url; a.download = `Gerencia ${gerD.mes}${t ? " " + t.nombre : gerEmp ? " " + gerEmp : ""}.pdf`; a.target = "_blank"; a.rel = "noopener";
+  a.href = url; a.download = `Gerencia ${gerSec === "ACCESO" ? "Acceso" : "Altas"} ${gerD.mes}${t ? " " + t.nombre : gerEmp ? " " + gerEmp : ""}.pdf`; a.target = "_blank"; a.rel = "noopener";
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 60000);
 }

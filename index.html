@@ -6410,7 +6410,7 @@ show("vLogin");
 })();
 
 // ---------- App instalable (solo en la versión de GitHub): instalar y avisar versiones nuevas ----------
-const VERSION = "20261231-30aca9fe"; // lo completa armar-app.ps1 al publicar
+const VERSION = "20261231-ab42f23f"; // lo completa armar-app.ps1 al publicar
 const aviso = { el: $("appAviso"), txt: $("appAvisoTxt"), btn: $("appAvisoBtn"), accion: null, tipo: "" };
 function mostrarAviso(tipo, texto, boton, accion) {
   if (aviso.tipo === "version" && !aviso.el.hidden && tipo !== "version") return; // la versión nueva tiene prioridad
@@ -7147,7 +7147,7 @@ const gerDe = (d) => d.tecnicos.filter((x) => !gerEmp || x.emp === gerEmp);
 function gerCero() { gerTec = ""; gerSel = ""; gerAus = ""; gerHasta = 40; gerHastaX = 20; }
 // Cómo se puede agrupar: lo primero de la lista es lo que se ve al entrar
 const gerPors = () => [gerVer === "i" ? "Motivo" : gerSec === "ALTAS" ? "Producto" : "", gerEmp ? "" : "Empresa", "Técnico"].filter(Boolean);
-const gerProd = (v) => ({ "fibra": "Internet", "iptv": "IPTV", "fibra+iptv": "Internet + IPTV", "recambio": "Recambio" })[v] || v || "Sin producto cargado";
+const gerProd = (v) => ({ "fibra": "Internet", "iptv": "IPTV", "fibra+iptv": "Internet + IPTV", "recambio": "Recambio", "catec": "CATEC" })[v] || v || "Sin producto cargado";
 const gerPintarSec = () => document.querySelectorAll("[data-gersec]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.gersec === gerSec)));
 async function cargarGer() {
   const n = ++gerPedido;
@@ -7219,8 +7219,9 @@ function gerPedidos() {
   const cer = gerVer === "c", D = cer ? gerCerD : gerInfD, emp = {};
   if (!D) return null;
   gerD.tecnicos.forEach((t) => { emp[t.l] = t; });
-  return D.filas.map((f) => ({ dia: f[0], l: f[1], ped: f[2], que: cer ? gerProd(D.prod[f[3]]) : D.mot[f[3]], terr: D.terr[f[4]], conf: !!f[5], tec: emp[f[1]] })).filter((x) => x.tec && (!gerEmp || x.tec.emp === gerEmp));
+  return D.filas.map((f) => ({ dia: f[0], l: f[1], ped: f[2], que: cer ? gerProd(D.prod[f[3]]) : D.mot[f[3]], terr: D.terr[f[4]], conf: !cer && !!f[5], wo: f[cer ? 5 : 6] || "", tec: emp[f[1]] })).filter((x) => x.tec && (!gerEmp || x.tec.emp === gerEmp));
 }
+const gerWo = (w) => (w ? `<small>WO ${esc(w)}</small>` : "");
 // Un renglón por pedido. que = qué va en cada línea.
 function gerLista(filtro, que) {
   const err = gerVer === "c" ? gerCerErr : gerInfErr, P = gerPedidos();
@@ -7230,7 +7231,7 @@ function gerLista(filtro, que) {
   if (!L.length) return `<p class="ger-s">${gerVer === "c" && !gerCerD.filas.length ? "No está cargado el detalle de las cerradas de este mes." : "Sin pedidos."}</p>`;
   const mm = gerD.mes.slice(5, 7), q = que.filter(Boolean);
   const dato = (x, k) => (k === "tec" ? esc(gerNom(x.tec.nombre)) : k === "emp" ? esc(x.tec.emp) : k === "que" ? esc(x.que) : k === "aus" ? `<span class="${x.conf ? "si" : "no"}">${x.conf ? "Confirmado" : "Sin confirmar"}</span>` : esc(x.terr));
-  return `<ul class="ger-pd${q.length > 3 ? " q4" : ""}">${L.slice(0, gerHasta).map((x) => `<li><span>${x.dia}/${mm}</span><span>${q.map((k) => dato(x, k)).filter(Boolean).map((v, i) => (i ? `<small>${v}</small>` : `<b>${v}</b>`)).join("")}</span><em>${esc(x.ped)}</em></li>`).join("")}</ul>${L.length > gerHasta ? `<button class="ger-ln" type="button" data-germas>Ver más (quedan ${preNum(L.length - gerHasta)})</button>` : ""}`;
+  return `<ul class="ger-pd${q.length > 3 ? " q4" : ""}">${L.slice(0, gerHasta).map((x) => `<li><span>${x.dia}/${mm}</span><span>${q.map((k) => dato(x, k)).filter(Boolean).map((v, i) => (i ? `<small>${v}</small>` : `<b>${v}</b>`)).join("")}</span><em>${esc(x.ped)}${gerWo(x.wo)}</em></li>`).join("")}</ul>${L.length > gerHasta ? `<button class="ger-ln" type="button" data-germas>Ver más (quedan ${preNum(L.length - gerHasta)})</button>` : ""}`;
 }
 const gerSwitch = (c, i) => `<div class="ger-z ger-sw" role="group" aria-label="Qué pedidos ver">${[["c", "Cerradas", c], ["i", "Informadas", i]].map(([k, n, v]) => `<button type="button" data-gerver="${k}" aria-pressed="${gerVer === k}">${n} ${v == null ? "" : preNum(v)}</button>`).join("")}</div>`;
 const gerAusSec = () => gerSec === "ALTAS" && gerVer === "i";
@@ -7266,7 +7267,7 @@ function gerHtmlCruces() {
   if (!gerCerD) return gerBx(tit, gerCerErr ? gerErrCaja(gerCerErr) : `<p class="ger-s">Buscando…</p>`);
   const Q = gerCerD.quien || {}, de = (l) => Q[l] || [l, ""], L = (gerCerD.cruces || []).filter((x) => !gerEmp || [x[1]].concat(x[3].map((y) => y[1])).some((l) => de(l)[1] === gerEmp));
   const quien = (l) => `<b>${esc(gerNom(de(l)[0]))}</b>${de(l)[1] && de(l)[1] !== "Propio" ? `<small>${esc(de(l)[1])}</small>` : ""}`;
-  return gerBx(tit, L.length ? `<p class="ger-s">${L.length === 1 ? "1 caso cerrado" : preNum(L.length) + " casos cerrados"} este mes.</p><ul class="ger-cz">${L.slice(0, gerHastaX).map((x) => `<li><em>${esc(x[0])}</em><div><span>Informó</span>${x[3].map((y) => `<p>${quien(y[1])}<small>${esc(potDM(y[0]))}, ${esc(y[2])}</small>${y[3] !== x[0] ? `<small>${esc(y[3])}</small>` : ""}</p>`).join("")}</div><div><span>Cerró</span><p>${quien(x[1])}<small>${esc(potDM(x[2]))}</small></p></div></li>`).join("")}</ul>${L.length > gerHastaX ? `<button class="ger-ln" type="button" data-germasx>Ver más (quedan ${preNum(L.length - gerHastaX)})</button>` : ""}` : `<p class="ger-s">Sin casos este mes.</p>`);
+  return gerBx(tit, L.length ? `<p class="ger-s">${L.length === 1 ? "1 caso cerrado" : preNum(L.length) + " casos cerrados"} este mes.</p><ul class="ger-cz">${L.slice(0, gerHastaX).map((x) => `<li><em>${esc(x[0])}${gerWo(x[4])}</em><div><span>Informó</span>${x[3].map((y) => `<p>${quien(y[1])}<small>${esc(potDM(y[0]))}, ${esc(y[2])}</small>${y[3] !== x[0] ? `<small>${esc(y[3])}</small>` : ""}</p>`).join("")}</div><div><span>Cerró</span><p>${quien(x[1])}<small>${esc(potDM(x[2]))}</small></p></div></li>`).join("")}</ul>${L.length > gerHastaX ? `<button class="ger-ln" type="button" data-germasx>Ver más (quedan ${preNum(L.length - gerHastaX)})</button>` : ""}` : `<p class="ger-s">Sin casos este mes.</p>`);
 }
 function gerDatosTec(d, t) {
   const s = gerSuma([t]), z = gerSuma(d.tecnicos.filter((x) => x.emp === t.emp)), ma = gerMesN(d.ant), M = ma.charAt(0).toUpperCase() + ma.slice(1);

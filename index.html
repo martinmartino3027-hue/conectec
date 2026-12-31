@@ -1527,48 +1527,40 @@ body.fb .filters .input { width: 100%; min-width: 0; padding-inline: 10px; }
 /* Gerencia */
 .app-card.ger .ic { background: rgba(43, 212, 240, .14); color: #2bd4f0; }
 .ger-sec { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; max-width: 420px; padding: 4px; margin-bottom: 14px; border-radius: 12px; background: #0a1830; } .ger-sec button { border: 0; border-radius: 9px; min-height: 44px; background: none; color: var(--ink); font: inherit; font-weight: 700; font-size: 1.02rem; cursor: pointer; } .ger-sec button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
-.ger-top { display: grid; gap: 10px; margin-bottom: 12px; }
+.ger-top { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 12px; }
+.ger-nv { display: grid; gap: 10px; margin-bottom: 12px; } .ger-nv .ger-sec { margin: 0; } .ger-nv .ger-sec[hidden] { display: none; }
 .ger-z { display: flex; flex-wrap: wrap; gap: 6px; }
-.ger-z button, .ger-pdf { border: 1px solid #2a4a77; border-radius: 99px; background: none; color: var(--ink); font: inherit; font-size: .88rem; font-weight: 600; padding: 0 11px; min-height: 40px; cursor: pointer; }
+.ger-z button, .ger-pdf { border: 1px solid #2a4a77; border-radius: 99px; background: none; color: var(--ink); font: inherit; font-size: .88rem; font-weight: 600; padding: 0 12px; min-height: 40px; cursor: pointer; }
 .ger-z button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-.ger-pdf { justify-self: start; } .ger-pdf:disabled { opacity: .5; }
-#gerCuerpo { display: grid; gap: 12px; }
-#gerCuerpo .pst-box { min-width: 0; padding: 14px; } #gerCuerpo p { margin: 0; } #gerCuerpo h3 { font-size: 1rem; margin-bottom: 12px; }
-.ger-k { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 0; }
-.ger-k > div { padding-left: 14px; border-left: 1px solid var(--line); min-width: 0; } .ger-k > div:nth-child(odd) { padding-left: 0; border: 0; }
-.ger-k span { display: block; font-weight: 600; font-size: .92rem; } .ger-k b { display: block; font-size: 2.1rem; line-height: 1.12; letter-spacing: -.03em; }
-.ger-k small, .ger-s { display: block; color: var(--muted); font-size: .84rem; line-height: 1.4; } #gerCuerpo .am { color: #ffc46b; } #gerCuerpo .sube { color: #4fe0a4; }
-.ger-dl { display: grid; grid-template-columns: 1fr auto; gap: 9px 12px; margin: 0; font-size: .92rem; } .ger-dl dt { color: #c4d4e8; } .ger-dl dd { margin: 0; text-align: right; font-weight: 700; }
-.ger-sq { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 7px; }
-.ger-dd { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 2px; text-align: center; font-size: .7rem; color: var(--muted); }
-.ger-dd .c { height: 96px; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; border-bottom: 1px solid #3a5278; } .ger-dd i, .ger-dd u { display: block; border-radius: 3px 3px 0 0; } .ger-dd i { background: var(--accent); } .ger-dd u { background: #ffc46b; } .ger-dd u + i { border-radius: 0; } .ger-dd em { font-style: normal; color: #ffaaa3; font-weight: 700; font-size: .8rem; }
-.ger-lg { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: .82rem; color: #c4d4e8; margin-top: 10px; }
-.ger-tit { display: flex; align-items: center; gap: 8px; } .ger-tit h2 { margin: 0; font-size: 1.3rem; } .ger-tit button { border: 0; background: none; color: var(--accent); font: inherit; font-weight: 700; min-height: 44px; padding: 0 8px 0 0; cursor: pointer; }
+.ger-pdf { border-radius: 10px; } .ger-pdf:disabled { opacity: .5; }
 .ger-acc { display: flex; flex-wrap: wrap; gap: 8px; } .ger-acc[hidden] { display: none; } .ger-acc .btn { display: inline-flex; align-items: center; width: auto; margin: 0; }
 .ger-ln { border: 0; background: none; color: var(--accent); font: inherit; font-weight: 700; min-height: 44px; padding: 0; cursor: pointer; }
-.ger-t { display: none; width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; } .ger-t th { color: var(--muted); font-weight: 500; font-size: .84rem; text-align: right; padding: 0 4px 8px; vertical-align: bottom; }
-.ger-t td { text-align: right; border-top: 1px solid var(--line); padding: 11px 4px; font-weight: 600; } .ger-t th:first-child, .ger-t td:first-child { text-align: left; padding-left: 0; } .ger-t th:last-child, .ger-t td:last-child { padding-right: 0; }
-.ger-t tr.tot td { color: var(--muted); } .ger-t td button { white-space: nowrap; border: 0; background: none; padding: 0; min-height: 26px; font: inherit; color: inherit; text-align: left; cursor: pointer; } .ger-t td button::after { content: " ›"; color: var(--accent); }
-.ger-em { display: grid; gap: 12px; } .ger-em article + article { border-top: 1px solid var(--line); padding-top: 12px; } .ger-em h4 { margin: 0 0 8px; font-size: 1.05rem; }
-.ger-em dl { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 18px; margin: 0; font-size: .88rem; } .ger-em dl div { display: flex; justify-content: space-between; gap: 6px; } .ger-em dt { color: #c4d4e8; } .ger-em dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
-.ger-mo { display: grid; } .ger-mo button { display: grid; grid-template-columns: 1fr auto 14px; gap: 5px 10px; align-items: center; width: 100%; min-height: 44px; padding: 8px 0; border: 0; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
-.ger-mo b { font-variant-numeric: tabular-nums; } .ger-mo i { font-style: normal; color: var(--accent); font-size: 1.2rem; line-height: 1; } .ger-mo u { grid-column: 1 / -1; height: 8px; border-radius: 4px; background: #1a2f50; } .ger-mo s { display: block; height: 100%; border-radius: 4px; background: #ffc46b; } .ger-mo.c s { background: var(--accent); }
-.ger-sw { margin-bottom: 10px; } .ger-sw button { min-height: 46px; font-weight: 700; } .ger-pd .si { color: #7fdca4; font-weight: 700; } .ger-pd .no { color: #ffc46b; font-weight: 700; }
-.ger-h4 { margin: 20px 0 6px; font-size: 1.05rem; scroll-margin-top: 80px; } .ger-rt { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; } .ger-rt th { color: var(--muted); font-weight: 500; font-size: .8rem; line-height: 1.25; text-align: right; vertical-align: bottom; padding: 0 0 8px 8px; } .ger-rt td { text-align: right; border-top: 1px solid var(--line); padding: 4px 0 4px 8px; font-weight: 600; } .ger-rt th:first-child, .ger-rt td:first-child { text-align: left; padding-left: 0; width: 46%; } .ger-rt button { border: 0; background: none; padding: 0; min-height: 44px; font: inherit; color: inherit; text-align: left; cursor: pointer; } .ger-rt button[aria-pressed="true"] { color: var(--accent); } .ger-rt small { display: block; margin: -8px 0 6px; color: var(--muted); font-size: .8rem; font-weight: 400; }
-.ger-rp { list-style: none; margin: 10px 0 0; padding: 0; } .ger-rp li { padding: 12px 0; border-top: 1px solid var(--line); } .ger-rp em { font-style: normal; font-weight: 700; font-variant-numeric: tabular-nums; } .ger-rp div { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 10px; margin-top: 8px; font-size: .92rem; } .ger-rp div > span:first-child { color: var(--muted); } .ger-rp p { margin: 0; } .ger-rp b { font-weight: 600; } .ger-rp small { display: block; color: var(--muted); font-size: .84rem; } .ger-rp .si { color: #7fdca4; font-weight: 700; } .ger-rp .no { color: #ffc46b; font-weight: 700; }
-.ger-pd { list-style: none; margin: 0; padding: 0; } .ger-pd li { display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 2px 10px; padding: 10px 0; border-top: 1px solid var(--line); font-size: .92rem; } .ger-pd li:first-child { border: 0; }
-.ger-pd b { display: block; font-weight: 600; } .ger-pd small { display: block; color: var(--muted); font-size: .84rem; } .ger-pd em { font-style: normal; font-variant-numeric: tabular-nums; font-size: .86rem; }
-@media (max-width: 700px) {
-  .ger-top { min-width: 0; } .ger-z { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: -12px; } .ger-z button { flex: none; } .ger-z.ger-w, .ger-z.ger-sw { flex-wrap: wrap; margin-right: 0; }
-}
-@media (min-width: 1024px) {
-  .ger-top { grid-template-columns: 1fr auto; align-items: center; } .ger-top .vac-nav { grid-column: 1 / -1; }
-  #gerCuerpo { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
-  .ger-gn { grid-column: 1 / -1; } .ger-gd { grid-column: span 8; } .ger-gq { grid-column: span 4; }
-  .ger-k { grid-template-columns: repeat(4, 1fr); } .ger-k > div:nth-child(odd) { padding-left: 18px; border-left: 1px solid var(--line); } .ger-k > div:first-child { padding-left: 0; border: 0; }
-  .ger-t { display: table; } .ger-em { display: none; }
-  .ger-pd li { grid-template-columns: 60px minmax(0, 1fr) 100px; } .ger-pd em { text-align: right; } .ger-pd li > span:nth-child(2) { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 10px; } .ger-pd.q4 li > span:nth-child(2) { grid-template-columns: 1.3fr 1fr 1fr 1fr; } .ger-pd small { font-size: .92rem; }
-}
+.ger-s { color: var(--muted); font-size: .86rem; line-height: 1.45; } #vGer .am { color: #ffc46b; } #vGer .sube { color: #6fe0b6; } #vGer .baja { color: #ff9d94; } #vGer .z { color: #7089aa; }
+#gerCuerpo { display: grid; gap: 10px; grid-template-columns: minmax(0, 1fr); font-variant-numeric: tabular-nums; } #gerCuerpo p { margin: 0; }
+.ger-cab > div { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 2px 12px; background: #12386b; border-radius: 12px 12px 0 0; padding: 10px 16px; } .ger-cab b { font-size: 1.25rem; } .ger-cab span { font-weight: 600; font-size: .9rem; } #gerCuerpo .ger-cab p { background: #163a63; color: #d5e8fb; font-weight: 600; border-radius: 0 0 12px 12px; padding: 8px 16px; }
+.ger-k6 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .ger-k6 button { display: flex; flex-direction: column; border: 0; border-left: 3px solid var(--accent); border-radius: 4px 10px 10px 4px; background: #0a1a33; color: inherit; font: inherit; text-align: left; padding: 9px 12px; min-width: 0; cursor: pointer; } .ger-k6 button:hover { background: #0f2546; }
+.ger-k6 span { font-size: .86rem; color: #c5d5e9; } .ger-k6 b { font-size: 1.75rem; line-height: 1.2; } .ger-k6 small { font-size: .8rem; font-weight: 600; color: var(--muted); }
+.ger-x { background: #0a1a33; border-radius: 12px; min-width: 0; overflow: hidden; } .ger-x:not(.ger-in) > h3 { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin: 0; padding: 9px 14px; background: #12386b; font-size: .98rem; } .ger-x:not(.ger-in) > h3 small { font-weight: 500; font-size: .82rem; color: #c9dcf2; } .ger-in { padding: 12px 14px; } .ger-pg { display: grid; gap: 18px; } .ger-pg > div { min-width: 0; }
+.ger-dg { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 2px; align-items: end; } .ger-dg > * { display: flex; flex-direction: column; justify-content: flex-end; min-width: 0; border: 0; padding: 0; background: none; color: var(--muted); font: inherit; font-size: .6rem; line-height: 1.4; text-align: center; } .ger-dg button { cursor: pointer; } .ger-dg button:hover i { filter: brightness(1.25); }
+.ger-dg i { display: block; border-radius: 3px 3px 0 0; background: var(--accent); } .ger-dg i.in { background: #ffc46b; margin-bottom: 2px; } .ger-dg .f i { background: repeating-linear-gradient(135deg, #3a6ea8 0 4px, #24497a 4px 8px); } .ger-dg .f.ll i { background: repeating-linear-gradient(135deg, #8a78d8 0 4px, #574a96 4px 8px); } .ger-dg em { display: none; font-style: normal; color: var(--ink); } .ger-dg .n { border-top: 1px solid #3a5278; padding-top: 2px; } .ger-dg svg { width: 13px; height: 13px; margin: 3px auto 0; } .ger-dg .pp { display: none; } .ger-dg.uno > :nth-child(even) .n { color: transparent; }
+.ger-sq { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; } .ger-lg { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: .84rem; color: var(--muted); margin-top: 8px; }
+.ger-cu { display: grid; grid-template-columns: 1fr auto; gap: 0 10px; margin: 6px 0 0; } .ger-cu > * { margin: 0; padding: 7px 0; border-top: 1px solid var(--line); } .ger-cu dt:first-of-type, .ger-cu dd:first-of-type { border: 0; } .ger-cu dd { text-align: right; font-weight: 700; } .ger-cu small { display: block; color: var(--muted); font-size: .84rem; } .ger-cu .tt { color: var(--accent); font-weight: 700; font-size: 1.12rem; }
+.ger-fs small { color: var(--muted); font-size: .84rem; margin-left: 8px; font-weight: 400; } .ger-fs button:hover span { color: var(--accent); }
+.ger-tw { overflow-x: auto; } .ger-em2 { width: 100%; border-collapse: collapse; } .ger-em2 th { background: #12386b; font-weight: 600; font-size: .78rem; text-align: right; vertical-align: bottom; padding: 9px 7px; } .ger-em2 td { text-align: right; border-top: 1px solid var(--line); padding: 0 7px; height: 38px; font-weight: 600; } .ger-em2 th:first-child, .ger-em2 td:first-child { position: sticky; left: 0; z-index: 1; text-align: left; padding-left: 14px; font-weight: 500; background: #0a1a33; min-width: 124px; font-size: .88rem; line-height: 1.2; } .ger-em2 th:first-child { background: #12386b; }
+.ger-em2 td button { width: 100%; min-height: 38px; border: 0; padding: 0; background: none; color: inherit; font: inherit; text-align: right; cursor: pointer; } .ger-em2 td button:hover { text-decoration: underline; color: var(--accent); } .ger-em2 .s td, .ger-em2 .s td:first-child { background: #163a63; color: #d5e8fb; height: 28px; font-weight: 700; } .ger-em2 .g td:first-child { font-weight: 700; } .ger-em2 tr:not(.s) td:last-child:not(:nth-child(2)) { background: #12305a; } .ger-em2 th:last-child:not(:nth-child(2)) { background: #1d5bb0; }
+.ger-hi button { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; gap: 0 10px; align-items: center; width: 100%; min-height: 60px; padding: 9px 14px; border: 0; border-top: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .ger-hi button:hover { background: #0f2546; } .ger-hi b { display: block; } .ger-hi button small { display: block; color: #b9cbe2; font-size: .86rem; } .ger-hi button > span:first-child { font-weight: 700; } .ger-hi .v0 { display: none; color: var(--muted); } .ger-hi .v1 { font-weight: 700; font-size: 1.12rem; text-align: right; }
+.ger-g2, .ger-g4 { display: grid; gap: 10px; align-items: start; grid-template-columns: minmax(0, 1fr); min-width: 0; }
+.ger-co { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; margin: 0 -8px; height: 154px; align-items: end; } .ger-co button { display: flex; flex-direction: column; justify-content: flex-end; height: 100%; min-width: 0; border: 0; padding: 0; background: none; color: inherit; font: inherit; font-size: .7rem; text-align: center; cursor: pointer; } .ger-co i { display: block; flex: none; margin: 2px 6px 0; border-radius: 3px 3px 0 0; background: #5f7ea6; } .ger-co .m i { background: var(--accent); } .ger-co button:hover i { filter: brightness(1.25); } .ger-co b { font-size: .9rem; } .ger-co span { flex: none; border-top: 1px solid #3a5278; padding-top: 4px; height: 44px; line-height: 1.15; color: #c5d5e9; overflow: hidden; overflow-wrap: break-word; }
+#gerCuerpo .ca-det h2, .ger-caj h2 { margin: 4px 0 2px; font-size: 1.2rem; } #gerCuerpo .ca-det h3 { font-size: 1rem; margin: 16px 0 8px; } #gerQ { width: 100%; min-height: 44px; margin: 0; background: #0d2140; border: 1px solid #2f527f; border-radius: 10px; color: var(--ink); padding: 0 12px; } #gerLis .ca-t th, #gerLis .ca-t td { padding-left: 4px; padding-right: 4px; } .ger-dr { text-align: right; } .ca-c .ger-dr { display: block !important; } .ca-t td small { display: block; color: var(--muted); font-weight: 400; font-size: .84rem; }
+.ger-kd { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 10px 0; } .ger-kd span, .ger-kd small { display: block; font-size: .82rem; line-height: 1.3; color: #c5d5e9; } .ger-kd small { color: var(--muted); } .ger-kd b { font-size: 1.4rem; line-height: 1.25; }
+.ger-dl { display: grid; grid-template-columns: 1fr auto; gap: 9px 12px; margin: 0; font-size: .92rem; } .ger-dl dt { color: #c4d4e8; } .ger-dl dd { margin: 0; text-align: right; font-weight: 700; }
+.ger-li li > span:last-child { text-align: right; flex: none; } .ger-li li.rp { display: block; } .ger-li .rp div { display: flex; justify-content: space-between; gap: 10px; margin-top: 6px; } .ger-li .rp div span:last-child { text-align: right; flex: none; color: var(--muted); }
+.ger-tel { position: fixed; inset: 0; z-index: 54; width: 100%; border: 0; background: rgba(3, 10, 22, .6); } .ger-caj { position: fixed; inset: 0 0 0 auto; z-index: 55; width: min(460px, 100%); overflow-y: auto; overscroll-behavior: contain; padding: calc(10px + env(safe-area-inset-top)) 18px calc(30px + env(safe-area-inset-bottom)); background: #0b1d39; box-shadow: -20px 0 50px rgba(0, 0, 0, .5); font-variant-numeric: tabular-nums; outline: 0; } .ger-tel[hidden], .ger-caj[hidden] { display: none; } .ger-caj header { display: flex; justify-content: space-between; align-items: center; } .ger-caj .gr { font-size: 2rem; font-weight: 700; line-height: 1.2; } .ger-caj p { margin: 8px 0; }
+@media (max-width: 1023px) { .ger-top .vac-nav { flex: 1 0 100%; } .ger-acc:not(#gerXlsLinks) { flex: 1; } .ger-acc .ger-pdf { flex: 1; } .ger-nv .ger-z { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: -12px; } .ger-nv .ger-z button { flex: none; } }
+@media (max-width: 639px) { .ger-dg > :nth-child(even) .n { color: transparent; } }
+@media (min-width: 640px) { .ger-k6 { grid-template-columns: repeat(3, 1fr); } .ger-g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .ger-hi button { grid-template-columns: 20px minmax(0, 1fr) auto 62px; } .ger-hi .v0 { display: block; } .ger-hi.dos { display: grid; grid-template-columns: 1fr 1fr; } .ger-hi.dos h3, .ger-hi.dos button:last-child:nth-child(even) { grid-column: 1 / -1; } .ger-dg { gap: 3px; } .ger-dg > * { font-size: .72rem; } .ger-dg:not(.uno) em, .ger-dg .pp { display: block; } .ger-dg .pp { font-size: .66rem; } .ger-dg svg { width: 20px; height: 20px; } }
+@media (min-width: 1024px) { .ger-nv { display: flex; flex-wrap: wrap; align-items: center; } .ger-nv .ger-sec { flex: none; width: 260px; } .ger-pg { grid-template-columns: minmax(0, 1fr) 310px; } }
+@media (min-width: 1200px) { .ger-k6 { grid-template-columns: repeat(6, 1fr); } .ger-g2 { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); } #gerCuerpo > .ger-g4:not(.par) { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 </style>
 </head>
 <body class="fb">
@@ -2341,7 +2333,6 @@ body.fb .filters .input { width: 100%; min-width: 0; padding-inline: 10px; }
     <div class="ger-sec" id="gerSecs" role="group" aria-label="Sección"><button type="button" data-gersec="ALTAS">Altas</button><button type="button" data-gersec="ACCESO">Acceso</button></div>
     <div class="ger-top">
       <div class="vac-nav"><button type="button" data-germes="-1" aria-label="Mes anterior">‹</button><b id="gerMesTit">…</b><button type="button" data-germes="1" aria-label="Mes siguiente">›</button></div>
-      <div class="ger-z" id="gerZonas" role="group" aria-label="Empresa"></div>
       <div class="ger-acc"><button class="ger-pdf" type="button" id="gerXls" disabled>Bajar Excel</button><button class="ger-pdf" type="button" id="gerPdf" disabled>Bajar PDF</button></div>
     </div>
     <div id="gerMsg" class="msg" hidden></div>
@@ -2349,7 +2340,9 @@ body.fb .filters .input { width: 100%; min-width: 0; padding-inline: 10px; }
       <a class="btn small" id="gerXlsx" href="#" target="_blank" rel="noopener">Descargar Excel</a>
       <a class="btn small secondary" id="gerSheet" href="#" target="_blank" rel="noopener">Abrir en Google Sheets</a>
     </div>
+    <div class="ger-nv"><div class="ger-sec" id="gerVista" role="group" aria-label="Qué ver" hidden><button type="button" data-gervis="tab">Tablero</button><button type="button" data-gervis="tec">Técnicos</button></div><div class="ger-z" id="gerZonas" role="group" aria-label="Empresa"></div></div>
     <div id="gerCuerpo"><p class="hint">Cargando…</p></div>
+    <button class="ger-tel" id="gerTel" type="button" aria-label="Cerrar el desglose" hidden></button><aside class="ger-caj" id="gerCaj" tabindex="-1" aria-label="Desglose" hidden></aside>
   </section>
 
   <!-- CERTIFICACIÓN DE INSTALACIONES -->
@@ -2598,7 +2591,7 @@ const SIN_SENAL = "No se pudo conectar con el servidor. Revisá la señal y prob
 // (las que suben fotos o arman Excel tienen 2 minutos). Las que solo leen se reintentan una vez.
 const SIN_RESPUESTA = "El servidor no respondió. Revisá la señal y probá de nuevo.";
 const LLAMADAS_LENTAS = ["exportarExcel", "exportarConsumo", "exportarCombustible", "exportarVacaciones", "exportarJornadas", "leerSaldo", "enviarCombustible", "editarCombustible",
-  "subirSeguro", "descargarSeguro", "publicarAviso", "publicarJornada", "mantenimiento", "avisarListo", "gerDatos", "gerInformados", "gerCerradas", "gerRepetidos", "gerExcel", "guardarTarea"];
+  "subirSeguro", "descargarSeguro", "publicarAviso", "publicarJornada", "mantenimiento", "avisarListo", "gerDatos", "gerInformados", "gerCerradas", "gerRepetidos", "gerClima", "gerExcel", "guardarTarea"];
 const LLAMADAS_REPETIBLES = ["pronostico", "misAvisos", "misPedidos", "listarPedidos", "consumoMateriales", "datosCombustible", "listarCombustible", "listarPatentes",
   "listarLegajos", "listarAvisos", "datosVacaciones", "listarVacaciones", "configPush", "configAvisosCierre", "datosJornadas", "resumenMenu", "tinoDatos", "tinoCaptura", "tinoPanel", "presentesHoy", "supDatos", "misControles", "supFoto", "ausMios", "ausAdmin", "ausFoto", "ausEnviarCorreo", "waPanel", "waGuardar", "gerDatos", "gerInformados"];
 function llamarUnaVez(fn, args) {
@@ -3975,7 +3968,7 @@ function openApp(a) {
   if (a === "presentes") { presDia = ""; presSel = ""; show("vPresentes"); cargarPresentes(); }
   if (a === "supervision") { supVista = "inicio"; supNotaAbierta = ""; show("vSup"); pintarSup(); cargarSup(); }
   if (a === "controles") { show("vCtl"); cargarCtl(); }
-  if (a === "gerencia") { gerMes = ""; gerSec = "ALTAS"; gerEmp = ""; gerPor = ""; gerVer = "i"; gerCero(); show("vGer"); cargarGer(); }
+  if (a === "gerencia") { gerMes = ""; gerSec = "ALTAS"; gerEmp = ""; gerVis = "tab"; gerPm = "emp"; gerLlu = null; gerCero(); show("vGer"); cargarGer(); }
   if (a === "pizarra") { show("vPizarra"); prepararPizarra(); }
   if (a === "vacaciones") { vacPara = ""; $("vacPara").value = ""; goTab("vVac"); }
   if (a === "feriados") goTab(puede("ferAdmin") ? "vFerAdmin" : "vFer");
@@ -6414,7 +6407,7 @@ show("vLogin");
 })();
 
 // ---------- App instalable (solo en la versión de GitHub): instalar y avisar versiones nuevas ----------
-const VERSION = "20261231-c0bfa744"; // lo completa armar-app.ps1 al publicar
+const VERSION = "20261231-732565fa"; // lo completa armar-app.ps1 al publicar
 const aviso = { el: $("appAviso"), txt: $("appAvisoTxt"), btn: $("appAvisoBtn"), accion: null, tipo: "" };
 function mostrarAviso(tipo, texto, boton, accion) {
   if (aviso.tipo === "version" && !aviso.el.hidden && tipo !== "version") return; // la versión nueva tiene prioridad
@@ -7140,217 +7133,340 @@ $("preExport").addEventListener("click", async () => {
 });
 
 // ---------- Gerencia: el mes en una pantalla ----------
-// El servidor manda una fila por técnico y acá se suma por empresa. Los pedidos informados se piden recién al abrir alguno.
-let gerMes = "", gerD = null, gerEmp = "", gerTec = "", gerPedido = 0, gerPor = "Motivo", gerSel = "", gerHasta = 40, gerInfD = null, gerInfErr = "";
-let gerVer = "i", gerCerD = null, gerCerErr = "", gerCerPide = false, gerAus = "", gerHastaX = 20; // gerVer: i = informadas, c = cerradas
-let gerSec = "ALTAS"; // ALTAS = instalaciones, ACCESO = reparaciones
+// El servidor manda una fila por técnico y acá se suma por empresa. El detalle (cerradas, informadas, repetidos y pronóstico) llega aparte.
+let gerMes = "", gerD = null, gerEmp = "", gerPedido = 0, gerSec = "ALTAS"; // ALTAS = instalaciones, ACCESO = reparaciones
+let gerVis = "tab", gerPm = "emp", gerPmT = false, gerLlu = null, gerTec = "", gerPed = "c", gerMas = 6, gerBus = ""; // gerLlu: null = lo que mide la app
+let gerX = {}, gerXErr = {}, gerCaj = []; // gerX: i informadas, c cerradas, r repetidos, l lluvia. gerCaj: los pasos del desglose abierto
 const gerPct = (a, b) => (b ? Math.round((a * 100) / b) : null), gerP = (v) => (v == null ? "—" : v + "%"), gerDec = (v) => (v == null ? "—" : preDec(v));
-const gerQuien = (t) => (t.ext ? t.emp : `${t.emp}, ${t.zona ? t.zona + ", " : ""}legajo ${t.l}`), gerMesN = (m) => preTitMes(m).split(" ")[0];
+const gerSg = (v) => (v == null ? "—" : (v > 0 ? "+" : v < 0 ? "−" : "") + Math.abs(v) + "%");
+const gerQuien = (t) => (t.ext ? t.emp : `${t.emp}, ${t.zona ? t.zona + ", " : ""}legajo ${t.l}`), gerMesN = (m) => preTitMes(m).split(" ")[0].toLowerCase();
+const gerMay = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 const gerNom = (n) => String(n || "").toLowerCase().replace(/(^|\s)\S/g, (c) => c.toUpperCase());
-const gerDe = (d) => d.tecnicos.filter((x) => !gerEmp || x.emp === gerEmp);
-function gerCero() { gerTec = ""; gerSel = ""; gerAus = ""; gerHasta = 40; gerHastaX = 20; gerRepT = ""; gerHastaT = 10; }
-// Cómo se puede agrupar: lo primero de la lista es lo que se ve al entrar
-const gerPors = () => [gerVer === "i" ? "Motivo" : gerSec === "ALTAS" ? "Producto" : "", gerEmp ? "" : "Empresa", "Técnico"].filter(Boolean);
+const gerDe = (d, e) => d.tecnicos.filter((x) => (e ? x.emp === e : !gerEmp || x.emp === gerEmp));
+const gerEmpresas = (d) => d.empresas.filter((e) => !gerEmp || e === gerEmp);
 const gerProd = (v) => ({ "fibra": "Internet", "iptv": "IPTV", "fibra+iptv": "Internet + IPTV", "recambio": "Recambio", "catec": "CATEC" })[v] || v || "Sin producto cargado";
+const GER_CASO = { o: "Informó uno, cerró otro", d: "2 informes distintos", m: "Informó y cerró el mismo" };
+const GER_N = { c: "Cerradas", y: "Proyección del mes", i: "Informadas", r: "Pedidos repetidos", e: "Efectividad", p: "Cerradas por día trabajado", a: "Ausencias", f: "Sin certificar", o: "Potencia en rango", d: "Contra el mes anterior", k: "Ausentes confirmados" };
+const GER_FN = { i: "gerInformados", c: "gerCerradas", r: "gerRepetidos", l: "gerClima" };
 const gerPintarSec = () => document.querySelectorAll("[data-gersec]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.gersec === gerSec)));
+function gerCero() { gerCaj = []; gerTec = ""; gerPed = "c"; gerMas = 6; gerPmT = false; gerBus = ""; }
 async function cargarGer() {
   const n = ++gerPedido;
   preAviso("gerMsg", ""); $("gerXlsLinks").hidden = true;
-  if (!gerD || gerD.mes !== gerMes || (gerD.tarea || "ALTAS") !== gerSec) { gerD = null; gerPintarSec(); $("gerZonas").innerHTML = ""; $("gerCuerpo").innerHTML = `<p class="hint">Cargando…</p>`; $("gerPdf").disabled = $("gerXls").disabled = true; }
+  if (!gerD || gerD.mes !== gerMes || (gerD.tarea || "ALTAS") !== gerSec) { gerD = null; gerPintarSec(); gerPintarCaj(); $("gerZonas").innerHTML = ""; $("gerVista").hidden = true; $("gerCuerpo").innerHTML = `<p class="hint">Cargando…</p>`; $("gerPdf").disabled = $("gerXls").disabled = true; }
   try {
     const d = await call("gerDatos", me.legajo, gerMes, gerSec);
     if (n !== gerPedido) return;
     if (d.infDesde.slice(0, 7) > d.mes) d.infDesde = ""; // de ese mes no hay informados cargados: va raya, no cero
-    gerD = d; gerMes = d.mes; gerInfD = gerCerD = gerRepD = null; gerInfErr = gerCerErr = gerRepErr = "";
+    d.df = d.df || []; d.dh = d.dh || [];
+    gerD = d; gerMes = d.mes; gerX = {}; gerXErr = {};
     if (gerEmp && !d.empresas.includes(gerEmp)) { gerEmp = ""; gerCero(); }
-    if (gerTec && !d.tecnicos.some((t) => t.l === gerTec)) gerCero();
-    pintarGer();
+    if (gerTec && !d.tecnicos.some((t) => t.l === gerTec)) gerTec = "";
+    pintarGer(); gerPedir();
   } catch (ex) { if (n === gerPedido) { $("gerCuerpo").innerHTML = ""; preAviso("gerMsg", errText(ex), "err"); } }
 }
-// El detalle se pide recién cuando la pantalla lo necesita, y una sola vez por mes y sección
-async function gerPedirInf() {
-  if (gerInfD || !gerD) return;
-  const d = gerD; gerInfErr = "";
-  try { const r = await call("gerInformados", me.legajo, d.mes, gerSec); if (gerD !== d) return; gerInfD = r; }
-  catch (ex) { if (gerD !== d) return; gerInfErr = errText(ex); }
-  if (gerSel || gerTec) pintarGer();
+// El detalle se pide después de mostrar el tablero, una sola vez por mes y sección
+function gerPedir() {
+  const d = gerD; if (!d || !d.tecnicos.length) return;
+  ["i", "c", "r"].concat(d.df.length ? "l" : []).filter((k) => !gerX[k]).forEach(async (k) => {
+    delete gerXErr[k];
+    try { const r = await call(GER_FN[k], me.legajo, d.mes, gerSec); if (gerD !== d) return; gerX[k] = r; }
+    catch (ex) { if (gerD !== d) return; gerXErr[k] = errText(ex); }
+    pintarGer();
+  });
 }
-async function gerPedirCer() {
-  if (gerCerD || gerCerErr || !gerD || gerCerPide === gerD) return;
-  const d = gerCerPide = gerD;
-  try { const r = await call("gerCerradas", me.legajo, d.mes, gerSec); if (gerD !== d) return; gerCerD = r; }
-  catch (ex) { if (gerD !== d) return; gerCerErr = errText(ex); }
-  gerCerPide = false;
-  pintarGer();
-}
+const gerListo = () => ["i", "c", "r"].concat(gerD.df.length ? "l" : []).every((k) => gerX[k] || gerXErr[k]);
 // Suma de una lista de técnicos. El % contra el mes anterior se saca solo con los que ya tenían datos ese mes.
 function gerSuma(T) {
-  const s = (f) => T.reduce((a, t) => a + (f(t) || 0), 0), C = T.filter((t) => t.ant), sc = (f) => C.reduce((a, t) => a + f(t), 0);
+  const s = (f) => T.reduce((a, t) => a + (f(t) || 0), 0), C = T.filter((t) => t.ant), sc = (f) => C.reduce((a, t) => a + (f(t) || 0), 0);
   const r = { ext: T.length > 0 && T.every((t) => t.ext), c: s((t) => t.c), p: s((t) => t.p), a: s((t) => t.a), inf: s((t) => t.inf), falta: s((t) => t.falta), gan: s((t) => t.gan),
-    ok: s((t) => t.pot.ok), leidas: s((t) => t.pot.ok + t.pot.baja + t.pot.alta), dif: null };
+    ok: s((t) => t.pot.ok), leidas: s((t) => t.pot.ok + t.pot.baja + t.pot.alta), dif: null, efAnt: null, infAnt: null };
   r.prom = r.p ? r.c / r.p : null; r.pot = gerPct(r.ok, r.leidas); r.efec = gerPct(r.c, r.c + r.inf);
-  if (C.length) { const c0 = sc((t) => t.ant.c), c1 = sc((t) => t.c); r.dif = c0 ? Math.round(((c1 - c0) * 100) / c0) : null; r.parcial = T.some((t) => !t.ant && t.c); }
+  const pa = (f) => s((t) => (t.potAnt ? f(t.potAnt) : 0)); r.potAnt = gerPct(pa((x) => x.ok), pa((x) => x.ok + x.baja + x.alta));
+  if (C.length) {
+    const c0 = sc((t) => t.ant.c), c1 = sc((t) => t.c); r.dif = c0 ? Math.round(((c1 - c0) * 100) / c0) : null; r.parcial = T.some((t) => !t.ant && t.c);
+    if (gerD && gerD.infAnt) { r.infAnt = sc((t) => t.ant.i); r.efAnt = gerPct(c0, c0 + r.infAnt); }
+  }
   const mot = {};
   T.forEach((t) => t.mot.forEach(([m, k]) => { mot[m] = (mot[m] || 0) + k; }));
   r.mot = Object.keys(mot).map((m) => [m, mot[m]]).sort((a, b) => b[1] - a[1]);
   return r;
 }
-const GER_COLS = ["Cerradas", "Informadas", "Ausencias", "Productividad", "Efectividad", "Potencias", "Sin certificar", "Contra mes ant."];
-// Acceso no lleva Potencias ni Sin certificar (columnas 5 y 6): son datos de instalaciones
-const gerSin = (l) => (gerSec === "ACCESO" ? l.filter((x, i) => i !== 5 && i !== 6) : l);
-// Los ocho datos de una empresa: [texto, color]. tot = la suma de todas, para marcar la efectividad que queda 5 puntos o más por debajo.
-function gerVals(d, x, tot) {
-  const hay = !!d.infDesde;
-  return gerSin([[preNum(x.c)], [hay ? preNum(x.inf) : "—"], [x.ext ? "—" : preNum(x.a)], [gerDec(x.prom)], [hay ? gerP(x.efec) : "—", hay && tot && x.efec != null && x.efec <= tot.efec - 5 ? "am" : ""],
-    [x.ext ? "—" : gerP(x.pot)], [x.ext ? "—" : preNum(x.falta), tot && !x.ext && x.falta >= 20 ? "am" : ""],
-    [x.dif == null ? "—" : (x.dif > 0 ? "+" : x.dif < 0 ? "−" : "") + Math.abs(x.dif) + "%", !tot || x.dif == null ? "" : x.dif <= -5 ? "am" : x.dif > 0 ? "sube" : ""]]);
+// ---- Proyección: lo cerrado más lo que haría cada uno en los días hábiles que faltan
+const gerSab = (d) => new Date(gerD.mes + "-" + String(d).padStart(2, "0") + "T12:00:00Z").getUTCDay() === 6;
+const gerTiempo = (d) => (gerX.l ? gerX.l.dias.find((x) => x[0] === d) : null); // [día, %, mm, 1 si cuenta como lluvia]
+const gerBaja = () => (gerLlu != null ? gerLlu : gerX.l ? gerX.l.efecto.usa : 0);
+// m: n = ritmo normal, v = además sin los días de vacaciones o licencia, t = además con la lluvia
+function gerDia(t, d, m) {
+  if (m !== "n" && (t.vd || []).includes(d)) return 0;
+  const r = ((t.od || []).includes(d) ? t.ro : t.ri) || [0, 0], w = (m || "t") === "t" && gerTiempo(d);
+  return r[gerSab(d) ? 1 : 0] * (w && w[3] ? 1 - gerBaja() / 100 : 1);
 }
-const gerFilas = (d) => d.empresas.filter((e) => !gerEmp || e === gerEmp).map((e) => [e, gerSuma(d.tecnicos.filter((t) => t.emp === e))]);
-const gerNota = (d, s) => `${gerSec === "ACCESO" ? "Acceso: reparaciones." : "Altas: instalaciones y recambios de equipo."} Productividad: cerradas por técnico por día trabajado. Efectividad: cerradas sobre cerradas más informadas.${gerSec === "ACCESO" ? "" : " Potencias: en rango sobre las leídas."}${s.parcial && s.dif != null ? ` Contra ${gerMesN(d.ant)} se comparan solo los técnicos que ya tenían datos ese mes.` : ""}`;
-const gerBx = (tit, h, cls) => `<div class="pst-box ${cls || "ger-gn"}">${tit ? `<h3>${tit}</h3>` : ""}${h}</div>`;
-const gerKpi = (t, v, sub) => `<div><span>${t}</span><b>${v}</b><small>${sub || "&nbsp;"}</small></div>`;
-const gerDl = (l) => `<dl class="ger-dl">${l.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join("")}</dl>`;
-function gerHtmlEmp(d, s) {
-  const F = gerFilas(d), td = (v) => v.map(([t, c]) => `<td class="${c || ""}">${t}</td>`).join("");
-  const tar = (n, v) => `<article><h4>${n}</h4><dl>${v.map(([t, c], i) => `<div><dt>${gerSin(GER_COLS)[i]}</dt><dd class="${c || ""}">${t}</dd></div>`).join("")}</dl></article>`;
-  const tot = gerVals(d, s);
-  return gerBx("Por empresa", `<table class="ger-t"><thead><tr><th>Empresa</th>${gerSin(GER_COLS).map((c) => `<th>${c}</th>`).join("")}</tr></thead><tbody>${F.map(([n, x]) => `<tr><td>${gerEmp ? esc(n) : `<button type="button" data-geremp="${esc(n)}">${esc(n)}</button>`}</td>${td(gerVals(d, x, s))}</tr>`).join("")}${gerEmp ? "" : `<tr class="tot"><td>Total</td>${td(tot)}</tr>`}</tbody></table>
-    <div class="ger-em">${gerEmp ? "" : tar("Total", tot)}${F.map(([n, x]) => tar(esc(n), gerVals(d, x, s))).join("")}</div><p class="ger-s" style="margin-top:12px">${gerNota(d, s)}</p>`);
+const gerProy = (t, m) => t.c + Math.round(gerD.df.reduce((s, d) => s + gerDia(t, d, m), 0));
+const gerProyL = (T, m) => T.reduce((s, t) => s + gerProy(t, m), 0);
+// Contra el mes anterior entero: solo los técnicos que ya tenían datos
+function gerProyDif(T) { const C = T.filter((t) => t.at), a = C.reduce((s, t) => s + t.at, 0); return a ? { ant: a, dif: Math.round(((gerProyL(C) - a) * 100) / a), todos: C.length === T.filter((t) => gerProy(t)).length } : null; }
+const gerLluvias = () => gerD.df.filter((d) => (gerTiempo(d) || [])[3]);
+// ---- Los pedidos, cada uno con su técnico. null = todavía no llegó
+function gerPedidos(k) {
+  const D = gerX[k]; if (!D) return null;
+  const T = {}; gerD.tecnicos.forEach((t) => { T[t.l] = t; });
+  return D.filas.map((f) => ({ dia: f[0], l: f[1], ped: f[2], que: k === "c" ? (gerSec === "ACCESO" ? "Reparación" : gerProd(D.prod[f[3]])) : D.mot[f[3]], terr: D.terr[f[4]], conf: k === "i" && !!f[5], wo: f[k === "c" ? 5 : 6] || "", tec: T[f[1]] })).filter((x) => x.tec);
 }
+const gerRepEmp = (l) => ((gerX.r && gerX.r.quien[l]) || ["", ""])[1], gerRepNom = (l) => gerNom(((gerX.r && gerX.r.quien[l]) || [l])[0]);
+// Repetidos de una empresa o de un técnico, de un caso o de todos. rol "x" = los que cerró él y había informado otro
+function gerReps(e, l, caso, rol) {
+  if (!gerX.r) return null;
+  return gerX.r.lista.filter((g) => (!caso || g[1].includes(caso)) && (!e || g[2].some((v) => gerRepEmp(v[1]) === e)) && (!l || gerRepDe(g, caso, rol).includes(l)));
+}
+function gerRepDe(g, caso, rol) {
+  const V = g[2], I = V.filter((v) => !v[4]), uno = (L) => [...new Set(L.map((v) => v[1]))];
+  if (caso === "o") { const c = V.filter((v) => v[4]).pop(); return !c ? [] : rol === "x" ? [c[1]] : uno(I.filter((v) => v[0] <= c[0] && v[1] !== c[1])); }
+  if (caso === "d") return uno(I.filter((a) => I.some((b) => a[1] !== b[1] && a[2] !== b[2])));
+  return uno(V);
+}
+// El valor de un dato para una lista de técnicos (e = la empresa, para los repetidos). null = raya
+function gerVal(k, T, e, l) {
+  const s = gerSuma(T), hay = !!gerD.infDesde;
+  if (k === "k") { const A = hay && gerSec === "ALTAS" && gerPedidos("i"); if (!A) return null; const L = {}; T.forEach((t) => { L[t.l] = 1; }); const q = A.filter((x) => L[x.l] && x.que === "Ausente"); return gerPct(q.filter((x) => x.conf).length, q.length); }
+  if (k === "r") { const R = gerReps(e, l); return R ? R.length : null; }
+  return { c: s.c, y: gerD.df.length ? gerProyL(T) : null, i: hay ? s.inf : null, e: hay ? s.efec : null, p: s.prom, a: s.ext ? null : s.a, f: s.ext || gerSec === "ACCESO" ? null : s.falta, o: s.ext || gerSec === "ACCESO" ? null : s.pot, d: s.dif, n: T.length }[k];
+}
+const gerFmt = (k, v) => (v == null ? "—" : k === "p" ? preDec(v) : k === "d" ? gerSg(v) : "eok".includes(k) ? v + "%" : preNum(v));
+const gerIr = (j) => `data-gerir="${esc(JSON.stringify(j))}"`;
 const gerErrCaja = (m) => `<p class="ger-s">${esc(m)}</p><button class="ger-ln" type="button" data-gerotra>Probar de nuevo</button>`;
-// Los pedidos que se están viendo (cerrados o informados), de la empresa elegida. null si todavía no llegaron.
-function gerPedidos() {
-  const cer = gerVer === "c", D = cer ? gerCerD : gerInfD, emp = {};
-  if (!D) return null;
-  gerD.tecnicos.forEach((t) => { emp[t.l] = t; });
-  return D.filas.map((f) => ({ dia: f[0], l: f[1], ped: f[2], que: cer ? gerProd(D.prod[f[3]]) : D.mot[f[3]], terr: D.terr[f[4]], conf: !cer && !!f[5], wo: f[cer ? 5 : 6] || "", tec: emp[f[1]] })).filter((x) => x.tec && (!gerEmp || x.tec.emp === gerEmp));
+const gerEspera = (k) => (gerXErr[k] ? gerErrCaja(gerXErr[k]) : `<p class="ger-s">Cargando los pedidos…</p>`);
+const GER_ICO = { sol: `<circle cx="12" cy="12" r="5" fill="#ffc46b"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2" stroke="#ffc46b" stroke-width="2" stroke-linecap="round"/>`, nub: `<path d="M7 19a4 4 0 0 1 0-8 5.5 5.5 0 0 1 10.5 1A3.5 3.5 0 0 1 17 19z" fill="#9fb4cf"/>`, llu: `<path d="M7 14a4 4 0 0 1 0-8 5.5 5.5 0 0 1 10.5 1A3.5 3.5 0 0 1 17 14z" fill="#9fb4cf"/><path d="M8 17l-1 4M12.5 17l-1 4M17 17l-1 4" stroke="#8fb8ff" stroke-width="2" stroke-linecap="round"/>` };
+const gerIco = (w) => (w ? `<svg viewBox="0 0 24 24" aria-hidden="true">${GER_ICO[w[3] ? "llu" : w[1] >= 25 ? "nub" : "sol"]}</svg>` : "<svg></svg>");
+// ---- Los datos del tablero, iguales para la pantalla y el PDF
+const gerDmes = (d) => `${d}/${gerD.mes.slice(5)}`;
+function gerLista(L) { return L.length < 2 ? L.join("") : L.slice(0, -1).join(", ") + " y " + L[L.length - 1]; }
+function gerResumen(d) {
+  const T = gerDe(d), s = gerSuma(T), ma = gerMesN(d.ant), hay = !!d.infDesde, pr = d.df.length ? gerProyL(T) : null, pd = pr == null ? null : gerProyDif(T), ll = gerLluvias(), R = gerReps(gerEmp), F = [];
+  const col = (v, inv) => (v == null || !v ? "" : (v > 0) !== !!inv ? "sube" : "baja");
+  if (pr != null) F.push(`A este ritmo el mes cierra en ${preNum(pr)}${pd ? (pd.dif ? `, ${Math.abs(pd.dif)}% ${pd.dif > 0 ? "más" : "menos"} que ${ma}` : `, igual que ${ma}`) : ""}`);
+  else F.push(`Se cerraron ${preNum(s.c)}${s.dif == null ? "" : s.dif ? `, ${Math.abs(s.dif)}% ${s.dif > 0 ? "más" : "menos"} que ${ma}` : `, igual que ${ma}`}`);
+  if (pr != null && ll.length) F.push(ll.length === 1 ? `De los ${d.df.length} días que faltan, 1 viene con lluvia` : `${ll.length} de los ${d.df.length} días que faltan vienen con lluvia`);
+  if (hay && s.efec != null) F.push(`La efectividad ${pr != null ? "va en" : "fue de"} ${s.efec}%`);
+  const K = [["c", s.c, s.dif == null ? "" : `${gerSg(s.dif)} contra ${ma}`, col(s.dif)]];
+  if (pr != null) K.push(["y", pr, pd ? `${gerSg(pd.dif)} contra ${ma}` : d.df.length === 1 ? "Falta 1 día hábil" : `Faltan ${d.df.length} días hábiles`, pd ? col(pd.dif) : ""]);
+  K.push(["i", hay ? s.inf : null, hay && s.mot.length ? `${gerPct(s.mot[0][1], s.inf)}% por ${s.mot[0][0].toLowerCase()}` : ""], ["e", hay ? s.efec : null, s.efAnt != null ? `${s.efAnt}% en ${ma}` : "", s.efAnt != null && s.efec != null ? col(s.efec - s.efAnt) : ""], ["p", s.prom, "Por técnico"]);
+  if (pr == null) K.push(gerSec === "ACCESO" || s.ext ? ["a", s.ext ? null : s.a, ""] : ["o", s.pot, s.potAnt != null ? `${s.potAnt}% en ${ma}` : "", s.potAnt != null && s.pot != null ? col(s.pot - s.potAnt) : ""]);
+  K.push(["r", R ? R.length : null, "Más de una visita"]);
+  // Hitos: [marca, título, detalle, antes, ahora, adónde lleva]
+  const H = [], E = gerEmpresas(d).map((e) => [e, gerSuma(gerDe(d, e))]).filter((x) => x[1].c + x[1].inf >= 10 && x[1].efec != null), ord = [...T].sort((a, b) => b.inf - a.inf)[0], mc = [...T].sort((a, b) => b.c - a.c)[0];
+  if (pr != null && pd && pd.dif) H.push([pd.dif > 0 ? "+" : "-", `El mes viene por ${pd.dif > 0 ? "encima" : "debajo"} de ${ma}`, `Se proyectan ${preNum(pr)} cerradas.`, pd.todos ? preNum(pd.ant) : "", pd.todos ? preNum(pr) : gerSg(pd.dif), { k: "y" }]);
+  else if (pr == null && s.dif) H.push([s.dif > 0 ? "+" : "-", `Se cerró ${s.dif > 0 ? "más" : "menos"} que en ${ma}`, `Fueron ${preNum(s.c)} cerradas.`, "", gerSg(s.dif), { k: "d" }]);
+  if (pr != null && ll.length) { const q = gerProyL(T, "v") - pr; H.push(["!", ll.length === 1 ? "Un día con lluvia por delante" : `${ll.length} días con lluvia por delante`, `${ll.length === 1 ? "El" : "Los días"} ${gerLista(ll)}. ${q ? `Se descuentan ${preNum(q)} cerradas.` : "Por ahora no se descuenta nada."}`, "", q ? "−" + preNum(q) : ll.length, { k: "c", d: ll[0] }]); }
+  if (hay && s.efec != null && E.length) { const pe = E.sort((a, b) => a[1].efec - b[1].efec)[0], b = s.efAnt == null ? 0 : s.efec - s.efAnt, sub = gerEmp ? `Se informaron ${preNum(s.inf)} pedidos.` : `La más baja es la de ${pe[0]}, con ${pe[1].efec}%.`; H.push([b > 0 ? "+" : b < 0 ? "-" : "!", b > 0 ? "Mejoró la efectividad" : b < 0 ? "Bajó la efectividad" : `Efectividad de ${s.efec}%`, sub, s.efAnt == null ? "" : s.efAnt + "%", s.efec + "%", { k: "e", e: gerEmp ? "" : pe[0] }]); }
+  if (mc && mc.c) H.push(["+", `${gerNom(mc.nombre)} es quien más cerró`, `${gerDec(gerSuma([mc]).prom)} por día trabajado, contra ${gerDec(s.prom)} del total.`, "", preNum(mc.c), { k: "c", t: mc.l }]);
+  if (hay && ord && ord.inf) H.push(["!", `${gerNom(ord.nombre)} es quien más informó`, `Cerró ${preNum(ord.c)} en el mes.`, "", preNum(ord.inf), { k: "i", t: ord.l }]);
+  if (gerSec === "ALTAS" && s.falta && !s.ext) { const m = [...T].sort((a, b) => b.falta - a.falta)[0]; H.push(["!", s.falta === 1 ? "Queda 1 sin certificar" : `Quedan ${preNum(s.falta)} sin certificar`, `Quien más debe es ${gerNom(m.nombre)}, con ${m.falta}.`, "", preNum(s.falta), { k: "f" }]); }
+  else if (gerSec === "ACCESO" && R && R.length) { const c = ["o", "d", "m"].map((x) => [x, gerReps(gerEmp, "", x).length]).sort((a, b) => b[1] - a[1])[0]; H.push(["!", GER_CASO[c[0]], "Es el caso que más se repite.", "", preNum(c[1]), { k: "r", q: c[0] }]); }
+  // Tabla: [título, [datos]]
+  const acc = gerSec === "ACCESO", TB = [["Producción", ["c", "d"].concat(pr == null ? [] : "y", "p", "a")], ["Informadas", ["i", "e"].concat(acc ? [] : "k", "r")]].concat(acc ? [] : [["Calidad", ["f", "o"]]]);
+  return { T, s, frase: F.join(". ") + ".", K: K.slice(0, 6), H: H.slice(0, 5), TB, pr, E: gerEmpresas(d) };
 }
-const gerWo = (w) => (w ? `<small>WO ${esc(w)}</small>` : "");
-// Un renglón por pedido. que = qué va en cada línea.
-function gerLista(filtro, que) {
-  const err = gerVer === "c" ? gerCerErr : gerInfErr, P = gerPedidos();
-  if (err) return gerErrCaja(err);
-  if (!P) return `<p class="ger-s">Cargando los pedidos…</p>`;
-  const L = P.filter(filtro).sort((a, b) => b.dia - a.dia || a.tec.nombre.localeCompare(b.tec.nombre));
-  if (!L.length) return `<p class="ger-s">${gerVer === "c" && !gerCerD.filas.length ? "No está cargado el detalle de las cerradas de este mes." : "Sin pedidos."}</p>`;
-  const mm = gerD.mes.slice(5, 7), q = que.filter(Boolean);
-  const dato = (x, k) => (k === "tec" ? esc(gerNom(x.tec.nombre)) : k === "emp" ? esc(x.tec.emp) : k === "que" ? esc(x.que) : k === "aus" ? `<span class="${x.conf ? "si" : "no"}">${x.conf ? "Confirmado" : "Sin confirmar"}</span>` : esc(x.terr));
-  return `<ul class="ger-pd${q.length > 3 ? " q4" : ""}">${L.slice(0, gerHasta).map((x) => `<li><span>${x.dia}/${mm}</span><span>${q.map((k) => dato(x, k)).filter(Boolean).map((v, i) => (i ? `<small>${v}</small>` : `<b>${v}</b>`)).join("")}</span><em>${esc(x.ped)}${gerWo(x.wo)}</em></li>`).join("")}</ul>${L.length > gerHasta ? `<button class="ger-ln" type="button" data-germas>Ver más (quedan ${preNum(L.length - gerHasta)})</button>` : ""}`;
+// Los gráficos: [título, clave del detalle que necesita, [[nombre, valor, adónde lleva]], formato]
+function gerGrafs(d, r, max = 6) {
+  const pocos = (L, k) => (L.length <= max ? L : L.slice(0, max - 1).concat([["Otros", L.slice(max - 1).reduce((s, x) => s + x[1], 0), { k, o: L.slice(max - 1).map((x) => x[0]) }]]));
+  const cuenta = (k) => { const P = gerPedidos(k), n = {}; if (!P) return null; P.filter((x) => !gerEmp || x.tec.emp === gerEmp).forEach((x) => { n[x.que] = (n[x.que] || 0) + 1; }); return Object.keys(n).map((q) => [q, n[q], { k, q }]).sort((a, b) => b[1] - a[1]); };
+  const emp = (k) => r.E.map((e) => [e, gerVal(k, gerDe(d, e), e), { k, e }]).filter((x) => x[1] != null).sort((a, b) => b[1] - a[1]);
+  const uno = r.E.length < 2, tec = (k) => [...r.T].map((t) => [gerNom(t.nombre), t[k === "i" ? "inf" : k], { k, t: t.l }]).filter((x) => x[1]).sort((a, b) => b[1] - a[1]).slice(0, 5), G = [];
+  const cp = gerSec === "ALTAS" ? cuenta("c") : null;
+  if (cp) cp.sort((a, b) => (a[0] === gerProd("")) - (b[0] === gerProd("")) || b[1] - a[1]); // lo que no tiene producto, al final
+  G.push(gerSec === "ALTAS" ? ["Cerradas por producto", "c", cp] : uno ? ["Quiénes más cerraron", "", tec("c")] : ["Cerradas por empresa", "", pocos(emp("c"), "c").map((x) => (x[0] === "Otros" ? ["Otras", x[1], { k: "c" }] : x))]);
+  G.push(["Informadas por motivo", "", d.infDesde ? pocos(r.s.mot.map(([m, n]) => [m, n, { k: "i", q: m }]), "i") : []]);
+  G.push(["Pedidos repetidos por caso", "r", gerX.r ? ["o", "d", "m"].map((c) => [GER_CASO[c], gerReps(gerEmp, "", c).length, { k: "r", q: c }]).filter((x) => x[1]) : null]);
+  G.push(uno ? ["Quiénes más informaron", "", tec("i")] : ["Efectividad por empresa", "", emp("e").length > 6 ? emp("e").slice(0, 3).concat(emp("e").slice(-3)) : emp("e"), (v) => v + "%"]);
+  if (G[3][2].length === 6 && emp("e").length > 6) G[3][0] = "Efectividad: más altas y más bajas";
+  return G;
 }
-const gerSwitch = (c, i) => `<div class="ger-z ger-sw" role="group" aria-label="Qué pedidos ver">${[["c", "Cerradas", c], ["i", "Informadas", i]].map(([k, n, v]) => `<button type="button" data-gerver="${k}" aria-pressed="${gerVer === k}">${n} ${v == null ? "" : preNum(v)}</button>`).join("")}</div>`;
-const gerAusSec = () => gerSec === "ALTAS" && gerVer === "i";
-function gerHtmlPed(d, T, s) {
-  if (gerSel) {
-    const pri = gerPor === "Motivo" || gerPor === "Producto", es = (x) => (pri ? x.que : x.tec.emp) === gerSel, aus = pri && gerAusSec() && gerSel === "Ausente";
-    let filtros = "";
-    if (aus && gerInfD) {
-      const A = gerPedidos().filter(es), si = A.filter((x) => x.conf).length;
-      filtros = `<div class="ger-z ger-w" role="group" aria-label="Ausentes">${[["", "Todos", A.length], ["s", "Confirmados", si], ["n", "Sin confirmar", A.length - si]].map(([k, n, v]) => `<button type="button" data-geraus="${k}" aria-pressed="${gerAus === k}">${n} ${preNum(v)}</button>`).join("")}</div><p class="ger-s" style="margin:8px 0">Confirmado: en Cliente ausente se habilitó a informar, o se le escribió al cliente y pasaron los 10 minutos sin respuesta.</p>`;
-    }
-    return gerBx(esc(gerSel), `<button class="ger-ln" type="button" data-gervolver>‹ Volver a los pedidos</button>${filtros}${gerLista((x) => es(x) && (!aus || !gerAus || x.conf === (gerAus === "s")), pri ? ["tec", gerEmp ? "" : "emp", "terr", aus ? "aus" : ""] : ["tec", gerSec === "ACCESO" && gerVer === "c" ? "" : "que", "terr"])}`);
+// La cuenta de la proyección: [texto, aclaración, valor, clase]
+function gerCuenta(T) {
+  const d = gerD, c = T.reduce((s, t) => s + t.c, 0), n = gerProyL(T, "n"), v = gerProyL(T, "v"), y = gerProyL(T), sab = d.df.filter(gerSab).length, ds = d.df.length - sab, ll = gerLluvias().length, dv = T.reduce((s, t) => s + (t.vd || []).length, 0);
+  const pl = (x, a, b) => `${x} ${x === 1 ? a : b}`, menos = (x) => (x ? "−" + preNum(x) : "0");
+  return [["Cerradas hasta el " + (d.ult ? potDM(d.ult) : "momento"), "", preNum(c)], ["Lo que falta a ritmo normal", [ds ? pl(ds, "día de semana", "días de semana") : "", sab ? pl(sab, "sábado", "sábados") : ""].filter(Boolean).join(" y "), "+" + preNum(n - c)],
+    ["Vacaciones y licencias cargadas", pl(dv, "día de técnico", "días de técnico"), menos(n - v), n - v ? "am" : "z"],
+    ["Lluvia prevista", gerX.l ? (ll ? `${pl(ll, "día", "días")}, ${gerBaja() ? gerBaja() + "% menos cada uno" : "por ahora sin descuento"}` : "Sin días de lluvia a la vista") : gerXErr.l ? "Sin pronóstico por ahora" : "Buscando el pronóstico…", menos(v - y), v - y ? "am" : "z"], ["Proyección", "", preNum(y), "tt"]];
+}
+const gerHtmlCuenta = (T) => `<dl class="ger-cu">${gerCuenta(T).map(([a, b, v, c]) => `<dt class="${c === "tt" ? "tt" : ""}">${a}${b ? `<small>${b}</small>` : ""}</dt><dd class="${c || ""}">${v}</dd>`).join("")}</dl>`;
+function gerTxtLluvia() {
+  const e = gerX.l && gerX.l.efecto; if (!e) return "";
+  const pl = `${e.n} ${e.n === 1 ? "día" : "días"} de lluvia`;
+  return e.n < e.min ? `La app lo mide sola con tus datos. Lleva ${pl} y necesita ${e.min}, así que por ahora no descuenta nada.` : `Medido en ${pl}: ${e.baja > 0 ? `las cerradas bajaron ${e.baja}%` : "las cerradas no bajaron"}.`;
+}
+// Barras del mes: lo cerrado y, rayado, lo que se proyecta
+function gerDias(d, T, alto, t) {
+  const inf = {}, cer = {}, est = {}; let D = d.dh.slice();
+  T.forEach((x) => x.dias.forEach(([n, c, i, e]) => { cer[n] = (cer[n] || 0) + c; inf[n] = (inf[n] || 0) + i; if (t) est[n] = e; if ((c || (t && i)) && !D.includes(n)) D.push(n); }));
+  D.sort((a, b) => a - b);
+  const F = D.map((n) => { const f = d.df.includes(n); return { n, f, w: f ? gerTiempo(n) : null, c: f ? T.reduce((s, x) => s + gerDia(x, n), 0) : cer[n] || 0, i: t && !f ? inf[n] || 0 : 0, e: f ? (t && (t.vd || []).includes(n) ? "V" : "") : est[n] === "A" ? "A" : "" }; });
+  const mx = Math.max(1, ...F.map((x) => x.c + x.i));
+  return { F, mx, px: (v) => Math.round((v / mx) * alto) };
+}
+function gerHtmlDias(d, T, alto, t) {
+  const { F, px } = gerDias(d, T, alto, t), hayF = F.some((x) => x.f);
+  return `<div class="ger-dg${t ? " uno" : ""}">${F.map((x) => { const w = x.w, tx = `${x.n} de ${gerMesN(d.mes)}: ${x.f ? `${t ? preDec(x.c) : Math.round(x.c)} proyectadas` : `${x.c} cerradas${t ? `, ${x.i} informadas` : ""}`}${w ? `, lluvia ${w[1]}%` : ""}`, dentro = `${t ? (x.e ? `<b class="${x.e === "A" ? "baja" : "am"}">${x.e}</b>` : "") : `<em>${Math.round(x.c) || ""}</em>`}${x.i ? `<i class="in" style="height:${px(x.i)}px"></i>` : ""}<i style="height:${px(x.c)}px"></i><span class="n">${x.n}</span>${t || !hayF ? "" : `${gerIco(w)}<span class="pp">${w && w[1] >= 20 ? w[1] + "%" : "&nbsp;"}</span>`}`, c = `${x.f ? "f" : ""}${w && w[3] ? " ll" : ""}`; return t ? `<div class="${c}" title="${tx}">${dentro}</div>` : `<button type="button" class="${c}" ${gerIr({ k: "c", d: x.n })} aria-label="${tx}" title="${tx}">${dentro}</button>`; }).join("")}</div>`;
+}
+const gerLg = (l) => `<div class="ger-lg">${l.map(([c, t]) => `<span>${c ? `<i class="ger-sq" style="background:${c}"></i>` : ""}${t}</span>`).join("")}</div>`;
+const gerBarras = (F, fm) => { const mx = Math.max(1, ...F.map((x) => Math.abs(x[1]))); return `<div class="ca-fs ger-fs">${F.map(([a, v, j, sub]) => `<button type="button" ${gerIr(j)}><span>${esc(a)}${sub ? `<small>${esc(sub)}</small>` : ""}</span><b>${fm(v)}</b><i aria-hidden="true">›</i><u><s style="width:${Math.max(1, Math.round((Math.abs(v) / mx) * 100))}%"></s></u></button>`).join("")}</div>`; };
+function gerHtmlTab(d) {
+  const r = gerResumen(d), T = r.T, ma = gerMesN(d.ant), muchas = r.E.length > 5;
+  const cel = (k, e) => { const L = gerDe(d, e), v = gerVal(k, L, e || gerEmp), cls = v == null ? "" : k === "d" ? (v < 0 ? "baja" : v > 0 ? "sube" : "") : k === "e" && e && !gerEmp && v <= r.s.efec - 5 ? "baja" : k === "f" && v >= 20 && e ? "am" : ""; return `<td>${v == null ? (k === "r" && !gerXErr.r || k === "k" && !gerXErr.i && !gerX.i ? '<span class="z">…</span>' : '<span class="z">—</span>') : `<button type="button" class="${cls}" ${gerIr({ k, e })}>${gerFmt(k, v)}</button>`}</td>`; };
+  const cols = gerEmp ? r.E : r.E.concat("");
+  const tabla = `<div class="ger-x ger-tw"><table class="ger-em2"><thead><tr><th>Por empresa</th>${cols.map((e) => `<th>${esc(e || "Total")}</th>`).join("")}</tr></thead><tbody>${r.TB.map(([g, K]) => `<tr class="s"><td>${g}</td><td colspan="${cols.length}"></td></tr>` + K.map((k) => `<tr class="${"cyie".includes(k) ? "g" : ""}"><td>${k === "d" ? `Contra ${ma}${d.cerrado ? "" : ", a esta altura"}` : GER_N[k]}</td>${cols.map((e) => cel(k, e)).join("")}</tr>`).join("")).join("")}</tbody></table></div>`;
+  const hitos = `<div class="ger-x ger-hi"><h3>Principales hitos<small>${gerMay(ma).slice(0, 3)}. / ${gerMay(gerMesN(d.mes)).slice(0, 3)}.</small></h3>${r.H.map(([m, t, s, a, b, j]) => `<button type="button" ${gerIr(j)}><span class="${m === "+" ? "sube" : m === "-" ? "baja" : "am"}">${m === "+" ? "▲" : m === "-" ? "▼" : "!"}</span><span><b>${esc(t)}</b><small>${esc(s)}</small></span><span class="v0">${a}</span><span class="v1">${b}</span></button>`).join("")}</div>`;
+  const grafs = `<div class="ger-g4">${gerGrafs(d, r).map(([t, k, D, fm]) => { const mx = Math.max(1, ...(D || []).map((x) => x[1])); return `<div class="ger-x"><h3>${t}</h3><div class="ger-in">${!D ? gerEspera(k) : !D.length ? `<p class="ger-s">${d.infDesde ? "Sin casos." : "Sin datos cargados de este mes."}</p>` : `<div class="ger-co">${D.map(([n, v, j], i) => `<button type="button" class="${i ? "" : "m"}" ${gerIr(j)}><b>${(fm || preNum)(v)}</b><i style="height:${Math.round((v / mx) * 84)}px"></i><span>${esc(n)}</span></button>`).join("")}</div>`}</div></div>`; }).join("")}</div>`;
+  let proy = "";
+  if (d.dh.length) {
+    const F = gerPm === "emp" && !gerEmp ? r.E.map((e) => { const L = gerDe(d, e); return [e, gerProyL(L), { k: "y", e }, `lleva ${preNum(L.reduce((s, t) => s + t.c, 0))}`]; }) : T.map((t) => [gerNom(t.nombre), gerProy(t), { k: "y", t: t.l }, `lleva ${preNum(t.c)}`]);
+    F.sort((a, b) => b[1] - a[1]); const V = F.filter((x) => x[1]), ver = gerPmT ? V : V.slice(0, 6), usa = gerX.l ? gerX.l.efecto.usa : 0;
+    proy = `<div class="ger-x"><h3>${r.pr == null ? "Cerradas por día" : "Proyección a fin de mes<small>Se recalcula cada noche</small>"}</h3><div class="ger-in${r.pr == null ? "" : " ger-pg"}"><div>${gerHtmlDias(d, T, 120)}${r.pr == null ? "" : gerLg([["var(--accent)", "Cerradas"], ["#3a6ea8", "Proyectadas"], ["#8a78d8", "Proyectadas con lluvia"]]) + `<div class="ger-z ger-w" style="margin:14px 0 0" role="group" aria-label="Ver la proyección">${gerEmp ? "" : [["emp", "Por empresa"], ["tec", "Por técnico"]].map(([k, n]) => `<button type="button" data-gerpm="${k}" aria-pressed="${gerPm === k}">${n}</button>`).join("")}</div>${gerBarras(ver, preNum)}${V.length > ver.length ? `<button class="ger-ln" type="button" data-gerpmt>Ver los ${preNum(V.length)}</button>` : ""}`}</div>
+      ${r.pr == null ? "" : `<div><b>Cómo sale el número</b>${gerHtmlCuenta(T)}${d.sinCargar ? `<p class="ger-s">${d.sinCargar === 1 ? "Hay 1 día hábil que pasó y no tiene" : `Hay ${d.sinCargar} días hábiles que pasaron y no tienen`} las cerradas cargadas: no se cuentan.</p>` : ""}${gerX.l ? `<p style="margin:14px 0 8px"><b>Cuánto baja un día de lluvia</b></p><div class="ger-z ger-w" role="group" aria-label="Cuánto baja un día de lluvia">${[[null, `Automático (${usa}%)`], [10, "10%"], [20, "20%"], [30, "30%"]].map(([v, n]) => `<button type="button" data-gerllu="${v == null ? "" : v}" aria-pressed="${gerLlu === v}">${n}</button>`).join("")}</div><p class="ger-s" style="margin-top:8px">${gerTxtLluvia()} Cuenta como lluvia un día con 3 mm o más en horario de trabajo. El pronóstico llega hasta unos 15 días; más allá va el promedio normal.</p>` : ""}</div>`}</div></div>`;
   }
-  const cer = gerVer === "c", k = cer ? "c" : "inf";
-  let G = [], nota = "Tocá cualquiera para ver los pedidos.";
-  if (gerPor === "Producto") {
-    const P = gerPedidos(), n = {};
-    if (P) P.forEach((x) => { n[x.que] = (n[x.que] || 0) + 1; });
-    const sin = gerProd("");
-    G = Object.keys(n).map((x) => [x, n[x], x]).sort((a, b) => (a[0] === sin) - (b[0] === sin) || b[1] - a[1]);
-    if (!P) return gerBx("Pedidos del mes", gerSwitch(s.c, d.infDesde ? s.inf : null) + (gerCerErr ? gerErrCaja(gerCerErr) : `<p class="ger-s">Cargando las cerradas…</p>`));
-    if (P.length < s.c) nota += ` Falta el detalle de ${preNum(s.c - P.length)}.`;
-  } else G = (gerPor === "Motivo" ? s.mot.map(([m, n]) => [m, n, m]) : gerPor === "Empresa" ? gerFilas(d).map(([e, x]) => [e, x[k], e]) : T.map((t) => [gerNom(t.nombre), t[k], t.l])).filter((x) => x[1]).sort((a, b) => b[1] - a[1]);
-  if (!cer && d.infDesde > d.mes + "-02") nota += ` Hay informadas desde el ${esc(potDM(d.infDesde))}.`;
-  const vacio = cer ? "Sin cerradas este mes." : d.infDesde ? "Sin pedidos informados este mes." : "No hay informadas cargadas de este mes.", mx = Math.max(1, ...G.map((x) => x[1]));
-  return gerBx("Pedidos del mes", `${gerSwitch(s.c, d.infDesde ? s.inf : null)}${G.length || gerPor === "Producto" ? `<p class="ger-s">${nota}</p><div class="ger-z ger-w" style="margin:10px 0 6px" role="group" aria-label="Agrupar pedidos">${gerPors().map((p) => `<button type="button" data-gerpor="${p}" aria-pressed="${gerPor === p}">Por ${p.toLowerCase()}</button>`).join("")}</div>
-    <div class="ger-mo${cer ? " c" : ""}">${G.map(([t, n, k]) => `<button type="button" ${gerPor === "Técnico" ? "data-gert" : "data-gersel"}="${esc(k)}"><span>${esc(t)}</span><b>${preNum(n)}</b><i aria-hidden="true">›</i><u><s style="width:${Math.max(1, Math.round((n / mx) * 100))}%"></s></u></button>`).join("")}</div>` : `<p class="ger-s">${vacio}</p>`}`);
+  return `<div class="ger-cab"><div><b>${gerSec === "ACCESO" ? "Acceso" : "Altas"}${gerEmp ? ", " + esc(gerEmp) : ""}</b><span>${gerMay(preTitMes(d.mes))}${d.ult ? `, datos al ${potDM(d.ult)}` : ""}</span></div><p>${esc(r.frase)}</p></div>
+    <div class="ger-k6">${r.K.map(([k, v, s, c]) => `<button type="button" ${gerIr({ k })}><span>${k === "p" ? "Por día trabajado" : GER_N[k]}</span><b>${v == null && (k === "r" && !gerXErr.r) ? "…" : gerFmt(k, v)}</b><small class="${c || ""}">${esc(s || "") || "&nbsp;"}</small></button>`).join("")}</div>
+    ${proy}${muchas ? tabla + hitos.replace("ger-hi", "ger-hi dos") + grafs.replace("ger-g4", "ger-g4 par") : `<div class="ger-g2">${tabla}${hitos}</div>${grafs}`}
+    <p class="ger-s">Tocá cualquier número, barra o día para ver de qué técnicos y pedidos sale. ${gerPie(d, r.s)}</p>`;
 }
-// Pedidos repetidos: varias visitas a la misma WorkOrder, de Altas o de Acceso
-let gerRepD = null, gerRepErr = "", gerRepPide = null, gerRepV = "o", gerRepT = "", gerHastaT = 10;
-async function gerPedirRep() {
-  if (gerRepD || gerRepErr || !gerD || gerRepPide === gerD) return;
-  const d = gerRepPide = gerD;
-  try { const r = await call("gerRepetidos", me.legajo, d.mes, gerSec); if (gerD !== d) return; gerRepD = r; }
-  catch (ex) { if (gerD !== d) return; gerRepErr = errText(ex); }
-  gerRepPide = null;
-  const c = $("gerRep"); if (c) c.innerHTML = gerHtmlRep();
+const gerPie = (d, s) => `Efectividad: cerradas sobre cerradas más informadas.${s.parcial && s.dif != null ? ` Contra ${gerMesN(d.ant)} se comparan solo los técnicos que ya tenían datos ese mes.` : ""}${d.infDesde > d.mes + "-02" ? ` Hay informadas desde el ${potDM(d.infDesde)}.` : ""} ${d.ult ? "Se actualiza cada noche." : "Todavía no llegaron las cerradas de este mes."}`;
+// ---- Un renglón por pedido
+const gerWo = (w) => (w ? `<small>WO ${esc(w)}</small>` : "");
+const gerRen = (a, b, c, d) => `<li><span><b>${a}</b>${b ? `<small>${b}</small>` : ""}</span><span>${c}${d || ""}</span></li>`;
+function gerRenglon(k, x) {
+  if (k === "r") return `<li class="rp"><b>${x[0] ? (/^SA-/i.test(x[2][0][3]) ? "WO " : "ID ") + esc(x[0]) : esc(x[2][0][3])}</b>${x[2].map((v) => `<div><span>${esc(gerRepNom(v[1]))}<small>${[gerRepEmp(v[1]) === "Propio" ? "" : gerRepEmp(v[1]), v[2], v[3] === x[0] ? "" : v[3]].filter(Boolean).map(esc).join(", ")}</small></span><span>${esc(potDM(v[0]))}<small class="${v[4] ? "sube" : "am"}">${v[4] ? "Cerró" : "Informó"}</small></span></div>`).join("")}</li>`;
+  if (k === "a") return gerRen("Ausente", "", gerDmes(x));
+  if (k === "f") return gerRen(esc(x[1]), "Falta certificar", gerDmes(x[0]));
+  if (k === "o") return gerRen(esc(x[1]), "Fuera de rango", gerDmes(x[0]), `<small class="am">${esc(String(x[2]).replace(".", ","))} dBm</small>`);
+  return gerRen(esc(x.ped), [esc(x.que), esc(x.terr), k === "i" && gerSec === "ALTAS" && x.que === "Ausente" ? `<span class="${x.conf ? "sube" : "am"}">${x.conf ? "confirmado" : "sin confirmar"}</span>` : ""].filter(Boolean).join(", "), gerDmes(x.dia), gerWo(x.wo));
 }
-function gerHtmlRep() {
-  const tit = "<h3>Pedidos repetidos</h3>";
-  if (!gerRepD) return tit + (gerRepErr ? gerErrCaja(gerRepErr) : `<p class="ger-s">Buscando…</p>`);
-  const Q = gerRepD.quien, emp = (l) => (Q[l] || ["", ""])[1], nom = (l) => esc(gerNom((Q[l] || [l])[0])), es = (g, t) => g[1].includes(t);
-  const L = gerRepD.lista.filter((g) => !gerEmp || g[2].some((v) => emp(v[1]) === gerEmp)), n = (t) => L.filter((g) => es(g, t)).length;
-  if (!L.length) return tit + `<p class="ger-s">Sin casos este mes.</p>`;
-  // Por técnico: [informó y cerró otro, cerró lo de otro, informe distinto]. Cada pedido cuenta una vez.
-  const P = {}, suma = (l, i) => { if (!gerEmp || emp(l) === gerEmp) (P[l] = P[l] || [0, 0, 0])[i]++; }, uno = (V) => [...new Set(V.map((v) => v[1]))];
-  L.forEach((g) => {
-    const I = g[2].filter((v) => !v[4]);
-    if (es(g, "o")) { const c = g[2].filter((v) => v[4]).pop(); uno(I.filter((v) => v[0] <= c[0] && v[1] !== c[1])).forEach((l) => suma(l, 0)); suma(c[1], 1); }
-    if (es(g, "d")) uno(I.filter((a) => I.some((b) => a[1] !== b[1] && a[2] !== b[2]))).forEach((l) => suma(l, 2));
-  });
-  const T = Object.keys(P).sort((a, b) => P[b][0] - P[a][0] || P[b][2] - P[a][2] || P[b][1] - P[a][1] || nom(a).localeCompare(nom(b)));
-  const V = L.filter((g) => es(g, gerRepV) && (!gerRepT || g[2].some((v) => v[1] === gerRepT)));
-  return tit + `<div class="ger-k">${gerKpi("Informó uno, cerró otro", preNum(n("o")))}${gerKpi("2 informes distintos", preNum(n("d")), "Otro técnico y otro motivo")}${gerKpi("Informó y cerró el mismo", preNum(n("m")))}</div>
-    <h4 class="ger-h4">Por técnico</h4><table class="ger-rt"><thead><tr><th>Técnico</th><th>Informó y cerró otro</th><th>Cerró lo de otro</th><th>Informe distinto</th></tr></thead><tbody>${T.slice(0, gerHastaT).map((l) => `<tr><td><button type="button" data-gerrt="${esc(l)}" aria-pressed="${gerRepT === l}">${nom(l)}</button>${emp(l) !== "Propio" && !gerEmp ? `<small>${esc(emp(l))}</small>` : ""}</td>${P[l].map((v) => `<td>${v || "—"}</td>`).join("")}</tr>`).join("")}</tbody></table>${T.length > gerHastaT ? `<button class="ger-ln" type="button" data-germast>Ver todos (${preNum(T.length)})</button>` : ""}
-    <h4 class="ger-h4" id="gerRepL">Los pedidos${gerRepT ? " de " + nom(gerRepT) : ""}</h4>${gerRepT ? `<button class="ger-ln" type="button" data-gerrt="">Ver los de todos</button>` : ""}
-    <div class="ger-z ger-w" role="group" aria-label="Qué repetidos ver">${[["o", "Cerró otro"], ["d", "2 informes distintos"]].map(([k, t]) => `<button type="button" data-gerrv="${k}" aria-pressed="${gerRepV === k}">${t}</button>`).join("")}</div>
-    ${V.length ? `<ul class="ger-rp">${V.slice(0, gerHastaX).map((g) => `<li><em>${g[0] ? (/^SA-/i.test(g[2][0][3]) ? "WO " : "ID ") + esc(g[0]) : esc(g[2][0][3])}</em>${g[2].map((v) => `<div><span>${esc(potDM(v[0]))}</span><p><b>${nom(v[1])}</b><small>${[emp(v[1]) === "Propio" ? "" : emp(v[1]), v[2], v[3] === g[0] ? "" : v[3]].filter(Boolean).map(esc).join(", ")}</small></p><span class="${v[4] ? "si" : "no"}">${v[4] ? "Cerró" : "Informó"}</span></div>`).join("")}</li>`).join("")}</ul>${V.length > gerHastaX ? `<button class="ger-ln" type="button" data-germasx>Ver más (quedan ${preNum(V.length - gerHastaX)})</button>` : ""}` : `<p class="ger-s" style="margin-top:10px">Sin casos.</p>`}
-    <p class="ger-s" style="margin-top:12px">No cuentan las visitas informadas por clima ni las que figuran sin visitar.</p>`;
+// Los pedidos de un técnico para un dato. null = todavía cargando
+function gerDeTec(t, n) {
+  const k = n.k;
+  if (k === "a") return t.dias.filter((x) => x[3] === "A").map((x) => x[0]).reverse();
+  if (k === "f") return (t.fl || []).slice().sort((a, b) => b[0] - a[0]);
+  if (k === "o") return (t.pot.f || []).slice().sort((a, b) => b[0] - a[0]);
+  if (k === "r") return gerReps("", t.l, n.q, n.x);
+  const P = gerPedidos(k === "i" || k === "k" ? "i" : "c"); if (!P) return null;
+  return P.filter((x) => x.l === t.l && gerPasa(x, n)).sort((a, b) => b.dia - a.dia);
+}
+const gerPasa = (x, n) => (!n.q || x.que === n.q) && (!n.o || n.o.includes(x.que)) && (!n.d || x.dia === n.d) && (!n.x || x.conf === (n.x === "s"));
+// ---- El desglose: total → técnicos → pedidos
+function gerPintarCaj() {
+  const h = $("gerCaj"), n = gerCaj[gerCaj.length - 1], ab = !!(n && gerD), antes = !h.hidden; h.hidden = $("gerTel").hidden = !ab;
+  if (!ab) return;
+  const d = gerD, t = n.t && d.tecnicos.find((x) => x.l === n.t), k = n.k, e = n.e || gerEmp, T = gerDe(d, n.e), fut = n.d && d.df.includes(n.d);
+  const tit = [n.d ? `${n.d} de ${gerMesN(d.mes)}` : "", k === "r" ? GER_CASO[n.q] : n.q || (n.o ? "otros" : ""), t ? gerNom(t.nombre) : e].filter(Boolean).join(", ");
+  let val = "", cu = "", chips = "";
+  const chip = (L) => { chips = `<div class="ger-z ger-w" style="margin:10px 0" role="group">${L.map(([v, x]) => `<button type="button" data-gerfx="${v}" aria-pressed="${(n.x || "") === v}">${x}</button>`).join("")}</div>`; };
+  if ((k === "k" || (k === "i" && n.q === "Ausente")) && gerSec === "ALTAS") chip([["", "Todos"], ["s", "Confirmados"], ["n", "Sin confirmar"]]);
+  if (k === "r" && n.q === "o") chip([["", "Quién lo informó"], ["x", "Quién lo cerró"]]);
+  const baja = (f, fm) => { const F = T.map((x) => [gerNom(x.nombre), f(x), Object.assign({}, n, { t: x.l }), !e && x.emp !== "Propio" ? x.emp : ""]); return F.filter((x) => x[1] != null && (x[1] || "eodk".includes(k))).sort((a, b) => ("eokd".includes(k) ? a[1] - b[1] : b[1] - a[1]) || a[0].localeCompare(b[0])); };
+  if (k === "y" || fut) {
+    if (t) { val = n.d ? preDec(gerDia(t, n.d)) : preNum(gerProy(t)); cu = gerHtmlCuenta([t]) + `<button class="ger-ln" type="button" data-gerfi="${esc(t.l)}">Abrir su ficha</button>`; }
+    else {
+      const f = (x) => (n.d ? gerDia(x, n.d) : gerProy(x)), w = n.d && gerTiempo(n.d); val = preNum(Math.round(T.reduce((s, x) => s + f(x), 0)));
+      if (n.d) { const va = T.filter((x) => (x.vd || []).includes(n.d)); cu = `<p>${w ? (w[3] ? `Se espera lluvia (${w[1]}%, ${String(w[2]).replace(".", ",")} mm)${gerBaja() ? `: se resta ${gerBaja()}%` : ": por ahora no se descuenta nada"}.` : w[1] >= UMBRAL_LL ? `Puede llover (${w[1]}%), pero poco: no se descuenta.` : `Sin lluvia prevista (${w[1]}%).`) : gerX.l ? "Todavía no hay pronóstico para ese día: va el promedio normal." : "Sin pronóstico por ahora."}${gerSab(n.d) ? " Es sábado: se usa el promedio de los sábados." : ""}${va.length ? ` De vacaciones o licencia: ${esc(gerLista(va.map((x) => gerNom(x.nombre))))}.` : ""}</p>`; }
+      cu += gerBarras(baja(f), n.d ? preDec : preNum);
+    }
+  } else if (t) {
+    const s = gerSuma([t]), L = gerDeTec(t, n), kd = k === "i" || k === "k" ? "i" : k === "r" ? "r" : "c", mas = n.m || 10, xp = { e: `${preNum(t.c)} cerradas y ${preNum(t.inf)} informadas.`, p: `${preNum(t.c)} cerradas en ${t.p} días trabajados.`, d: t.ant ? `${preNum(t.c)} cerradas, contra ${preNum(t.ant.c)} en ${gerMesN(d.ant)}${d.cerrado ? "" : " a esta altura"}.` : "", o: `${s.ok} de ${s.leidas} lecturas en rango.`, k: "Confirmado: en Cliente ausente se habilitó a informar, o se le escribió al cliente y pasaron los 10 minutos sin respuesta." }[k];
+    const dia = n.d && t.dias.find((x) => x[0] === n.d);
+    val = "eopdk".includes(k) ? gerFmt(k, gerVal(k, [t])) : k === "c" && !n.q && !n.o ? preNum(n.d ? (dia ? dia[1] : 0) : t.c) : L ? preNum(L.length) : k === "i" && !n.x && !n.o ? preNum(n.q ? (t.mot.find((m) => m[0] === n.q) || [0, 0])[1] : t.inf) : "…";
+    const deb = k === "c" && L && !n.q && !n.o ? (n.d ? (dia ? dia[1] : 0) : t.c) - L.length : 0;
+    cu = (xp ? `<p>${xp}</p>` : "") + (L ? (L.length ? `<ul class="ca-pd ger-li">${L.slice(0, mas).map((x) => gerRenglon(k === "k" ? "i" : "eopd".includes(k) && k !== "o" ? "c" : k, x)).join("")}</ul>${L.length > mas ? `<button class="ger-ln" type="button" data-germ2>Ver más (quedan ${preNum(L.length - mas)})</button>` : ""}` : `<p class="ger-s">${k === "o" ? "Ninguna fuera de rango." : "Sin pedidos para mostrar."}</p>`) : gerEspera(kd)) + (deb > 0 ? `<p class="ger-s">Falta el detalle de ${preNum(deb)}.</p>` : "") + `<br><button class="ger-ln" type="button" data-gerfi="${esc(t.l)}">Abrir su ficha</button>`;
+  } else {
+    const det = k === "r" ? "r" : (k === "c" && (n.q || n.o)) || k === "k" || (k === "i" && (n.o || n.x)) ? (k === "c" ? "c" : "i") : "";
+    if (det && !gerX[det]) { val = "…"; cu = gerEspera(det); }
+    else if (k === "r") {
+      const R = gerReps(e, "", n.q), c = {}; val = preNum(R.length);
+      R.forEach((g) => gerRepDe(g, n.q, n.x).forEach((l) => { if (!e || gerRepEmp(l) === e) c[l] = (c[l] || 0) + 1; }));
+      if (!n.q) cu = gerBarras(["o", "d", "m"].map((x) => [GER_CASO[x], gerReps(e, "", x).length, { k, e: n.e, q: x }]).filter((x) => x[1]), preNum) + "<p><b>Por técnico</b></p>";
+      cu += gerBarras(Object.keys(c).filter((l) => d.tecnicos.some((x) => x.l === l)).map((l) => [gerRepNom(l), c[l], Object.assign({}, n, { t: l }), !e && gerRepEmp(l) !== "Propio" ? gerRepEmp(l) : ""]).sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])), preNum) + `<p class="ger-s">Un mismo pedido puede figurar en más de un técnico. No cuentan las visitas informadas por clima ni las que figuran sin visitar.</p>`;
+    } else {
+      const P = det && k !== "k" ? gerPedidos(det).filter((x) => gerPasa(x, n)) : null, m = {}; if (P) P.forEach((x) => { m[x.l] = (m[x.l] || 0) + 1; });
+      const f = (x) => (P ? m[x.l] || 0 : k === "k" ? gerVal(k, [x]) : k === "c" ? (n.d ? (x.dias.find((y) => y[0] === n.d) || [0, 0])[1] : x.c) : k === "i" ? (n.q ? (x.mot.find((y) => y[0] === n.q) || [0, 0])[1] : x.inf) : gerVal(k, [x]));
+      const F = baja(f); val = "ci".includes(k) || k === "a" || k === "f" ? preNum(F.reduce((s, x) => s + x[1], 0)) : gerFmt(k, gerVal(k, T, e));
+      if (k === "k") chips = "";
+      if (P && n.o) cu = gerBarras(n.o.map((q) => [q, P.filter((x) => x.que === q && (!e || x.tec.emp === e)).length, { k, e: n.e, q }]).filter((x) => x[1]).sort((a, b) => b[1] - a[1]), preNum) + "<p><b>Por técnico</b></p>";
+      if (k === "i" && !n.q && !n.o) cu = gerBarras(gerSuma(T).mot.map(([q, v]) => [q, v, { k, e: n.e, q }]), preNum) + "<p><b>Por técnico</b></p>";
+      cu += F.length ? `<p class="ger-s">Tocá un técnico para ver ${"ypd".includes(k) ? "su detalle" : "los pedidos"}.</p>` + gerBarras(F, (v) => gerFmt(k, v)) : `<p class="ger-s">Sin casos.</p>`;
+    }
+  }
+  h.innerHTML = `<header>${gerCaj.length > 1 ? '<button class="ger-ln" type="button" data-gerat>‹ Volver</button>' : "<span></span>"}<button class="ger-ln" type="button" data-gerx>Cerrar</button></header><h2>${fut ? "Proyección" : k === "d" ? `Contra ${gerMesN(d.ant)}` : GER_N[k]}${tit ? ": " + esc(tit) : ""}</h2><div class="gr">${val}</div>${chips}${cu}`;
+  if (!antes) h.focus();
+}
+const UMBRAL_LL = 50;
+// ---- Técnicos: la lista y la ficha
+function gerHtmlTecs(d) {
+  const T = gerDe(d).filter((t) => t.c || t.inf || t.a || gerProy(t)), q = gerBus.trim().toLowerCase(), pr = d.df.length > 0, hay = !!d.infDesde, L = T.filter((t) => !q || t.nombre.toLowerCase().includes(q)).sort((a, b) => b.c - a.c || a.nombre.localeCompare(b.nombre)), z = '<span class="z">—</span>';
+  if (!gerTec && caPC() && L.length) gerTec = L[0].l;
+  const t = d.tecnicos.find((x) => x.l === gerTec), sub = (x) => (x.emp !== "Propio" && !gerEmp ? esc(x.emp) : "");
+  const rep = (x) => (gerX.r ? gerReps("", x.l).length || z : gerXErr.r ? z : "…"), ef = (x) => (hay ? gerP(gerSuma([x]).efec) : "—");
+  return { lista: L.length ? `<table class="ca-t"><thead><tr><th>Técnico</th><th>Cerradas</th>${pr ? "<th>Proyección</th>" : ""}<th>Informadas</th><th>Efectividad</th><th>Repetidos</th></tr></thead><tbody>${L.map((x) => `<tr data-gert="${esc(x.l)}" class="${x.l === gerTec ? "sel" : ""}"><td><button type="button">${esc(gerNom(x.nombre))}${sub(x) ? `<small>${sub(x)}</small>` : ""}</button></td><td>${preNum(x.c)}</td>${pr ? `<td>${preNum(gerProy(x))}</td>` : ""}<td class="am">${hay ? x.inf || z : z}</td><td>${ef(x)}</td><td>${rep(x)}</td></tr>`).join("")}</tbody></table>
+    <div class="ca-c">${L.map((x) => `<button type="button" data-gert="${esc(x.l)}"><span><b>${esc(gerNom(x.nombre))}</b><small>${[sub(x), hay ? `efectividad ${ef(x)}` : ""].filter(Boolean).join(", ")}</small></span><span class="ger-dr"><b>${preNum(x.c)}</b>${pr ? `<small>va a ${preNum(gerProy(x))}</small>` : ""}</span></button>`).join("")}</div>` : `<p class="ger-s" style="margin-top:12px">Nadie con ese nombre.</p>`, ficha: t ? gerHtmlTec(d, t) : `<p class="ger-s">Elegí un técnico.</p>`, ver: !!t };
 }
 function gerDatosTec(d, t) {
-  const s = gerSuma([t]), z = gerSuma(d.tecnicos.filter((x) => x.emp === t.emp)), ma = gerMesN(d.ant), M = ma.charAt(0).toUpperCase() + ma.slice(1);
-  return { s, k: [["Cerradas", t.sin ? "—" : t.c, t.ant ? `${M}${d.cerrado ? "" : " a esta altura"}: ${t.ant.c}` : ""], ["Informadas", d.infDesde ? t.inf : "—", d.infDesde && s.efec != null ? `Efectividad: ${s.efec}%` : ""], ["Por día trabajado", gerDec(s.prom), z.prom != null ? `Su empresa: ${preDec(z.prom)}` : ""], ["Ausencias", t.ext ? "—" : t.a, t.ext ? "No usa la app" : `En ${t.p + t.a} días contados`]],
-    q: gerSec === "ACCESO" ? [] : [["Certificadas", t.gan ? `${t.gan - t.falta} de ${t.gan}` : t.cert || "—"], ["Potencia en rango", s.leidas ? `${s.ok} de ${s.leidas}` : "—"], ["Controles de calle", t.ctl ? `${t.ctl}, puntaje ${Math.round(t.pts / t.ctl)}%` : "—"], ["Avisos de cliente ausente", t.av], ["El cliente sí estaba", t.avEsta]] };
+  const s = gerSuma([t]), z = gerSuma(d.tecnicos.filter((x) => x.emp === t.emp)), M = gerMay(gerMesN(d.ant)), hay = !!d.infDesde;
+  const k = [["Cerradas", t.sin ? "—" : preNum(t.c), t.ant ? `${M}${d.cerrado ? "" : " a esta altura"}: ${t.ant.c}` : ""]].concat(d.df.length ? [["Proyección", preNum(gerProy(t)), t.at ? `${M} entero: ${t.at}` : ""]] : [], [["Informadas", hay ? preNum(t.inf) : "—", ""], ["Efectividad", hay ? gerP(s.efec) : "—", hay && z.efec != null ? `Su empresa: ${z.efec}%` : ""], ["Por día trabajado", gerDec(s.prom), z.prom != null ? `Su empresa: ${preDec(z.prom)}` : ""], ["Ausencias", t.ext ? "—" : t.a, t.ext ? "No usa la app" : `En ${t.p + t.a} días contados`]]);
+  return { s, k, q: gerSec === "ACCESO" || t.ext ? [] : [["Certificadas", t.gan ? `${t.gan - t.falta} de ${t.gan}` : t.cert || "—"], ["Potencia en rango", s.leidas ? `${s.ok} de ${s.leidas}` : "—"], ["Controles de calle", t.ctl ? `${t.ctl}, puntaje ${Math.round(t.pts / t.ctl)}%` : "—"], ["Avisos de cliente ausente", t.av], ["El cliente sí estaba", t.avEsta]] };
 }
 function gerHtmlTec(d, t) {
-  const x = gerDatosTec(d, t), mx = Math.max(1, ...t.dias.map((v) => v[1] + v[2])), px = (n) => Math.round((n / mx) * 78);
-  return `<div class="ger-gn"><div class="ger-tit"><button type="button" data-gervolver>‹ Volver</button><h2>${esc(t.nombre)}</h2></div><p class="ger-s">${esc(gerQuien(t))}.</p></div>` +
-    gerBx("", `<div class="ger-k">${x.k.map((k) => gerKpi(...k)).join("")}</div>`) +
-    gerBx("Día por día", t.dias.length ? `<div class="ger-dd">${t.dias.map(([n, c, i, e]) => `<div title="Día ${n}: ${c} cerradas, ${i} informadas"><div class="c">${e === "A" ? "<em>A</em>" : `${i ? `<u style="height:${px(i)}px"></u>` : ""}${c ? `<i style="height:${px(c)}px"></i>` : ""}`}</div>${n}</div>`).join("")}</div><div class="ger-lg"><span><i class="ger-sq" style="background:var(--accent)"></i>Cerradas</span><span><i class="ger-sq" style="background:#ffc46b"></i>Informadas</span>${t.ext ? "" : "<span>A: ausente</span>"}</div>` : `<p class="ger-s">Todavía no llegaron sus cerradas.</p>`, "ger-gd") +
-    (x.q.length ? gerBx("Calidad y visitas", gerDl(x.q), "ger-gq") : "") +
-    gerBx("Sus pedidos", gerSwitch(t.c, d.infDesde ? t.inf : null) + (gerVer === "i" && x.s.mot.length > 1 ? `<p class="ger-s" style="margin:8px 0">${x.s.mot.map(([m, n]) => `${esc(m)}: ${n}`).join(". ")}.</p>` : "") + gerLista((y) => y.l === t.l, [gerSec === "ACCESO" && gerVer === "c" ? "" : "que", "terr", ""]));
+  const x = gerDatosTec(d, t), nums = { c: t.c, i: d.infDesde ? t.inf : 0, f: gerSec === "ACCESO" ? 0 : t.falta, r: (gerReps("", t.l) || []).length, a: t.ext ? 0 : t.a }, O = Object.keys(nums).filter((k) => nums[k]);
+  if (!O.includes(gerPed)) gerPed = O[0] || "c";
+  const L = gerDeTec(t, { k: gerPed }), v = t.vd || [];
+  return `<button class="ger-ln ca-vol" type="button" data-gervt>‹ Volver a los técnicos</button><h2>${esc(gerNom(t.nombre))}</h2><p class="ger-s">${esc(gerQuien(t))}. <button class="ger-ln" type="button" data-gerpdft>Bajar su PDF</button></p>
+    <div class="ger-kd">${x.k.map(([a, b, c]) => `<div><span>${a}</span><b>${b}</b><small>${c || "&nbsp;"}</small></div>`).join("")}</div>${v.length ? `<p class="am">Vacaciones o licencia: ${gerLista(v)} de ${gerMesN(d.mes)}. Ya están restadas.</p>` : ""}
+    <h3>Día por día</h3>${gerHtmlDias(d, [t], 70, t)}${gerLg([["var(--accent)", "Cerradas"], ["#ffc46b", "Informadas"]].concat(d.df.length ? [["#3a6ea8", "Proyectadas"]] : [], t.ext ? [] : [["", "A: ausente"]], v.length ? [["", "V: vacaciones"]] : []))}
+    ${x.q.length ? `<h3>Calidad y visitas</h3>${gerDl(x.q)}` : ""}
+    <h3>Sus pedidos</h3>${O.length ? `<div class="ger-z ger-w">${O.map((k) => `<button type="button" data-gerped="${k}" aria-pressed="${gerPed === k}">${{ r: "Repetidos" }[k] || GER_N[k]} ${preNum(nums[k])}</button>`).join("")}</div>${gerPed === "i" && t.mot.length > 1 ? `<p class="ger-s" style="margin-top:8px">${t.mot.map(([m, n]) => `${esc(m)}: ${n}`).join(". ")}.</p>` : ""}${L ? `<ul class="ca-pd ger-li">${L.slice(0, gerMas).map((y) => gerRenglon(gerPed, y)).join("")}</ul>${L.length > gerMas ? `<button class="ger-ln" type="button" data-germas>Ver más (quedan ${preNum(L.length - gerMas)})</button>` : ""}` : gerEspera(gerPed)}` : `<p class="ger-s">Sin pedidos este mes.</p>`}`;
 }
+const gerDl = (l) => `<dl class="ger-dl">${l.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join("")}</dl>`;
+function gerPintarTecs() { const h = gerHtmlTecs(gerD); $("gerLis").innerHTML = h.lista; $("gerFicha").innerHTML = h.ficha; $("gerDos").classList.toggle("ver", h.ver); }
 function pintarGer() {
   const d = gerD; if (!d) return;
-  if (!gerPors().includes(gerPor)) { gerPor = gerPors()[0]; gerSel = ""; }
   gerPintarSec(); $("gerMesTit").textContent = preTitMes(d.mes);
   document.querySelector('[data-germes="1"]').disabled = d.mes >= d.hoy.slice(0, 7);
-  $("gerZonas").innerHTML = [""].concat(d.empresas).map((e) => `<button type="button" data-geremp="${esc(e)}" aria-pressed="${gerEmp === e}">${esc(e || "Todas")}</button>`).join("");
-  $("gerZonas").hidden = !!gerTec;
-  $("gerPdf").disabled = !d.tecnicos.length; $("gerXls").disabled = !d.tecnicos.length; $("gerXls").hidden = !!gerTec;
-  if (!d.tecnicos.length) { $("gerCuerpo").innerHTML = `<p class="hint">${gerSec === "ACCESO" ? "No hay reparaciones cargadas de este mes." : "No hay datos de este mes."}</p>`; return; }
-  const t = gerTec && d.tecnicos.find((x) => x.l === gerTec), T = gerDe(d), s = gerSuma(T);
-  $("gerCuerpo").innerHTML = (t ? gerHtmlTec(d, t) : gerHtmlEmp(d, s) + gerHtmlPed(d, T, s) + (gerSel ? "" : `<div class="pst-box ger-gn" id="gerRep">${gerHtmlRep()}</div>`)) + `<p class="ger-s ger-gn">${gerPie(d)}</p>`;
-  if (gerVer === "c") gerPedirCer();
-  if (!gerTec && !gerSel) gerPedirRep();
-  if (gerVer === "i" && (gerSel || gerTec) && !gerInfErr) gerPedirInf();
+  $("gerVista").hidden = !d.tecnicos.length;
+  document.querySelectorAll("[data-gervis]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.gervis === gerVis)));
+  $("gerZonas").innerHTML = d.empresas.length < 2 ? "" : [""].concat(d.empresas).map((e) => `<button type="button" data-geremp="${esc(e)}" aria-pressed="${gerEmp === e}">${esc(e || "Todas")}</button>`).join("");
+  $("gerXls").disabled = !d.tecnicos.length; $("gerPdf").disabled = !d.tecnicos.length || !gerListo();
+  if (!d.tecnicos.length) { $("gerCuerpo").innerHTML = `<p class="hint">${gerSec === "ACCESO" ? "No hay reparaciones cargadas de este mes." : "No hay datos de este mes."}</p>`; gerCaj = []; gerPintarCaj(); return; }
+  if (gerVis === "tab") $("gerCuerpo").innerHTML = gerHtmlTab(d);
+  else {
+    if (!$("gerDos")) $("gerCuerpo").innerHTML = `<div class="ca-dos" id="gerDos"><div class="ger-x ger-in ca-lis"><input id="gerQ" type="search" placeholder="Buscar técnico" aria-label="Buscar técnico" autocomplete="off"><div id="gerLis"></div></div><div class="ger-x ger-in ca-det" id="gerFicha"></div></div>`;
+    if ($("gerQ").value !== gerBus) $("gerQ").value = gerBus;
+    gerPintarTecs();
+  }
+  gerPintarCaj();
 }
-const gerPie = (d) => (d.ult ? `Datos al ${potDM(d.ult)}. Se actualizan cada noche.` : "Todavía no llegaron las cerradas de este mes.");
 let gerAltura = 0; // para volver al mismo lugar de la lista
+$("vGer").addEventListener("input", (e) => { if (e.target.id === "gerQ" && gerD) { gerBus = e.target.value; gerPintarTecs(); if (!caPC()) $("gerDos").classList.remove("ver"); } });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && gerCaj.length) { gerCaj = []; gerPintarCaj(); } });
 $("vGer").addEventListener("click", async (e) => {
-  const b = e.target.closest("button"); if (!b) return;
+  const b = e.target.closest("[data-gert]") || e.target.closest("button"); if (!b) return;
   const x = b.dataset;
-  if (x.gersec) { if (x.gersec === gerSec) return; gerSec = x.gersec; gerEmp = ""; gerPor = ""; gerCero(); cargarGer(); return; }
+  if (x.gersec) { if (x.gersec === gerSec) return; gerSec = x.gersec; gerEmp = ""; gerCero(); cargarGer(); return; }
   if (!gerD) return;
+  if (x.gerir) { gerCaj.push(JSON.parse(x.gerir)); gerPintarCaj(); $("gerCaj").scrollTop = 0; return; }
+  if (x.gerat !== undefined) { gerCaj.pop(); gerPintarCaj(); $("gerCaj").scrollTop = 0; return; }
+  if (x.gerx !== undefined || b.id === "gerTel") { gerCaj = []; gerPintarCaj(); return; }
+  if (x.germ2 !== undefined) { const n = gerCaj[gerCaj.length - 1]; n.m = (n.m || 10) + 40; gerPintarCaj(); return; }
+  if (x.gerfx !== undefined) { const n = gerCaj[gerCaj.length - 1]; n.x = x.gerfx; gerPintarCaj(); return; }
+  if (x.gerfi) { gerTec = x.gerfi; gerCaj = []; gerVis = "tec"; gerPed = "c"; gerMas = 6; gerBus = ""; gerAltura = 0; pintarGer(); window.scrollTo(0, 0); return; }
+  if (x.gervis) { gerVis = x.gervis; if (!caPC()) gerTec = ""; pintarGer(); return; }
   if (x.germes) { gerMes = preMover(gerD.mes, Number(x.germes)); gerCero(); cargarGer(); return; }
   if (x.geremp !== undefined) { gerEmp = x.geremp; gerCero(); $("gerXlsLinks").hidden = true; preAviso("gerMsg", ""); pintarGer(); return; }
-  if (x.gerver) { if (x.gerver === gerVer) return; gerVer = x.gerver; gerPor = gerTec ? gerPor : ""; gerHasta = 40; pintarGer(); return; }
-  if (x.geraus !== undefined) { gerAus = x.geraus; gerHasta = 40; pintarGer(); return; }
-  if (x.germasx !== undefined) { gerHastaX += 50; pintarGer(); return; }
-  if (x.germast !== undefined) { gerHastaT = 999; pintarGer(); return; }
-  if (x.gerrv) { gerRepV = x.gerrv; gerHastaX = 20; pintarGer(); return; }
-  if (x.gerrt !== undefined) { gerRepT = gerRepT === x.gerrt ? "" : x.gerrt; gerHastaX = 20; pintarGer(); if (gerRepT) { if (!document.querySelector(".ger-rp")) { gerRepV = gerRepV === "o" ? "d" : "o"; pintarGer(); } $("gerRepL").scrollIntoView({ block: "start" }); } return; }
-  if (x.gerpor) { gerPor = x.gerpor; gerCero(); pintarGer(); return; }
-  if (x.gersel !== undefined || x.gert) {
-    gerAltura = window.scrollY; gerCero();
-    if (x.gert) gerTec = x.gert; else gerSel = x.gersel;
-    pintarGer();
-    if (gerTec) window.scrollTo(0, 0); else $("gerCuerpo").children[1].scrollIntoView({ block: "nearest" });
-    return;
-  }
-  if (x.germas !== undefined) { gerHasta += 100; pintarGer(); return; }
-  if (x.gerotra !== undefined) { gerInfErr = gerCerErr = gerRepErr = ""; pintarGer(); return; }
-  if (x.gervolver !== undefined) { gerCero(); pintarGer(); window.scrollTo(0, gerAltura); return; }
-  if (b.id === "gerPdf") { try { gerBajarPdf(); } catch (ex) { preAviso("gerMsg", "No se pudo armar el PDF. " + errText(ex), "err"); } return; }
+  if (x.gerpm) { gerPm = x.gerpm; gerPmT = false; pintarGer(); return; }
+  if (x.gerpmt !== undefined) { gerPmT = true; pintarGer(); return; }
+  if (x.gerllu !== undefined) { gerLlu = x.gerllu === "" ? null : Number(x.gerllu); pintarGer(); return; }
+  if (x.gert) { if (!caPC()) gerAltura = window.scrollY; gerTec = x.gert; gerPed = "c"; gerMas = 6; gerPintarTecs(); if (!caPC()) $("gerFicha").scrollIntoView({ block: "start" }); else $("gerFicha").scrollTop = 0; return; }
+  if (x.gervt !== undefined) { gerTec = ""; gerPintarTecs(); window.scrollTo(0, gerAltura); return; }
+  if (x.gerped) { gerPed = x.gerped; gerMas = 6; gerPintarTecs(); return; }
+  if (x.germas !== undefined) { gerMas += 40; gerPintarTecs(); return; }
+  if (x.gerotra !== undefined) { gerPedir(); pintarGer(); return; }
+  if (b.id === "gerPdf" || x.gerpdft !== undefined) { try { gerBajarPdf(x.gerpdft !== undefined ? gerTec : ""); } catch (ex) { preAviso("gerMsg", "No se pudo armar el PDF. " + errText(ex), "err"); } return; }
   if (b.id === "gerXls") {
     const mes = gerD.mes, emp = gerEmp, sec = gerSec, otro = () => !gerD || gerD.mes !== mes || gerSec !== sec;
     preAviso("gerMsg", ""); $("gerXlsLinks").hidden = true; b.disabled = true; b.textContent = "Generando…";
@@ -7363,23 +7479,23 @@ $("vGer").addEventListener("click", async (e) => {
     finally { b.disabled = false; b.textContent = "Bajar Excel"; }
   }
 });
-// PDF hecho en el aparato, sin programas de afuera: hojas A4 con texto, líneas y rectángulos
+// PDF hecho en el aparato, sin programas de afuera: hojas A4 apaisadas con texto, líneas y rectángulos
 const PDF_W = ["278 278 355 556 556 889 667 191 333 333 389 584 278 333 278 278 556 556 556 556 556 556 556 556 556 556 278 278 584 584 584 556 1015 667 667 722 722 667 611 778 722 278 500 667 556 833 722 778 667 778 722 667 611 722 667 944 667 667 611 278 278 278 469 556 333 556 556 500 556 556 278 556 556 222 222 500 222 833 556 556 556 556 333 500 278 556 500 722 500 500 500 334 260 334 584",
   "278 333 474 556 556 889 722 238 333 333 389 584 278 333 278 278 556 556 556 556 556 556 556 556 556 556 333 333 584 584 584 611 975 722 722 722 722 667 611 778 722 278 556 722 611 833 722 778 667 778 722 667 611 722 667 944 667 667 611 333 278 333 584 556 333 556 611 556 611 556 333 611 611 278 278 556 278 889 611 611 611 611 389 556 333 611 556 778 556 556 500 389 280 389 584"].map((x) => x.split(" ").map(Number));
 function pdfNuevo() {
   const hojas = [[]], T = (s) => String(s).replace(/[−—–]/g, "-").replace(/[^\x20-\xff]/g, "");
   const ancho = (s, z, n) => [...T(s)].reduce((a, c) => { const b = c.normalize("NFD").charCodeAt(0) - 32; return a + (PDF_W[n ? 1 : 0][b] || 556); }, 0) * z / 1000;
   const col = (h) => [1, 3, 5].map((i) => (parseInt(h.slice(i, i + 2), 16) / 255).toFixed(3)).join(" ");
-  const p = { y: 50, ancho,
-    hoja() { hojas.push([]); p.y = 50; },
-    lugar(h) { if (p.y + h > 800) p.hoja(); },
-    txt(s, x, y, z, o = {}) { const t = T(s), xx = o.der ? x - ancho(t, z, o.n) : o.cen ? x - ancho(t, z, o.n) / 2 : x; hojas[hojas.length - 1].push(`BT /F${o.n ? 2 : 1} ${z} Tf ${col(o.c || "#132238")} rg ${xx.toFixed(2)} ${(842 - y).toFixed(2)} Td (${t.replace(/[\\()]/g, "\\$&")}) Tj ET`); },
-    rect(x, y, w, h, c) { if (w > 0 && h > 0) hojas[hojas.length - 1].push(`${col(c)} rg ${x.toFixed(2)} ${(842 - y - h).toFixed(2)} ${w.toFixed(2)} ${h.toFixed(2)} re f`); },
-    linea(y) { p.rect(45, y, 505, 0.6, "#d5dde7"); },
-    parrafo(s, z, o = {}) { let l = ""; const w = o.w || 505, x = o.x || 45; const sale = () => { p.lugar(z * 1.4); p.txt(l, x, p.y + z, z, o); p.y += z * 1.4; }; T(s).split(" ").forEach((q) => { if (l && ancho(l + " " + q, z, o.n) > w) { sale(); l = q; } else l = l ? l + " " + q : q; }); if (l) sale(); },
+  const p = { ancho,
+    hoja() { hojas.push([]); },
+    txt(s, x, y, z, o = {}) { const t = T(s), xx = o.der ? x - ancho(t, z, o.n) : o.cen ? x - ancho(t, z, o.n) / 2 : x; hojas[hojas.length - 1].push(`BT /F${o.n ? 2 : 1} ${z} Tf ${col(o.c || "#132238")} rg ${xx.toFixed(2)} ${(595 - y).toFixed(2)} Td (${t.replace(/[\\()]/g, "\\$&")}) Tj ET`); },
+    rect(x, y, w, h, c) { if (w > 0 && h > 0) hojas[hojas.length - 1].push(`${col(c)} rg ${x.toFixed(2)} ${(595 - y - h).toFixed(2)} ${w.toFixed(2)} ${h.toFixed(2)} re f`); },
+    tri(x, y, r, c, sube) { const a = sube ? r : -r; hojas[hojas.length - 1].push(`${col(c)} rg ${(x - r).toFixed(2)} ${(595 - y - a).toFixed(2)} m ${(x + r).toFixed(2)} ${(595 - y - a).toFixed(2)} l ${x.toFixed(2)} ${(595 - y + a).toFixed(2)} l f`); },
+    // Escribe en varios renglones de ancho w (hasta max) y devuelve cuántos usó
+    par(s, x, y, w, z, o = {}, max = 9) { let l = "", n = 0; const sale = () => { if (n < max) p.txt(l, x, y + n * z * 1.2, z, o); n++; }; T(s).split(" ").forEach((q) => { if (l && ancho(l + " " + q, z, o.n) > w) { sale(); l = q; } else l = l ? l + " " + q : q; }); if (l) sale(); return Math.min(n, max); },
     bytes() {
       const O = ["<< /Type /Catalog /Pages 2 0 R >>", `<< /Type /Pages /Kids [${hojas.map((_, i) => `${5 + i * 2} 0 R`).join(" ")}] /Count ${hojas.length} >>`, "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica /Encoding /WinAnsiEncoding >>", "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold /Encoding /WinAnsiEncoding >>"];
-      hojas.forEach((h, i) => { const s = h.join("\n"); O.push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${6 + i * 2} 0 R >>`, `<< /Length ${s.length} >>\nstream\n${s}\nendstream`); });
+      hojas.forEach((h, i) => { const s = h.join("\n"); O.push(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 842 595] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents ${6 + i * 2} 0 R >>`, `<< /Length ${s.length} >>\nstream\n${s}\nendstream`); });
       let s = "%PDF-1.4\n"; const pos = [];
       O.forEach((o, i) => { pos.push(s.length); s += `${i + 1} 0 obj\n${o}\nendobj\n`; });
       const x = s.length;
@@ -7388,49 +7504,91 @@ function pdfNuevo() {
     } };
   return p;
 }
-function gerPdf(d) {
-  const p = pdfNuevo(), t = gerTec && d.tecnicos.find((x) => x.l === gerTec), G = "#56677e", AM = "#9a5b00";
-  const limpio = (h) => String(h == null ? "" : h).replace(/<[^>]*>/g, "").replace(/&nbsp;/g, " ");
-  const tit = (s) => { p.lugar(60); p.y += 16; p.txt(s, 45, p.y + 10, 12, { n: 1 }); p.y += 20; };
-  const kpis = (K) => { K.forEach((k, i) => { const x = 45 + i * 127; p.txt(k[0], x, p.y + 10, 10, { n: 1 }); p.txt(k[1], x, p.y + 36, 24, { n: 1 }); p.txt(limpio(k[2]), x, p.y + 50, 8.5, { c: G }); }); p.y += 58; };
-  const tabla = (cab, filas, xs) => {
-    const cabeza = () => { cab.forEach((c, i) => p.txt(c, xs[i], p.y + 8, 8, { der: i > 0, c: G })); p.y += 13; };
-    cabeza();
-    filas.forEach((f) => { if (p.y + 18 > 800) { p.hoja(); cabeza(); } p.linea(p.y); f.forEach((c, i) => p.txt(Array.isArray(c) ? c[0] : c, xs[i], p.y + 12.5, 9.5, { der: i > 0, n: f.tot, c: Array.isArray(c) && c[1] === "am" ? AM : undefined })); p.y += 18; });
+// ---- El informe en PDF: el mismo tablero en una hoja apaisada y atrás el desglose por técnico. leg = solo ese técnico
+function gerPdf(d, leg) {
+  const p = pdfNuevo(), N = "#0d3568", AZ = "#2878d6", CE = "#cde3fb", CL = "#eaf3fe", FO = "#f3f7fc", GR = "#5b6675", RO = "#b3261e", VE = "#187a3c", AM = "#a86400", GB = "#a9b8cc", LI = "#d5dbe3", X0 = 24, X1 = 818, BL = "#ffffff", MO = "#8a78d8", AZC = "#9cc3f2";
+  const secN = gerSec === "ACCESO" ? "Acceso" : "Altas", fecha = `${gerMay(preTitMes(d.mes))}${d.ult ? `, datos al ${potDM(d.ult)}` : ""}`, ma = gerMesN(d.ant), COL = { sube: VE, baja: RO, am: AM };
+  const barra = (t) => { p.rect(X0, 22, X1 - X0, 24, N); p.txt(t, X0 + 8, 39, 14, { n: 1, c: BL }); p.txt(fecha, X1 - 8, 37.5, 8, { der: 1, n: 1, c: BL }); };
+  const ajusta = (s, w, z, n) => { while (z > 4.5 && p.ancho(s, z, n) > w) z -= 0.2; return z; };
+  const corta = (s, w, z, n) => { s = String(s); if (p.ancho(s, z, n) <= w) return s; while (s && p.ancho(s + "...", z, n) > w) s = s.slice(0, -1); return s + "..."; };
+  const franja = (s) => { p.rect(X0, 46, X1 - X0, 17, CE); p.txt(s, X0 + 8, 58, ajusta(s, X1 - X0 - 16, 8.8, 1), { n: 1, c: N }); };
+  const kpis = (K) => { const w = (X1 - X0 - (K.length - 1) * 5) / K.length; K.forEach(([t, v, s, c], i) => { const x = X0 + i * (w + 5); p.rect(x, 69, w, 47, FO); p.rect(x, 69, 2, 47, AZ); p.txt(t, x + 8, 79, 7.6, { n: 1, c: GR }); p.txt(v, x + 8, 100, 18, { n: 1, c: N }); const sig = c === "sube" || c === "baja"; if (sig) p.tri(x + 11, 108, 2.6, COL[c], /^[+]/.test(s) || (!/^−/.test(s) && c === "sube")); p.txt(s || "", x + (sig ? 17 : 8), 111, ajusta(s || "", w - 20, 7.4, 1), { n: 1, c: COL[c] || GR }); }); };
+  const caja = (x, y, w, h, t) => { [[x, y, w, 0.6], [x, y + h, w, 0.6], [x, y, 0.6, h], [x + w, y, 0.6, h]].forEach((r) => p.rect(...r, LI)); p.txt(t, x + 7, y + 12, ajusta(t, w - 14, 8, 1), { n: 1, c: N }); };
+  // Barras por día: oscuro lo cerrado, claro lo proyectado, violeta con lluvia, amarillo lo informado
+  const dias = (x, y, w, h, T, t) => {
+    const D = gerDias(d, T, h - 46, t), an = (w - 14) / Math.max(D.F.length, 1), b = y + h - 14, hayF = D.F.some((q) => q.f);
+    caja(x, y, w, h, hayF ? "Día por día: cerradas y proyección" : "Cerradas por día");
+    let lx = x + w - 7; [t ? ["Informadas", "#e39a2d"] : null, hayF && gerLluvias().length ? ["Con lluvia", MO] : null, hayF ? ["Proyectadas", AZC] : null, ["Cerradas", AZ]].filter(Boolean).forEach(([s, c]) => { p.txt(s, lx, y + 12, 7, { der: 1, c: GR }); lx -= p.ancho(s, 7) + 9; p.rect(lx, y + 6.5, 6, 6, c); lx -= 8; });
+    D.F.forEach((q, k) => { const xx = x + 7 + k * an, hc = D.px(q.c), hi = D.px(q.i), c = !q.f ? AZ : q.w && q.w[3] ? MO : AZC; p.rect(xx + an * 0.12, b - hc, an * 0.76, hc, c); p.rect(xx + an * 0.12, b - hc - hi, an * 0.76, hi, "#e39a2d"); const e = q.e || (q.c + q.i ? (t && q.f ? preDec(q.c) : Math.round(q.c) + (q.i ? "+" + q.i : "")) : ""); if (e) p.txt(e, xx + an / 2, b - hc - hi - 3, 6.6, { cen: 1, n: !!q.e, c: q.e === "A" ? RO : q.e ? AM : undefined }); p.txt(q.n, xx + an / 2, b + 9, 6.8, { cen: 1, c: GR }); });
+    p.rect(x + 7, b, w - 14, 0.6, "#9aa7b8");
   };
-  const pares = (l) => l.forEach(([a, b]) => { p.lugar(16); p.txt(limpio(a), 45, p.y + 10, 10, { c: "#33445c" }); p.txt(limpio(b), 300, p.y + 10, 10, { der: 1, n: 1 }); p.y += 15.5; });
-  const motivos = (s) => { if (!d.infDesde) return; tit(t ? "Sus informados" : "Informados por motivo"); if (!s.inf) p.parrafo("Sin pedidos informados este mes.", 10); else pares(s.mot); };
-  const mes = preTitMes(d.mes), M = mes.charAt(0).toUpperCase() + mes.slice(1);
-  p.parrafo(t ? t.nombre : "Informe de gerencia, " + (gerSec === "ACCESO" ? "Acceso" : "Altas") + (gerEmp ? ": " + gerEmp : ""), 19, { n: 1 });
-  p.parrafo(`Conectec. ${t ? gerQuien(t) + ". " : ""}${M}${d.ult ? `, datos al ${potDM(d.ult)}` : ""}.`, 9.5, { c: G });
-  p.y += 14;
+  const cuenta = (x, y, w, h, T) => { caja(x, y, w, h, "Cómo sale la proyección"); const C = gerCuenta(T), al = (h - 18) / C.length; C.forEach(([a, s, v, c], i) => { const yy = y + 18 + i * al, tt = c === "tt"; if (i) p.rect(x + 7, yy, w - 14, 0.5, LI); p.txt(a, x + 7, yy + al / 2 + 3, 7.8, { n: tt, c: tt ? N : undefined }); if (s) p.txt(s, x + 11 + p.ancho(a, 7.8), yy + al / 2 + 3, ajusta(s, w - 58 - p.ancho(a, 7.8), 6.8), { c: GR }); p.txt(v, x + w - 7, yy + al / 2 + 3.5, tt ? 11 : 8.6, { der: 1, n: 1, c: tt ? N : c === "am" ? AM : undefined }); }); };
+  const pares = (x, y, w, t, L) => { p.rect(x, y, w, 16, N); p.txt(t, x + 7, y + 11, 8, { n: 1, c: BL }); L.forEach(([a, b], i) => { const yy = y + 16 + i * 15; p.txt(corta(a, w - 70, 8), x + 7, yy + 10.5, 8); p.txt(b, x + w - 7, yy + 10.5, 8, { der: 1, n: 1 }); p.rect(x, yy + 15, w, 0.5, LI); }); };
+  const t = leg && d.tecnicos.find((x) => x.l === leg);
   if (t) {
-    const x = gerDatosTec(d, t);
-    kpis(x.k);
-    if (t.dias.length) {
-      tit("Día por día");
-      const mx = Math.max(1, ...t.dias.map((v) => v[1] + v[2])), w = Math.min(24, 505 / t.dias.length);
-      t.dias.forEach(([n, c, i, e], k) => { const xx = 45 + k * w, hc = (c / mx) * 62, hi = (i / mx) * 62, b = p.y + 78; if (e === "A") p.txt("A", xx + w / 2, b - 4, 10, { cen: 1, n: 1, c: "#b3261e" }); else { p.rect(xx + 1, b - hc, w - 2, hc, "#1596b0"); p.rect(xx + 1, b - hc - hi - (hi && hc ? 1 : 0), w - 2, hi, "#e39a2d"); if (c + i) p.txt(c + (i ? "+" + i : ""), xx + w / 2, b - hc - hi - 4, 7, { cen: 1 }); } p.txt(n, xx + w / 2, b + 10, 7.5, { cen: 1, c: G }); });
-      p.rect(45, p.y + 78, w * t.dias.length, 0.8, "#b9c5d3"); p.y += 100;
-      p.rect(45, p.y - 6, 7, 7, "#1596b0"); p.txt("Cerradas", 55, p.y, 8.5, { c: G }); p.rect(105, p.y - 6, 7, 7, "#e39a2d"); p.txt("Informadas", 115, p.y, 8.5, { c: G }); if (!t.ext) p.txt("A: ausente", 175, p.y, 8.5, { c: G }); p.y += 6;
-    }
-    motivos(x.s);
-    if (x.q.length) { tit("Calidad y visitas"); pares(x.q); }
+    const x = gerDatosTec(d, t), w3 = (X1 - X0 - 16) / 3, nota = (s) => p.par(s, X0, 565, X1 - X0, 7, { c: GR }), nom = gerNom(t.nombre);
+    barra(`${nom}, ${secN}`); franja(gerQuien(t) + ((t.vd || []).length ? `. Vacaciones o licencia: ${gerLista(t.vd)} de ${gerMesN(d.mes)}` : ""));
+    kpis(x.k.map(([a, b, c]) => [a, String(b), c]));
+    dias(X0, 122, X1 - X0, 150, [t], t);
+    const bl = [d.infDesde ? ["Informadas por motivo", x.s.mot.length ? x.s.mot.slice(0, 8) : [["Sin informadas", ""]]] : null, x.q.length ? ["Calidad y visitas", x.q] : null].filter(Boolean);
+    bl.forEach(([a, L], i) => pares(X0 + i * (w3 + 8), 280, w3, a, L));
+    if (d.df.length) cuenta(X0 + bl.length * (w3 + 8), 280, w3, 110, [t]);
+    const cab = ["Fecha", "Pedido", "WorkOrder", "Motivo", "Territorio", "Ausente"], xs = [X0 + 7, 90, 190, 300, 520, 730], I = gerDeTec(t, { k: "i" }) || [];
+    let y = 422; const titulo = () => { p.rect(X0, y, X1 - X0, 16, N); cab.forEach((c, i) => { if (i < 5 || gerSec === "ALTAS") p.txt(c, xs[i], y + 11, 7.8, { n: 1, c: BL }); }); y += 16; };
+    if (I.length) { p.txt("Informadas, una por una", X0, y - 5, 9, { n: 1, c: N }); titulo(); }
+    I.forEach((o) => { if (y + 14 > 552) { nota(pie()); p.hoja(); barra(`${nom}, ${secN}`); y = 56; titulo(); } [gerDmes(o.dia), o.ped, o.wo, o.que, o.terr, gerSec === "ALTAS" && o.que === "Ausente" ? (o.conf ? "Confirmado" : "Sin confirmar") : ""].forEach((v, i) => p.txt(corta(v, (xs[i + 1] || X1) - xs[i] - 6, 7.8), xs[i], y + 10, 7.8)); y += 14; p.rect(X0, y, X1 - X0, 0.5, LI); });
+    nota(pie());
     return p;
   }
-  const T = gerDe(d), s = gerSuma(T), xs = gerSec === "ACCESO" ? [45, 200, 265, 328, 400, 465, 550] : [45, 152, 207, 258, 317, 369, 417, 481, 550];
-  tit("Por empresa");
-  tabla(["Empresa"].concat(gerSin(GER_COLS)), gerFilas(d).map(([n, x]) => [n].concat(gerVals(d, x, s))).concat(gerEmp ? [] : [Object.assign(["Total"].concat(gerVals(d, s)), { tot: 1 })]), xs);
-  p.y += 8; p.parrafo(gerNota(d, s), 8.5, { c: G });
-  motivos(s);
-  if (d.infDesde && s.inf) {
-    tit("Informados por técnico");
-    tabla(["Técnico"].concat(gerEmp ? [] : ["Empresa"], ["Cerradas", "Informadas", "Efectividad"]), T.filter((x) => x.inf).sort((a, b) => b.inf - a.inf).map((x) => [gerNom(x.nombre)].concat(gerEmp ? [] : [x.emp], [preNum(x.c), preNum(x.inf), gerP(gerPct(x.c, x.c + x.inf))])), gerEmp ? [45, 270, 350, 430] : [45, 300, 380, 460, 550]);
-  }
+  function pie() { return `Efectividad: cerradas sobre cerradas más informadas.${d.df.length ? " Proyección: lo cerrado más el ritmo de cada técnico en los días hábiles que faltan, sin vacaciones ni licencias" + (gerLluvias().length && gerBaja() ? ` y con ${gerBaja()}% menos los días de lluvia.` : ".") : ""}${gerSec === "ACCESO" ? "" : " Ausencias, certificación y potencia son solo del personal propio."}${d.tecnicos.some((x) => !x.ant && x.c) && d.tecnicos.some((x) => x.ant) ? ` Contra ${ma} se comparan solo los técnicos que ya tenían datos ese mes.` : ""}`; }
+  const r = gerResumen(d), T = r.T, s = r.s, tit = secN + (gerEmp ? ": " + gerEmp : "");
+  barra(`Informe de gerencia, ${tit}`); franja(r.frase);
+  kpis(r.K.map(([k, v, x, c]) => [k === "p" ? "Por día trabajado" : GER_N[k], gerFmt(k, v), x, c]));
+  // Tabla por empresa e hitos
+  const y0 = 122, cols = gerEmp ? r.E : r.E.concat(""), muchas = cols.length > 6, tw = muchas ? 584 : 420, c0 = muchas ? 114 : 122, cw = (tw - c0) / cols.length, cx = (i) => X0 + c0 + (i + 1) * cw - 5;
+  p.rect(X0, y0, tw, 20, N); if (!gerEmp) p.rect(X0 + tw - cw, y0, cw, 20, AZ); p.txt("Por empresa", X0 + 7, y0 + 13, 8.2, { n: 1, c: BL });
+  cols.forEach((e, i) => p.txt(e || "Total", cx(i), y0 + 13, ajusta(e || "Total", cw - 7, 7.8, 1), { der: 1, n: 1, c: BL }));
+  let y = y0 + 20;
+  r.TB.forEach(([g, K]) => {
+    p.rect(X0, y, tw, 14, CE); p.txt(g.toUpperCase(), X0 + 7, y + 10, 7.7, { n: 1, c: N }); y += 14;
+    K.forEach((k) => {
+      const nn = "cyie".includes(k), al = 15; if (!gerEmp) p.rect(X0 + tw - cw, y, cw, al, CL);
+      const et = k === "d" ? `Contra ${ma}${d.cerrado ? "" : " a esta altura"}` : GER_N[k]; p.txt(et, X0 + 7, y + 10, ajusta(et, c0 - 8, 7.7, nn), { n: nn });
+      cols.forEach((e, i) => { const v = gerVal(k, gerDe(d, e), e || gerEmp), ul = !e; p.txt(gerFmt(k, v), cx(i), y + 10, 7.7, { der: 1, n: nn || ul, c: k === "d" && v ? (v < 0 ? RO : VE) : k === "e" && e && !gerEmp && v != null && v <= s.efec - 5 ? RO : ul ? N : undefined }); });
+      y += al; p.rect(X0, y, tw, 0.5, LI);
+    });
+  });
+  const yT = y, hx = X0 + tw + 8, hw = X1 - hx, v0 = !muchas, h2 = 50;
+  p.rect(hx, y0, hw, 20, N); p.rect(X1 - h2, y0, h2, 20, AZ); p.txt("Principales hitos del mes", hx + 7, y0 + 13, 8.2, { n: 1, c: BL }); if (v0) p.txt(gerMay(ma), X1 - h2 - 7, y0 + 13, 7.4, { der: 1, n: 1, c: BL }); p.txt(gerMay(gerMesN(d.mes)), X1 - 5, y0 + 13, ajusta(gerMay(gerMesN(d.mes)), h2 - 8, 7.4, 1), { der: 1, n: 1, c: BL });
+  let yh = y0 + 20; const hh = Math.min((yT - yh) / Math.max(r.H.length, 1), 56);
+  r.H.forEach(([m, a, b, x0, x1]) => { p.rect(X1 - h2, yh, h2, hh, CL); if (m === "!") p.txt("!", hx + 10, yh + hh / 2 + 4, 12, { cen: 1, n: 1, c: AM }); else p.tri(hx + 10, yh + hh / 2, 3.4, m === "+" ? VE : RO, m === "+"); const an = hw - h2 - 26 - (v0 ? 38 : 0), q = p.par(a, hx + 20, yh + 11.5, an, 8, { n: 1, c: N }); p.par(b, hx + 20, yh + 11.5 + q * 9.6, an, 7.1, { c: "#2c3a4d" }); if (v0) p.txt(x0, X1 - h2 - 7, yh + hh / 2 + 3, 8.4, { der: 1, c: GR }); p.txt(String(x1), X1 - 6, yh + hh / 2 + 4, 11, { der: 1, n: 1, c: N }); yh += hh; p.rect(hx, yh, hw, 0.5, LI); });
+  // Días y proyección, y los cuatro gráficos
+  y = yT + 7; const resto = 556 - y, h1 = Math.round(resto * 0.52), wc = 262;
+  dias(X0, y, r.pr == null ? X1 - X0 : X1 - X0 - wc - 8, h1, T); if (r.pr != null) cuenta(X1 - wc, y, wc, h1, T);
+  y += h1 + 7; const gh = 556 - y, gw = (X1 - X0 - 24) / 4;
+  gerGrafs(d, r, 5).forEach(([a, , D, fm], i) => {
+    const x = X0 + i * (gw + 8); caja(x, y, gw, gh, a); if (!D || !D.length) { p.txt(D && (d.infDesde || a === "Cerradas por empresa") ? "Sin casos." : "Sin datos cargados de este mes.", x + 7, y + 28, 7.5, { c: GR }); return; }
+    const w = (gw - 14) / D.length, b = y + gh - 21, al = gh - 48, mx = Math.max(1, ...D.map((q) => q[1]));
+    D.forEach(([n, v], k) => { const h = (v / mx) * al, xx = x + 7 + k * w; p.rect(xx + w * 0.14, b - h, w * 0.72, h, k ? GB : AZ); p.txt((fm || preNum)(v), xx + w / 2, b - h - 3, 7.2, { cen: 1, n: 1 }); p.par(n, xx + w / 2, b + 8, w - 2, ajusta(n.split(" ").sort((q1, q2) => p.ancho(q2, 6) - p.ancho(q1, 6))[0], w - 3, 6), { cen: 1 }, 2); });
+    p.rect(x + 7, b, gw - 14, 0.6, "#9aa7b8");
+  });
+  p.par(pie(), X0, 566, X1 - X0, 6.6, { c: GR });
+  // Hojas siguientes: de qué técnicos sale
+  const acc = gerSec === "ACCESO", C = [["Técnico"], ["Cerradas", "c"], r.pr == null ? [`Contra ${ma.slice(0, 3)}.`, "d"] : ["Proyección", "y"], ["Informadas", "i"], ["Efectividad", "e"], ["Por día", "p"], ["Ausencias", "a"]].concat(acc ? [] : [["Sin certificar", "f"], ["Potencia", "o"]], [["Repetidos", "r"]]), pw = 160, mw = 132, aw = (X1 - X0 - pw - mw) / (C.length - 1), bx = (i) => X0 + pw + i * aw - 6;
+  const cab = () => { p.hoja(); barra(`Desglose por técnico, ${tit}`); y = 52; p.rect(X0, y, X1 - X0, 18, N); C.forEach(([a], i) => p.txt(a, i ? bx(i) : X0 + 7, y + 12, 7.6, { der: i > 0, n: 1, c: BL })); p.txt("Principal motivo", X1 - 7, y + 12, 7.6, { der: 1, n: 1, c: BL }); y += 18; };
+  const reng = (nom, L, e, l, o) => { C.forEach(([, k], i) => { if (!i) { p.txt(corta(nom, pw - 40, 7.9, 1), X0 + 7, y + 10.5, 7.9, { n: 1, c: o ? N : undefined }); return; } const v = gerVal(k, L, e, l); p.txt(k === "a" && v === 0 ? "0" : gerFmt(k, v), bx(i), y + 10.5, 7.9, { der: 1, n: o, c: o ? N : k === "d" && v ? (v < 0 ? RO : VE) : k === "e" && v != null && v <= s.efec - 5 ? RO : k === "f" && v >= 5 ? AM : undefined }); }); };
+  cab();
+  r.E.forEach((e) => {
+    const L = gerDe(d, e).filter((q) => q.c || q.inf || q.a || gerProy(q)).sort((a, b) => b.c - a.c || a.nombre.localeCompare(b.nombre)); if (!L.length) return;
+    if (y + 30 > 552) cab(); p.rect(X0, y, X1 - X0, 15, CE); reng(e, L, e, "", 1); y += 15;
+    L.forEach((q) => { if (y + 15 > 552) cab(); reng(gerNom(q.nombre), [q], "", q.l); const m = d.infDesde && q.mot[0]; p.txt(m ? `${corta(m[0], mw - 26, 7.6)} ${m[1]}` : "-", X1 - 7, y + 10.5, 7.6, { der: 1 }); y += 15; p.rect(X0, y, X1 - X0, 0.5, LI); });
+  });
+  if (y + 18 > 575) cab();
+  p.txt("En rojo: efectividad 5 puntos o más por debajo del total. El detalle pedido por pedido, con SA y WorkOrder, está en el Excel.", X0, y + 14, 7, { c: GR });
   return p;
 }
-function gerBajarPdf() {
-  const t = gerTec && gerD.tecnicos.find((x) => x.l === gerTec), url = URL.createObjectURL(new Blob([gerPdf(gerD).bytes()], { type: "application/pdf" })), a = document.createElement("a");
+function gerBajarPdf(leg) {
+  const t = leg && gerD.tecnicos.find((x) => x.l === leg), url = URL.createObjectURL(new Blob([gerPdf(gerD, leg).bytes()], { type: "application/pdf" })), a = document.createElement("a");
   a.href = url; a.download = `Gerencia ${gerSec === "ACCESO" ? "Acceso" : "Altas"} ${gerD.mes}${t ? " " + t.nombre : gerEmp ? " " + gerEmp : ""}.pdf`; a.target = "_blank"; a.rel = "noopener";
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 60000);

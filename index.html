@@ -5563,11 +5563,12 @@ async function cargarLegajos() {
 // ---------- Tarea de cada uno (Altas, Acceso o Ambas) y versión de la app que usa ----------
 let legTodos = {};
 const TAREA_N = { ALTAS: "Altas", ACCESO: "Acceso", AMBAS: "Ambas" };
-const tareaOtra = (t) => (t === "ACCESO" ? "Altas" : "Acceso");
+// Las fechas son siempre los días en Acceso; al terminar, el de Acceso vuelve a Altas
+const tareaFechas = (t) => (t === "ACCESO" ? "En Acceso solo entre estas fechas, después vuelve a Altas (opcional)" : "Pasa a Acceso por unas fechas (opcional)");
 const fechaDMA = (f) => f.split("-").reverse().join("/");
 function legTareaHtml(l) {
   const t = l.tarea || "ALTAS";
-  return `<button class="btn-pin" type="button" data-tarea="${esc(l.legajo)}" aria-label="Cambiar la tarea de ${esc(l.nombre)}">Tarea: ${TAREA_N[t]}</button>${l.tareaDesde ? `<small>En ${tareaOtra(t)} del ${fechaDMA(l.tareaDesde)} al ${fechaDMA(l.tareaHasta)}</small>` : ""}`;
+  return `<button class="btn-pin" type="button" data-tarea="${esc(l.legajo)}" aria-label="Cambiar la tarea de ${esc(l.nombre)}">Tarea: ${TAREA_N[t]}</button>${l.tareaDesde ? `<small>En Acceso del ${fechaDMA(l.tareaDesde)} al ${fechaDMA(l.tareaHasta)}${t === "ACCESO" ? ", después Altas" : ""}</small>` : ""}`;
 }
 function legVerHtml(l) {
   const [v, dia] = String(l.ver || "").split("|");
@@ -5581,11 +5582,11 @@ function legTareaAbrir(boton) {
   const t = l.tarea || "ALTAS", nueva = document.createElement("tr");
   nueva.className = "tar-tr";
   nueva.innerHTML = `<td colspan="16"><form class="tar-ed" data-leg="${esc(l.legajo)}"><fieldset class="tar-f"><legend class="label">Tarea de siempre</legend><div class="tar-ch">${Object.keys(TAREA_N).map((k) => `<label><input type="radio" name="tarEd" value="${k}"${k === t ? " checked" : ""}><span>${TAREA_N[k]}</span></label>`).join("")}</div></fieldset>
-    <div><span class="label" id="tarOtra">Pasa a ${tareaOtra(t)} por unas fechas (opcional)</span><div class="fe" style="margin-top:6px"><label class="field"><span class="label">Desde</span><input class="input" type="date" name="d" value="${esc(l.tareaDesde || "")}"></label><label class="field"><span class="label">Hasta</span><input class="input" type="date" name="h" value="${esc(l.tareaHasta || "")}"></label></div></div>
+    <div><span class="label" id="tarOtra">${tareaFechas(t)}</span><div class="fe" style="margin-top:6px"><label class="field"><span class="label">Desde</span><input class="input" type="date" name="d" value="${esc(l.tareaDesde || "")}"></label><label class="field"><span class="label">Hasta</span><input class="input" type="date" name="h" value="${esc(l.tareaHasta || "")}"></label></div></div>
     <div class="msg err" hidden></div><div class="ac"><button class="btn small" type="submit">Guardar</button>${l.tareaDesde ? `<button class="btn small secondary" type="button" data-tarsin>Quitar las fechas</button>` : ""}</div></form></td>`;
   tr.after(nueva);
 }
-$("legBody").addEventListener("change", (e) => { if (e.target.name === "tarEd") $("tarOtra").textContent = `Pasa a ${tareaOtra(e.target.value)} por unas fechas (opcional)`; });
+$("legBody").addEventListener("change", (e) => { if (e.target.name === "tarEd") $("tarOtra").textContent = tareaFechas(e.target.value); });
 $("legBody").addEventListener("submit", async (e) => {
   const f = e.target.closest(".tar-ed"); if (!f) return;
   e.preventDefault();
@@ -6409,7 +6410,7 @@ show("vLogin");
 })();
 
 // ---------- App instalable (solo en la versión de GitHub): instalar y avisar versiones nuevas ----------
-const VERSION = "20261230-d39059c7"; // lo completa armar-app.ps1 al publicar
+const VERSION = "20261230-8c215f77"; // lo completa armar-app.ps1 al publicar
 const aviso = { el: $("appAviso"), txt: $("appAvisoTxt"), btn: $("appAvisoBtn"), accion: null, tipo: "" };
 function mostrarAviso(tipo, texto, boton, accion) {
   if (aviso.tipo === "version" && !aviso.el.hidden && tipo !== "version") return; // la versión nueva tiene prioridad
@@ -6726,6 +6727,12 @@ function preEtiqueta(f) {
   return ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"][d.getUTCDay()] + " " + d.getUTCDate() + "/" + (d.getUTCMonth() + 1);
 }
 function preAviso(id, txt, tipo) { const m = $(id); m.className = "msg " + (tipo || "ok"); m.textContent = txt; m.hidden = !txt; }
+// Los de Altas que están en Acceso por unas fechas: cuántas reparaciones hizo y cuánto le cuentan
+const preAcc = (d) => (d.na ? d.na + " reparaci" + (d.na === 1 ? "ón" : "ones") + ", " : "") + "cuenta " + d.n;
+function preAccNota(t) {
+  const x = t && t.dias.find((d) => d.pa);
+  return !x ? "" : x.pa === 2 ? "En Acceso se cuentan 3 por día trabajado. " : "En Acceso, cada 2 reparaciones cuentan 1; la que queda suelta pasa al día siguiente. ";
+}
 function preCalHtml(t, hoy, editable, tocable) {
   const cd = (t.cert && t.cert.dias) || {};
   const dows = ["L", "M", "M", "J", "V", "S", "D"].map((d) => `<span class="dw">${d}</span>`).join("");
@@ -6735,7 +6742,7 @@ function preCalHtml(t, hoy, editable, tocable) {
     const falta = cd[d.f] && cd[d.f].f.length;
     const cls = ["pre-d", d.e === "?" ? "Q" : d.e, d.f === hoy ? "hoy" : "", d.aj ? "aj" : "", puedeEditar ? "edit" : "", puedeEditar && d.f === preDia ? "sel" : "", falta ? "falta" : ""].filter(Boolean).join(" ");
     const txt = d.e === "P" ? (d.n ? String(d.n) : "✓") : d.e && d.e !== "?" ? d.e : "";
-    const tit = preEtiqueta(d.f) + (d.e ? ": " + PRE_NOMBRES[d.e] : "") + (d.n ? ", " + d.n + " pedido" + (d.n === 1 ? "" : "s") + " cerrado" + (d.n === 1 ? "" : "s") : "") + (d.na ? ", " + d.na + " reparaci" + (d.na === 1 ? "ón" : "ones") : "") + (d.ab ? ", abrió la app " + d.ab : "") + (d.aj ? " (corregido)" : "") + (falta ? ", " + falta + " sin certificar" : "");
+    const tit = preEtiqueta(d.f) + (d.e ? ": " + PRE_NOMBRES[d.e] : "") + (d.pa ? ", en Acceso, cuenta " + d.n : d.n ? ", " + d.n + " pedido" + (d.n === 1 ? "" : "s") + " cerrado" + (d.n === 1 ? "" : "s") : "") + (d.na ? ", " + d.na + " reparaci" + (d.na === 1 ? "ón" : "ones") : "") + (d.ab ? ", abrió la app " + d.ab : "") + (d.aj ? " (corregido)" : "") + (falta ? ", " + falta + " sin certificar" : "");
     const tag = puedeEditar ? "button" : "div";
     return `<${tag} class="${cls}"${puedeEditar ? ` type="button" data-predia="${d.f}"` : ""} aria-label="${esc(tit)}" title="${esc(tit)}"><span>${Number(d.f.slice(8))}</span>${txt ? `<b>${txt}</b>` : ""}</${tag}>`;
   }).join("");
@@ -6958,7 +6965,7 @@ function preSaHtml(t, f, propio) {
   }).concat(c.f.map((sa) => `<div class="fila falta"><b>${esc(sa)}</b>${propio
     ? `<button type="button" class="btn small cert" data-precert="${esc(sa)}" data-prefec="${f}">Certificar</button><small>Cerrado en Gantt, todavía sin certificar</small>`
     : `<span class="tg">Sin certificar</span>`}</div>`)).concat(sin.map((sa) => `<div class="fila"><b>${esc(sa)}</b><small>Cerrado en Gantt</small></div>`)).join("");
-  return `<h4>${esc(preEtiqueta(f))}<small>${d.n ? d.n + " cerrado" + (d.n === 1 ? "" : "s") + " en Gantt" : ""}</small></h4><p class="sub">${sub}</p>${filas}`;
+  return `<h4>${esc(preEtiqueta(f))}<small>${d.pa ? preAcc(d) : d.n ? d.n + " cerrado" + (d.n === 1 ? "" : "s") + " en Gantt" : ""}</small></h4><p class="sub">${sub}</p>${filas}`;
 }
 function prePintarSa(id, t, propio) {
   const el = $(id), ok = !!(preDia && t && t.dias.some((x) => x.f === preDia));
@@ -7039,7 +7046,7 @@ function pintarPre() {
     $("preTipos").hidden = !d.yo.cert;
     $("preTipos").innerHTML = d.yo.cert ? preTiposKpis(d.yo.cert) : "";
     prePintarSa("preSaDia", d.yo, true);
-    $("preNota").textContent = "Tocá un día para ver tus SA. " + preNota(d);
+    $("preNota").textContent = "Tocá un día para ver tus SA. " + preAccNota(d.yo) + preNota(d);
     return;
   }
   $("preAdmMesTit").textContent = preTitMes(d.mes);
@@ -7067,7 +7074,7 @@ function pintarPre() {
     const dia = preDia && t.dias.find((x) => x.f === preDia);
     $("preEdit").hidden = !dia;
     if (dia) {
-      $("preEditTit").textContent = preEtiqueta(dia.f) + ": " + (PRE_NOMBRES[dia.e] || "sin marcar") + (dia.n ? " (" + dia.n + " cerrados)" : "") + (dia.ab ? " · abrió la app " + dia.ab : "") + (dia.aj ? " · corregido" : "");
+      $("preEditTit").textContent = preEtiqueta(dia.f) + ": " + (PRE_NOMBRES[dia.e] || "sin marcar") + (dia.pa ? " (" + preAcc(dia) + ")" : dia.n ? " (" + dia.n + " cerrados)" : "") + (dia.ab ? " · abrió la app " + dia.ab : "") + (dia.aj ? " · corregido" : "");
       document.querySelectorAll("[data-pretipo]").forEach((b) => b.setAttribute("aria-pressed", String(dia.aj ? b.dataset.pretipo === dia.e : b.dataset.pretipo === "")));
     }
   }

@@ -5933,7 +5933,7 @@ function pintarVac() {
   const [y, m] = vacMes.split("-").map(Number);
   const tope = vacMas(hoy, 400).slice(0, 7);
   $("vacMes").textContent = VAC_MESES[m - 1] + " " + y;
-  $("vacPrev").disabled = vacMes <= hoy.slice(0, 7);
+  $("vacPrev").disabled = vacMes <= (vacDatos.pasadas ? vacMas(hoy, -370) : hoy).slice(0, 7);
   $("vacNext").disabled = vacMes >= tope;
   const primero = `${vacMes}-01`, off = (vacF(primero).getUTCDay() + 6) % 7;
   const nDias = new Date(Date.UTC(y, m, 0)).getUTCDate();
@@ -5941,7 +5941,7 @@ function pintarVac() {
   const inicios = {};
   for (let l = vacMas(primero, -off); l <= `${vacMes}-${nDias}`; l = vacMas(l, 7)) {
     const i = vacInicio(l, fer);
-    if (i && i > hoy && i.slice(0, 7) === vacMes && vacBloque && q.disponibles >= vacBloque) inicios[i] = vacTraba(i);
+    if (i && (vacDatos.pasadas || i > hoy) && i.slice(0, 7) === vacMes && vacBloque && q.disponibles >= vacBloque) inicios[i] = vacTraba(i);
   }
   const selFin = vacSel ? vacMas(vacSel, vacBloque - 1) : "";
   const ocup = vacDatos.ocupacion || {};
@@ -6410,7 +6410,7 @@ show("vLogin");
 })();
 
 // ---------- App instalable (solo en la versión de GitHub): instalar y avisar versiones nuevas ----------
-const VERSION = "20261231-846b84b7"; // lo completa armar-app.ps1 al publicar
+const VERSION = "20261231-6eecd44f"; // lo completa armar-app.ps1 al publicar
 const aviso = { el: $("appAviso"), txt: $("appAvisoTxt"), btn: $("appAvisoBtn"), accion: null, tipo: "" };
 function mostrarAviso(tipo, texto, boton, accion) {
   if (aviso.tipo === "version" && !aviso.el.hidden && tipo !== "version") return; // la versión nueva tiene prioridad

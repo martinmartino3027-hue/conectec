@@ -379,7 +379,20 @@ button.aus-fila { cursor: pointer; }
 .ct-sa-msg { font-size: 13px; font-weight: 600; margin: 6px 0 0; }
 .ct-sa-msg.bad { color: var(--danger); }
 .ct-sa-msg.good { color: var(--ok); }
-.ct-tipos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.ct-tipos { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ct-tipos button { min-height: 56px; }
+.rp { display: grid; gap: 8px; margin-top: 8px; }
+.rp-op { border: 1px solid var(--line); border-radius: 12px; background: var(--bg); }
+.rp-op.on { border-color: var(--accent); background: var(--accent-soft); }
+.rp-op > button { width: 100%; min-height: 52px; display: flex; align-items: center; gap: 12px; padding: 8px 14px; border: 0; border-radius: 12px; background: none; color: var(--ink); font: inherit; font-weight: 700; text-align: left; cursor: pointer; }
+.rp-c { flex: none; width: 24px; height: 24px; border-radius: 7px; border: 2px solid var(--muted); display: grid; place-items: center; color: transparent; font-weight: 900; font-size: 15px; }
+.rp-op.on .rp-c { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.rp-in { padding: 2px 14px 14px; }
+.ct-caja { display: grid; gap: 10px; }
+.rp-ch { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+.rp-ch button { min-height: 46px; padding: 4px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font: inherit; font-weight: 700; cursor: pointer; }
+.rp-ch button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.rp-in .ct-eq { background: var(--bg); }
 .ct-tipos button { border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 10px; padding: 10px 4px; font: inherit; font-weight: 700; font-size: .85rem; line-height: 1.15; cursor: pointer; }
 .ct-tipos button small { display: block; font-weight: 500; color: var(--muted); font-size: .72rem; margin-top: 2px; }
 .ct-tipos button[aria-checked="true"] { background: var(--accent-soft); border-color: var(--accent); }
@@ -408,6 +421,7 @@ button.aus-fila { cursor: pointer; }
 .ct-big span { color: var(--muted); }
 .ct-cnt { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 6px; }
 .ct-cnt div { border: 1px solid var(--line); border-radius: 10px; padding: 7px; text-align: center; }
+.ct-cnt.c4 { grid-template-columns: repeat(4, 1fr); }
 .ct-cnt b { display: block; font-family: var(--font-display); font-size: 1.4rem; }
 .ct-cnt span { font-size: .72rem; color: var(--muted); font-weight: 600; }
 .ct-ped { border: 1px solid var(--line); border-radius: 10px; padding: 9px 10px; display: grid; grid-template-columns: 1fr auto; gap: 3px 8px; font-size: .88rem; }
@@ -533,8 +547,8 @@ i.po { background: #35b987; } i.pb { background: #ffc46b; } i.pa { background: #
 .ct-pes i { position: absolute; top: 0; bottom: 0; left: 30%; width: 40%; background: #2f9e63; border-radius: 3px; }
 .ct-pes u { position: absolute; top: -4px; width: 4px; height: 16px; margin-left: -2px; border-radius: 2px; background: var(--ink); }
 /* Tipos de instalación (mismos colores que Certificación) */
-:root { --tp0: var(--accent); --tp1: #7c5ce0; --tp2: var(--return); }
-@media (prefers-color-scheme: dark) { :root { --tp1: #a78bfa; } }
+:root { --tp0: var(--accent); --tp1: #7c5ce0; --tp2: var(--return); --tp3: #b83280; }
+@media (prefers-color-scheme: dark) { :root { --tp1: #a78bfa; --tp3: #f472b6; } }
 .pre-tp { display: inline-flex; align-items: center; gap: 5px; }
 .pre-kpi .pre-tp { display: flex; }
 .pre-tp::before { content: ""; width: 9px; height: 9px; border-radius: 2px; background: var(--k); flex: none; }
@@ -573,6 +587,7 @@ i.po { background: #35b987; } i.pb { background: #ffc46b; } i.pa { background: #
 .pm-rap { display: flex; flex-wrap: wrap; gap: 6px; }
 .pm-rap button { border: 1px solid var(--line); background: var(--bg); color: var(--muted); font: inherit; font-size: .85rem; font-weight: 600; padding: 5px 10px; border-radius: 8px; cursor: pointer; }
 .pm-rap button.on { border-color: var(--accent); color: var(--ink); }
+#preTipos, #preDetTipos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .pm .pre-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .pm .pst-box h3 { flex-wrap: wrap; justify-content: flex-start; column-gap: 8px; }
 .pm .pst-box h3 small { flex: 1 1 auto; text-align: right; }
@@ -1691,7 +1706,7 @@ body.fb .filters .input { width: 100%; min-width: 0; padding-inline: 10px; }
         </button>
         <button class="app-card cert" type="button" data-app="certificacion" id="appCert">
           <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
-          <span class="txt"><b>Certificar instalación</b><small class="dato" id="dCert">Cita SA y seriados</small></span><span class="go" aria-hidden="true">›</span>
+          <span class="txt"><b id="tCert">Certificar instalación</b><small class="dato" id="dCert">Cita SA y seriados</small></span><span class="go" aria-hidden="true">›</span>
         </button>
         <button class="app-card ausc" type="button" data-app="ausente" id="appAus">
           <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V4a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v17"/><path d="M2 21h20"/><path d="M11.5 12h.01"/><path d="M18 8v5"/><path d="M18 16.5h.01"/></svg></span>
@@ -2336,10 +2351,10 @@ body.fb .filters .input { width: 100%; min-width: 0; padding-inline: 10px; }
   <!-- CERTIFICACIÓN DE INSTALACIONES -->
   <section id="vCert" class="panel" hidden>
     <div class="ct-falta" id="ctFalta" hidden></div>
-    <form id="ctForm" class="ct-form" autocomplete="off" novalidate>
+    <form id="ctForm" class="ct-form" autocomplete="off" novalidate hidden>
       <h2 id="ctTit">Certificar instalación</h2>
       <div class="field">
-        <label class="label" for="ctFechaIn">Fecha de la instalación</label>
+        <label class="label" for="ctFechaIn" id="ctFechaLab">Fecha de la instalación</label>
         <input class="input" type="date" id="ctFechaIn">
         <p class="hint">Viene con la de hoy. Si te olvidaste de cargar una de otro día, cambiala.</p>
       </div>
@@ -2352,20 +2367,30 @@ body.fb .filters .input { width: 100%; min-width: 0; padding-inline: 10px; }
         <label class="label" for="ctCli">ID cliente</label>
         <input class="input mono" id="ctCli" inputmode="numeric" maxlength="14" placeholder="1063391911">
       </div>
-      <div class="field">
-        <span class="label">Tipo de instalación</span>
-        <div class="ct-tipos" role="radiogroup" aria-label="Tipo de instalación">
-          <button type="button" role="radio" data-cttipo="FIBRA SOLA" aria-checked="false">FIBRA SOLA<small>módem</small></button>
-          <button type="button" role="radio" data-cttipo="IPTV" aria-checked="false">IPTV<small>deco</small></button>
+      <div class="field" id="ctAltas" hidden>
+        <span class="label">Tipo de trabajo</span>
+        <div class="ct-tipos" role="radiogroup" aria-label="Tipo de trabajo">
+          <button type="button" role="radio" data-cttipo="FIBRA SOLA" aria-checked="false">FIBRA<small>módem</small></button>
           <button type="button" role="radio" data-cttipo="FIBRA+IPTV" aria-checked="false">FIBRA + IPTV<small>módem y deco</small></button>
+          <button type="button" role="radio" data-cttipo="IPTV" aria-checked="false">IPTV<small>deco</small></button>
+          <button type="button" role="radio" data-cttipo="RECAMBIO" aria-checked="false">RECAMBIO<small>de equipo</small></button>
         </div>
       </div>
-      <div class="ct-eqs" id="ctEqs"></div>
-      <div class="ct-add" id="ctAdd" hidden>
-        <span>+ Agregar equipo:</span>
-        <button type="button" data-ctadd="DECO">Deco</button>
-        <button type="button" data-ctadd="REPE">Repetidor</button>
+      <div class="field" id="ctAcceso" hidden>
+        <span class="label">Qué reparaste</span>
+        <p class="hint">Marcá todo lo que hiciste.</p>
+        <div class="rp" id="ctRep"></div>
       </div>
+      <div id="ctCasa"><div class="ct-caja" id="ctCaja">
+        <div id="ctQue" hidden><p class="hint">¿Qué equipo cambiaste? Cargá el seriado del nuevo.</p>
+          <div class="rp-ch"><button type="button" data-ctque="MODEM">Módem</button><button type="button" data-ctque="DECO">Deco</button><button type="button" data-ctque="REPE">Repetidor</button></div></div>
+        <div class="ct-eqs" id="ctEqs"></div>
+        <div class="ct-add" id="ctAdd" hidden>
+          <span>+ Agregar equipo:</span>
+          <button type="button" data-ctadd="DECO">Deco</button>
+          <button type="button" data-ctadd="REPE">Repetidor</button>
+        </div>
+      </div></div>
       <div id="ctErr" class="msg err" hidden></div>
       <button class="btn" type="submit" id="ctSend">Certificar</button>
       <button class="btn secondary" type="button" id="ctCancel" hidden>Cancelar la corrección</button>
@@ -2752,7 +2777,7 @@ const APPS = {
   presentes: "Presentes hoy",
   supervision: "Supervisión de calle",
   controles: "Mis controles",
-  certificacion: "Certificación de instalaciones",
+  certificacion: "Certificación",
   ausente: "Cliente ausente",
   gerencia: "Gerencia",
 };
@@ -3673,6 +3698,7 @@ function pintarResumen() {
   else datoMenu("dPedidos", "Antes de las 10, de lunes a viernes");
   // Certificación de instalaciones
   const ce = r.cert;
+  if ($("tCert")) $("tCert").textContent = ce && ce.tarea === "ACCESO" ? "Certificar reparación" : "Certificar instalación";
   if (admin) datoMenu("dCert", "Control contra Gantt y equipos");
   else if (ce && ce.faltan) datoMenu("dCert", ce.faltan === 1 ? "Te falta certificar 1 pedido" : "Te faltan certificar " + ce.faltan + " pedidos", "alerta");
   else if (ce && ce.hoy) datoMenu("dCert", "Hoy: " + ce.hoy + (ce.hoy === 1 ? " certificada" : " certificadas"), "ok");
@@ -5401,7 +5427,7 @@ let csDatos = null, csSel = "", csPedido = 0;
 const csDec = (n) => (Math.round(n * 10) / 10).toLocaleString("es-AR");
 function csKpis(m, antes) {
   return `<div class="cs-k">${CS_MATS.map(([k, pl]) => `<div class="pre-kpi"><span>${pl}</span><b>${m[k].toLocaleString("es-AR")}</b>${antes ? `<span class="cmp">${esc(pmCmp(m[k], antes[k], true))}</span>` : ""}</div>`).join("")}</div>
-    <p class="hint">Drops, rosetas y conectores son estimados: 1 de cada uno por instalación de fibra.</p>`;
+    <p class="hint">Drops, rosetas y conectores: se estima 1 de cada uno por instalación de fibra, más los que marcaron en las reparaciones.</p>`;
 }
 function csGraficoHtml(d) {
   if (d.tramos.length < 2) return "";
@@ -5416,13 +5442,13 @@ function csResumenHtml(d) {
   const tot = d.cert + d.faltan, a = d.antes;
   return `<p class="pm-per">Del ${esc(pmPeriodo(d))}${a ? ` · comparado con el ${esc(fmtDia(a.desde))} al ${esc(fmtDia(a.hasta))}` : ". Sin comparación: el período anterior no está completo en Certificación."}</p>
     ${csKpis(d.total, a && a.m)}
-    <div class="pst-box"><h3>${d.cert} de ${tot} instalaciones certificadas</h3><div class="cs-cov"><i style="width:${tot ? Math.floor((d.cert * 100) / tot) : 0}%"></i></div>
+    <div class="pst-box"><h3>${d.cert} de ${tot} instalaciones certificadas${d.rep ? ` <small>y ${d.rep} reparaci${d.rep === 1 ? "ón" : "ones"}</small>` : ""}</h3><div class="cs-cov"><i style="width:${tot ? Math.floor((d.cert * 100) / tot) : 0}%"></i></div>
       <p class="hint">${d.faltan ? `<span class="cs-w">Falta${d.faltan === 1 ? "" : "n"} certificar ${d.faltan}.</span> Sus materiales no están sumados.` : "Está todo certificado."}</p></div>`;
 }
 function csGeneralHtml(d) {
-  const l = [];
-  if (d.total.REPE && d.fibra) l.push(`1 repetidor cada <b>${csDec(d.fibra / d.total.REPE)}</b> instalaciones de fibra`);
-  if (d.tv) l.push(`<b>${csDec(d.total.DECO / d.tv)}</b> decos por instalación con TV`);
+  const l = [], n = d.inst || d.total;
+  if (n.REPE && d.fibra) l.push(`1 repetidor cada <b>${csDec(d.fibra / n.REPE)}</b> instalaciones de fibra`);
+  if (d.tv) l.push(`<b>${csDec(n.DECO / d.tv)}</b> decos por instalación con TV`);
   return `${csGraficoHtml(d)}${l.length ? `<div class="pst-box"><h3>Rendimiento</h3>${l.map((x) => `<p class="hint">${x}</p>`).join("")}</div>` : ""}`;
 }
 function csTecsHtml(d) {
@@ -5431,7 +5457,7 @@ function csTecsHtml(d) {
   return `${al ? `<div class="pst-box"><h3>Para revisar <small>${d.alertas.length} caso${d.alertas.length > 1 ? "s" : ""}</small></h3><div class="pm-als">${al}</div></div>` : ""}
     <div class="pst-box"><h3>Por técnico <small>tocá uno para ver el detalle</small></h3>
       <div class="cs-h">${CS_MATS.map(([k, , c]) => `<span class="${CS_EST.includes(k) ? "e" : ""}">${c}</span>`).join("")}</div>
-      ${d.tecnicos.map((t) => `<button type="button" class="cs-t${t.legajo === csSel ? " on" : ""}" data-cstec="${esc(t.legajo)}"><b>${esc(t.nombre)}<small>${t.cert} certificada${t.cert === 1 ? "" : "s"}${t.faltan ? ` · <span class="cs-w">falta${t.faltan === 1 ? "" : "n"} ${t.faltan}</span>` : ""}</small></b>${nums(t.m)}</button>`).join("")}
+      ${d.tecnicos.map((t) => `<button type="button" class="cs-t${t.legajo === csSel ? " on" : ""}" data-cstec="${esc(t.legajo)}"><b>${esc(t.nombre)}<small>${t.cert} certificada${t.cert === 1 ? "" : "s"}${t.rep ? ` · ${t.rep} repar.` : ""}${t.faltan ? ` · <span class="cs-w">falta${t.faltan === 1 ? "" : "n"} ${t.faltan}</span>` : ""}</small></b>${nums(t.m)}</button>`).join("")}
       <div class="cs-t tot"><b>Total</b>${nums(d.total)}</div></div>
     <button type="button" class="btn secondary" data-csexp>Exportar consumo a Excel</button><div id="csExpMsg" class="msg" hidden></div><div id="csExpLinks" class="links" hidden></div>`;
 }
@@ -5441,9 +5467,9 @@ function csDetalleHtml(d, t) {
   const que = (m) => CS_MATS.slice(0, 3).filter(([k]) => m[k]).map(([k, pl, sg]) => m[k] > 1 ? `${m[k]} ${pl.toLowerCase()}` : k === "REPE" ? "repetidor" : sg.toLowerCase()).join(", ");
   return `<button type="button" class="btn secondary small pm-volver" data-csvolver>‹ ${esPC() ? "Resumen general" : "Todos los técnicos"}</button>
     <h3 class="pm-tit">${esc(t.nombre)} <small>· ${esc(t.legajo)}${t.zona ? " · " + esc(t.zona) : ""}</small></h3>
-    <p class="pm-per">Del ${esc(pmPeriodo(d))} · ${t.cert} de ${t.cert + t.faltan} certificadas</p>${csKpis(t.m)}
+    <p class="pm-per">Del ${esc(pmPeriodo(d))} · ${t.cert} de ${t.cert + t.faltan} certificadas${t.rep ? `, y ${t.rep} reparaci${t.rep === 1 ? "ón" : "ones"}` : ""}</p>${csKpis(t.m)}
     <div class="pst-box"><h3>Lo que dijo tener y lo que usó</h3>${p ? `<table class="cs-tb"><thead><tr><th>Material</th><th>Tenía el ${esc(fmtDia(p.dia))}</th><th>Usó desde ahí</th></tr></thead><tbody>${tb}</tbody></table><p class="hint">"Tenía" sale de su último pedido. No incluye lo que se le entregó después: la app no lo registra.</p>` : `<p class="hint">No cargó cantidades en sus pedidos de los últimos 90 días.</p>`}</div>
-    <div class="pst-box"><h3>Últimas instalaciones</h3>${t.ultimas.length ? t.ultimas.map((c) => `<div class="pst-li"><b>${esc(fmtDia(c.fecha))} · ${esc(c.sa)}</b><span>${esc(que(c.m) || "sin equipos")}</span></div>`).join("") : `<p class="hint">No certificó instalaciones en este período.</p>`}</div>
+    <div class="pst-box"><h3>Últimos trabajos</h3>${t.ultimas.length ? t.ultimas.map((c) => `<div class="pst-li"><b>${esc(fmtDia(c.fecha))} · ${esc(c.sa)}</b><span>${esc([c.tipo === "RECAMBIO" ? "recambio" : "", c.trab, que(c.m)].filter(Boolean).join(": ") || "sin equipos")}</span></div>`).join("") : `<p class="hint">No certificó instalaciones en este período.</p>`}</div>
     ${t.faltan ? `<div class="pst-box"><h3>Sin certificar</h3><p class="hint"><span class="cs-w">${t.faltan} instalaci${t.faltan === 1 ? "ón cerrada" : "ones cerradas"}</span> que todavía no cargó.</p></div>` : ""}`;
 }
 function csPintar() {
@@ -6383,7 +6409,7 @@ show("vLogin");
 })();
 
 // ---------- App instalable (solo en la versión de GitHub): instalar y avisar versiones nuevas ----------
-const VERSION = "20261230-88982ddb"; // lo completa armar-app.ps1 al publicar
+const VERSION = "20261230-d39059c7"; // lo completa armar-app.ps1 al publicar
 const aviso = { el: $("appAviso"), txt: $("appAvisoTxt"), btn: $("appAvisoBtn"), accion: null, tipo: "" };
 function mostrarAviso(tipo, texto, boton, accion) {
   if (aviso.tipo === "version" && !aviso.el.hidden && tipo !== "version") return; // la versión nueva tiene prioridad
@@ -6903,13 +6929,14 @@ function preStatsHtml(d) {
   return h.join("");
 }
 // ---------- Certificaciones dentro de presentismo ----------
-const PRE_TIPOS_N = ["Fibra sola", "IPTV", "Fibra + IPTV"], PRE_TIPOS_C = ["Fibra", "IPTV", "F + IPTV"], PRE_TIPOS_K = ["FIBRA SOLA", "IPTV", "FIBRA+IPTV"];
+const PRE_TIPOS_N = ["Fibra sola", "IPTV", "Fibra + IPTV", "Recambio"], PRE_TIPOS_C = ["Fibra", "IPTV", "F + IPTV", "Recambio"], PRE_TIPOS_K = ["FIBRA SOLA", "IPTV", "FIBRA+IPTV", "RECAMBIO"];
+const preSumaT = (a) => a.reduce((s, v) => s + v, 0);
 const preTpVar = (i) => "var(--tp" + i + ")";
 function preTiposKpis(c) {
   return c.tipos.map((n, i) => `<div class="pre-kpi"><span class="pre-tp" style="--k:${preTpVar(i)}">${PRE_TIPOS_C[i]}</span><b>${n}</b></div>`).join("");
 }
 function preMini(tp, st) {
-  const tot = tp[0] + tp[1] + tp[2];
+  const tot = preSumaT(tp);
   return `<span class="pst-mini"${st ? ` style="${st}"` : ""} aria-hidden="true">${tot ? tp.map((n, i) => (n ? `<i style="flex:${n};background:${preTpVar(i)}"></i>` : "")).join("") : ""}</span>`;
 }
 function preEqTxt(eq) {
@@ -6926,8 +6953,8 @@ function preSaHtml(t, f, propio) {
   let sub = nc ? nc + " certificad" + (nc === 1 ? "o" : "os") : sin.length ? "" : "Sin certificaciones cargadas";
   if (nf) sub += propio ? " · te falta" + (nf === 1 ? " 1" : "n " + nf) : " · " + nf + " sin certificar";
   const filas = c.c.map((x) => {
-    const i = PRE_TIPOS_K.indexOf(x.tipo), eq = preEqTxt(x.eq || [0, 0, 0]);
-    return `<div class="fila"><b>${esc(x.sa)}</b><span class="tg pre-tp" style="--k:${preTpVar(Math.max(i, 0))}">${esc(i >= 0 ? PRE_TIPOS_N[i] : x.tipo)}</span>${propio ? `<small>Cliente ${esc(x.cliente)}${eq ? " · " + esc(eq) : ""}</small>` : ""}</div>`;
+    const i = PRE_TIPOS_K.indexOf(x.tipo), eq = [x.trab, preEqTxt(x.eq || [0, 0, 0])].filter(Boolean).join(" · ");
+    return `<div class="fila"><b>${esc(x.sa)}</b><span class="tg pre-tp" style="--k:${preTpVar(Math.max(i, 0))}">${esc(i >= 0 ? PRE_TIPOS_N[i] : CT_TIPO[x.tipo] || x.tipo)}</span>${propio ? `<small>Cliente ${esc(x.cliente)}${eq ? " · " + esc(eq) : ""}</small>` : ""}</div>`;
   }).concat(c.f.map((sa) => `<div class="fila falta"><b>${esc(sa)}</b>${propio
     ? `<button type="button" class="btn small cert" data-precert="${esc(sa)}" data-prefec="${f}">Certificar</button><small>Cerrado en Gantt, todavía sin certificar</small>`
     : `<span class="tg">Sin certificar</span>`}</div>`)).concat(sin.map((sa) => `<div class="fila"><b>${esc(sa)}</b><small>Cerrado en Gantt</small></div>`)).join("");
@@ -6941,9 +6968,9 @@ function prePintarSa(id, t, propio) {
 // Estadísticas del admin por tipo de instalación
 function preTiposStatsHtml(d) {
   const c = d.cert; if (!c) return "";
-  const h = [], tot = c.tipos[0] + c.tipos[1] + c.tipos[2];
+  const h = [], tot = preSumaT(c.tipos);
   if (tot) {
-    const an = c.anterior, ta = an ? an.tipos[0] + an.tipos[1] + an.tipos[2] : 0;
+    const an = c.anterior, ta = an ? preSumaT(an.tipos) : 0;
     const pct = (n, t) => (t ? (n * 100) / t : 0);
     const mA = an ? PRE_MES_C[Number(an.mes.slice(5, 7)) - 1] : "";
     h.push(`<div class="pst-box"><h3>Tipos de instalación<small>${preNum(tot)} certificadas</small></h3>
@@ -6966,10 +6993,10 @@ function preTiposStatsHtml(d) {
   h.push(ausTablaHtml(d.ausentesCli, true));
   const mesActual = d.mes === d.hoy.slice(0, 7);
   const dias = (c.porDia || []).filter((x) => !mesActual || x.f <= d.hoy);
-  const mx = Math.max(...dias.map((x) => x.t[0] + x.t[1] + x.t[2]), 0);
+  const mx = Math.max(...dias.map((x) => preSumaT(x.t)), 0);
   if (mx) {
     const barras = dias.map((x) => {
-      const s = x.t[0] + x.t[1] + x.t[2], fe = x.f.slice(8, 10) + "/" + x.f.slice(5, 7);
+      const s = preSumaT(x.t), fe = x.f.slice(8, 10) + "/" + x.f.slice(5, 7);
       return `<span title="${fe}: ${x.t.map((n, i) => PRE_TIPOS_C[i] + " " + n).join(", ")}">${x.t.map((n, i) => (n ? `<i style="height:${((n / mx) * 100).toFixed(1)}%;background:${preTpVar(i)}"></i>` : "")).join("")}</span>`;
     }).join("");
     const ejes = dias.map((x) => { const n = Number(x.f.slice(8, 10)); return `<span>${n === 1 || n % 5 === 0 ? n : ""}</span>`; }).join("");
@@ -6978,8 +7005,8 @@ function preTiposStatsHtml(d) {
   }
   if ((c.porZona || []).length > 1) {
     const cap = (x) => (x.length <= 4 ? x.toUpperCase() : x.charAt(0).toUpperCase() + x.slice(1).toLowerCase());
-    h.push(`<div class="pst-box"><h3>Tipos por zona<small>certificadas</small></h3><table class="pst-tz"><thead><tr><th>Zona</th><th>Fibra</th><th>IPTV</th><th>F+IPTV</th><th>Mezcla</th></tr></thead><tbody>${c.porZona.map((z) =>
-      `<tr><td>${esc(cap(z.zona))}</td><td>${preNum(z.t[0])}</td><td>${preNum(z.t[1])}</td><td>${preNum(z.t[2])}</td><td>${preMini(z.t)}</td></tr>`).join("")}</tbody></table></div>`);
+    h.push(`<div class="pst-box"><h3>Tipos por zona<small>certificadas</small></h3><table class="pst-tz"><thead><tr><th>Zona</th><th>Fibra</th><th>IPTV</th><th>F+IPTV</th><th>Recam.</th><th>Mezcla</th></tr></thead><tbody>${c.porZona.map((z) =>
+      `<tr><td>${esc(cap(z.zona))}</td><td>${preNum(z.t[0])}</td><td>${preNum(z.t[1])}</td><td>${preNum(z.t[2])}</td><td>${preNum(z.t[3] || 0)}</td><td>${preMini(z.t)}</td></tr>`).join("")}</tbody></table></div>`);
   }
   return h.join("");
 }
@@ -7377,13 +7404,67 @@ const CT_DIAS = ["Dom", "Lun", "Mar", "Mié", "Jue", "Vie", "Sáb"];
 let ctDia = "", ctMes = "", ctDatos = null, ctTipo = "", ctEdit = "", ctFecha = "";
 let ctEqs = []; // [{t, s, base}] base = lo pide el tipo de instalación (no se puede quitar)
 function ctBase(tipo) { return tipo === "FIBRA SOLA" ? ["MODEM"] : tipo === "IPTV" ? ["DECO"] : tipo === "FIBRA+IPTV" ? ["MODEM", "DECO"] : []; }
+// Qué certifica (ALTAS = instalaciones, ACCESO = reparaciones) lo dice el legajo para la fecha del trabajo: el técnico no
+// elige. Si el SA está entre los que Gantt cerró como instalación, es una instalación aunque ese día figure en Acceso.
+const CT_REP = "REPARACION";
+const CT_TRAB = { DROP100: "Drop 100", DROP200: "Drop 200", DROP300: "Drop 300", CONECTOR: "Conector", ROSETA: "Roseta", EQUIPO: "Equipo", PATCHCORD: "Patchcord" };
+const CT_REPS = [["DROP", "Cambio de drop"], ["CONECTOR", "Cambio de conector"], ["ROSETA", "Cambio de roseta"], ["EQUIPO", "Cambio de equipo"], ["PATCHCORD", "Cambio de patchcord"]];
+let ctMod = "", ctModEd = "", ctTrab = {}, ctDrop = "";
+const ctTrabTxt = (c) => (c.trab || []).map((x) => CT_TRAB[x] || x).join(", ");
+const ctFibra = (c) => c.tipo === "FIBRA SOLA" || c.tipo === "FIBRA+IPTV" || (c.tipo === "RECAMBIO" && c.equipos.some((e) => e.t === "MODEM"));
+function ctModoDe() {
+  if (ctEdit) return ctModEd;
+  const d = ctDatos, f = $("ctFechaIn").value || hoyIso(), sa = "SA-" + $("ctSa").value.replace(/\D/g, "");
+  if (!d) return "";
+  if ((d.faltan || []).some((x) => x.sa === sa)) return "ALTAS";
+  const t = d.tarea === "ACCESO" ? "ACCESO" : "ALTAS";
+  return d.tareaDesde && f >= d.tareaDesde && f <= d.tareaHasta ? (t === "ACCESO" ? "ALTAS" : "ACCESO") : t;
+}
+// Pone el formulario que corresponde. Si cambió, se borra lo elegido (la SA y el ID cliente quedan)
+function ctModoVer() {
+  const m = ctModoDe();
+  if (m !== ctMod) { ctMod = m; ctTipo = ""; ctEqs = []; ctTrab = {}; ctDrop = ""; }
+  const rep = m === "ACCESO", que = rep ? "reparación" : "instalación";
+  $("ctForm").hidden = !m; $("ctAltas").hidden = m !== "ALTAS"; $("ctAcceso").hidden = !rep;
+  $("ctTit").textContent = ctEdit ? "Corregir " + ctEdit : "Certificar " + que;
+  $("ctFechaLab").textContent = "Fecha de la " + que;
+  document.querySelectorAll("[data-cttipo]").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.cttipo === ctTipo)));
+  ctPintarRep(); ctPintarEqs();
+}
+function ctPintarRep() {
+  $("ctCasa").append($("ctCaja")); // los equipos van adentro de "Cambio de equipo"
+  $("ctRep").innerHTML = CT_REPS.map(([k, n]) => `<div class="rp-op${ctTrab[k] ? " on" : ""}"><button type="button" role="checkbox" aria-checked="${!!ctTrab[k]}" data-ctrep="${k}"><span class="rp-c" aria-hidden="true">✓</span>${n}</button>${!ctTrab[k] ? "" : k === "DROP"
+    ? `<div class="rp-in"><p class="hint">¿De cuánto?</p><div class="rp-ch">${["100", "200", "300"].map((d) => `<button type="button" data-ctdrop="${d}" aria-pressed="${ctDrop === d}">${d}</button>`).join("")}</div></div>` : k === "EQUIPO" ? `<div class="rp-in" id="ctSlot"></div>` : ""}</div>`).join("");
+  if ($("ctSlot")) $("ctSlot").append($("ctCaja"));
+}
+// Recambio (Altas) y Cambio de equipo (Acceso): el técnico elige qué equipo cambió
+const ctCambia = () => (ctMod === "ACCESO" ? !!ctTrab.EQUIPO : ctTipo === "RECAMBIO");
+$("ctRep").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-ctrep]"), d = e.target.closest("[data-ctdrop]");
+  if (!b && !d) return;
+  if (d) ctDrop = d.dataset.ctdrop;
+  else { const k = b.dataset.ctrep; ctTrab[k] = !ctTrab[k]; if (k === "DROP") ctDrop = ""; if (k === "EQUIPO") ctEqs = []; }
+  ctPintarRep(); ctPintarEqs();
+  const f = document.querySelector(d ? `[data-ctdrop="${ctDrop}"]` : `[data-ctrep="${b.dataset.ctrep}"]`);
+  if (f) f.focus({ preventScroll: true });
+});
+$("ctQue").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-ctque]");
+  if (!b) return;
+  const t = b.dataset.ctque;
+  if (ctEqs.some((x) => x.t === t)) ctEqs = ctEqs.filter((x) => x.t !== t); else ctEqs.push({ t, s: "", base: true });
+  ctPintarEqs();
+});
+$("ctFechaIn").addEventListener("change", ctModoVer);
+// Al volver a la app se vuelve a leer la tarea del legajo
+document.addEventListener("visibilitychange", () => { if (!document.hidden && me && !$("vCert").hidden) cargarCert(); });
 // Al cambiar el tipo se mantienen los seriados ya escritos de los equipos que siguen
 function ctSetTipo(tipo) {
   const viejos = ctEqs.filter((e) => e.s);
   ctTipo = tipo;
   document.querySelectorAll("[data-cttipo]").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.cttipo === tipo)));
   const base = ctBase(tipo).map((t) => { const i = viejos.findIndex((e) => e.t === t); return { t, s: i >= 0 ? viejos.splice(i, 1)[0].s : "", base: true }; });
-  ctEqs = base.concat(viejos.filter((e) => e.t !== "MODEM").map((e) => ({ t: e.t, s: e.s, base: false })));
+  ctEqs = base.concat(viejos.filter((e) => tipo === "RECAMBIO" || e.t !== "MODEM").map((e) => ({ t: e.t, s: e.s, base: tipo === "RECAMBIO" })));
   ctPintarEqs();
 }
 // El seriado del deco empieza con T4. Si el lector agrega "SN" adelante (SNT4…), se saca.
@@ -7416,7 +7497,10 @@ function ctPintarEqs() {
       <div class="ct-ser"><input class="input mono" data-ctser="${i}" value="${esc(e.s)}" maxlength="30" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="Escribilo o escanealo" aria-label="Seriado: ${esc(nom)}"${e.t === "DECO" ? ` aria-describedby="ctMsg${i}"` : ""}><button type="button" data-ctscan="${i}" aria-label="Escanear el seriado: ${esc(nom)}">${CT_ICO_SCAN}</button></div>${e.t === "DECO" ? `<p class="ct-sa-msg" id="ctMsg${i}" data-ctmsg="${i}" aria-live="polite" hidden></p>` : ""}</div>`;
   }).join("");
   ctEqs.forEach((e, i) => ctDecoPintar(i));
-  $("ctAdd").hidden = !ctTipo;
+  const cam = ctCambia();
+  $("ctQue").hidden = !cam;
+  document.querySelectorAll("[data-ctque]").forEach((b) => b.setAttribute("aria-pressed", String(ctEqs.some((e) => e.t === b.dataset.ctque))));
+  $("ctAdd").hidden = cam ? !ctEqs.length : ctMod === "ACCESO" || !ctTipo;
 }
 // El SA tiene 7 números o más: avisa mientras lo escriben (en rojo recién al salir del campo o al guardar)
 const CT_SA_MIN = 7;
@@ -7429,34 +7513,31 @@ function ctSaRevisar(fuerte) {
   box.classList.add("bad"); msg.classList.add("bad"); msg.hidden = false;
   msg.textContent = "⚠ Tiene " + n + " número" + (n === 1 ? "" : "s") + ". El SA tiene que tener " + CT_SA_MIN + " o más (ej. SA-4418392).";
 }
-$("ctSa").addEventListener("input", () => { $("ctSa").value = $("ctSa").value.replace(/\D/g, ""); ctSaRevisar(false); });
+$("ctSa").addEventListener("input", () => { $("ctSa").value = $("ctSa").value.replace(/\D/g, ""); ctSaRevisar(false); if (ctModoDe() !== ctMod) ctModoVer(); });
 $("ctSa").addEventListener("blur", () => { if ($("ctSa").value) $("ctSaBox").dataset.tocado = "1"; ctSaRevisar(false); });
 function ctNuevo(sa, fecha) {
-  ctEdit = ""; ctFecha = fecha || ""; ctEqs = []; ctTipo = "";
+  ctEdit = ""; ctModEd = ""; ctFecha = fecha || ""; ctEqs = []; ctTipo = ""; ctTrab = {}; ctDrop = "";
   $("ctSa").value = sa ? String(sa).replace(/^SA-/, "") : ""; $("ctCli").value = "";
   $("ctSa").disabled = false; delete $("ctSaBox").dataset.tocado; ctSaRevisar(false);
-  document.querySelectorAll("[data-cttipo]").forEach((b) => b.setAttribute("aria-checked", "false"));
-  ctPintarEqs();
-  $("ctTit").textContent = "Certificar instalación";
   $("ctSend").textContent = "Certificar";
   $("ctCancel").hidden = true;
   $("ctFechaIn").max = hoyIso(); $("ctFechaIn").min = hoyIso(-30);
   $("ctFechaIn").value = ctFecha || hoyIso();
   $("ctErr").hidden = true;
+  ctModoVer();
 }
 function ctCorregir(c) {
   ctNuevo();
-  ctEdit = c.sa;
+  ctEdit = c.sa; ctModEd = ctMod = c.tipo === CT_REP ? "ACCESO" : "ALTAS";
   $("ctSa").value = c.sa.replace(/^SA-/, ""); $("ctSa").disabled = true; ctSaRevisar(false);
   $("ctCli").value = c.cliente;
   if (c.fecha) $("ctFechaIn").value = c.fecha;
-  ctTipo = c.tipo;
-  document.querySelectorAll("[data-cttipo]").forEach((b) => b.setAttribute("aria-checked", String(b.dataset.cttipo === c.tipo)));
+  ctTipo = c.tipo === CT_REP ? "" : c.tipo; ctTrab = {}; ctDrop = "";
+  (c.trab || []).forEach((x) => { const m = x.match(/^DROP(\d+)$/); if (m) { ctTrab.DROP = true; ctDrop = m[1]; } else ctTrab[x] = true; });
   const base = ctBase(c.tipo).slice();
-  ctEqs = c.equipos.map((e) => { const i = base.indexOf(e.t); if (i >= 0) base.splice(i, 1); return { t: e.t, s: e.s, base: i >= 0, tocado: true }; });
+  ctEqs = c.equipos.map((e) => { const i = base.indexOf(e.t); if (i >= 0) base.splice(i, 1); return { t: e.t, s: e.s, base: i >= 0 || c.tipo === "RECAMBIO" || c.tipo === CT_REP, tocado: true }; });
   base.forEach((t) => ctEqs.push({ t, s: "", base: true }));
-  ctPintarEqs();
-  $("ctTit").textContent = "Corregir " + c.sa;
+  ctModoVer();
   $("ctSend").textContent = "Guardar la corrección";
   $("ctCancel").hidden = false;
   $("ctForm").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -7466,6 +7547,7 @@ async function cargarCert() {
     const d = await call("certMias", me.legajo, ctDia);
     ctDatos = d; ctDia = d.fecha;
     pintarCert();
+    ctModoVer();
   } catch (ex) { $("ctDia").innerHTML = `<p class="msg err">${esc(errText(ex))}</p>`; }
 }
 // La potencia de un pedido propio: el valor y, al tocarlo, el detalle
@@ -7487,18 +7569,21 @@ function pintarCert() {
   document.querySelector('[data-ctdia="1"]').disabled = d.fecha >= d.hoy;
   const L = d.lista, cuenta = (t) => L.filter((c) => c.tipo === t).length;
   const eq = (t) => L.reduce((s, c) => s + c.equipos.filter((e) => e.t === t).length, 0);
-  let h = `<div class="ct-big"><b>${L.length}</b><span>${L.length === 1 ? "instalación certificada" : "instalaciones certificadas"}</span></div>`;
+  const nr = L.filter((c) => c.tipo === CT_REP).length, ni = L.length - nr, uno = L.length === 1;
+  const soloRep = L.length ? !ni : d.tarea === "ACCESO";
+  let h = `<div class="ct-big"><b>${L.length}</b><span>${nr && ni ? "trabajos certificados" : soloRep ? (uno ? "reparación certificada" : "reparaciones certificadas") : uno ? "instalación certificada" : "instalaciones certificadas"}</span></div>`;
   if (d.gantt != null) h += `<p class="hint">Gantt: ${d.gantt} cerrado${d.gantt === 1 ? "" : "s"} ese día.</p>`;
+  else if (soloRep) h += "";
   else if (d.ganttLeido) h += `<p class="hint">Gantt no tiene pedidos cerrados tuyos ese día.</p>`;
   else h += `<p class="hint">El control contra Gantt se hace a la noche.</p>`;
   if (L.length) {
-    h += `<div class="ct-cnt"><div><b>${cuenta("FIBRA SOLA")}</b><span>Fibra sola</span></div><div><b>${cuenta("IPTV")}</b><span>IPTV</span></div><div><b>${cuenta("FIBRA+IPTV")}</b><span>Fibra + IPTV</span></div></div>
-      <div class="ct-cnt"><div><b>${eq("MODEM")}</b><span>Módems</span></div><div><b>${eq("DECO")}</b><span>Decos</span></div><div><b>${eq("REPE")}</b><span>Repetidores</span></div></div>`;
+    if (ni) h += `<div class="ct-cnt c4"><div><b>${cuenta("FIBRA SOLA")}</b><span>Fibra</span></div><div><b>${cuenta("IPTV")}</b><span>IPTV</span></div><div><b>${cuenta("FIBRA+IPTV")}</b><span>F + IPTV</span></div><div><b>${cuenta("RECAMBIO")}</b><span>Recambio</span></div></div>`;
+    if (L.some((c) => c.equipos.length)) h += `<div class="ct-cnt"><div><b>${eq("MODEM")}</b><span>Módems</span></div><div><b>${eq("DECO")}</b><span>Decos</span></div><div><b>${eq("REPE")}</b><span>Repetidores</span></div></div>`;
     h += `<div class="list">${L.map((c, i) => {
-      const cls = c.tipo === "IPTV" ? " iptv" : c.tipo === "FIBRA+IPTV" ? " amb" : "";
-      const eqs = c.equipos.map((e) => CT_EQ[e.t] + " " + e.s).join(" · ");
-      return `<div class="ct-ped"><b>${esc(c.sa)}</b><span class="ct-tp${cls}">${esc(c.tipo === "FIBRA+IPTV" ? "F + IPTV" : c.tipo === "FIBRA SOLA" ? "FIBRA" : c.tipo)}</span>
-        <small>Cliente ${esc(c.cliente)} · ${esc(eqs)}</small>${c.tipo !== "IPTV" && c.pot !== undefined ? ctPotMia(c) : ""}
+      const cls = c.tipo === "IPTV" ? " iptv" : c.tipo === "FIBRA SOLA" ? "" : " amb";
+      const eqs = [ctTrabTxt(c)].concat(c.equipos.map((e) => CT_EQ[e.t] + " " + e.s)).filter(Boolean).join(" · ");
+      return `<div class="ct-ped"><b>${esc(c.sa)}</b><span class="ct-tp${cls}">${esc(c.tipo === "FIBRA+IPTV" ? "F + IPTV" : c.tipo === "FIBRA SOLA" ? "FIBRA" : c.tipo === CT_REP ? "REPARACIÓN" : c.tipo)}</span>
+        <small>Cliente ${esc(c.cliente)} · ${esc(eqs)}</small>${ctFibra(c) && c.pot !== undefined ? ctPotMia(c) : ""}
         <div class="ct-acc">${c.gantt ? `<span class="ct-gok">✓ Coincide con Gantt</span>` : ""}<button type="button" data-ctcorr="${i}">Corregir</button><button type="button" class="del" data-ctdel="${i}">Borrar</button></div></div>`;
     }).join("")}</div>`;
   }
@@ -7557,13 +7642,17 @@ $("ctForm").addEventListener("submit", async (e) => {
   e.preventDefault();
   $("ctErr").hidden = true; $("ctOk").hidden = true;
   const sa = $("ctSa").value.replace(/\D/g, ""), cli = $("ctCli").value.replace(/\D/g, "");
-  const faltaEq = ctEqs.find((x) => x.base && !x.s.trim());
+  const faltaEq = ctEqs.find((x) => x.base && !x.s.trim()), rep = ctMod === "ACCESO";
+  const trab = rep ? CT_REPS.filter(([k]) => ctTrab[k]).map(([k]) => (k === "DROP" ? "DROP" + ctDrop : k)) : [];
   let err = "";
   if (!sa) err = "Escribí la Cita SA.";
   else if (!ctEdit && sa.length < CT_SA_MIN) { ctSaRevisar(true); err = "La Cita SA tiene " + sa.length + " números. Tiene que tener " + CT_SA_MIN + " o más (ej.: SA-4418392)."; }
   else if (!cli) err = "Escribí el ID cliente.";
-  else if (!ctTipo) err = "Elegí el tipo de instalación.";
-  else if (!$("ctFechaIn").value) err = "Elegí la fecha de la instalación.";
+  else if (rep && !trab.length) err = "Marcá qué reparaste.";
+  else if (rep && ctTrab.DROP && !ctDrop) err = "Elegí el drop: 100, 200 o 300.";
+  else if (!rep && !ctTipo) err = "Elegí el tipo de trabajo.";
+  else if (ctCambia() && !ctEqs.length) err = "Elegí qué equipo cambiaste: módem, deco o repetidor.";
+  else if (!$("ctFechaIn").value) err = "Elegí la fecha.";
   else if ($("ctFechaIn").value > hoyIso()) err = "La fecha no puede ser posterior a hoy.";
   else if (faltaEq) err = "Falta el seriado del " + CT_EQ[faltaEq.t].toLowerCase() + ".";
   else {
@@ -7575,13 +7664,17 @@ $("ctForm").addEventListener("submit", async (e) => {
   const b = $("ctSend"), txt = b.textContent;
   b.disabled = true; b.textContent = "Guardando…";
   try {
-    const r = await call("guardarCert", me.legajo, { sa, cliente: cli, tipo: ctTipo, fecha: $("ctFechaIn").value || "", equipos: ctEqs.filter((x) => x.s.trim()).map((x) => ({ t: x.t, s: x.s })) });
+    const r = await call("guardarCert", me.legajo, { sa, cliente: cli, tipo: rep ? CT_REP : ctTipo, trab, fecha: $("ctFechaIn").value || "", equipos: ctEqs.filter((x) => x.s.trim()).map((x) => ({ t: x.t, s: x.s })) });
     ctDia = r.fecha;
     ctNuevo();
     $("ctOk").textContent = r.nuevo ? "Listo: " + r.sa + " quedó certificada." : "Listo: se guardó la corrección de " + r.sa + ".";
     $("ctOk").hidden = false;
     await cargarCert();
-  } catch (ex) { $("ctErr").textContent = errText(ex); $("ctErr").hidden = false; b.textContent = txt; }
+  } catch (ex) {
+    let m = errText(ex);
+    if (/En tu legajo figurás/.test(m)) { await cargarCert(); m = "Cambió la tarea de tu legajo y el formulario ya se actualizó. Completá lo que falta y tocá de nuevo."; }
+    $("ctErr").textContent = m; $("ctErr").hidden = false; b.textContent = txt;
+  }
   finally { b.disabled = false; }
 });
 // Escáner con la cámara (BarcodeDetector: Chrome de Android). Si el celular no puede, se escribe a mano.
@@ -7635,7 +7728,7 @@ $("ctUsar").addEventListener("click", () => {
 });
 // Potencia de la fibra: la lee el lector de la PC en el PDR y acá se ve el resultado
 let ctPotD = null, ctPotCod = "", ctPotVence = 0;
-const CT_TIPO = { "FIBRA SOLA": "Fibra sola", "FIBRA+IPTV": "Fibra + IPTV", IPTV: "IPTV" };
+const CT_TIPO = { "FIBRA SOLA": "Fibra sola", "FIBRA+IPTV": "Fibra + IPTV", IPTV: "IPTV", RECAMBIO: "Recambio de equipo", REPARACION: "Reparación" };
 const potTxt = (v) => v.toFixed(2).replace(".", ",").replace("-", "−");
 const potCls = (v) => (v < -24 ? "pb" : v > -16 ? "pa" : "ok");
 const potDM = (s) => ddmm(String(s || "").slice(0, 10)).slice(0, 5);
@@ -7713,7 +7806,7 @@ function pintarCertAdmin(d) {
   $("ctMesTit").textContent = preTitMes(d.mes);
   document.querySelector('[data-ctmes="1"]').disabled = d.mes >= d.hoy.slice(0, 7);
   const T = d.total, corto = (n) => preCorto(n);
-  let h = ctPotHtml(d) + `<div class="pre-kpis" style="grid-template-columns:1fr 1fr">${preKpi("Certificadas", preNum(T.cert))}${preKpi("Cerradas en Gantt", preNum(T.gantt))}${preKpi("Falta certificar", String(T.faltan), T.faltan ? "mal" : "ok")}${preKpi("Equipos usados", preNum(T.modem + T.deco + T.repe), "", "", `<span class="cmp">${T.modem} módems · ${T.deco} decos · ${T.repe} repes</span>`)}</div>`;
+  let h = ctPotHtml(d) + `<div class="pre-kpis" style="grid-template-columns:1fr 1fr">${preKpi("Instalaciones certificadas", preNum(T.cert), "", "", T.rep ? `<span class="cmp">y ${preNum(T.rep)} reparaci${T.rep === 1 ? "ón" : "ones"}</span>` : "")}${preKpi("Cerradas en Gantt", preNum(T.gantt))}${preKpi("Falta certificar", String(T.faltan), T.faltan ? "mal" : "ok")}${preKpi("Equipos usados", preNum(T.modem + T.deco + T.repe), "", "", `<span class="cmp">${T.modem} módems · ${T.deco} decos · ${T.repe} repes</span>`)}</div>`;
   if (!d.desde) h += `<p class="hint">El control contra Gantt arranca cuando la tarea de cerrados mande los SA. Desde ese día se le avisa a cada técnico lo que le falta.</p>`;
   const conFalta = d.tecnicos.filter((t) => t.faltan.length);
   if (conFalta.length) h += `<div class="ct-falta"><b>${conFalta.length === 1 ? "1 técnico tiene" : conFalta.length + " técnicos tienen"} pedidos sin certificar</b><span class="hint">${esc(preY(conFalta.map((t) => corto(t.nombre) + " (" + t.faltan.length + ")")))}. Ya les llegó el aviso.</span></div>`;
@@ -7724,8 +7817,8 @@ function pintarCertAdmin(d) {
   const tot = (t) => t.equipos.MODEM + t.equipos.DECO + t.equipos.REPE;
   h += `<div class="pst-box"><h3>Consumo de equipos<small>en el mes</small></h3><table class="ct-tbl"><thead><tr><th>Técnico</th><th>Módems</th><th>Decos</th><th>Repes</th></tr></thead><tbody>${d.tecnicos.slice().sort((a, b) => tot(b) - tot(a)).map((t) =>
     `<tr><td>${esc(corto(t.nombre))}</td><td>${t.equipos.MODEM}</td><td>${t.equipos.DECO}</td><td>${t.equipos.REPE}</td></tr>`).join("")}</tbody></table></div>`;
-  h += `<div class="pst-box"><h3>Tipos de instalación</h3><table class="ct-tbl"><thead><tr><th>Técnico</th><th>Fibra</th><th>IPTV</th><th>F + IPTV</th></tr></thead><tbody>${d.tecnicos.map((t) =>
-    `<tr><td>${esc(corto(t.nombre))}</td><td>${t.tipos["FIBRA SOLA"]}</td><td>${t.tipos.IPTV}</td><td>${t.tipos["FIBRA+IPTV"]}</td></tr>`).join("")}</tbody></table></div>`;
+  h += `<div class="pst-box"><h3>Tipos de trabajo</h3><table class="ct-tbl"><thead><tr><th>Técnico</th><th>Fibra</th><th>IPTV</th><th>F + IPTV</th><th>Recam.</th><th>Repar.</th></tr></thead><tbody>${d.tecnicos.map((t) =>
+    `<tr><td>${esc(corto(t.nombre))}</td><td>${t.tipos["FIBRA SOLA"]}</td><td>${t.tipos.IPTV}</td><td>${t.tipos["FIBRA+IPTV"]}</td><td>${t.tipos.RECAMBIO || 0}</td><td>${t.rep || 0}</td></tr>`).join("")}</tbody></table></div>`;
   if (conFalta.length) h += `<details class="pst-box"><summary style="cursor:pointer;font-weight:700">Ver qué SA faltan</summary>${conFalta.map((t) => `<p class="hint" style="margin-top:8px"><b>${esc(corto(t.nombre))}:</b> ${t.faltan.map((x) => esc(x.sa) + " (" + esc(ddmm(x.fecha).slice(0, 5)) + ")").join(", ")}</p>`).join("")}</details>`;
   if (d.ultima) h += `<p class="hint">Última lectura de Gantt: ${esc(ddmm(d.ultima.slice(0, 10)).slice(0, 5))} ${esc(d.ultima.slice(11))}.</p>`;
   $("ctAdm").innerHTML = h;
@@ -7748,14 +7841,14 @@ async function cargarCertTec(leg, sigue) {
 const ctRev = (c) => !!c.pot && c.pot.estado === "A revisar" && c.pot.control !== "BUENO";
 const ctSd = (c) => !!c.pot && c.pot.valor == null && c.pot.control !== "BUENO";
 function ctPedAdm(c) {
-  const fibra = c.tipo !== "IPTV", p = c.pot, ab = ctAb === c.sa, mn = hoyIso(-30);
+  const fibra = ctFibra(c), p = c.pot, ab = ctAb === c.sa, mn = hoyIso(-30);
   let h = `<div class="ct-or"><button type="button" class="ct-orb" data-ctab="${esc(c.sa)}" aria-expanded="${ab}"><span><b>${esc(c.sa)}</b><small>${esc(CT_TIPO[c.tipo] || c.tipo)}, ${esc(potDM(c.fecha))}</small></span><span class="ct-orr">${fibra ? potChip(p) : ""}<span class="ct-fl2" aria-hidden="true"></span></span></button>`;
   if (!ab) return h + `</div>`;
   h += `<div class="ct-ord">`;
   if (p && p.valor != null) h += potBarra(p.valor) + potDice(p.valor);
   else if (p && p.nota) h += `<p class="hint">${esc(p.nota)}.</p>`;
   else if (fibra && !p) h += `<p class="hint">La potencia todavía no se leyó.</p>`;
-  h += `<dl><dt>ID cliente</dt><dd>${esc(c.cliente)}</dd>${c.equipos.map((e) => `<dt>${esc(CT_EQ[e.t])}</dt><dd>${esc(e.s)}</dd>`).join("")}${p && p.leido ? `<dt>Potencia leída</dt><dd>${esc(potDM(p.leido))} ${esc(p.leido.slice(11, 16))}</dd>` : ""}${p && p.valor != null && p.valor < -24 && !p.control ? `<dt>Supervisión</dt><dd>Para controlar</dd>` : ""}</dl>`;
+  h += `<dl><dt>ID cliente</dt><dd>${esc(c.cliente)}</dd>${ctTrabTxt(c) ? `<dt>Qué reparó</dt><dd>${esc(ctTrabTxt(c))}</dd>` : ""}${c.equipos.map((e) => `<dt>${esc(CT_EQ[e.t])}</dt><dd>${esc(e.s)}</dd>`).join("")}${p && p.leido ? `<dt>Potencia leída</dt><dd>${esc(potDM(p.leido))} ${esc(p.leido.slice(11, 16))}</dd>` : ""}${p && p.valor != null && p.valor < -24 && !p.control ? `<dt>Supervisión</dt><dd>Para controlar</dd>` : ""}</dl>`;
   h += `<label class="ct-fel">Fecha<input class="input ct-fec" type="date" value="${esc(c.fecha)}" min="${mn}" max="${hoyIso()}" data-ctfec="${esc(c.sa)}"${c.fecha < mn ? " disabled" : ""}></label>`;
   if (p) h += potNota(p, true, c.sa);
   if (p && !p.control) h += `<div class="ct-pbt"><button type="button" class="btn small" data-potac="RELEER" data-sa="${esc(c.sa)}">Volver a leer</button>${p.estado === "OK" ? "" : `<button type="button" class="btn small secondary" data-potac="BUENO" data-sa="${esc(c.sa)}">Está bien, no controlar más</button>`}</div>`;
@@ -7827,7 +7920,7 @@ $("ctExport").addEventListener("click", async () => {
   try {
     const r = await call("exportarCert", me.legajo, ctMes);
     $("ctXlsx").href = r.xlsx; $("ctSheet").href = r.hoja;
-    preAviso("ctExportMsg", `Excel listo: ${r.filas} ${r.filas === 1 ? "instalación" : "instalaciones"}.`, "ok");
+    preAviso("ctExportMsg", `Excel listo: ${r.filas} ${r.filas === 1 ? "certificación" : "certificaciones"}.`, "ok");
     $("ctExportLinks").hidden = false;
   } catch (ex) { preAviso("ctExportMsg", errText(ex), "err"); }
   finally { b.disabled = false; b.textContent = "Exportar el mes a Excel con seriados"; }

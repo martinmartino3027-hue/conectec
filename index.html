@@ -500,26 +500,10 @@ button.aus-fila { cursor: pointer; }
 .pre-dm .tr i { display: block; height: 100%; background: var(--accent); border-radius: 0 4px 4px 0; }
 .pre-dm .tr i.w { background: var(--return); }
 /* Potencia de la fibra */
-.ct-pot { display: grid; gap: 12px; align-items: start; }
-.ct-pot > .pst-box { display: grid; gap: 12px; min-width: 0; }
-.ct-pot p, .ct-pot h3, .sup-pot p, .ct-ord p { margin: 0; }
-#ctDetP .ct-det { margin: 0; padding: 0; border: 0; }
-.ct-pot h4 { margin: 0; font-size: .92rem; }
-.ct-phero { display: flex; align-items: center; gap: 12px; }
-.ct-phero > b { font-size: 3.1rem; line-height: 1; font-weight: 800; letter-spacing: -.04em; }
-.ct-phero small { display: block; color: var(--muted); font-weight: 500; }
-.ct-pbs { display: flex; gap: 2px; height: 12px; }
-.ct-pbs i { border-radius: 3px; min-width: 4px; }
+.sup-pot p, .ct-ord p { margin: 0; }
 i.po { background: #35b987; } i.pb { background: #ffc46b; } i.pa { background: #ff8f86; }
-.ct-ply, .ct-ppi { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 14px; font-size: .88rem; }
-.ct-ply i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; }
-.ct-ppi { color: var(--muted); border-top: 1px solid var(--line); padding-top: 10px; } .ct-ppi b { color: var(--ink); }
-.ct-phi { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 2px; align-items: end; height: 104px; border-bottom: 1px solid #3a5278; }
-.ct-phi div { text-align: center; } .ct-phi i { display: block; border-radius: 4px 4px 0 0; } .ct-phi em { font-style: normal; font-size: .78rem; }
 .ct-phx, .ct-pej { position: relative; height: 18px; font-size: .78rem; color: var(--muted); }
 .ct-phx span, .ct-pej span { position: absolute; transform: translateX(-50%); }
-.ct-pot .ct-tbl th, .ct-pot .ct-tbl td { padding-inline: 4px; } .ct-pot td.x { color: #ffc46b; }
-#ctDetP, #ctDetG { scroll-margin-top: 76px; }
 .ct-or { border-top: 1px solid var(--line); padding: 10px 0; display: grid; gap: 10px; }
 .ct-orb { display: flex; justify-content: space-between; align-items: center; gap: 10px; width: 100%; min-height: 44px; background: none; border: 0; padding: 0; font: inherit; color: inherit; text-align: left; cursor: pointer; }
 .ct-orb small { display: block; color: var(--muted); font-size: .8rem; }
@@ -541,8 +525,28 @@ i.po { background: #35b987; } i.pb { background: #ffc46b; } i.pa { background: #
 .ct-potl { grid-column: 1 / -1; display: grid; gap: 10px; }
 .sup-pot { display: grid; gap: 10px; }
 .sup-tiles button.ancha { grid-column: 1 / -1; }
-@media (min-width: 1024px) { body.pc-on .ct-pot { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } body.pc-on #ctPotD { grid-column: 1 / -1; } body.pc-on #supPotL { grid-template-columns: 1fr 1fr; align-items: start; } }
-@media (min-width: 1400px) { body.pc-on .ct-pot { grid-template-columns: minmax(0, .9fr) minmax(0, 1fr) minmax(0, 1.05fr); } body.pc-on #ctPotD { grid-column: auto; position: sticky; top: 70px; max-height: calc(100vh - 90px); overflow-y: auto; } }
+@media (min-width: 1024px) { body.pc-on #supPotL { grid-template-columns: 1fr 1fr; align-items: start; } }
+.ca-top { display: grid; gap: 10px; } .ca-top .btn { margin: 0; }
+.ca-k { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ca-k button { border: 1px solid transparent; border-radius: 14px; background: #0b1b33; color: inherit; font: inherit; text-align: left; padding: 11px 13px; cursor: pointer; } .ca-k button[aria-pressed="true"] { border-color: var(--accent); }
+.ca-k span { display: block; font-size: .88rem; } .ca-k b { display: block; font-size: 1.8rem; line-height: 1.2; } .ca-k small { display: block; color: var(--muted); font-size: .82rem; line-height: 1.3; } .ca-k .am, .ca-t .am { color: #ffc46b; }
+.ca-dos[hidden], .ca-est[hidden] { display: none; } .ca-dos, .ca-est { display: grid; gap: 12px; align-items: start; } #ctAdm .pst-box { min-width: 0; padding: 14px; } #ctAdm .pst-box h3 { font-size: 1rem; }
+.ca-t { display: none; width: 100%; border-collapse: collapse; margin-top: 8px; font-variant-numeric: tabular-nums; } .ca-t th { color: var(--muted); font-weight: 500; font-size: .82rem; line-height: 1.2; text-align: right; vertical-align: bottom; padding: 6px 6px 8px; }
+.ca-t td { border-top: 1px solid var(--line); text-align: right; font-weight: 600; padding: 0 6px; } .ca-t th:first-child, .ca-t td:first-child { text-align: left; } .ca-t td.z { color: #6f87a8; }
+.ca-t tbody tr { cursor: pointer; } .ca-t tbody tr:hover td { background: #0f2546; } .ca-t tr.sel td { background: #173d63; } .ca-t button { border: 0; background: none; padding: 0; min-height: 44px; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+.ca-c button { display: flex; justify-content: space-between; align-items: center; gap: 10px; width: 100%; min-height: 60px; padding: 8px 0; border: 0; border-top: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; } .ca-c button:first-child { border-top: 0; }
+.ca-c b { display: block; font-weight: 600; } .ca-c small { display: block; color: var(--muted); font-size: .84rem; } .ca-c button > span:last-child { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+.ca-dos:not(.ver) .ca-det, .ca-dos.ver .ca-lis { display: none; } .ca-det { scroll-margin-top: 76px; } .ca-det h2 { margin: 0; font-size: 1.25rem; } .ca-det .hint { margin: 2px 0 0; } #ctAdm .ca-det h3 { margin: 16px 0 6px; } .ca-or { margin-top: 8px; }
+.ca-pd { list-style: none; margin: 0; padding: 0; font-variant-numeric: tabular-nums; } .ca-pd li { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 9px 0; border-top: 1px solid var(--line); } .ca-pd b { font-weight: 600; } .ca-pd small { display: block; color: var(--muted); font-size: .84rem; overflow-wrap: anywhere; } .ca-pd li > span:last-child { color: var(--muted); }
+#ctAdm .ca-est > .pst-box { scroll-margin-top: 76px; } .ca-est p { margin: 0 0 8px; } .ca-gr b { font-size: 1.8rem; line-height: 1.2; } .ca-mig { font-size: 1.05rem; }
+.ca-fs { margin: 8px 0; } .ca-fs button { display: grid; grid-template-columns: 1fr auto 12px; gap: 5px 10px; align-items: center; width: 100%; min-height: 50px; padding: 8px 0; border: 0; border-top: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; font-variant-numeric: tabular-nums; } .ca-fs button:disabled { color: #6f87a8; cursor: default; }
+.ca-fs i { font-style: normal; color: var(--accent); } .ca-fs u { grid-column: 1 / -1; height: 7px; border-radius: 4px; background: #14294a; text-decoration: none; } .ca-fs s { display: block; height: 7px; border-radius: 4px; background: var(--accent); } .ca-fs .po { background: #35b98a; } .ca-fs .pb { background: #ffc46b; } .ca-fs .pa { background: #ff8f86; } .ca-fs .n { background: #6f87a8; }
+@media (min-width: 1024px) {
+  body.pc-on .ca-top { grid-template-columns: 1fr auto; align-items: center; } body.pc-on .ca-top .vac-nav { justify-content: flex-start; gap: 14px; } body.pc-on .ca-k { grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  body.pc-on .ca-dos { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); } body.pc-on .ca-dos .ca-det, body.pc-on .ca-dos .ca-lis { display: block; } body.pc-on .ca-vol { display: none; }
+  body.pc-on .ca-det { position: sticky; top: 70px; max-height: calc(100vh - 90px); overflow-y: auto; } body.pc-on .ca-est { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } body.pc-on #ca_po { grid-column: 1 / -1; }
+}
+@media (min-width: 1200px) { body.pc-on .ca-t { display: table; } body.pc-on .ca-c { display: none; } }
 .ct-pes { position: relative; height: 8px; border-radius: 5px; background: var(--line); }
 .ct-pes i { position: absolute; top: 0; bottom: 0; left: 30%; width: 40%; background: #2f9e63; border-radius: 3px; }
 .ct-pes u { position: absolute; top: -4px; width: 4px; height: 16px; margin-left: -2px; border-radius: 2px; background: var(--ink); }
@@ -2439,14 +2443,14 @@ body.fb .filters .input { width: 100%; min-width: 0; padding-inline: 10px; }
   <div class="aus-visor" id="ausVisor" hidden role="dialog" aria-modal="true" aria-label="Foto del frente"><img id="ausVisorImg" alt="Foto del frente"><button type="button" class="btn-x" id="ausVisorX" aria-label="Cerrar">✕</button></div>
 
   <section id="vCertAdmin" class="panel" hidden>
-    <div class="vac-nav"><button type="button" data-ctmes="-1" aria-label="Mes anterior">‹</button><b id="ctMesTit">…</b><button type="button" data-ctmes="1" aria-label="Mes siguiente">›</button></div>
-    <div id="ctAdm"><p class="hint">Cargando…</p></div>
-    <div class="filters" style="grid-template-columns:1fr"><button class="btn small" type="button" id="ctExport">Exportar el mes a Excel con seriados</button></div>
+    <div class="ca-top"><div class="vac-nav"><button type="button" data-ctmes="-1" aria-label="Mes anterior">‹</button><b id="ctMesTit">…</b><button type="button" data-ctmes="1" aria-label="Mes siguiente">›</button></div>
+      <button class="btn small" type="button" id="ctExport">Exportar el mes a Excel</button></div>
     <div id="ctExportMsg" class="msg" hidden></div>
     <div id="ctExportLinks" class="links" hidden>
       <a class="btn" id="ctXlsx" href="#" target="_blank" rel="noopener">Descargar Excel</a>
       <a class="btn secondary" id="ctSheet" href="#" target="_blank" rel="noopener">Abrir en Google Sheets</a>
     </div>
+    <div id="ctAdm"><p class="hint">Cargando…</p></div>
   </section>
 
   <div class="ct-scan" id="ctScan" hidden role="dialog" aria-modal="true" aria-label="Escanear seriado">
@@ -3977,7 +3981,7 @@ function openApp(a) {
   if (a === "feriados") goTab(puede("ferAdmin") ? "vFerAdmin" : "vFer");
   if (a === "presentismo") { preMes = ""; preSel = ""; show(me.pizarra ? "vPreAdmin" : "vPre"); cargarPre(); }
   pcContar(a);
-  if (a === "certificacion") { if (me.pizarra) { ctMes = ""; ctTec = ""; show("vCertAdmin"); cargarCertAdmin(); } else { ctDia = ""; ctNuevo(); $("ctOk").hidden = true; show("vCert"); cargarCert(); } }
+  if (a === "certificacion") { if (me.pizarra) { ctMes = ""; ctTec = caF = caBus = ""; caTab = "tec"; ctTecL = null; show("vCertAdmin"); cargarCertAdmin(); } else { ctDia = ""; ctNuevo(); $("ctOk").hidden = true; show("vCert"); cargarCert(); } }
   if (a === "ausente") { ausAbierto = ""; if (ausEsAdmin()) { ausAdmDia = ""; show("vAusAdmin"); cargarAusAdmin(); } else { ausNuevo(); $("ausLista").innerHTML = ""; show("vAus"); cargarAus(); } }
   pintarSide();
   window.scrollTo(0, 0);
@@ -6410,7 +6414,7 @@ show("vLogin");
 })();
 
 // ---------- App instalable (solo en la versión de GitHub): instalar y avisar versiones nuevas ----------
-const VERSION = "20261231-6eecd44f"; // lo completa armar-app.ps1 al publicar
+const VERSION = "20261231-c0bfa744"; // lo completa armar-app.ps1 al publicar
 const aviso = { el: $("appAviso"), txt: $("appAvisoTxt"), btn: $("appAvisoBtn"), accion: null, tipo: "" };
 function mostrarAviso(tipo, texto, boton, accion) {
   if (aviso.tipo === "version" && !aviso.el.hidden && tipo !== "version") return; // la versión nueva tiene prioridad
@@ -7792,30 +7796,6 @@ function ctPotVinc() {
   if (ctPotCod && Date.now() < ctPotVence) return `<p class="hint">Escribí este código en la ventana de Leer potencias, en la PC. Sirve una sola vez y vence en 10 minutos.</p><div class="wa-cod">${esc(ctPotCod)}</div>`;
   return `<button class="btn small secondary" type="button" data-ctpotv>${ctPotD.vinculado ? "Vincular otra PC" : "Vincular la PC"}</button>`;
 }
-// Estadísticas (solo administradores): resumen, cómo se reparten y por técnico
-function ctPotEst(p) {
-  const n = p.ok + p.baja + p.alta, mx = Math.max(1, ...p.hist), seg = (c, v) => (v ? `<i class="${c}" style="flex:${v}"></i>` : "");
-  let h = `<div class="pst-box" id="ctPotS"><h3>Potencia de la fibra<small>fibra sola y fibra + IPTV</small></h3>`;
-  if (n) h += `<div class="ct-phero"><b>${Math.round(p.ok / n * 100)}%</b><span><strong>dentro de rango</strong><small>${p.ok} de ${n} leída${n === 1 ? "" : "s"}</small></span></div>
-    <div class="ct-pbs" aria-hidden="true">${seg("pb", p.baja)}${seg("po", p.ok)}${seg("pa", p.alta)}</div>
-    <div class="ct-ply"><span><i class="pb"></i>Baja <b>${p.baja}</b></span><span><i class="po"></i>OK <b>${p.ok}</b></span><span><i class="pa"></i>Alta <b>${p.alta}</b></span></div>
-    <h4>Cuántas hay en cada potencia</h4><div><div class="ct-phi">${p.hist.map((v, i) => `<div><em>${v || ""}</em><i class="${i < 2 ? "pb" : i > 5 ? "pa" : "po"}" style="height:${v ? Math.max(3, Math.round(v / mx * 80)) : 0}px"></i></div>`).join("")}</div><div class="ct-phx" aria-hidden="true"><span style="left:25%">−24</span><span style="left:50%">−20</span><span style="left:75%">−16</span></div></div>
-    <p class="hint">En dBm. Verde: entre −24 y −16.</p>`;
-  h += `<div class="ct-ppi"><span>Sin datos <b>${p.sd}</b></span><span>Sin leer <b>${p.sin}</b></span>${p.bien ? `<span>Dadas por buenas <b>${p.bien}</b></span>` : ""}${p.ultima ? `<span>Leído <b>${esc(potDM(p.ultima))} ${esc(p.ultima.slice(11, 16))}</b></span>` : ""}</div>`;
-  if (p.sin && p.vinculado) h += `<p>Hay <b>${p.sin}</b> sin leer. En la PC, abrí <b>Leer potencias</b> desde el escritorio.</p>`;
-  if (!p.vinculado) h += `<p class="hint">Las lee en el PDR un programa de la PC. ${me.super ? "Vinculalo una sola vez." : "Todavía no está vinculado."}</p>`;
-  if (me.super) h += `<div id="ctPotV">${ctPotVinc()}</div>`;
-  return h + `</div>`;
-}
-function ctPotTab(p) {
-  return `<div class="pst-box" id="ctPotT"><h3>Por técnico</h3><table class="ct-tbl"><thead><tr><th>Técnico</th><th>A revisar</th><th>Leídas</th><th>Sin datos</th></tr></thead><tbody>${p.tecnicos.map((t) =>
-    `<tr class="ct-click${ctTec === t.legajo ? " sel" : ""}" data-cttec="${esc(t.legajo)}" data-ctsl="P" tabindex="0"><td>${esc(preCorto(t.nombre))} <span class="ct-ver">›</span></td><td class="${t.rev ? "x" : ""}">${t.rev || "—"}</td><td>${t.leidas || "—"}</td><td>${t.sd || "—"}</td></tr>`).join("")}</tbody></table></div>`;
-}
-function ctPotHtml(d) {
-  const p = ctPotD = d.potencia;
-  if (!p || !p.hist || !p.tecnicos.length) return "";
-  return `<div class="ct-pot" id="ctPot">${ctPotEst(p)}${ctPotTab(p)}<div class="pst-box" id="ctPotD"><div id="ctDetP"><p class="hint">Tocá un técnico para ver sus pedidos con la potencia.</p></div></div></div>`;
-}
 $("ctAdm").addEventListener("click", async (e) => {
   const v = e.target.closest("[data-ctpotv]");
   if (!v) return;
@@ -7826,52 +7806,142 @@ $("ctAdm").addEventListener("click", async (e) => {
     if ($("ctPotV")) $("ctPotV").innerHTML = ctPotVinc();
   } catch (ex) { alert(errText(ex)); v.disabled = false; }
 });
-// Admin: control contra Gantt y consumo de equipos
+// Administradores: una sola lista de técnicos con el detalle al lado, y las estadísticas en otra pestaña
+let ctDatosAdm = null, caF = "", caTab = "tec", caBus = "", caY = 0, caE = {}, caL = {}, caN = 0;
+const caPC = () => document.body.classList.contains("pc-on") && window.innerWidth >= 1024;
+const caPlu = (n, a, b) => `${preNum(n)} ${n === 1 ? a : b}`;
 async function cargarCertAdmin() {
+  const n = ++caN;
   $("ctExportLinks").hidden = true; $("ctExportMsg").hidden = true;
   try {
     const d = await call("certAdmin", me.legajo, ctMes);
-    ctMes = d.mes;
+    if (n !== caN) return;
+    ctMes = d.mes; caE = { eq: {}, ti: {}, po: {} }; caL = {};
     pintarCertAdmin(d);
-  } catch (ex) { $("ctAdm").innerHTML = `<p class="msg err">${esc(errText(ex))}</p>`; }
+  } catch (ex) { if (n === caN) $("ctAdm").innerHTML = `<p class="msg err">${esc(errText(ex))}</p>`; }
 }
-let ctDatosAdm = null;
+// Cada técnico con lo de Gantt y lo de potencia junto
+function caDatos(d) {
+  const P = {}, t0 = { rev: 0, sd: 0, sin: 0, bien: 0, leidas: 0, hist: [] };
+  ctDatosAdm = d; ctPotD = d.potencia || null;
+  ((ctPotD && ctPotD.tecnicos) || []).forEach((t) => { P[t.legajo] = t; });
+  d.lista = d.tecnicos.map((t) => ({ l: t.legajo, n: gerNom(t.nombre || t.legajo), t, p: Object.assign({}, t0, P[t.legajo]) }))
+    .sort((a, b) => b.t.faltan.length + b.p.rev - a.t.faltan.length - a.p.rev || b.p.sd - a.p.sd || a.n.localeCompare(b.n));
+}
+const caVal = { f: (x) => x.t.faltan.length, r: (x) => x.p.rev, s: (x) => x.p.sd };
+const caHizo = (t) => t.cert + (t.rep || 0), caRep = (n) => (n ? `, ${n === 1 ? "una es reparación" : preNum(n) + " son reparaciones"}` : ""); // las reparaciones también son cerradas y certificadas
+const caVen = () => ctDatosAdm.lista.filter((x) => (!caF || caVal[caF](x)) && (!caBus || x.n.toLowerCase().includes(caBus.toLowerCase()) || x.l.includes(caBus)));
 function pintarCertAdmin(d) {
-  ctDatosAdm = d;
+  caDatos(d);
   $("ctMesTit").textContent = preTitMes(d.mes);
   document.querySelector('[data-ctmes="1"]').disabled = d.mes >= d.hoy.slice(0, 7);
-  const T = d.total, corto = (n) => preCorto(n);
-  let h = ctPotHtml(d) + `<div class="pre-kpis" style="grid-template-columns:1fr 1fr">${preKpi("Instalaciones certificadas", preNum(T.cert), "", "", T.rep ? `<span class="cmp">y ${preNum(T.rep)} reparaci${T.rep === 1 ? "ón" : "ones"}</span>` : "")}${preKpi("Cerradas en Gantt", preNum(T.gantt))}${preKpi("Falta certificar", String(T.faltan), T.faltan ? "mal" : "ok")}${preKpi("Equipos usados", preNum(T.modem + T.deco + T.repe), "", "", `<span class="cmp">${T.modem} módems · ${T.deco} decos · ${T.repe} repes</span>`)}</div>`;
-  if (!d.desde) h += `<p class="hint">El control contra Gantt arranca cuando la tarea de cerrados mande los SA. Desde ese día se le avisa a cada técnico lo que le falta.</p>`;
-  const conFalta = d.tecnicos.filter((t) => t.faltan.length);
-  if (conFalta.length) h += `<div class="ct-falta"><b>${conFalta.length === 1 ? "1 técnico tiene" : conFalta.length + " técnicos tienen"} pedidos sin certificar</b><span class="hint">${esc(preY(conFalta.map((t) => corto(t.nombre) + " (" + t.faltan.length + ")")))}. Ya les llegó el aviso.</span></div>`;
-  if (!d.tecnicos.length) { $("ctAdm").innerHTML = h + `<p class="hint">Todavía no hay certificaciones este mes.</p>`; return; }
-  h += `<div class="pst-box"><h3>Cerradas en Gantt contra certificadas${d.desde > d.mes + "-01" ? `<small>desde el ${esc(ddmm(d.desde).slice(0, 5))}</small>` : ""}</h3><table class="ct-tbl"><thead><tr><th>Técnico</th><th>Gantt</th><th>Cert.</th><th>Falta</th></tr></thead><tbody>${d.tecnicos.map((t) =>
-    `<tr class="ct-click${ctTec === t.legajo ? " sel" : ""}" data-cttec="${esc(t.legajo)}" data-ctsl="G" tabindex="0"><td>${esc(corto(t.nombre))} <span class="ct-ver">›</span></td><td>${t.gantt}</td><td>${t.cert}</td><td class="${t.faltan.length ? "x" : ""}">${t.faltan.length || "—"}</td></tr>`).join("")}</tbody></table>
-    <p class="hint" style="margin-top:6px">Tocá un técnico para ver lo que cargó y corregir fechas.</p><div id="ctDetG"></div></div>`;
-  const tot = (t) => t.equipos.MODEM + t.equipos.DECO + t.equipos.REPE;
-  h += `<div class="pst-box"><h3>Consumo de equipos<small>en el mes</small></h3><table class="ct-tbl"><thead><tr><th>Técnico</th><th>Módems</th><th>Decos</th><th>Repes</th></tr></thead><tbody>${d.tecnicos.slice().sort((a, b) => tot(b) - tot(a)).map((t) =>
-    `<tr><td>${esc(corto(t.nombre))}</td><td>${t.equipos.MODEM}</td><td>${t.equipos.DECO}</td><td>${t.equipos.REPE}</td></tr>`).join("")}</tbody></table></div>`;
-  h += `<div class="pst-box"><h3>Tipos de trabajo</h3><table class="ct-tbl"><thead><tr><th>Técnico</th><th>Fibra</th><th>IPTV</th><th>F + IPTV</th><th>Recam.</th><th>Repar.</th></tr></thead><tbody>${d.tecnicos.map((t) =>
-    `<tr><td>${esc(corto(t.nombre))}</td><td>${t.tipos["FIBRA SOLA"]}</td><td>${t.tipos.IPTV}</td><td>${t.tipos["FIBRA+IPTV"]}</td><td>${t.tipos.RECAMBIO || 0}</td><td>${t.rep || 0}</td></tr>`).join("")}</tbody></table></div>`;
-  if (conFalta.length) h += `<details class="pst-box"><summary style="cursor:pointer;font-weight:700">Ver qué SA faltan</summary>${conFalta.map((t) => `<p class="hint" style="margin-top:8px"><b>${esc(corto(t.nombre))}:</b> ${t.faltan.map((x) => esc(x.sa) + " (" + esc(ddmm(x.fecha).slice(0, 5)) + ")").join(", ")}</p>`).join("")}</details>`;
-  if (d.ultima) h += `<p class="hint">Última lectura de Gantt: ${esc(ddmm(d.ultima.slice(0, 10)).slice(0, 5))} ${esc(d.ultima.slice(11))}.</p>`;
-  $("ctAdm").innerHTML = h;
-  if (ctTec) cargarCertTec(ctTec, true);
+  if (!d.tecnicos.length) { $("ctAdm").innerHTML = `<p class="hint">Todavía no hay certificaciones este mes.</p>`; return; }
+  $("ctAdm").innerHTML = `<div class="ca-k" id="caK"></div>
+    ${d.desde ? "" : `<p class="hint">El control contra Gantt arranca cuando la tarea de cerrados mande los SA. Desde ese día se le avisa a cada técnico lo que le falta.</p>`}
+    <div class="ger-z" role="group" aria-label="Qué ver">${[["tec", "Técnicos"], ["est", "Estadísticas"]].map(([k, t]) => `<button type="button" data-catab="${k}">${t}</button>`).join("")}</div>
+    <div class="ca-dos" id="caTec"><div class="pst-box ca-lis"><input class="input" id="caBus" type="search" placeholder="Buscar técnico" aria-label="Buscar técnico" autocomplete="off" value="${esc(caBus)}"><div id="caLis"></div></div><div class="pst-box ca-det" id="ctDet"></div></div>
+    <div class="ca-est" id="caEst"></div>
+    <p class="hint">${d.desde > d.mes + "-01" ? `Las cerradas en Gantt se cuentan desde el ${esc(potDM(d.desde))}. ` : ""}${d.ultima ? `Última lectura de Gantt: ${esc(potDM(d.ultima))} ${esc(d.ultima.slice(11))}.` : ""}</p>`;
+  caPintar();
+  if (ctTec && d.lista.some((x) => x.l === ctTec)) cargarCertTec(ctTec, true); else { ctTec = ""; caElegir(); }
 }
-// Admin: lo que cargó un técnico en el mes, con la fecha editable
+// Todo menos el detalle del técnico, que se pinta aparte para no cerrarle lo que tenga abierto
+function caPintar() { caNums(); caLista(); caEstad(); caVista(); }
+function caVista() {
+  document.querySelectorAll("[data-catab]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.catab === caTab)));
+  $("caTec").hidden = caTab !== "tec"; $("caEst").hidden = caTab !== "est";
+  $("caTec").classList.toggle("ver", !!ctTec);
+}
+function caNums() {
+  const T = ctDatosAdm.total, p = ctPotD, k = (f, t, v, sub, am) => `<button type="button" data-caf="${f}" aria-pressed="${caF === f}"><span>${t}</span><b class="${am && v ? "am" : ""}">${preNum(v)}</b><small>${sub}</small></button>`;
+  $("caK").innerHTML = k("", "Certificadas", caHizo(T), `de ${preNum(T.gantt)} cerradas${caRep(T.rep)}`) + k("f", "Falta certificar", T.faltan, T.faltan ? "Ya les llegó el aviso" : "Están al día", 1) +
+    (p ? k("r", "Potencia a revisar", p.rev, "Fuera de rango", 1) + k("s", "Potencia sin datos", p.sd, "No apareció la lectura") : "");
+}
+function caLista() {
+  const L = caVen(), z = (v, am) => `<td class="${v ? (am ? "am" : "") : "z"}">${v || "—"}</td>`, ch = (c, t) => `<span class="ct-pc ${c}">${t}</span>`;
+  $("caLis").innerHTML = !L.length ? `<p class="hint" style="margin-top:10px">${caBus ? "No encontré ese técnico." : "Ningún técnico con eso pendiente."}</p>` :
+    `<table class="ca-t"><thead><tr><th>Técnico</th><th>Cerradas</th><th>Certificadas</th><th>Falta certificar</th><th>Potencia a revisar</th><th>Sin datos</th></tr></thead><tbody>${L.map((x) => `<tr data-cttec="${esc(x.l)}" class="${x.l === ctTec ? "sel" : ""}"><td><button type="button">${esc(x.n)}</button></td><td>${x.t.gantt}</td><td>${caHizo(x.t)}</td>${z(x.t.faltan.length, 1)}${z(x.p.rev, 1)}${z(x.p.sd)}</tr>`).join("")}</tbody></table>
+    <div class="ca-c">${L.map((x) => `<button type="button" data-cttec="${esc(x.l)}"><span><b>${esc(x.n)}</b><small>${caHizo(x.t)} certificadas de ${x.t.gantt}</small></span><span>${x.t.faltan.length ? ch("pb", "Faltan " + x.t.faltan.length) : ""}${x.p.rev ? ch("pb", "Revisar " + x.p.rev) : ""}${caF === "s" && x.p.sd ? ch("", "Sin datos " + x.p.sd) : ""}${!x.t.faltan.length && !x.p.rev && caF !== "s" ? ch("ok", "Al día") : ""}</span></button>`).join("")}</div>`;
+}
+// En la PC siempre hay un técnico abierto al lado; en el celular se abre recién al tocarlo
+function caElegir() {
+  const L = caVen();
+  if (caPC() && L.length && !L.some((x) => x.l === ctTec)) caAbrir(L[0].l);
+  else if (!ctTec && $("ctDet")) $("ctDet").innerHTML = `<p class="hint">Tocá un técnico para ver lo que cargó.</p>`;
+}
+function caAbrir(l) { ctTec = l; caLista(); caVista(); cargarCertTec(l); }
+
+// ---- Estadísticas: cada número se abre hasta los pedidos (total, técnico, pedidos o al revés) ----
+const potCas = (v) => (v <= -16 ? Math.max(0, Math.min(5, Math.floor((v + 26) / 2) + 1)) : v <= -14 ? 6 : 7); // igual que potCasillero_ del servidor
+const CA_EST = {
+  eq: { tit: "Consumo de equipos", por: "Por equipo", vac: "Sin equipos cargados este mes.", filas: () => [["MODEM", "Módems"], ["DECO", "Decos"], ["REPE", "Repetidores"]], val: (x, k) => x.t.equipos[k] || 0,
+    // un renglón por equipo: un pedido puede llevar dos decos
+    ped: (L, k) => [].concat(...L.map((c) => c.equipos.filter((e) => e.t === k).map((e) => [c, "Serie " + e.s]))) },
+  ti: { tit: "Tipos de instalaciones", por: "Por tipo", vac: "Sin trabajos cargados este mes.", filas: () => Object.keys(CT_TIPO).map((k) => [k, k === "REPARACION" ? "Reparaciones" : k === "RECAMBIO" ? "Recambios de equipo" : CT_TIPO[k]]), val: (x, k) => (k === "REPARACION" ? x.t.rep || 0 : x.t.tipos[k] || 0),
+    ped: (L, k) => L.filter((c) => c.tipo === k).map((c) => [c, "ID cliente " + c.cliente]) },
+  po: { tit: "Potencia de la fibra", por: "Por rango", vac: "Todavía no hay lecturas este mes.", filas: () => ["Menos de −26", "−26 a −24", "−24 a −22", "−22 a −20", "−20 a −18", "−18 a −16", "−16 a −14", "Más de −14"].map((t, i) => [i, t, i < 2 ? "pb" : i > 5 ? "pa" : "po"]).concat([["sd", "Sin datos", "n"], ["sin", "Sin leer", "n"], ["bien", "Dadas por buenas", "n"]]),
+    val: (x, k) => (typeof k === "number" ? x.p.hist[k] : x.p[k]) || 0, tot: (x) => x.p.leidas,
+    ped: (L, k) => L.filter((c) => (k === "sd" ? ctSd(c) : k === "sin" ? ctFibra(c) && !c.pot : k === "bien" ? c.pot && c.pot.control === "BUENO" : c.pot && c.pot.valor != null && potCas(c.pot.valor) === k)).map((c) => [c, CT_TIPO[c.tipo] + (c.pot && c.pot.valor != null ? ", " + potTxt(c.pot.valor) + " dBm" : "")]) },
+};
+const caTot = (g, x) => (CA_EST[g].tot ? CA_EST[g].tot(x) : CA_EST[g].filas().reduce((a, f) => a + CA_EST[g].val(x, f[0]), 0));
+// F = [clave, texto, valor, color]
+function caFilas(g, F, at) {
+  const mx = Math.max(1, ...F.map((f) => f[2]));
+  return `<div class="ca-fs">${F.map(([k, t, v, c]) => `<button type="button" data-caest="${g}" data-${at}="${esc(String(k))}"${v ? "" : " disabled"}><span>${esc(t)}</span><b>${preNum(v)}</b><i aria-hidden="true">${v ? "›" : ""}</i><u><s class="${c || ""}" style="width:${v ? Math.max(1, Math.round(v / mx * 100)) : 0}%"></s></u></button>`).join("")}</div>`;
+}
+function caCarta(g) {
+  const G = CA_EST[g], e = caE[g], K = G.filas(), X = ctDatosAdm.lista, por = e.k !== undefined, x = e.l && X.find((y) => y.l === e.l), nk = por ? K.find((f) => f[0] === e.k)[1] : "";
+  const vol = `<button class="ger-ln" type="button" data-cavol="${g}">‹ Volver</button>`, suma = (k) => X.reduce((a, y) => a + G.val(y, k), 0);
+  if (x && por) {
+    const L = caL[x.l];
+    if (!L) caPedir(x.l);
+    const V = Array.isArray(L) ? G.ped(L, e.k) : [], n = e.n || 20;
+    return `${vol}<p class="ca-mig">${esc(nk)}, ${esc(x.n)}: <b>${preNum(G.val(x, e.k))}</b></p>` + (!L ? `<p class="hint">Cargando los pedidos…</p>` : !Array.isArray(L) ? `<p class="msg err">${esc(L.err)}</p><button class="ger-ln" type="button" data-caotra="${esc(x.l)}">Probar de nuevo</button>` :
+      `<ul class="ca-pd">${V.slice(0, n).map(([c, t]) => `<li><span><b>${esc(c.sa)}</b><small>${esc(t)}</small></span><span>${esc(potDM(c.fecha))}</span></li>`).join("")}</ul>${V.length > n ? `<button class="ger-ln" type="button" data-camas="${g}">Ver más (quedan ${V.length - n})</button>` : ""}`);
+  }
+  if (x) return `${vol}<p class="ca-mig">${esc(x.n)}: <b>${preNum(caTot(g, x))}</b></p>` + caFilas(g, K.map((f) => [f[0], f[1], G.val(x, f[0]), f[2]]), "cak");
+  if (por) return `${vol}<p class="ca-mig">${esc(nk)}: <b>${preNum(suma(e.k))}</b></p>` + caFilas(g, X.map((y) => [y.l, y.n, G.val(y, e.k), K.find((f) => f[0] === e.k)[2]]).filter((f) => f[2]).sort((a, b) => b[2] - a[2]), "cal");
+  const tot = X.reduce((a, y) => a + caTot(g, y), 0), p = ctPotD;
+  let h = g === "po" ? (tot ? `<p class="ca-gr"><b>${Math.round(p.ok / tot * 100)}%</b> dentro de rango, ${preNum(p.ok)} de ${caPlu(tot, "leída", "leídas")}</p>` : `<p class="hint">${G.vac}</p>`) : tot ? `<p class="ca-gr"><b>${preNum(tot)}</b> ${g === "eq" ? "equipos" : "trabajos"} en el mes</p>` : `<p class="hint">${G.vac}</p>`;
+  if (tot || g === "po") h += `<div class="ger-z" role="group" aria-label="${G.tit}">${[["", G.por], ["1", "Por técnico"]].map(([m, t]) => `<button type="button" data-camod="${g}" data-m="${m}" aria-pressed="${(e.m || "") === m}">${t}</button>`).join("")}</div>` +
+    (e.m ? caFilas(g, X.map((y) => [y.l, y.n, caTot(g, y)]).filter((f) => f[2]).sort((a, b) => b[2] - a[2]), "cal") : caFilas(g, K.map((f) => [f[0], f[1], suma(f[0]), f[2]]), "cak"));
+  if (g === "po") {
+    h += `<p class="hint">En dBm. Verde: entre −24 y −16.${p.ultima ? ` Última lectura: ${esc(potDM(p.ultima))} ${esc(p.ultima.slice(11, 16))}.` : ""}</p>`;
+    if (p.sin && p.vinculado) h += `<p>Hay <b>${p.sin}</b> sin leer. En la PC, abrí <b>Leer potencias</b> desde el escritorio.</p>`;
+    if (!p.vinculado) h += `<p class="hint">Las lee en el PDR un programa de la PC. ${me.super ? "Vinculalo una sola vez." : "Todavía no está vinculado."}</p>`;
+    if (me.super) h += `<div id="ctPotV">${ctPotVinc()}</div>`;
+  }
+  return h;
+}
+function caEstad() { $("caEst").innerHTML = ["eq", "ti"].concat(ctPotD && ctPotD.hist ? "po" : []).map((g) => `<div class="pst-box" id="ca_${g}"><h3>${CA_EST[g].tit}</h3><div>${caCarta(g)}</div></div>`).join(""); }
+function caUna(g) { const b = $("ca_" + g); if (b) b.lastElementChild.innerHTML = caCarta(g); }
+// Los pedidos de un técnico se piden una sola vez por mes; los usan las tres estadísticas
+const caVan = {};
+async function caPedir(l) {
+  const mes = ctMes, k = mes + l;
+  if (caVan[k]) return;
+  caVan[k] = 1;
+  let r;
+  try { r = await call("certDeTecnico", me.legajo, mes, l); } catch (ex) { r = { err: errText(ex) }; }
+  delete caVan[k];
+  if (mes !== ctMes || !$("caEst")) return;
+  caL[l] = r;
+  Object.keys(caE).forEach((g) => { if (caE[g].l === l && caE[g].k !== undefined) caUna(g); });
+}
+// Lo que cargó un técnico en el mes, con la fecha editable
 async function cargarCertTec(leg, sigue) {
-  const box = $("ctDet" + ctSl);
-  if (!box) return;
+  const mes = ctMes;
+  if (!$("ctDet")) return;
   if (!sigue) { ctAb = ""; ctTecL = null; }
-  if (!ctTecL) box.innerHTML = `<p class="hint">Cargando…</p>`; else pintarCertTec();
+  if (!ctTecL) $("ctDet").innerHTML = `<p class="hint">Cargando…</p>`; else pintarCertTec();
   try {
-    const L = await call("certDeTecnico", me.legajo, ctMes, leg);
-    if (ctTec !== leg) return;
-    ctTecL = L;
-    if (!sigue) ctFil = ctSl === "P" ? (L.some(ctRev) ? "rev" : L.some(ctSd) ? "sd" : "todas") : "todas";
+    const L = await call("certDeTecnico", me.legajo, mes, leg);
+    if (ctTec !== leg || ctMes !== mes || !$("ctDet")) return;
+    ctTecL = caL[leg] = L;
+    if (!sigue) ctFil = caF === "s" && L.some(ctSd) ? "sd" : L.some(ctRev) ? "rev" : L.some(ctSd) ? "sd" : "todas";
     pintarCertTec();
-  } catch (ex) { box.innerHTML = `<p class="msg err">${esc(errText(ex))}</p>`; }
+    if (!sigue && !caPC() && caTab === "tec") $("ctDet").scrollIntoView({ block: "start" });
+  } catch (ex) { if (ctTec === leg && ctMes === mes && $("ctDet")) $("ctDet").innerHTML = `<button class="ger-ln ca-vol" type="button" data-cttecx>‹ Volver a los técnicos</button><p class="msg err">${esc(errText(ex))}</p>`; }
 }
 const ctRev = (c) => !!c.pot && c.pot.estado === "A revisar" && c.pot.control !== "BUENO";
 const ctSd = (c) => !!c.pot && c.pot.valor == null && c.pot.control !== "BUENO";
@@ -7890,16 +7960,17 @@ function ctPedAdm(c) {
   return h + `</div></div>`;
 }
 function pintarCertTec() {
-  const box = $("ctDet" + ctSl), L = ctTecL;
-  if (!box || !L) return;
+  const box = $("ctDet"), L = ctTecL, x = ctDatosAdm.lista.find((y) => y.l === ctTec);
+  if (!box || !L || !x) return;
   const nr = L.filter(ctRev).length, ns = L.filter(ctSd).length, F = { rev: ctRev, sd: ctSd, todas: () => true };
-  const V = L.filter((c) => F[ctFil](c) || c.sa === ctAb);
-  box.innerHTML = `<div class="ct-det"><div class="fer-top"><b>${esc(ctTecNom)}: ${L.length} certificada${L.length === 1 ? "" : "s"}</b><button class="btn-x" type="button" data-cttecx aria-label="Cerrar">✕</button></div>` +
-    (nr || ns ? `<div class="tabs" role="tablist">${[["rev", "A revisar " + nr], ["sd", "Sin datos " + ns], ["todas", "Todas " + L.length]].map((x) => `<button class="tab" type="button" role="tab" data-ctfil="${x[0]}" aria-selected="${x[0] === ctFil}">${x[1]}</button>`).join("")}</div>` : "") +
-    `<div>${V.map(ctPedAdm).join("") || `<p class="hint">${L.length ? "Ninguna." : "No cargó certificaciones este mes."}</p>`}</div>` +
-    `<p class="hint">Tocá un pedido para ver el detalle o cambiar la fecha: se guarda sola y solo admite los últimos 30 días.</p></div>`;
+  const V = L.filter((c) => F[ctFil](c) || c.sa === ctAb), f = x.t.faltan;
+  box.innerHTML = `<button class="ger-ln ca-vol" type="button" data-cttecx>‹ Volver a los técnicos</button><h2>${esc(x.n)}</h2><p class="hint">${caHizo(x.t)} certificadas de ${x.t.gantt} cerradas${caRep(x.t.rep)}</p>` +
+    (f.length ? `<h3>Le falta certificar</h3><ul class="ca-pd">${f.map((s) => `<li><b>${esc(s.sa)}</b><span>${esc(potDM(s.fecha))}</span></li>`).join("")}</ul>` : "") +
+    `<h3>Lo que cargó</h3>` + (nr || ns ? `<div class="ger-z" role="group" aria-label="Qué pedidos ver">${[["rev", "A revisar", nr], ["sd", "Sin datos", ns], ["todas", "Todas", L.length]].filter((y) => y[2] || y[0] === ctFil).map((y) => `<button type="button" data-ctfil="${y[0]}" aria-pressed="${y[0] === ctFil}">${y[1]} ${y[2]}</button>`).join("")}</div>` : "") +
+    `<div class="ca-or">${V.map(ctPedAdm).join("") || `<p class="hint">${L.length ? "Ninguna." : "No cargó certificaciones este mes."}</p>`}</div>` +
+    `<p class="hint">Tocá un pedido para ver el detalle o cambiar la fecha: se guarda sola y solo admite los últimos 30 días.</p>`;
 }
-let ctTec = "", ctTecNom = "", ctSl = "P", ctFil = "todas", ctAb = "", ctTecL = null;
+let ctTec = "", ctFil = "todas", ctAb = "", ctTecL = null;
 // Volver a leer, dar por bueno o deshacer
 async function ctControl(b) {
   const sa = b.dataset.sa, leg = ctTec;
@@ -7911,9 +7982,8 @@ async function ctControl(b) {
     if (c) c.pot = r.pot;
     pintarCertTec();
     const mes = ctMes, d = await call("certAdmin", me.legajo, mes); // los números de arriba, sin cerrar el detalle
-    if (ctMes !== mes || !d.potencia || !$("ctPotS")) return;
-    ctDatosAdm = d; ctPotD = d.potencia;
-    $("ctPotS").outerHTML = ctPotEst(ctPotD); $("ctPotT").outerHTML = ctPotTab(ctPotD);
+    if (ctMes !== mes || !$("caEst")) return;
+    caDatos(d); caPintar();
   } catch (ex) { alert(errText(ex)); pintarCertTec(); }
 }
 $("ctAdm").addEventListener("click", (e) => {
@@ -7921,17 +7991,33 @@ $("ctAdm").addEventListener("click", (e) => {
   if (ab) { ctAb = ctAb === ab.dataset.ctab ? "" : ab.dataset.ctab; pintarCertTec(); const n = document.querySelector(`[data-ctab="${ab.dataset.ctab}"]`); if (n) n.focus({ preventScroll: true }); return; }
   if (fi) { ctFil = fi.dataset.ctfil; ctAb = ""; pintarCertTec(); return; }
   if (ac) { ctControl(ac); return; }
-  const cierra = () => { if ($("ctDetG")) $("ctDetG").innerHTML = ""; if ($("ctDetP")) $("ctDetP").innerHTML = `<p class="hint">Tocá un técnico para ver sus pedidos con la potencia.</p>`; };
-  if (e.target.closest("[data-cttecx]")) { ctTec = ""; ctTecL = null; cierra(); document.querySelectorAll(".ct-click.sel").forEach((r) => r.classList.remove("sel")); return; }
+  const b = e.target.closest("button"), x = b ? b.dataset : {};
+  if (x.catab) { caTab = x.catab; caVista(); return; }
+  if (x.caf !== undefined) {
+    caF = caF === x.caf ? "" : x.caf; caTab = "tec"; caBus = $("caBus").value = "";
+    if (!caPC()) ctTec = "";
+    caNums(); caLista(); caVista();
+    if (caPC() && ctTec && caVen().some((y) => y.l === ctTec)) cargarCertTec(ctTec); else caElegir();
+    return;
+  }
+  if (x.camod) { caE[x.camod] = x.m ? { m: "1" } : {}; caUna(x.camod); return; }
+  if (x.camas) { const o = caE[x.camas]; o.n = (o.n || 20) + 50; caUna(x.camas); return; }
+  if (x.caotra) { delete caL[x.caotra]; Object.keys(caE).forEach((g) => { if (caE[g].l === x.caotra) caUna(g); }); return; }
+  if (x.cavol) { const o = caE[x.cavol]; delete o.n; if (o.l && o.k !== undefined) delete o[o.m ? "k" : "l"]; else { delete o.l; delete o.k; } caUna(x.cavol); return; }
+  if (x.caest) {
+    const o = caE[x.caest];
+    if (x.cal !== undefined) o.l = x.cal; else o.k = CA_EST[x.caest].filas().find((f) => String(f[0]) === x.cak)[0];
+    caUna(x.caest);
+    if ($("ca_" + x.caest).getBoundingClientRect().top < 0) $("ca_" + x.caest).scrollIntoView({ block: "start" });
+    return;
+  }
+  if (e.target.closest("[data-cttecx]")) { ctTec = ""; ctTecL = null; caLista(); caVista(); window.scrollTo(0, caY); return; }
   const r = e.target.closest("[data-cttec]");
   if (!r) return;
-  cierra();
-  ctTec = r.dataset.cttec; ctSl = r.dataset.ctsl; ctTecNom = r.cells[0].textContent.replace("›", "").trim();
-  document.querySelectorAll(".ct-click").forEach((x) => x.classList.toggle("sel", x.dataset.cttec === ctTec));
-  cargarCertTec(ctTec);
-  if (ctSl === "G" || window.innerWidth < 1400) $("ctDet" + ctSl).scrollIntoView({ behavior: "smooth", block: "start" });
+  caY = window.scrollY;
+  caAbrir(r.dataset.cttec);
 });
-$("ctAdm").addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.closest("[data-cttec]")) e.target.click(); });
+$("ctAdm").addEventListener("input", (e) => { if (e.target.id === "caBus") { caBus = e.target.value.trim(); caLista(); } });
 $("ctAdm").addEventListener("change", async (e) => {
   const i = e.target.closest("[data-ctfec]");
   if (!i || !i.value) return;
@@ -7939,12 +8025,15 @@ $("ctAdm").addEventListener("change", async (e) => {
   try {
     await call("certCambiarFecha", me.legajo, i.dataset.ctfec, i.value);
     i.classList.add("ok-flash");
-    const d = await call("certAdmin", me.legajo, ctMes);
-    pintarCertAdmin(d);
+    const mes = ctMes, d = await call("certAdmin", me.legajo, mes);
+    if (ctMes !== mes || !$("caEst")) return;
+    caL = {}; caDatos(d); caPintar();
+    if (ctTec && d.lista.some((x) => x.l === ctTec)) cargarCertTec(ctTec, true); else { ctTec = ""; caVista(); caElegir(); }
   } catch (ex) { alert(errText(ex)); i.disabled = false; cargarCertTec(ctTec, true); }
 });
 document.querySelectorAll("[data-ctmes]").forEach((b) => b.addEventListener("click", () => {
-  ctMes = preMover(ctMes, Number(b.dataset.ctmes));
+  ctMes = preMover(ctMes, Number(b.dataset.ctmes)); ctTecL = null; ctAb = "";
+  if (!caPC()) ctTec = "";
   $("ctAdm").innerHTML = `<p class="hint">Cargando…</p>`;
   cargarCertAdmin();
 }));
@@ -7958,7 +8047,7 @@ $("ctExport").addEventListener("click", async () => {
     preAviso("ctExportMsg", `Excel listo: ${r.filas} ${r.filas === 1 ? "certificación" : "certificaciones"}.`, "ok");
     $("ctExportLinks").hidden = false;
   } catch (ex) { preAviso("ctExportMsg", errText(ex), "err"); }
-  finally { b.disabled = false; b.textContent = "Exportar el mes a Excel con seriados"; }
+  finally { b.disabled = false; b.textContent = "Exportar el mes a Excel"; }
 });
 </script>
 </body>

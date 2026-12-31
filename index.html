@@ -1314,6 +1314,19 @@ body.con-nav .wrap { padding-bottom: calc(112px + env(safe-area-inset-bottom)); 
 .tino-cap { display: block; margin: 10px auto 0; max-width: 100%; max-height: 340px; border-radius: 10px; border: 1px solid var(--line); cursor: zoom-in; }
 .tino-cap-esp { margin-top: 10px; color: var(--muted); font-size: .85rem; text-align: center; }
 .tino-ficha .tino-chips { margin-top: 12px; }
+.tino-panel .tino-cab { animation: none; } /* el latido es solo del logo */
+[data-ctovin] { margin-top: 10px; }
+.cto-cap { align-self: flex-end; max-width: 150px; max-height: 220px; border-radius: 12px; border: 1px solid var(--line); }
+.cto-conf { display: grid; gap: 10px; } .cto-conf label { display: grid; gap: 6px; font-weight: 600; } .cto-conf .btn, .cto-conf .msg { margin: 0; }
+.tino-chat > * { flex-shrink: 0; }
+.cto-res > small { display: block; color: var(--muted); } .cto-res p { margin: 6px 0 0; } .cto-res h3 { margin: 2px 0 10px; font-size: 1.25rem; }
+.cto-res h3.si { color: var(--ok); } .cto-tx { white-space: pre-wrap; overflow-wrap: anywhere; }
+.cto-pu { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 5px; }
+.cto-pu span { text-align: center; padding: 7px 0; border-radius: 7px; background: var(--accent-soft); color: var(--muted); font-weight: 700; }
+.cto-pu .li { background: var(--ok); color: #04251a; } .cto-pu .re { background: none; border: 1px dashed var(--return); color: var(--return); }
+.cto-res a { display: inline-block; padding: 10px 0 4px; color: var(--accent); font-weight: 600; }
+.cto-res summary { cursor: pointer; padding: 10px 0; font-weight: 600; } .cto-res table { width: 100%; border-collapse: collapse; font-size: .82rem; margin-bottom: 8px; }
+.cto-res th, .cto-res td { text-align: left; padding: 6px 6px 6px 0; border-top: 1px solid var(--line); }
 .tino-form { display: flex; gap: 8px; padding: 10px 12px; padding-bottom: calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: var(--surface); }
 .tino-form .input { flex: 1; }
 .tino-form .btn { width: auto; padding-inline: 16px; margin: 0; }
@@ -2521,9 +2534,9 @@ body.fb .filters .input { width: 100%; min-width: 0; padding-inline: 10px; }
     <span class="tino" role="img" aria-label="TINO">T<svg class="tino-i" viewBox="0 0 20 64" aria-hidden="true"><defs><clipPath id="tinoClip"><rect x="8" y="15" width="4" height="49" rx="2"/></clipPath></defs><circle class="tino-halo" cx="10" cy="8" r="8"/><circle class="tino-dot tino-cab" cx="10" cy="8" r="4.5"/><rect class="tino-track" x="8" y="15" width="4" height="49" rx="2"/><g clip-path="url(#tinoClip)"><rect class="tino-dot tino-seg" x="8" y="31" width="4" height="15" rx="2"/></g></svg>N<svg class="tino-o" viewBox="0 0 64 64" aria-hidden="true"><circle class="o-cubierta" cx="32" cy="32" r="26.75"/><circle class="o-fibra" style="--n:0" cx="32" cy="20" r="4"/><circle class="o-fibra" style="--n:1" cx="42.39" cy="26" r="4"/><circle class="o-fibra" style="--n:2" cx="42.39" cy="38" r="4"/><circle class="o-fibra" style="--n:3" cx="32" cy="44" r="4"/><circle class="o-fibra" style="--n:4" cx="21.61" cy="38" r="4"/><circle class="o-fibra" style="--n:5" cx="21.61" cy="26" r="4"/><circle class="o-brillo" cx="32" cy="32" r="9"/><circle class="o-nucleo" cx="32" cy="32" r="4.5"/></svg></span>
   </footer>
 </main>
-<div class="tino-capa" id="tinoCapa" role="dialog" aria-modal="true" aria-label="Tino, ayuda con Salesforce" hidden>
+<div class="tino-capa" id="tinoCapa" role="dialog" aria-modal="true" aria-label="Tino, tu ayudante" hidden>
   <div class="tino-panel">
-    <div class="tino-cab"><svg class="tino-o tfo" viewBox="0 0 64 64" aria-hidden="true"><circle class="o-cubierta" cx="32" cy="32" r="26.75"/><circle class="o-fibra" style="--n:0" cx="32" cy="20" r="4"/><circle class="o-fibra" style="--n:1" cx="42.39" cy="26" r="4"/><circle class="o-fibra" style="--n:2" cx="42.39" cy="38" r="4"/><circle class="o-fibra" style="--n:3" cx="32" cy="44" r="4"/><circle class="o-fibra" style="--n:4" cx="21.61" cy="38" r="4"/><circle class="o-fibra" style="--n:5" cx="21.61" cy="26" r="4"/><circle class="o-brillo" cx="32" cy="32" r="9"/><circle class="o-nucleo" cx="32" cy="32" r="4.5"/></svg><div><b>Tino</b><small>Ayuda con Salesforce</small></div><button type="button" class="tino-cab-txt" id="tinoPanelBtn" hidden>Consultas</button><button type="button" id="tinoCerrar" aria-label="Cerrar Tino">✕</button></div>
+    <div class="tino-cab"><svg class="tino-o tfo" viewBox="0 0 64 64" aria-hidden="true"><circle class="o-cubierta" cx="32" cy="32" r="26.75"/><circle class="o-fibra" style="--n:0" cx="32" cy="20" r="4"/><circle class="o-fibra" style="--n:1" cx="42.39" cy="26" r="4"/><circle class="o-fibra" style="--n:2" cx="42.39" cy="38" r="4"/><circle class="o-fibra" style="--n:3" cx="32" cy="44" r="4"/><circle class="o-fibra" style="--n:4" cx="21.61" cy="38" r="4"/><circle class="o-fibra" style="--n:5" cx="21.61" cy="26" r="4"/><circle class="o-brillo" cx="32" cy="32" r="9"/><circle class="o-nucleo" cx="32" cy="32" r="4.5"/></svg><div><b>Tino</b><small id="tinoSub">Ayuda con Salesforce</small></div><button type="button" class="tino-cab-txt" id="tinoPanelBtn" hidden>Consultas</button><button type="button" id="tinoCerrar" aria-label="Cerrar Tino">✕</button></div>
     <div class="tino-chat" id="tinoChat" aria-live="polite"></div>
     <div class="tino-chat tino-panel-adm" id="tinoPanel" hidden></div>
     <form class="tino-form" id="tinoForm" autocomplete="off"><input class="input" id="tinoQ" maxlength="300" placeholder="Ej: no me deja cerrar la orden" enterkeyhint="send"><button class="btn" type="submit">Preguntar</button></form>
@@ -2590,10 +2603,10 @@ const SIN_SENAL = "No se pudo conectar con el servidor. Revisá la señal y prob
 // Si la señal se corta a mitad de camino, la llamada no termina nunca: se corta a los 25 segundos
 // (las que suben fotos o arman Excel tienen 2 minutos). Las que solo leen se reintentan una vez.
 const SIN_RESPUESTA = "El servidor no respondió. Revisá la señal y probá de nuevo.";
-const LLAMADAS_LENTAS = ["exportarExcel", "exportarConsumo", "exportarCombustible", "exportarVacaciones", "exportarJornadas", "leerSaldo", "enviarCombustible", "editarCombustible",
+const LLAMADAS_LENTAS = ["exportarExcel", "exportarConsumo", "exportarCombustible", "exportarVacaciones", "exportarJornadas", "leerSaldo", "ctoLeer", "enviarCombustible", "editarCombustible",
   "subirSeguro", "descargarSeguro", "publicarAviso", "publicarJornada", "mantenimiento", "avisarListo", "gerDatos", "gerInformados", "gerCerradas", "gerRepetidos", "gerClima", "gerExcel", "guardarTarea"];
 const LLAMADAS_REPETIBLES = ["pronostico", "misAvisos", "misPedidos", "listarPedidos", "consumoMateriales", "datosCombustible", "listarCombustible", "listarPatentes",
-  "listarLegajos", "listarAvisos", "datosVacaciones", "listarVacaciones", "configPush", "configAvisosCierre", "datosJornadas", "resumenMenu", "tinoDatos", "tinoCaptura", "tinoPanel", "presentesHoy", "supDatos", "misControles", "supFoto", "ausMios", "ausAdmin", "ausFoto", "ausEnviarCorreo", "waPanel", "waGuardar", "gerDatos", "gerInformados"];
+  "listarLegajos", "listarAvisos", "datosVacaciones", "listarVacaciones", "configPush", "configAvisosCierre", "datosJornadas", "resumenMenu", "tinoDatos", "tinoCaptura", "tinoPanel", "ctoMias", "presentesHoy", "supDatos", "misControles", "supFoto", "ausMios", "ausAdmin", "ausFoto", "ausEnviarCorreo", "waPanel", "waGuardar", "gerDatos", "gerInformados"];
 function llamarUnaVez(fn, args) {
   let reloj = 0;
   const ctl = typeof AbortController === "function" ? new AbortController() : null;
@@ -3424,6 +3437,9 @@ function tinoEstado() {
   return { st, guardar: () => store.set(k, JSON.stringify(st)) };
 }
 function pintarTino(t) {
+  ctoOn = !!(t && t.cto);
+  $("tinoSub").textContent = ctoOn ? "Salesforce y CTO" : "Ayuda con Salesforce";
+  if (t && ctoAbrirAlPintar) { ctoAbrirAlPintar = false; abrirTino(); }
   $("tinoFabW").hidden = !t;
   $("mNav").classList.toggle("sin-tino", !t);
   if (!t) { $("tinoGlobo").hidden = true; return; }
@@ -3474,9 +3490,9 @@ function abrirTino() {
   $("tinoCapa").hidden = false;
   $("tinoPanelBtn").hidden = !(me && me.pizarra);
   document.body.style.overflow = "hidden";
-  if ($("tinoChat").childElementCount) return;
+  if ($("tinoChat").childElementCount) { ctoRetomar(); return; }
   const pal = String((me && me.nombre) || "").trim().split(/\s+/), nom = pal[1] || pal[0] || ""; // "APELLIDO NOMBRE"
-  tinoMsg("Hola" + (nom ? ", " + nom.charAt(0) + nom.slice(1).toLowerCase() : "") + ". ¿Con qué te trabaste en Salesforce? Escribilo como te salga o tocá un tema.");
+  tinoMsg("Hola" + (nom ? ", " + nom.charAt(0) + nom.slice(1).toLowerCase() : "") + ". " + (ctoOn ? "¿En qué te ayudo? Escribilo como te salga o tocá un tema." : "¿Con qué te trabaste en Salesforce? Escribilo como te salga o tocá un tema."));
   const espera = tinoMsg("Cargando temas…");
   call("tinoDatos", me.legajo).then((lista) => {
     tinoFichas = lista || [];
@@ -3486,13 +3502,14 @@ function abrirTino() {
   }, (ex) => {
     try { tinoFichas = JSON.parse(store.get("pm_tino_fichas") || "null"); } catch { tinoFichas = null; }
     espera.remove();
-    if (tinoFichas && tinoFichas.length) tinoTemas();
+    if (tinoFichas && (tinoFichas.length || ctoOn)) tinoTemas();
     else tinoMsg((ex && ex.message) || SIN_SENAL);
   });
 }
 function tinoTemas() {
-  if (!tinoFichas.length) { tinoMsg("Todavía no hay fichas cargadas."); return; }
-  tinoChips(tinoFichas.slice(0, 8).map((f) => [tinoTitulo(f), () => tinoMostrar(f, tinoTitulo(f), true)]));
+  if (!tinoFichas.length && !ctoOn) { tinoMsg("Todavía no hay fichas cargadas."); return; }
+  tinoChips((ctoOn ? [["Vacantes de una CTO", () => ctoEmpezar()]] : []).concat(tinoFichas.slice(0, 8).map((f) => [tinoTitulo(f), () => tinoMostrar(f, tinoTitulo(f), true)])));
+  ctoRetomar();
 }
 function cerrarTino() {
   $("tinoCapa").hidden = true;
@@ -3503,8 +3520,14 @@ $("tinoForm").addEventListener("submit", (e) => {
   e.preventDefault();
   const q = $("tinoQ").value.trim();
   if (!q) { $("tinoQ").focus(); return; }
-  if (!tinoFichas) return;
+  if (!tinoFichas && !ctoOn) return;
   $("tinoQ").value = "";
+  if (ctoOn) {
+    const c = ctoCodigo(q);
+    if (c) { tinoMsg(q, true); ctoConfirmar(c, true); return; }
+    if (/\b(vacantes?|timbrad[oa]|cto|puertos? libres?)\b/.test(tinoNorm(q)) && !(tinoFichas && tinoBuscar(q).mejor)) { tinoMsg(q, true); ctoEmpezar(true); return; }
+    if (!tinoFichas) return;
+  }
   tinoPreguntar(q);
 });
 function tinoPreguntar(q) {
@@ -3561,6 +3584,131 @@ function tinoMostrar(f, q, anotar) {
   };
   tinoChips([["👍 Me sirvió", (b) => dar("SIRVIO", b)], ["👎 No me sirvió", (b) => dar("NO_SIRVIO", b)]], c);
   tinoAgregar(c);
+}
+// ---------- Tino: vacantes de una CTO ----------
+// Captura (o código a mano) → el técnico confirma el código → el servidor lo pone en cola y la PC de la oficina
+// le escribe al bot del NOC. Mientras Tino está abierto se pregunta cada 5 segundos; si lo cierra, le llega el aviso.
+let ctoOn = false, ctoReloj = 0, ctoAbrirAlPintar = false; // esto último: se tocó la notificación y el menú todavía no cargó
+const ctoVistas = new Set(); // respuestas que ya están en el chat
+function ctoCodigo(t) {
+  const m = /(?:^|[^A-Z0-9])(?:ATC-)?([A-Z]{2,3}\d{2}-[A-Z]{3,5}-\d{1,2}-\d{4,8})(?![A-Z0-9])/.exec(String(t || "").toUpperCase().replace(/[‐-―−_]/g, "-").replace(/\s*-\s*/g, "-").trim());
+  return m ? m[1] : "";
+}
+const ctoJunto = (c) => c.replace(/-/g, "\u2011"); // guiones que no cortan el renglón
+function ctoEmpezar(sinEco) {
+  if (!sinEco) tinoMsg("Vacantes de una CTO", true);
+  tinoMsg("Mandame la captura de la CTO y saco el código de ahí.");
+  const inp = document.createElement("input");
+  inp.type = "file"; inp.accept = "image/*"; inp.hidden = true;
+  const fila = tinoChips([["Subir captura", () => inp.click()], ["Escribir el código", () => { fila.remove(); ctoConfirmar("", false); }]]);
+  fila.appendChild(inp);
+  inp.addEventListener("change", async () => {
+    const f = inp.files && inp.files[0];
+    if (!f) return;
+    fila.remove();
+    let url = "";
+    try { url = await achicarFoto(f, 1400); } catch { tinoMsg("No pude abrir esa imagen."); ctoConfirmar("", false); return; }
+    const im = document.createElement("img");
+    im.className = "cto-cap"; im.alt = "Captura de la CTO"; im.src = url;
+    tinoAgregar(im);
+    const l = tinoMsg("Leyendo la captura…");
+    let cod = "";
+    try { cod = (await call("ctoLeer", me.legajo, url)).codigo || ""; } catch { cod = ""; }
+    l.remove();
+    if (!cod) tinoMsg("No pude leer el código. Copialo de la captura.");
+    ctoConfirmar(cod, !!cod);
+  });
+}
+function ctoConfirmar(cod, leido) {
+  const d = document.createElement("form");
+  d.className = "tino-ficha cto-conf"; d.autocomplete = "off"; d.noValidate = true;
+  d.innerHTML = `<label>${leido ? "Leí este código. ¿Está bien?" : "Código de la CTO"}<input class="input" maxlength="40" autocapitalize="characters" spellcheck="false" placeholder="SM01-FATC-8-123456" value="${esc(cod)}"></label><p class="msg err" role="alert" hidden></p><button class="btn" type="submit">Consultar</button>`;
+  const err = d.querySelector(".msg"), b = d.querySelector("button"), i = d.querySelector("input");
+  d.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const c = ctoCodigo(i.value);
+    if (!c) { err.textContent = "Revisá el código: tiene que ser como SM01-FATC-8-123456."; err.hidden = false; i.focus(); return; }
+    err.hidden = true; b.disabled = true; b.textContent = "Consultando…";
+    try { const r = await call("ctoPedir", me.legajo, c, false); d.remove(); tinoMsg(c, true); ctoMostrar(r); }
+    catch (ex) { err.textContent = errText(ex); err.hidden = false; b.disabled = false; b.textContent = "Consultar"; }
+  });
+  tinoAgregar(d);
+  if (!leido) i.focus();
+}
+function ctoOtra(c) { return ["Consultar de nuevo", async (b) => {
+  b.disabled = true;
+  try { const r = await call("ctoPedir", me.legajo, c, true); b.closest(".tino-chips").remove(); ctoMostrar(r); } catch (ex) { b.disabled = false; tinoMsg(errText(ex)); }
+}]; }
+const CTO_NUEVA = ["Consultar otra CTO", (b) => { b.closest(".tino-chips").remove(); ctoEmpezar(true); }];
+function ctoMostrar(r) {
+  if (r.estado === "RESPONDIDA" && r.datos) { ctoRespuesta(r); return; }
+  if (r.estado === "ERROR" || r.estado === "SIN RESPUESTA") { ctoFallo(r); return; }
+  ctoSeguir(r, tinoMsg("Consultando la CTO " + ctoJunto(r.cto) + ". Suele tardar 1 minuto. Podés cerrar la app, te aviso cuando esté."));
+}
+function ctoFallo(r) {
+  tinoMsg(r.estado === "ERROR" ? "No se pudo mandar la consulta de " + ctoJunto(r.cto) + "." : "No llegó la respuesta de " + ctoJunto(r.cto) + ". Fijate que el código esté bien.");
+  tinoChips([ctoOtra(r.cto), CTO_NUEVA]);
+}
+function ctoSeguir(r, msg) {
+  clearTimeout(ctoReloj);
+  const leg = me.legajo, ver = async () => {
+    if (!me || me.legajo !== leg) return;
+    if (!$("tinoCapa").hidden && !document.hidden) {
+      try {
+        const x = (await call("ctoMias", leg)).lista.find((y) => y.id === r.id);
+        if (!msg.isConnected) return;
+        if (x && x.estado !== "EN COLA" && x.estado !== "ENVIADA") { msg.remove(); ctoMostrar(x); return; }
+      } catch { /* sin señal: sigue probando */ }
+    }
+    ctoReloj = setTimeout(ver, 5000);
+  };
+  ctoReloj = setTimeout(ver, 5000);
+}
+function ctoTitulo(d) {
+  const n = d.libres.length;
+  return n ? (n === 1 ? "1 vacante: puerto " : n + " vacantes: puertos ") + d.libres.join(", ") : "Sin vacantes";
+}
+const CTO_EST = { "IN SERVICE": "ocupado", OCUPADO: "ocupado", RESERVED: "reservado", FREE: "libre" };
+function ctoTexto(r) {
+  const d = r.datos;
+  return "CTO " + r.cto + "\n" + (d.texto || ctoTitulo(d) + (d.dir ? "\n" + d.dir : "") + (d.maps ? "\n" + d.maps : "") + "\n\nOUT\tAID\tSTATUS\tOperador\n" + d.puertos.map((p) => p.join("\t")).join("\n"));
+}
+function ctoRespuesta(r) {
+  ctoVistas.add(r.id);
+  const d = r.datos, c = document.createElement("div");
+  c.className = "tino-ficha cto-res";
+  if (d.texto) c.innerHTML = `<small>${esc(r.cto)}</small><h3>Esto contestaron</h3><p class="cto-tx">${esc(d.texto)}</p>`;
+  else {
+    const res = d.puertos.filter((p) => p[2] === "RESERVED").length, oc = d.puertos.length - d.libres.length - res;
+    c.innerHTML = `<small>${esc(r.cto)}</small><h3 class="${d.libres.length ? "si" : "no"}">${ctoTitulo(d)}</h3>
+      <div class="cto-pu">${d.puertos.map((p) => `<span class="${p[2] === "FREE" ? "li" : p[2] === "RESERVED" ? "re" : ""}" role="img" aria-label="Puerto ${p[0]}, ${esc(CTO_EST[p[2]] || p[2].toLowerCase())}">${p[0]}</span>`).join("")}</div>
+      <p>${oc} de ${d.puertos.length} ocupados${res ? `, ${res} ${res === 1 ? "reservado" : "reservados"}` : ""}</p>${d.dir ? `<p>${esc(d.dir)}</p>` : ""}${d.maps.startsWith("https:\/\/www.google.com/maps/") ? `<a href="${esc(d.maps)}" target="_blank" rel="noopener">Abrir en Maps</a>` : ""}
+      <details><summary>Ver la respuesta completa</summary><table><tr><th>OUT</th><th>AID</th><th>STATUS</th><th>Operador</th></tr>${d.puertos.map((p) => `<tr>${p.map((x) => `<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</table></details>`;
+  }
+  if (r.resp) c.insertAdjacentHTML("beforeend", `<small>${r.previa ? "Ya la habían consultado hoy. " : ""}Respuesta de las ${esc(r.resp)}</small>`);
+  tinoAgregar(c);
+  tinoChips([["Copiar respuesta", async (b) => {
+    try { await navigator.clipboard.writeText(ctoTexto(r)); b.textContent = "Copiada"; } catch { b.textContent = "No se pudo copiar"; }
+    setTimeout(() => { b.textContent = "Copiar respuesta"; }, 2000);
+  }]].concat(r.previa || d.texto ? [ctoOtra(r.cto)] : [], [CTO_NUEVA]));
+}
+// Al abrir Tino: retoma la que está esperando y muestra las que llegaron con la app cerrada
+async function ctoRetomar() {
+  if (!ctoOn) return;
+  let l;
+  try { l = (await call("ctoMias", me.legajo)).lista; } catch { return; }
+  const ult = l[l.length - 1];
+  if (!ult || ctoVistas.has(ult.id) || [...$("tinoChat").querySelectorAll("[data-cto]")].some((x) => x.dataset.cto === ult.id)) return;
+  if (ult.estado === "RESPONDIDA" && ult.datos) { tinoMsg("Esta es tu última consulta de hoy."); ctoRespuesta(ult); }
+  else if (ult.estado === "EN COLA" || ult.estado === "ENVIADA") { const m = tinoMsg("Sigo esperando la respuesta de la CTO " + ctoJunto(ult.cto) + "."); m.dataset.cto = ult.id; ctoSeguir(ult, m); }
+}
+// Lo que ven los administradores en "Consultas"
+function ctoPanelHtml(v, esSuper) {
+  const E = { ok: ["ok", "conectada"], sinoutlook: ["no", "Outlook cerrado"], apagado: ["no", "sin conexión"], sinpc: ["sf", "sin vincular"] }[v.estado] || ["sf", v.estado];
+  const est = (x) => x.estado === "RESPONDIDA" ? (x.libres === "" ? ["vi", "respondida"] : x.libres === "0" ? ["no", "sin vacantes"] : ["ok", x.libres === "1" ? "1 libre" : x.libres + " libres"]) : x.estado === "ERROR" ? ["no", "no salió"] : x.estado === "SIN RESPUESTA" ? ["sf", "sin respuesta"] : ["vi", "esperando"];
+  return `<div class="tp-lb">Vacantes de CTO</div><div class="tp-tec"><div class="tp-tec-cab"><b>PC de la oficina</b><span class="tp-tag ${E[0]}">${E[1]}</span></div>` +
+    (v.lista.length ? v.lista.map((x) => { const e = est(x); return `<div class="tp-it"><span class="tp-h">${esc(x.hora)}</span><span class="tp-q">${esc(x.cto)}<br>${esc(x.nombre)}${x.datos && x.datos.dir ? "<br>" + esc(x.datos.dir) : ""}</span><span class="tp-tag ${e[0]}">${esc(e[1])}</span></div>`; }).join("") : '<p class="hint">Nadie consultó una CTO ese día.</p>') +
+    (esSuper ? `<button type="button" class="tino-chip" data-ctovin>${v.estado === "sinpc" ? "Vincular la PC" : "Vincular otra PC"}</button><p class="hint" data-ctocod hidden></p>` : "") + "</div>";
 }
 // ---------- Tino: repaso del día siguiente ----------
 // El servidor arma 3 preguntas sobre las fichas que el técnico consultó (último día con consultas).
@@ -3666,8 +3814,17 @@ function pintarTinoPanel(r) {
       t.items.map((x) => { const e = ESTADOS[x.estado] || ESTADOS.vista;
         return `<div class="tp-it"><span class="tp-h">${esc(x.hora)}</span><span class="tp-q">«${esc(x.pregunta)}»${x.ficha ? ` → ${esc(x.ficha)}` : ""}</span><span class="tp-tag ${e[0]}">${e[1]}</span></div>`; }).join("") + "</div>";
   });
+  if (r.vac && (r.vac.estado !== "sinpc" || r.esSuper)) h += ctoPanelHtml(r.vac, r.esSuper);
   const el = $("tinoPanel");
   el.innerHTML = h;
+  const vin = el.querySelector("[data-ctovin]");
+  if (vin) vin.addEventListener("click", async () => {
+    const p = el.querySelector("[data-ctocod]");
+    vin.disabled = true;
+    try { const c = await call("ctoVincular", me.legajo); p.innerHTML = `Escribí este código en la ventana del conector de correo: <b>${esc(c.codigo)}</b>. Vence en ${c.minutos} minutos.`; }
+    catch (ex) { p.textContent = errText(ex); }
+    p.hidden = false; vin.disabled = false;
+  });
   el.querySelectorAll(".tp-nav button[data-d]").forEach((b) => b.addEventListener("click", () => cargarTinoPanel(b.dataset.d)));
 }
 function pintarResumen() {
@@ -4611,6 +4768,7 @@ function enter(u) {
 }
 function irA(ir) {
   if (!me) return;
+  if (ir === "tino") { if (ctoOn || !$("tinoFabW").hidden) abrirTino(); else ctoAbrirAlPintar = true; return; }
   if (ir === "combustible" && puede("combustible")) { openApp("combustible"); if (me.adminComb) goTab("vCombAdmin"); }
   else if (ir === "pedidos" && puede("pedidos")) { openApp("pedidos"); if (me.admin) goTab("vAdmin"); }
   else if (ir === "mispedidos" && puede("pedidos")) { openApp("pedidos"); goTab("vPedido"); cargarMios().then(() => $("vMios").scrollIntoView({ block: "start" })); }
@@ -4632,6 +4790,7 @@ function logout() {
     (tk ? llamarServidor("quitarCelular", [cred, tk]).catch(() => {}) : Promise.resolve())
       .then(() => (conSesion ? llamarServidor("salir", [cred]) : null)).catch(() => {});
   }
+  $("tinoChat").innerHTML = ""; ctoVistas.clear(); clearTimeout(ctoReloj); ctoOn = false;
   me = null; lastSent = null; cbLast = null; cbEdit = ""; pzAvisos = []; pzAvisosT = 0; pzEspera = false;
   cbDatos = { misPatentes: [], todas: [], pidioAyer: false, mias: [] };
   resetComb();
@@ -6407,7 +6566,7 @@ show("vLogin");
 })();
 
 // ---------- App instalable (solo en la versión de GitHub): instalar y avisar versiones nuevas ----------
-const VERSION = "20261231-732565fa"; // lo completa armar-app.ps1 al publicar
+const VERSION = "20261231-bfd823f6"; // lo completa armar-app.ps1 al publicar
 const aviso = { el: $("appAviso"), txt: $("appAvisoTxt"), btn: $("appAvisoBtn"), accion: null, tipo: "" };
 function mostrarAviso(tipo, texto, boton, accion) {
   if (aviso.tipo === "version" && !aviso.el.hidden && tipo !== "version") return; // la versión nueva tiene prioridad

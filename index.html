@@ -519,9 +519,11 @@ i.po { background: #35b987; } i.pb { background: #ffc46b; } i.pa { background: #
 .ct-ord .ct-fel { display: flex; justify-content: space-between; align-items: center; gap: 10px; color: var(--muted); font-size: .88rem; }
 .ct-pav { font-weight: 600; } .ct-pav.pb { color: #ffc46b; } .ct-pav.pa { color: #ffaaa3; } .ct-pav.ok { color: #4fe0a4; }
 .ct-nt { border-radius: 11px; background: #123f5c; padding: 9px 12px; font-size: .88rem; }
-.ct-nt.ok { background: #123d30; } .ct-nt.pb { background: #43361f; }
+#ctDia .ct-nt { grid-column: 1 / -1; flex: 1 0 100%; } .ct-nt.ok { background: #123d30; } .ct-nt.pb { background: #43361f; }
 .ct-nt b, .ct-nt span { display: block; }
 .ct-nt button { border: 0; background: none; padding: 6px 0 2px; font: inherit; font-weight: 700; color: var(--accent); cursor: pointer; }
+.ct-ser2 { display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; align-items: baseline; font-size: .9rem; color: var(--muted); } .ct-ser2 code { font: 600 .98rem ui-monospace, Consolas, monospace; color: var(--ink); overflow-wrap: anywhere; } .ct-ser2 mark { background: #5a3c0c; color: #ffd48a; border-radius: 3px; }
+#caK button:last-child:nth-child(odd) { grid-column: 1 / -1; }
 .ct-pbt { display: grid; gap: 8px; } body.fb .ct-pbt .btn { margin: 0; width: 100%; min-height: 44px; font-size: .92rem; }
 .ct-potl { grid-column: 1 / -1; display: grid; gap: 10px; }
 .sup-pot { display: grid; gap: 10px; }
@@ -543,7 +545,7 @@ i.po { background: #35b987; } i.pb { background: #ffc46b; } i.pa { background: #
 .ca-fs { margin: 8px 0; } .ca-fs button { display: grid; grid-template-columns: 1fr auto 12px; gap: 5px 10px; align-items: center; width: 100%; min-height: 50px; padding: 8px 0; border: 0; border-top: 1px solid var(--line); background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; font-variant-numeric: tabular-nums; } .ca-fs button:disabled { color: #6f87a8; cursor: default; }
 .ca-fs i { font-style: normal; color: var(--accent); } .ca-fs u { grid-column: 1 / -1; height: 7px; border-radius: 4px; background: #14294a; text-decoration: none; } .ca-fs s { display: block; height: 7px; border-radius: 4px; background: var(--accent); } .ca-fs .po { background: #35b98a; } .ca-fs .pb { background: #ffc46b; } .ca-fs .pa { background: #ff8f86; } .ca-fs .n { background: #6f87a8; }
 @media (min-width: 1024px) {
-  body.pc-on .ca-top { grid-template-columns: 1fr auto; align-items: center; } body.pc-on .ca-top .vac-nav { justify-content: flex-start; gap: 14px; } body.pc-on .ca-k { grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  body.pc-on .ca-top { grid-template-columns: 1fr auto; align-items: center; } body.pc-on .ca-top .vac-nav { justify-content: flex-start; gap: 14px; } body.pc-on .ca-k { grid-template-columns: repeat(4, 1fr); gap: 10px; } body.pc-on #caK:has(:nth-child(5)) { grid-template-columns: repeat(5, 1fr); } body.pc-on #caK button:last-child:nth-child(odd) { grid-column: auto; }
   body.pc-on .ca-dos { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); } body.pc-on .ca-dos .ca-det, body.pc-on .ca-dos .ca-lis { display: block; } body.pc-on .ca-vol { display: none; }
   body.pc-on .ca-det { position: sticky; top: 70px; max-height: calc(100vh - 90px); overflow-y: auto; } body.pc-on .ca-est { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } body.pc-on #ca_po { grid-column: 1 / -1; }
 }
@@ -2377,6 +2379,7 @@ body.fb .filters .input { width: 100%; min-width: 0; padding-inline: 10px; }
 
   <!-- CERTIFICACIÓN DE INSTALACIONES -->
   <section id="vCert" class="panel" hidden>
+    <div class="ct-falta" id="ctRevSer" hidden></div>
     <div class="ct-falta" id="ctFalta" hidden></div>
     <form id="ctForm" class="ct-form" autocomplete="off" novalidate hidden>
       <h2 id="ctTit">Certificar instalación</h2>
@@ -6650,7 +6653,7 @@ show("vLogin");
 })();
 
 // ---------- App instalable (solo en la versión de GitHub): instalar y avisar versiones nuevas ----------
-const VERSION = "20270102-eaba2776"; // lo completa armar-app.ps1 al publicar
+const VERSION = "20270102-65e6a03d"; // lo completa armar-app.ps1 al publicar
 const aviso = { el: $("appAviso"), txt: $("appAvisoTxt"), btn: $("appAvisoBtn"), accion: null, tipo: "" };
 function mostrarAviso(tipo, texto, boton, accion) {
   if (aviso.tipo === "version" && !aviso.el.hidden && tipo !== "version") return; // la versión nueva tiene prioridad
@@ -8273,6 +8276,16 @@ function ctCorregir(c) {
   $("ctCancel").hidden = false;
   $("ctForm").scrollIntoView({ behavior: "smooth", block: "start" });
 }
+// Abre para corregir el pedido que tiene mal el seriado, aunque sea de otro día
+async function ctIrSerie(b) {
+  const sa = b.dataset.ctrevser;
+  b.disabled = true;
+  if (ctDia !== b.dataset.ctfecha) { ctDia = b.dataset.ctfecha; await cargarCert(); }
+  const c = ctDatos && ctDatos.lista.find((x) => x.sa === sa);
+  b.disabled = false;
+  if (c) ctCorregir(c);
+}
+$("ctRevSer").addEventListener("click", (e) => { const b = e.target.closest("[data-ctrevser]"); if (b) ctIrSerie(b); });
 async function cargarCert() {
   try {
     const d = await call("certMias", me.legajo, ctDia);
@@ -8290,6 +8303,12 @@ function ctPotMia(c) {
 function pintarCert() {
   const d = ctDatos;
   if (!d) return;
+  // Seriados que no coinciden con el PDR: los corrige el técnico
+  const rs = d.revisar || [];
+  $("ctRevSer").hidden = !rs.length;
+  if (rs.length) $("ctRevSer").innerHTML = `<b>${rs.length === 1 ? "Revisá el seriado del HGU de 1 pedido" : "Revisá el seriado del HGU de " + rs.length + " pedidos"}</b>
+    <span class="hint">No coincide con el del PDR. Mirá la etiqueta (el S/N, no la MAC) y que el ID cliente sea el correcto. Tocá el pedido para corregirlo.</span>
+    <div class="ct-fl">${rs.map((x) => `<button type="button" data-ctrevser="${esc(x.sa)}" data-ctfecha="${esc(x.fecha)}">${esc(x.sa)}, ${esc(ddmm(x.fecha).slice(0, 5))}</button>`).join("")}</div>`;
   // Lo que falta certificar: Gantt lo tiene cerrado y no está cargado
   const f = d.faltan || [];
   $("ctFalta").hidden = !f.length;
@@ -8315,6 +8334,7 @@ function pintarCert() {
       const eqs = [ctTrabTxt(c)].concat(c.equipos.map((e) => CT_EQ[e.t] + " " + e.s)).filter(Boolean).join(" · ");
       return `<div class="ct-ped"><b>${esc(c.sa)}</b><span class="ct-tp${cls}">${esc(c.tipo === "FIBRA+IPTV" ? "F + IPTV" : c.tipo === "FIBRA SOLA" ? "FIBRA" : c.tipo === CT_REP ? "REPARACIÓN" : c.tipo)}</span>
         <small>Cliente ${esc(c.cliente)} · ${esc(eqs)}</small>${ctFibra(c) && c.pot !== undefined ? ctPotMia(c) : ""}
+        ${c.ser && c.ser.estado === "AVISADO" ? `<div class="ct-nt pb"><b>El seriado no coincide con el del PDR</b><span>Revisá la etiqueta del HGU y el ID cliente, y tocá Corregir.</span></div>` : c.ser && c.ser.estado === "CORREGIDO" ? `<div class="ct-nt"><b>Se corrigió el seriado del HGU</b><span>Tenía algún número mal y quedó el que figura en el PDR.</span></div>` : ""}
         <div class="ct-acc">${c.gantt ? `<span class="ct-gok">✓ Coincide con Gantt</span>` : ""}<button type="button" data-ctcorr="${i}">Corregir</button><button type="button" class="del" data-ctdel="${i}">Borrar</button></div></div>`;
     }).join("")}</div>`;
   }
@@ -8399,8 +8419,8 @@ $("ctForm").addEventListener("submit", async (e) => {
     const r = await call("guardarCert", me.legajo, { sa, cliente: cli, tipo: rep ? CT_REP : ctTipo, trab, fecha: $("ctFechaIn").value || "", equipos: ctEqs.filter((x) => x.s.trim()).map((x) => ({ t: x.t, s: x.s })) });
     ctDia = r.fecha;
     ctNuevo();
-    $("ctOk").textContent = r.nuevo ? "Listo: " + r.sa + " quedó certificada." : "Listo: se guardó la corrección de " + r.sa + ".";
-    $("ctOk").hidden = false;
+    if (r.serie === "AVISADO") preAviso("ctOk", `Se guardó ${r.sa}, pero el seriado del HGU todavía no coincide con el del PDR. Revisá la etiqueta y el ID cliente.`, "err");
+    else preAviso("ctOk", r.nuevo ? "Listo: " + r.sa + " quedó certificada." : "Listo: se guardó la corrección de " + r.sa + "." + (r.serie ? " El seriado del HGU coincide con el del PDR." : ""), "ok");
     await cargarCert();
   } catch (ex) {
     let m = errText(ex);
@@ -8485,6 +8505,32 @@ function potNota(p, adm, sa) {
   if (adm && p.obs) h += n("", "Observación", esc(p.obs));
   return h;
 }
+// Seriado del HGU contra el PDR. Marca en qué caracteres difieren
+function serMarca(a, b) {
+  const n = a.length, m = b.length, D = Array.from({ length: n + 1 }, (_, i) => Array.from({ length: m + 1 }, (_, j) => (i && j ? 0 : i + j)));
+  for (let i = 1; i <= n; i++) for (let j = 1; j <= m; j++) D[i][j] = Math.min(D[i - 1][j] + 1, D[i][j - 1] + 1, D[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+  let i = n, j = m, x = [], y = [];
+  while (i || j) {
+    if (i && j && D[i][j] === D[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)) { const q = a[i - 1] !== b[j - 1]; x.unshift([a[--i], q]); y.unshift([b[--j], q]); }
+    else if (i && D[i][j] === D[i - 1][j] + 1) x.unshift([a[--i], 1]);
+    else y.unshift([b[--j], 1]);
+  }
+  const t = (L) => L.map(([c, q]) => (q ? `<mark>${esc(c)}</mark>` : esc(c))).join("");
+  return D[n][m] > 6 ? [esc(a), esc(b)] : [t(x), t(y)]; // si es otro, no tiene sentido marcar casi todo
+}
+function serBloque(c) {
+  const s = c.ser;
+  if (!s) return "";
+  const q = s.por ? ` Lo marcó ${esc(preCorto(s.por))}, ${esc(potDM(s.cuando))}.` : "", nota = s.nota ? esc(s.nota) + "." : "";
+  const bt = (a, t, g) => `<button type="button" class="btn small${g ? " secondary" : ""}" data-serac="${a}" data-sa="${esc(c.sa)}">${t}</button>`;
+  const nt = (k, a, b) => `<div class="ct-nt ${k}"><b>${a}</b><span>${b}</span></div>`;
+  if (s.estado === "OK") return nt("ok", "El seriado del HGU coincide con el PDR", nota);
+  if (s.estado === "SIN") return nt("", "Seriado del HGU sin dato", nota);
+  const [x, y] = serMarca(s.cargado, s.pdr), par = `<div class="ct-ser2"><span>Cargó</span><code>${x}</code><span>PDR</span><code>${y}</code></div>`;
+  if (s.estado === "CORREGIDO") return nt("", "Seriado del HGU corregido", "Quedó el del PDR. " + nota + q) + par + `<div class="ct-pbt">${bt("BUENO", "Deshacer", 1)}</div>`;
+  if (s.estado === "BUENO") return nt("", "Seriado dado por bueno", "Quedó el que cargó el técnico." + q) + par + `<div class="ct-pbt">${bt("", "Volver a controlar", 1)}</div>`;
+  return nt("pb", "El seriado del HGU no coincide", nota + (s.noti ? ` Se le avisó al técnico el ${esc(potDM(s.noti))}.` : " Se le avisa al técnico cuando termine el lector.")) + par + `<div class="ct-pbt">${bt("PDR", "Usar el del PDR")}${bt("BUENO", "Está bien así", 1)}</div>`;
+}
 function ctPotVinc() {
   if (ctPotCod && Date.now() < ctPotVence) return `<p class="hint">Escribí este código en la ventana de Leer potencias, en la PC. Sirve una sola vez y vence en 10 minutos.</p><div class="wa-cod">${esc(ctPotCod)}</div>`;
   return `<button class="btn small secondary" type="button" data-ctpotv>${ctPotD.vinculado ? "Vincular otra PC" : "Vincular la PC"}</button>`;
@@ -8509,19 +8555,20 @@ async function cargarCertAdmin() {
   try {
     const d = await call("certAdmin", me.legajo, ctMes);
     if (n !== caN) return;
-    ctMes = d.mes; caE = { eq: {}, ti: {}, po: {} }; caL = {};
+    ctMes = d.mes; caE = { eq: {}, ti: {}, po: {}, se: {} }; caL = {};
     pintarCertAdmin(d);
   } catch (ex) { if (n === caN) $("ctAdm").innerHTML = `<p class="msg err">${esc(errText(ex))}</p>`; }
 }
 // Cada técnico con lo de Gantt y lo de potencia junto
 function caDatos(d) {
-  const P = {}, t0 = { rev: 0, sd: 0, sin: 0, bien: 0, leidas: 0, hist: [] };
+  const P = {}, Z = {}, t0 = { rev: 0, sd: 0, sin: 0, bien: 0, leidas: 0, hist: [] };
   ctDatosAdm = d; ctPotD = d.potencia || null;
   ((ctPotD && ctPotD.tecnicos) || []).forEach((t) => { P[t.legajo] = t; });
-  d.lista = d.tecnicos.map((t) => ({ l: t.legajo, n: gerNom(t.nombre || t.legajo), t, p: Object.assign({}, t0, P[t.legajo]) }))
-    .sort((a, b) => b.t.faltan.length + b.p.rev - a.t.faltan.length - a.p.rev || b.p.sd - a.p.sd || a.n.localeCompare(b.n));
+  ((d.seriado && d.seriado.tecnicos) || []).forEach((t) => { Z[t.legajo] = t; });
+  d.lista = d.tecnicos.map((t) => ({ l: t.legajo, n: gerNom(t.nombre || t.legajo), t, p: Object.assign({}, t0, P[t.legajo]), z: Z[t.legajo] || {} }))
+    .sort((a, b) => b.t.faltan.length + b.p.rev + (b.z.AVISADO || 0) - a.t.faltan.length - a.p.rev - (a.z.AVISADO || 0) || b.p.sd - a.p.sd || a.n.localeCompare(b.n));
 }
-const caVal = { f: (x) => x.t.faltan.length, r: (x) => x.p.rev, s: (x) => x.p.sd };
+const caVal = { f: (x) => x.t.faltan.length, r: (x) => x.p.rev, s: (x) => x.p.sd, z: (x) => x.z.AVISADO || 0 };
 const caHizo = (t) => t.cert + (t.rep || 0), caRep = (n) => (n ? `, ${n === 1 ? "una es reparación" : preNum(n) + " son reparaciones"}` : ""); // las reparaciones también son cerradas y certificadas
 const caVen = () => ctDatosAdm.lista.filter((x) => (!caF || caVal[caF](x)) && (!caBus || x.n.toLowerCase().includes(caBus.toLowerCase()) || x.l.includes(caBus)));
 function pintarCertAdmin(d) {
@@ -8548,13 +8595,14 @@ function caVista() {
 function caNums() {
   const T = ctDatosAdm.total, p = ctPotD, k = (f, t, v, sub, am) => `<button type="button" data-caf="${f}" aria-pressed="${caF === f}"><span>${t}</span><b class="${am && v ? "am" : ""}">${preNum(v)}</b><small>${sub}</small></button>`;
   $("caK").innerHTML = k("", "Certificadas", caHizo(T), `de ${preNum(T.gantt)} cerradas${caRep(T.rep)}`) + k("f", "Falta certificar", T.faltan, T.faltan ? "Ya les llegó el aviso" : "Están al día", 1) +
-    (p ? k("r", "Potencia a revisar", p.rev, "Fuera de rango", 1) + k("s", "Potencia sin datos", p.sd, "No apareció la lectura") : "");
+    (p ? k("r", "Potencia a revisar", p.rev, "Fuera de rango", 1) + k("s", "Potencia sin datos", p.sd, "No apareció la lectura") : "") +
+    (ctDatosAdm.seriado ? k("z", "Seriado a revisar", ctDatosAdm.lista.reduce((a, x) => a + (x.z.AVISADO || 0), 0), "No coincide con el PDR", 1) : "");
 }
 function caLista() {
   const L = caVen(), z = (v, am) => `<td class="${v ? (am ? "am" : "") : "z"}">${v || "—"}</td>`, ch = (c, t) => `<span class="ct-pc ${c}">${t}</span>`;
   $("caLis").innerHTML = !L.length ? `<p class="hint" style="margin-top:10px">${caBus ? "No encontré ese técnico." : "Ningún técnico con eso pendiente."}</p>` :
-    `<table class="ca-t"><thead><tr><th>Técnico</th><th>Cerradas</th><th>Certificadas</th><th>Falta certificar</th><th>Potencia a revisar</th><th>Sin datos</th></tr></thead><tbody>${L.map((x) => `<tr data-cttec="${esc(x.l)}" class="${x.l === ctTec ? "sel" : ""}"><td><button type="button">${esc(x.n)}</button></td><td>${x.t.gantt}</td><td>${caHizo(x.t)}</td>${z(x.t.faltan.length, 1)}${z(x.p.rev, 1)}${z(x.p.sd)}</tr>`).join("")}</tbody></table>
-    <div class="ca-c">${L.map((x) => `<button type="button" data-cttec="${esc(x.l)}"><span><b>${esc(x.n)}</b><small>${caHizo(x.t)} certificadas de ${x.t.gantt}</small></span><span>${x.t.faltan.length ? ch("pb", "Faltan " + x.t.faltan.length) : ""}${x.p.rev ? ch("pb", "Revisar " + x.p.rev) : ""}${caF === "s" && x.p.sd ? ch("", "Sin datos " + x.p.sd) : ""}${!x.t.faltan.length && !x.p.rev && caF !== "s" ? ch("ok", "Al día") : ""}</span></button>`).join("")}</div>`;
+    `<table class="ca-t"><thead><tr><th>Técnico</th><th>Cerradas</th><th>Certificadas</th><th>Falta certificar</th><th>Potencia a revisar</th><th>${caF === "z" ? "Seriado a revisar" : "Sin datos"}</th></tr></thead><tbody>${L.map((x) => `<tr data-cttec="${esc(x.l)}" class="${x.l === ctTec ? "sel" : ""}"><td><button type="button">${esc(x.n)}</button></td><td>${x.t.gantt}</td><td>${caHizo(x.t)}</td>${z(x.t.faltan.length, 1)}${z(x.p.rev, 1)}${caF === "z" ? z(x.z.AVISADO, 1) : z(x.p.sd)}</tr>`).join("")}</tbody></table>
+    <div class="ca-c">${L.map((x) => `<button type="button" data-cttec="${esc(x.l)}"><span><b>${esc(x.n)}</b><small>${caHizo(x.t)} certificadas de ${x.t.gantt}</small></span><span>${x.t.faltan.length ? ch("pb", "Faltan " + x.t.faltan.length) : ""}${x.p.rev ? ch("pb", "Revisar " + x.p.rev) : ""}${x.z.AVISADO ? ch("pb", "Seriado " + x.z.AVISADO) : ""}${caF === "s" && x.p.sd ? ch("", "Sin datos " + x.p.sd) : ""}${!x.t.faltan.length && !x.p.rev && !x.z.AVISADO && caF !== "s" ? ch("ok", "Al día") : ""}</span></button>`).join("")}</div>`;
 }
 // En la PC siempre hay un técnico abierto al lado; en el celular se abre recién al tocarlo
 function caElegir() {
@@ -8575,6 +8623,9 @@ const CA_EST = {
   po: { tit: "Potencia de la fibra", por: "Por rango", vac: "Todavía no hay lecturas este mes.", filas: () => ["Menos de −26", "−26 a −24", "−24 a −22", "−22 a −20", "−20 a −18", "−18 a −16", "−16 a −14", "Más de −14"].map((t, i) => [i, t, i < 2 ? "pb" : i > 5 ? "pa" : "po"]).concat([["sd", "Sin datos", "n"], ["sin", "Sin leer", "n"], ["bien", "Dadas por buenas", "n"]]),
     val: (x, k) => (typeof k === "number" ? x.p.hist[k] : x.p[k]) || 0, tot: (x) => x.p.leidas,
     ped: (L, k) => L.filter((c) => (k === "sd" ? ctSd(c) : k === "sin" ? ctFibra(c) && !c.pot : k === "bien" ? c.pot && c.pot.control === "BUENO" : c.pot && c.pot.valor != null && potCas(c.pot.valor) === k)).map((c) => [c, CT_TIPO[c.tipo] + (c.pot && c.pot.valor != null ? ", " + potTxt(c.pot.valor) + " dBm" : "")]) },
+  se: { tit: "Seriado del HGU contra el PDR", por: "Por resultado", vac: "Todavía no se controló ninguno este mes.", filas: () => [["OK", "Coinciden", "po"], ["CORREGIDO", "Corregidos solos"], ["AVISADO", "Los corrige el técnico", "pb"], ["BUENO", "Dados por buenos", "n"], ["SIN", "Sin dato", "n"], ["NO", "Sin controlar", "n"]],
+    val: (x, k) => (x.z || {})[k] || 0, tot: (x) => ["OK", "CORREGIDO", "AVISADO", "BUENO"].reduce((a, k) => a + ((x.z || {})[k] || 0), 0),
+    ped: (L, k) => L.filter((c) => ctFibra(c) && c.equipos.some((e) => e.t === "MODEM") && (c.ser ? c.ser.estado : "NO") === k).map((c) => [c, !c.ser || k === "SIN" ? CT_TIPO[c.tipo] : k === "OK" ? "Serie " + c.ser.pdr : `Cargó ${c.ser.cargado}, PDR ${c.ser.pdr}`]) },
 };
 const caTot = (g, x) => (CA_EST[g].tot ? CA_EST[g].tot(x) : CA_EST[g].filas().reduce((a, f) => a + CA_EST[g].val(x, f[0]), 0));
 // F = [clave, texto, valor, color]
@@ -8595,8 +8646,8 @@ function caCarta(g) {
   if (x) return `${vol}<p class="ca-mig">${esc(x.n)}: <b>${preNum(caTot(g, x))}</b></p>` + caFilas(g, K.map((f) => [f[0], f[1], G.val(x, f[0]), f[2]]), "cak");
   if (por) return `${vol}<p class="ca-mig">${esc(nk)}: <b>${preNum(suma(e.k))}</b></p>` + caFilas(g, X.map((y) => [y.l, y.n, G.val(y, e.k), K.find((f) => f[0] === e.k)[2]]).filter((f) => f[2]).sort((a, b) => b[2] - a[2]), "cal");
   const tot = X.reduce((a, y) => a + caTot(g, y), 0), p = ctPotD;
-  let h = g === "po" ? (tot ? `<p class="ca-gr"><b>${Math.round(p.ok / tot * 100)}%</b> dentro de rango, ${preNum(p.ok)} de ${caPlu(tot, "leída", "leídas")}</p>` : `<p class="hint">${G.vac}</p>`) : tot ? `<p class="ca-gr"><b>${preNum(tot)}</b> ${g === "eq" ? "equipos" : "trabajos"} en el mes</p>` : `<p class="hint">${G.vac}</p>`;
-  if (tot || g === "po") h += `<div class="ger-z" role="group" aria-label="${G.tit}">${[["", G.por], ["1", "Por técnico"]].map(([m, t]) => `<button type="button" data-camod="${g}" data-m="${m}" aria-pressed="${(e.m || "") === m}">${t}</button>`).join("")}</div>` +
+  let h = g === "se" ? (tot ? `<p class="ca-gr"><b>${Math.round(suma("OK") / tot * 100)}%</b> ya estaba bien, ${preNum(suma("OK"))} de ${caPlu(tot, "controlado", "controlados")}</p>` : `<p class="hint">${G.vac}</p>`) : g === "po" ? (tot ? `<p class="ca-gr"><b>${Math.round(p.ok / tot * 100)}%</b> dentro de rango, ${preNum(p.ok)} de ${caPlu(tot, "leída", "leídas")}</p>` : `<p class="hint">${G.vac}</p>`) : tot ? `<p class="ca-gr"><b>${preNum(tot)}</b> ${g === "eq" ? "equipos" : "trabajos"} en el mes</p>` : `<p class="hint">${G.vac}</p>`;
+  if (tot || g === "po" || g === "se") h += `<div class="ger-z" role="group" aria-label="${G.tit}">${[["", G.por], ["1", "Por técnico"]].map(([m, t]) => `<button type="button" data-camod="${g}" data-m="${m}" aria-pressed="${(e.m || "") === m}">${t}</button>`).join("")}</div>` +
     (e.m ? caFilas(g, X.map((y) => [y.l, y.n, caTot(g, y)]).filter((f) => f[2]).sort((a, b) => b[2] - a[2]), "cal") : caFilas(g, K.map((f) => [f[0], f[1], suma(f[0]), f[2]]), "cak"));
   if (g === "po") {
     h += `<p class="hint">En dBm. Verde: entre −24 y −16.${p.ultima ? ` Última lectura: ${esc(potDM(p.ultima))} ${esc(p.ultima.slice(11, 16))}.` : ""}</p>`;
@@ -8606,7 +8657,7 @@ function caCarta(g) {
   }
   return h;
 }
-function caEstad() { $("caEst").innerHTML = ["eq", "ti"].concat(ctPotD && ctPotD.hist ? "po" : []).map((g) => `<div class="pst-box" id="ca_${g}"><h3>${CA_EST[g].tit}</h3><div>${caCarta(g)}</div></div>`).join(""); }
+function caEstad() { $("caEst").innerHTML = ["eq", "ti"].concat(ctPotD && ctPotD.hist ? "po" : [], ctDatosAdm.seriado ? "se" : []).map((g) => `<div class="pst-box" id="ca_${g}"><h3>${CA_EST[g].tit}</h3><div>${caCarta(g)}</div></div>`).join(""); }
 function caUna(g) { const b = $("ca_" + g); if (b) b.lastElementChild.innerHTML = caCarta(g); }
 // Los pedidos de un técnico se piden una sola vez por mes; los usan las tres estadísticas
 const caVan = {};
@@ -8631,16 +8682,17 @@ async function cargarCertTec(leg, sigue) {
     const L = await call("certDeTecnico", me.legajo, mes, leg);
     if (ctTec !== leg || ctMes !== mes || !$("ctDet")) return;
     ctTecL = caL[leg] = L;
-    if (!sigue) ctFil = caF === "s" && L.some(ctSd) ? "sd" : L.some(ctRev) ? "rev" : L.some(ctSd) ? "sd" : "todas";
+    if (!sigue) ctFil = caF === "z" && L.some(ctSerMal) ? "ser" : caF === "s" && L.some(ctSd) ? "sd" : L.some(ctRev) ? "rev" : L.some(ctSerMal) ? "ser" : L.some(ctSd) ? "sd" : "todas";
     pintarCertTec();
     if (!sigue && !caPC() && caTab === "tec") $("ctDet").scrollIntoView({ block: "start" });
   } catch (ex) { if (ctTec === leg && ctMes === mes && $("ctDet")) $("ctDet").innerHTML = `<button class="ger-ln ca-vol" type="button" data-cttecx>‹ Volver a los técnicos</button><p class="msg err">${esc(errText(ex))}</p>`; }
 }
 const ctRev = (c) => !!c.pot && c.pot.estado === "A revisar" && c.pot.control !== "BUENO";
 const ctSd = (c) => !!c.pot && c.pot.valor == null && c.pot.control !== "BUENO";
+const ctSerMal = (c) => !!c.ser && c.ser.estado === "AVISADO";
 function ctPedAdm(c) {
   const fibra = ctFibra(c), p = c.pot, ab = ctAb === c.sa, mn = hoyIso(-30);
-  let h = `<div class="ct-or"><button type="button" class="ct-orb" data-ctab="${esc(c.sa)}" aria-expanded="${ab}"><span><b>${esc(c.sa)}</b><small>${esc(CT_TIPO[c.tipo] || c.tipo)}, ${esc(potDM(c.fecha))}</small></span><span class="ct-orr">${fibra ? potChip(p) : ""}<span class="ct-fl2" aria-hidden="true"></span></span></button>`;
+  let h = `<div class="ct-or"><button type="button" class="ct-orb" data-ctab="${esc(c.sa)}" aria-expanded="${ab}"><span><b>${esc(c.sa)}</b><small>${esc(CT_TIPO[c.tipo] || c.tipo)}, ${esc(potDM(c.fecha))}</small></span><span class="ct-orr">${ctSerMal(c) ? `<span class="ct-pc pb">Seriado</span>` : ""}${fibra ? potChip(p) : ""}<span class="ct-fl2" aria-hidden="true"></span></span></button>`;
   if (!ab) return h + `</div>`;
   h += `<div class="ct-ord">`;
   if (p && p.valor != null) h += potBarra(p.valor) + potDice(p.valor);
@@ -8648,6 +8700,7 @@ function ctPedAdm(c) {
   else if (fibra && !p) h += `<p class="hint">La potencia todavía no se leyó.</p>`;
   h += `<dl><dt>ID cliente</dt><dd>${esc(c.cliente)}</dd>${ctTrabTxt(c) ? `<dt>Qué reparó</dt><dd>${esc(ctTrabTxt(c))}</dd>` : ""}${c.equipos.map((e) => `<dt>${esc(CT_EQ[e.t])}</dt><dd>${esc(e.s)}</dd>`).join("")}${p && p.leido ? `<dt>Potencia leída</dt><dd>${esc(potDM(p.leido))} ${esc(p.leido.slice(11, 16))}</dd>` : ""}${p && p.valor != null && p.valor < -24 && !p.control ? `<dt>Supervisión</dt><dd>Para controlar</dd>` : ""}</dl>`;
   h += `<label class="ct-fel">Fecha<input class="input ct-fec" type="date" value="${esc(c.fecha)}" min="${mn}" max="${hoyIso()}" data-ctfec="${esc(c.sa)}"${c.fecha < mn ? " disabled" : ""}></label>`;
+  h += serBloque(c);
   if (p) h += potNota(p, true, c.sa);
   if (p && !p.control) h += `<div class="ct-pbt"><button type="button" class="btn small" data-potac="RELEER" data-sa="${esc(c.sa)}">Volver a leer</button>${p.estado === "OK" ? "" : `<button type="button" class="btn small secondary" data-potac="BUENO" data-sa="${esc(c.sa)}">Está bien, no controlar más</button>`}</div>`;
   return h + `</div></div>`;
@@ -8655,24 +8708,24 @@ function ctPedAdm(c) {
 function pintarCertTec() {
   const box = $("ctDet"), L = ctTecL, x = ctDatosAdm.lista.find((y) => y.l === ctTec);
   if (!box || !L || !x) return;
-  const nr = L.filter(ctRev).length, ns = L.filter(ctSd).length, F = { rev: ctRev, sd: ctSd, todas: () => true };
+  const nr = L.filter(ctRev).length, ns = L.filter(ctSd).length, nz = L.filter(ctSerMal).length, F = { rev: ctRev, ser: ctSerMal, sd: ctSd, todas: () => true };
   const V = L.filter((c) => F[ctFil](c) || c.sa === ctAb), f = x.t.faltan;
   box.innerHTML = `<button class="ger-ln ca-vol" type="button" data-cttecx>‹ Volver a los técnicos</button><h2>${esc(x.n)}</h2><p class="hint">${caHizo(x.t)} certificadas de ${x.t.gantt} cerradas${caRep(x.t.rep)}</p>` +
     (f.length ? `<h3>Le falta certificar</h3><ul class="ca-pd">${f.map((s) => `<li><b>${esc(s.sa)}</b><span>${esc(potDM(s.fecha))}</span></li>`).join("")}</ul>` : "") +
-    `<h3>Lo que cargó</h3>` + (nr || ns ? `<div class="ger-z" role="group" aria-label="Qué pedidos ver">${[["rev", "A revisar", nr], ["sd", "Sin datos", ns], ["todas", "Todas", L.length]].filter((y) => y[2] || y[0] === ctFil).map((y) => `<button type="button" data-ctfil="${y[0]}" aria-pressed="${y[0] === ctFil}">${y[1]} ${y[2]}</button>`).join("")}</div>` : "") +
+    `<h3>Lo que cargó</h3>` + (nr || ns || nz ? `<div class="ger-z" role="group" aria-label="Qué pedidos ver">${[["rev", "A revisar", nr], ["ser", "Seriado", nz], ["sd", "Sin datos", ns], ["todas", "Todas", L.length]].filter((y) => y[2] || y[0] === ctFil).map((y) => `<button type="button" data-ctfil="${y[0]}" aria-pressed="${y[0] === ctFil}">${y[1]} ${y[2]}</button>`).join("")}</div>` : "") +
     `<div class="ca-or">${V.map(ctPedAdm).join("") || `<p class="hint">${L.length ? "Ninguna." : "No cargó certificaciones este mes."}</p>`}</div>` +
     `<p class="hint">Tocá un pedido para ver el detalle o cambiar la fecha: se guarda sola y solo admite los últimos 30 días.</p>`;
 }
 let ctTec = "", ctFil = "todas", ctAb = "", ctTecL = null;
-// Volver a leer, dar por bueno o deshacer
+// Volver a leer, dar por bueno o deshacer (la potencia o el seriado)
 async function ctControl(b) {
-  const sa = b.dataset.sa, leg = ctTec;
+  const sa = b.dataset.sa, leg = ctTec, sr = b.dataset.serac !== undefined;
   b.disabled = true; b.textContent = "Guardando…";
   try {
-    const r = await call("potControl", me.legajo, sa, b.dataset.potac, "");
+    const r = sr ? await call("serControl", me.legajo, sa, b.dataset.serac) : await call("potControl", me.legajo, sa, b.dataset.potac, "");
     if (ctTec !== leg || !ctTecL) return;
     const c = ctTecL.find((x) => x.sa === sa);
-    if (c) c.pot = r.pot;
+    if (c && sr) { c.ser = r.ser; c.equipos = r.equipos; if (ctFil === "ser") ctAb = sa; } else if (c) c.pot = r.pot;
     pintarCertTec();
     const mes = ctMes, d = await call("certAdmin", me.legajo, mes); // los números de arriba, sin cerrar el detalle
     if (ctMes !== mes || !$("caEst")) return;
@@ -8680,7 +8733,7 @@ async function ctControl(b) {
   } catch (ex) { alert(errText(ex)); pintarCertTec(); }
 }
 $("ctAdm").addEventListener("click", (e) => {
-  const ab = e.target.closest("[data-ctab]"), fi = e.target.closest("[data-ctfil]"), ac = e.target.closest("[data-potac]");
+  const ab = e.target.closest("[data-ctab]"), fi = e.target.closest("[data-ctfil]"), ac = e.target.closest("[data-potac], [data-serac]");
   if (ab) { ctAb = ctAb === ab.dataset.ctab ? "" : ab.dataset.ctab; pintarCertTec(); const n = document.querySelector(`[data-ctab="${ab.dataset.ctab}"]`); if (n) n.focus({ preventScroll: true }); return; }
   if (fi) { ctFil = fi.dataset.ctfil; ctAb = ""; pintarCertTec(); return; }
   if (ac) { ctControl(ac); return; }

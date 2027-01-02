@@ -1502,6 +1502,11 @@ body.fb .btn.aus-wa { background: #25d366; color: #05351a; }
 .wa-cod { font-family: var(--font-mono, monospace); font-size: 1.9rem; font-weight: 700; letter-spacing: .08em; text-align: center; background: #0b1b33; border-radius: 14px; padding: 14px; }
 .wa-check { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-weight: 700; } .wa-check input { width: 26px; height: 26px; accent-color: var(--accent); flex: none; }
 .wa-tres { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.re-h { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin: 20px 0 8px; font-size: 1.05rem; } .re-h small { color: var(--muted); font-weight: 500; text-align: right; }
+.re-c { border-radius: 16px; background: var(--surface); padding: 14px 16px; margin-bottom: 10px; display: grid; gap: 8px; } .re-c.hoy { background: #2c2a2e; box-shadow: inset 0 0 0 1.5px #ffc46b; } .re-c.atr { box-shadow: inset 0 0 0 1.5px var(--danger); } .re-c.sin { box-shadow: inset 0 0 0 1.5px #ffc46b; }
+.re-c h4 { margin: 0; display: flex; justify-content: space-between; gap: 10px; font-size: 1.05rem; } .re-c h4 b { color: #ffc46b; text-align: right; } .re-c.atr h4 b { color: var(--danger); } .re-c.prox h4 b { color: var(--accent); } .re-c p { margin: 0; font-size: .92rem; overflow-wrap: anywhere; } .re-c .g { color: var(--muted); font-size: .86rem; }
+.re-a { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; } .re-a .btn { padding: 11px 8px; font-size: .92rem; min-height: 46px; } .re-a .pr { grid-column: 1 / -1; } .re-c .aus-link { display: inline-block; padding: 6px 0; }
+.re-f { display: grid; gap: 10px; border-top: 1px solid var(--line); padding-top: 12px; } .re-o { display: flex; flex-wrap: wrap; gap: 8px; } .re-o button { border: 1px solid #2f4f7c; border-radius: 12px; background: #0d1d36; color: inherit; font: inherit; font-weight: 600; min-height: 44px; padding: 8px 14px; cursor: pointer; } .re-o [aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 .wa-hilo { display: grid; gap: 6px; } .wa-g { background: #154263; border-radius: 14px; padding: 9px 12px; font-size: .92rem; max-width: 88%; justify-self: end; overflow-wrap: anywhere; }
 .ref-l { display: grid; } .ref-f { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: center; border-top: 1px solid var(--line); padding: 8px 0; } .ref-f small { display: block; color: var(--muted); font-size: .8rem; } .ref-f em { font-style: normal; font-size: .86rem; color: var(--muted); text-align: right; } .ref-f em.ok { color: #4ade80; font-weight: 600; } .ref-f .wa-g { grid-column: 1 / -1; }
 .ref-b { display: block; text-align: center; text-decoration: none; } .ref-t { min-height: 56px; }
@@ -2990,7 +2995,7 @@ function pintarHoy() { $("secHoy").hidden = $("appFerHoy").hidden && $("appAvHoy
 // Se muestra al instante lo último guardado en el celular y se actualiza de fondo (como mucho cada 2 minutos).
 // Después de pedir materiales, combustible, vacaciones o responder un feriado se vuelve a pedir enseguida.
 const RESUMEN_CADA = 120000;
-const RESUMEN_CAMBIA = ["enviarPedido", "enviarCombustible", "reservarVacaciones", "quitarVacaciones", "responderJornada", "guardarCert", "borrarCert", "ausAvisar", "ausCancelar", "ausResponder", "ausReferencias"];
+const RESUMEN_CAMBIA = ["enviarPedido", "enviarCombustible", "reservarVacaciones", "quitarVacaciones", "responderJornada", "guardarCert", "borrarCert", "ausAvisar", "ausCancelar", "ausResponder", "ausReagendar", "ausReagResolver", "ausReferencias"];
 let resumen = null, resumenT = 0, resumenPidiendo = false;
 function resumenKey() { return "pm_resumen_" + (me ? me.legajo : ""); }
 function leerResumenGuardado() {
@@ -3137,10 +3142,11 @@ function ausAdmPintar(d) {
   $("ausAdmNav").querySelector('[data-ausdia="1"]').disabled = d.dia >= d.hoy;
   // Si está escribiendo un detalle, no se le pisa la tarjeta
   const escribiendo = ausAbierto && document.activeElement && document.activeElement.closest && document.activeElement.closest(".aus-resp");
+  const anotando = document.activeElement && document.activeElement.closest && document.activeElement.closest(".re-f") && /INPUT/.test(document.activeElement.tagName);
   const pegando = document.activeElement && document.activeElement.matches && document.activeElement.matches("[data-refpegar]") && document.activeElement.value;
-  if (!escribiendo && !pegando) {
-    const l = d.lista || [];
-    $("ausAdm").innerHTML = ausCorreoHtml(d.correo) + (l.length ? l.map(ausTarjetaAdm).join("") : `<p class="hint aus-vacio">${d.dia === d.hoy ? "No hay avisos de clientes ausentes hoy." : "Ese día no hubo avisos."}</p>`) + ausTablaHtml(d.mes, false);
+  if (!escribiendo && !pegando && !anotando) {
+    const l = d.lista || [], re = reagHtml(d);
+    $("ausAdm").innerHTML = ausCorreoHtml(d.correo) + re + (re ? `<h3 class="re-h">${d.dia === d.hoy ? "Avisos de hoy" : "Avisos de ese día"}</h3>` : "") + (l.length ? l.map(ausTarjetaAdm).join("") : `<p class="hint aus-vacio">${d.dia === d.hoy ? "No hay avisos de clientes ausentes hoy." : "Ese día no hubo avisos."}</p>`) + ausTablaHtml(d.mes, false);
   }
   $("ausWaBtn").hidden = !d.wa;
   if (d.wa) { const e = waTxtEstado(d.wa.estado, d.wa.auto); $("ausWaEst").textContent = e[0]; $("ausWaEst").className = e[1]; }
@@ -3168,6 +3174,71 @@ document.addEventListener("click", async (e) => {
   } catch (ex) { m.className = "msg err"; m.textContent = errText(ex); m.hidden = false; }
   finally { b.disabled = false; b.textContent = "Enviar ahora"; }
 });
+// ----- Reagendados: el cliente que contestó tarde y quedó para otro día -----
+let reagAb = "", reagF = { d: "", f: "M", n: "", otro: false };
+const REAG_F = { M: "mañana", T: "tarde", X: "sin horario" };
+function reagDia(d) { return `${DIAS[fechaUTC(d).getUTCDay()]} ${Number(d.slice(8))}/${Number(d.slice(5, 7))}`; }
+function reagMay(t) { return t[0].toUpperCase() + t.slice(1); }
+function reagWaUrl(x) {
+  let t = String(x.tel || "").replace(/\D/g, "");
+  if (t.startsWith("549")) { /* ya está */ } else if (t.startsWith("54")) t = "549" + t.slice(2); else t = "549" + t.replace(/^0/, "");
+  const que = x.paso === "AGENDADA" && x.dia >= ausAdmDatos.hoy ? ` Te confirmamos la visita para el ${reagDia(x.dia)}${x.franja === "X" ? "" : " a la " + REAG_F[x.franja]}.` : "";
+  return "https:\/\/wa.me/" + t + "?text=" + encodeURIComponent(`Hola ${ausNombreLindo(x.cliente)}, te escribimos de ${ausAdmDatos.empresa || "Conectec"} por la instalación ${x.sa}.${que}`);
+}
+function reagForm(id) {
+  const D = ausAdmDatos.dias || [];
+  return `<div class="re-f"><b>¿Para qué día?</b><div class="re-o">${D.map((d) => `<button type="button" data-red="${d}" aria-pressed="${!reagF.otro && reagF.d === d}">${reagMay(reagDia(d))}</button>`).join("")}<button type="button" data-red="otro" aria-pressed="${reagF.otro}">Otro día</button></div>
+    ${reagF.otro ? `<input class="input" type="date" id="reagOtro" min="${ausAdmDatos.hoy}" value="${esc(reagF.d)}" aria-label="Otro día">` : ""}
+    <b>¿En qué horario?</b><div class="re-o">${Object.keys(REAG_F).map((f) => `<button type="button" data-ref="${f}" aria-pressed="${reagF.f === f}">${reagMay(REAG_F[f])}</button>`).join("")}</div>
+    <input class="input" id="reagNota" maxlength="200" placeholder="Nota (opcional): llamar antes" aria-label="Nota" value="${esc(reagF.n)}"><div id="reagErr" class="msg err" hidden></div>
+    <button type="button" class="btn" data-reg="${esc(id)}">Guardar la fecha</button></div>`;
+}
+function reagTarjeta(x) {
+  const hoy = ausAdmDatos.hoy, con = x.paso === "AGENDADA", k = !con ? "sin" : x.dia < hoy ? "atr" : x.dia === hoy ? "hoy" : "prox";
+  const que = con ? (x.origen === "WHATSAPP" ? "Lo eligió el cliente por WhatsApp" : `Lo anotó ${esc(ausNombreLindo(x.origen))}`) : x.paso === "SIN FECHA" ? "El cliente quiere otro día" : x.paso === "ELIGE HORARIO" ? `Eligió el ${reagDia(x.dia)}, le falta el horario` : "Le ofrecí tres días y todavía no eligió";
+  return `<div class="re-c ${k}"><h4><span>${esc(ausNombreLindo(x.cliente))}</span><b>${!con ? "Sin fecha" : `${k === "hoy" ? "Hoy" : reagMay(reagDia(x.dia))}, ${REAG_F[x.franja] || ""}`}</b></h4>
+    <p>${esc(x.sa)}${x.servicio ? ", " + esc(x.servicio) : ""}${x.tel ? `, <span class="mono">${esc(x.tel)}</span>` : ""}</p>
+    ${x.nota ? `<p>${esc(x.nota)}</p>` : ""}${!con && x.dijo && x.paso !== "SIN FECHA" ? `<p>“${esc(x.dijo)}”</p>` : ""}${x.paso === "SIN FECHA" && x.dijo && x.dijo !== "Quiere otro día" ? `<p>“${esc(x.dijo)}”</p>` : ""}
+    <p class="g">${que}. Había ido ${esc(ausNombreLindo(x.nombre))} el ${reagDia(x.fecha)}.</p>
+    ${x.tel ? `<p><a class="aus-link" href="${reagWaUrl(x)}" target="_blank" rel="noopener">Escribirle por WhatsApp</a></p>` : ""}
+    <div class="re-a">${k === "hoy" || k === "atr" ? `<button type="button" class="btn pr" data-reok="${esc(x.id)}">Ya está asignada</button>` : ""}<button type="button" class="btn ${con ? "secondary" : ""}" data-reab="${esc(x.id)}">${con ? "Cambiar fecha" : "Cargar la fecha"}</button><button type="button" class="btn secondary" data-reno="${esc(x.id)}">No va más</button></div>
+    ${reagAb === x.id ? reagForm(x.id) : ""}</div>`;
+}
+function reagHtml(d) {
+  const R = [...(d.reag || [])].sort((a, b) => (a.dia + a.franja < b.dia + b.franja ? -1 : 1)), con = R.filter((x) => x.paso === "AGENDADA");
+  const g = (t, n, L) => (L.length ? `<h3 class="re-h">${t}<small>${n}</small></h3>${L.map(reagTarjeta).join("")}` : "");
+  return g("Quedaron atrasadas", "No se van hasta que las resuelvas", con.filter((x) => x.dia < d.hoy)) + g("Reagendadas para hoy", "", con.filter((x) => x.dia === d.hoy)) +
+    g("Sin fecha todavía", "", R.filter((x) => x.paso !== "AGENDADA")) + g("Próximas", "Te aviso ese día", con.filter((x) => x.dia > d.hoy));
+}
+function reagEnAviso(a) {
+  const g = a.reag;
+  if (!g) return (a.estado === "SIN RESPUESTA" || a.estado === "AUSENTE") ? `<button type="button" class="btn secondary" data-reab="${esc(a.id)}">Reagendar</button>${reagAb === a.id ? reagForm(a.id) : ""}` : "";
+  return `<p class="hint">${g.paso === "HECHA" ? "Se reagendó y ya quedó asignada." : g.paso === "NO VA" ? "Se reagendó, pero no va más." : g.paso === "AGENDADA" ? `Reagendado para el ${reagDia(g.dia)}${g.franja === "X" ? "" : " a la " + REAG_F[g.franja]}: está arriba.` : "Se está reagendando: está arriba."}</p>`;
+}
+async function reagMandar(b, fn, ...args) {
+  const t = b.textContent, ab = reagAb; b.disabled = true; b.textContent = "Guardando…"; reagAb = "";
+  try { ausAdmPintar(await call(fn, me.legajo, ...args, ausAdmDia)); }
+  catch (ex) { reagAb = ab; b.disabled = false; b.textContent = t; const m = $("reagErr"); if (m) { m.textContent = errText(ex); m.hidden = false; } else b.textContent = errText(ex); }
+}
+$("ausAdm").addEventListener("input", (e) => { if (e.target.id === "reagNota") reagF.n = e.target.value; });
+$("ausAdm").addEventListener("change", (e) => { if (e.target.id === "reagOtro") reagF.d = e.target.value; });
+$("ausAdm").addEventListener("click", (e) => {
+  const b = e.target.closest("button");
+  if (!b) return;
+  const x = b.dataset;
+  if (x.reab) {
+    const y = (ausAdmDatos.reag || []).find((z) => z.id === x.reab), D = ausAdmDatos.dias || [], d = y && y.dia > ausAdmDatos.hoy ? y.dia : D[0] || "";
+    reagAb = reagAb === x.reab ? "" : x.reab; reagF = { d, f: (y && y.franja) || "M", n: (y && y.nota) || "", otro: !D.includes(d) };
+  } else if (x.red) { reagF.otro = x.red === "otro"; reagF.d = reagF.otro ? "" : x.red; }
+  else if (x.ref && REAG_F[x.ref]) reagF.f = x.ref;
+  else if (x.reg) { reagMandar(b, "ausReagendar", x.reg, reagF.d, reagF.f, reagF.n); return; }
+  else if (x.reok) { reagMandar(b, "ausReagResolver", x.reok, "HECHA"); return; }
+  else if (x.reno) {
+    if (!b.classList.contains("armed")) { b.classList.add("armed"); b.textContent = "Tocá de nuevo"; return; }
+    reagMandar(b, "ausReagResolver", x.reno, "NO VA"); return;
+  } else return;
+  b.blur(); ausAdmPintar(ausAdmDatos);
+});
 function ausTarjetaAdm(a) {
   const E = a.estado, abierta = E === "PENDIENTE" || E === "SIN RESPUESTA";
   const cuando = E === "PENDIENTE" ? `<small class="aus-quedan" data-ausq="${esc(a.id)}">quedan ${ausMinSeg(ausRestan(a))}</small>` : `<small class="aus-est ${AUS_CLASE[E] || ""}">${E === "SIN RESPUESTA" ? "Pasaron los 10 min" : AUS_TXT[E] || esc(E)}</small>`;
@@ -3186,6 +3257,7 @@ function ausTarjetaAdm(a) {
         <textarea class="input motivo" id="ausDet" maxlength="300" placeholder="${resp === "ESTA" ? "Baja en 5 minutos" : "No está, lo reprograma para el lunes"}"></textarea>
         <div id="ausRespErr" class="msg err" hidden></div>
         <button type="button" class="btn" data-ausenviar="${esc(a.id)}">${resp === "ESTA" ? "Avisarle que espere" : "Avisarle que informe el ausente"}</button></div>` : ""}` : ""}
+    ${reagEnAviso(a)}
   </div>`;
 }
 function ausAdmTic() {
@@ -6574,7 +6646,7 @@ show("vLogin");
 })();
 
 // ---------- App instalable (solo en la versión de GitHub): instalar y avisar versiones nuevas ----------
-const VERSION = "20270102-94e02e4a"; // lo completa armar-app.ps1 al publicar
+const VERSION = "20270102-981546c3"; // lo completa armar-app.ps1 al publicar
 const aviso = { el: $("appAviso"), txt: $("appAvisoTxt"), btn: $("appAvisoBtn"), accion: null, tipo: "" };
 function mostrarAviso(tipo, texto, boton, accion) {
   if (aviso.tipo === "version" && !aviso.el.hidden && tipo !== "version") return; // la versión nueva tiene prioridad

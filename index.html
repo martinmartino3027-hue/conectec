@@ -392,6 +392,7 @@ button.aus-fila { cursor: pointer; }
 .rp-ch { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
 .rp-ch button { min-height: 46px; padding: 4px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); font: inherit; font-weight: 700; cursor: pointer; }
 .rp-ch button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.rp-ch.p8 { grid-template-columns: repeat(4, 1fr); }
 .rp-in .ct-eq { background: var(--bg); }
 .ct-tipos button { border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 10px; padding: 10px 4px; font: inherit; font-weight: 700; font-size: .85rem; line-height: 1.15; cursor: pointer; }
 .ct-tipos button small { display: block; font-weight: 500; color: var(--muted); font-size: .72rem; margin-top: 2px; }
@@ -6569,7 +6570,7 @@ show("vLogin");
 })();
 
 // ---------- App instalable (solo en la versión de GitHub): instalar y avisar versiones nuevas ----------
-const VERSION = "20261231-162a0efd"; // lo completa armar-app.ps1 al publicar
+const VERSION = "20270102-767d4233"; // lo completa armar-app.ps1 al publicar
 const aviso = { el: $("appAviso"), txt: $("appAvisoTxt"), btn: $("appAvisoBtn"), accion: null, tipo: "" };
 function mostrarAviso(tipo, texto, boton, accion) {
   if (aviso.tipo === "version" && !aviso.el.hidden && tipo !== "version") return; // la versión nueva tiene prioridad
@@ -7858,8 +7859,10 @@ function ctBase(tipo) { return tipo === "FIBRA SOLA" ? ["MODEM"] : tipo === "IPT
 // elige. Si el SA está entre los que Gantt cerró como instalación, es una instalación aunque ese día figure en Acceso.
 const CT_REP = "REPARACION";
 const CT_TRAB = { DROP100: "Drop 100", DROP200: "Drop 200", DROP300: "Drop 300", CONECTOR: "Conector", ROSETA: "Roseta", EQUIPO: "Equipo", PATCHCORD: "Patchcord" };
-const CT_REPS = [["DROP", "Cambio de drop"], ["CONECTOR", "Cambio de conector"], ["ROSETA", "Cambio de roseta"], ["EQUIPO", "Cambio de equipo"], ["PATCHCORD", "Cambio de patchcord"]];
-let ctMod = "", ctModEd = "", ctTrab = {}, ctDrop = "";
+const CT_POS = ["1", "2", "3", "4", "5", "6", "7", "8"]; // posiciones de la CTO
+CT_POS.forEach((p) => { CT_TRAB["CTO" + p] = "CTO posición " + p; });
+const CT_REPS = [["DROP", "Cambio de drop"], ["CONECTOR", "Cambio de conector"], ["ROSETA", "Cambio de roseta"], ["EQUIPO", "Cambio de equipo"], ["PATCHCORD", "Cambio de patchcord"], ["CTO", "Corrección en CTO"]];
+let ctMod = "", ctModEd = "", ctTrab = {}, ctDrop = "", ctCto = "";
 const ctTrabTxt = (c) => (c.trab || []).map((x) => CT_TRAB[x] || x).join(", ");
 const ctFibra = (c) => c.tipo === "FIBRA SOLA" || c.tipo === "FIBRA+IPTV" || (c.tipo === "RECAMBIO" && c.equipos.some((e) => e.t === "MODEM"));
 function ctModoDe() {
@@ -7873,7 +7876,7 @@ function ctModoDe() {
 // Pone el formulario que corresponde. Si cambió, se borra lo elegido (la SA y el ID cliente quedan)
 function ctModoVer() {
   const m = ctModoDe();
-  if (m !== ctMod) { ctMod = m; ctTipo = ""; ctEqs = []; ctTrab = {}; ctDrop = ""; }
+  if (m !== ctMod) { ctMod = m; ctTipo = ""; ctEqs = []; ctTrab = {}; ctDrop = ctCto = ""; }
   const rep = m === "ACCESO", que = rep ? "reparación" : "instalación";
   $("ctForm").hidden = !m; $("ctAltas").hidden = m !== "ALTAS"; $("ctAcceso").hidden = !rep;
   $("ctTit").textContent = ctEdit ? "Corregir " + ctEdit : "Certificar " + que;
@@ -7884,18 +7887,19 @@ function ctModoVer() {
 function ctPintarRep() {
   $("ctCasa").append($("ctCaja")); // los equipos van adentro de "Cambio de equipo"
   $("ctRep").innerHTML = CT_REPS.map(([k, n]) => `<div class="rp-op${ctTrab[k] ? " on" : ""}"><button type="button" role="checkbox" aria-checked="${!!ctTrab[k]}" data-ctrep="${k}"><span class="rp-c" aria-hidden="true">✓</span>${n}</button>${!ctTrab[k] ? "" : k === "DROP"
-    ? `<div class="rp-in"><p class="hint">¿De cuánto?</p><div class="rp-ch">${["100", "200", "300"].map((d) => `<button type="button" data-ctdrop="${d}" aria-pressed="${ctDrop === d}">${d}</button>`).join("")}</div></div>` : k === "EQUIPO" ? `<div class="rp-in" id="ctSlot"></div>` : ""}</div>`).join("");
+    ? `<div class="rp-in"><p class="hint">¿De cuánto?</p><div class="rp-ch">${["100", "200", "300"].map((d) => `<button type="button" data-ctdrop="${d}" aria-pressed="${ctDrop === d}">${d}</button>`).join("")}</div></div>` : k === "CTO" ? `<div class="rp-in"><p class="hint" id="ctPosLab">¿En qué posición quedó?</p><div class="rp-ch p8" role="group" aria-labelledby="ctPosLab">${CT_POS.map((p) => `<button type="button" data-ctpos="${p}" aria-label="Posición ${p}" aria-pressed="${ctCto === p}">${p}</button>`).join("")}</div></div>` : k === "EQUIPO" ? `<div class="rp-in" id="ctSlot"></div>` : ""}</div>`).join("");
   if ($("ctSlot")) $("ctSlot").append($("ctCaja"));
 }
 // Recambio (Altas) y Cambio de equipo (Acceso): el técnico elige qué equipo cambió
 const ctCambia = () => (ctMod === "ACCESO" ? !!ctTrab.EQUIPO : ctTipo === "RECAMBIO");
 $("ctRep").addEventListener("click", (e) => {
-  const b = e.target.closest("[data-ctrep]"), d = e.target.closest("[data-ctdrop]");
-  if (!b && !d) return;
+  const b = e.target.closest("[data-ctrep]"), d = e.target.closest("[data-ctdrop]"), p = e.target.closest("[data-ctpos]");
+  if (!b && !d && !p) return;
   if (d) ctDrop = d.dataset.ctdrop;
-  else { const k = b.dataset.ctrep; ctTrab[k] = !ctTrab[k]; if (k === "DROP") ctDrop = ""; if (k === "EQUIPO") ctEqs = []; }
+  else if (p) ctCto = p.dataset.ctpos;
+  else { const k = b.dataset.ctrep; ctTrab[k] = !ctTrab[k]; if (k === "DROP") ctDrop = ""; if (k === "CTO") ctCto = ""; if (k === "EQUIPO") ctEqs = []; }
   ctPintarRep(); ctPintarEqs();
-  const f = document.querySelector(d ? `[data-ctdrop="${ctDrop}"]` : `[data-ctrep="${b.dataset.ctrep}"]`);
+  const f = document.querySelector(d ? `[data-ctdrop="${ctDrop}"]` : p ? `[data-ctpos="${ctCto}"]` : `[data-ctrep="${b.dataset.ctrep}"]`);
   if (f) f.focus({ preventScroll: true });
 });
 $("ctQue").addEventListener("click", (e) => {
@@ -7966,7 +7970,7 @@ function ctSaRevisar(fuerte) {
 $("ctSa").addEventListener("input", () => { $("ctSa").value = $("ctSa").value.replace(/\D/g, ""); ctSaRevisar(false); if (ctModoDe() !== ctMod) ctModoVer(); });
 $("ctSa").addEventListener("blur", () => { if ($("ctSa").value) $("ctSaBox").dataset.tocado = "1"; ctSaRevisar(false); });
 function ctNuevo(sa, fecha) {
-  ctEdit = ""; ctModEd = ""; ctFecha = fecha || ""; ctEqs = []; ctTipo = ""; ctTrab = {}; ctDrop = "";
+  ctEdit = ""; ctModEd = ""; ctFecha = fecha || ""; ctEqs = []; ctTipo = ""; ctTrab = {}; ctDrop = ctCto = "";
   $("ctSa").value = sa ? String(sa).replace(/^SA-/, "") : ""; $("ctCli").value = "";
   $("ctSa").disabled = false; delete $("ctSaBox").dataset.tocado; ctSaRevisar(false);
   $("ctSend").textContent = "Certificar";
@@ -7982,8 +7986,8 @@ function ctCorregir(c) {
   $("ctSa").value = c.sa.replace(/^SA-/, ""); $("ctSa").disabled = true; ctSaRevisar(false);
   $("ctCli").value = c.cliente;
   if (c.fecha) $("ctFechaIn").value = c.fecha;
-  ctTipo = c.tipo === CT_REP ? "" : c.tipo; ctTrab = {}; ctDrop = "";
-  (c.trab || []).forEach((x) => { const m = x.match(/^DROP(\d+)$/); if (m) { ctTrab.DROP = true; ctDrop = m[1]; } else ctTrab[x] = true; });
+  ctTipo = c.tipo === CT_REP ? "" : c.tipo; ctTrab = {}; ctDrop = ctCto = "";
+  (c.trab || []).forEach((x) => { const m = x.match(/^(DROP|CTO)(\d+)$/); if (m) { ctTrab[m[1]] = true; if (m[1] === "CTO") ctCto = m[2]; else ctDrop = m[2]; } else ctTrab[x] = true; });
   const base = ctBase(c.tipo).slice();
   ctEqs = c.equipos.map((e) => { const i = base.indexOf(e.t); if (i >= 0) base.splice(i, 1); return { t: e.t, s: e.s, base: i >= 0 || c.tipo === "RECAMBIO" || c.tipo === CT_REP, tocado: true }; });
   base.forEach((t) => ctEqs.push({ t, s: "", base: true }));
@@ -8093,13 +8097,14 @@ $("ctForm").addEventListener("submit", async (e) => {
   $("ctErr").hidden = true; $("ctOk").hidden = true;
   const sa = $("ctSa").value.replace(/\D/g, ""), cli = $("ctCli").value.replace(/\D/g, "");
   const faltaEq = ctEqs.find((x) => x.base && !x.s.trim()), rep = ctMod === "ACCESO";
-  const trab = rep ? CT_REPS.filter(([k]) => ctTrab[k]).map(([k]) => (k === "DROP" ? "DROP" + ctDrop : k)) : [];
+  const trab = rep ? CT_REPS.filter(([k]) => ctTrab[k]).map(([k]) => (k === "DROP" ? "DROP" + ctDrop : k === "CTO" ? "CTO" + ctCto : k)) : [];
   let err = "";
   if (!sa) err = "Escribí la Cita SA.";
   else if (!ctEdit && sa.length < CT_SA_MIN) { ctSaRevisar(true); err = "La Cita SA tiene " + sa.length + " números. Tiene que tener " + CT_SA_MIN + " o más (ej.: SA-4418392)."; }
   else if (!cli) err = "Escribí el ID cliente.";
   else if (rep && !trab.length) err = "Marcá qué reparaste.";
   else if (rep && ctTrab.DROP && !ctDrop) err = "Elegí el drop: 100, 200 o 300.";
+  else if (rep && ctTrab.CTO && !ctCto) err = "Elegí la posición de la CTO: del 1 al 8.";
   else if (!rep && !ctTipo) err = "Elegí el tipo de trabajo.";
   else if (ctCambia() && !ctEqs.length) err = "Elegí qué equipo cambiaste: módem, deco o repetidor.";
   else if (!$("ctFechaIn").value) err = "Elegí la fecha.";
